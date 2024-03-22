@@ -49,6 +49,7 @@ struct WalletsView: View {
                         showAll = true
                     }
                     .bold()
+                    .disabled(wallets.isEmpty)
                 }
                 
                 ToolbarItem(placement: .principal) {

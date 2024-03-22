@@ -35,14 +35,24 @@ struct TransactionsView: View {
     
     var body: some View {
         NavigationStack {
-            List {
-                ForEach(dates, id: \.0) { date, transactions in
-                    Section {
-                        ForEach(transactions) { transaction in
-                            item(transaction)
+            ZStack {
+                if filteredTransaction.isEmpty {
+                    ContentUnavailableView(
+                        "no transactions available",
+                        systemImage: "arrow.left.arrow.right.square",
+                        description: Text("create one with a plus button")
+                    )
+                } else {
+                    List {
+                        ForEach(dates, id: \.0) { date, transactions in
+                            Section {
+                                ForEach(transactions) { transaction in
+                                    item(transaction)
+                                }
+                            } header: {
+                                Text(date, style: .date)
+                            }
                         }
-                    } header: {
-                        Text(date, style: .date)
                     }
                 }
             }
@@ -65,6 +75,7 @@ struct TransactionsView: View {
                         }
                     }
                     .bold()
+                    .disabled(filteredTransaction.isEmpty)
                 }
                 
                 ToolbarItem(placement: .principal) {
