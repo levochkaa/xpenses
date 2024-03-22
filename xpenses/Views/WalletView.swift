@@ -1,0 +1,149 @@
+// WalletView.swift
+
+import SwiftUI
+import SwiftData
+
+struct WalletView: View {
+    private let wallet: Wallet?
+    
+    @State private var name = ""
+    @State private var currency: Currency = .usd
+    @State private var balance: Double?
+    @State private var isDefault = false
+    @State private var icon: WalletIcon?
+    
+    init(wallet: Wallet?) {
+        self.wallet = wallet
+        if let wallet {
+            self._name = State(initialValue: wallet.name)
+            self._currency = State(initialValue: wallet.currency)
+            self._balance = State(initialValue: wallet.balance)
+            self._isDefault = State(initialValue: wallet.isDefault)
+            self._icon = State(initialValue: wallet.icon)
+        }
+    }
+    
+    @State private var showSelectIcon = false
+    
+    @Query private var wallets: [Wallet]
+    
+    @FocusState private var focused
+    
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    
+    var body: some View {
+        NavigationStack {
+            Form {
+                row(name: "name") {
+                    TextField("name", text: $name)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .focused($focused)
+                        .onAppear {
+                            if wallet == nil { focused = true }
+                        }
+                }
+                
+                row(name: "currency") {
+                    Picker(selection: $currency) {
+                        ForEach(Currency.allCases) { currency in
+                            Text(currency.name)
+                                .tag(currency)
+                        }
+                    }
+                }
+                
+                row(name: "balance") {
+                    TextField("0", value: $balance, format: .number)
+                        .keyboardType(.decimalPad)
+                }
+                
+                Toggle("default", isOn: $isDefault)
+                
+                Button {
+                    showSelectIcon = true
+                } label: {
+                    HStack {
+                        Text("icon")
+                        Spacer()
+                        if let icon {
+                            WalletIconView(icon: icon)
+                        } else {
+                            Text("select")
+                                .foregroundStyle(Color.accentColor)
+                                .fontWeight(.regular)
+                        }
+                    }
+                }
+                .foregroundStyle(.primary)
+            }
+            .padding(.top, topPaddingListConstant)
+            .multilineTextAlignment(.trailing)
+            .bold()
+            .navigationBarTitleDisplayMode(.inline)
+            .sheet(isPresented: $showSelectIcon) {
+                SelectWalletIconView(icon: $icon)
+                    .presentationCornerRadius(30)
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("cancel") {
+                        dismiss()
+                    }
+                    .bold()
+                }
+                
+                ToolbarItem(placement: .principal) {
+                    Text("\(wallet == nil ? "add" : "edit") wallet")
+                        .bold()
+                }
+                
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("save", action: save)
+                        .bold()
+                        .disabled(name.isEmpty)
+                }
+            }
+        }
+    }
+    
+    func row(name: String, @ViewBuilder _ content: () -> some View) -> some View {
+        HStack {
+            Text(name)
+            content()
+        }
+    }
+    
+    func save() {
+        if isDefault {
+            wallets.forEach { $0.isDefault = false }
+        }
+        
+        if let wallet {
+            context.edit(model: wallet) {
+                $0.name = name
+                $0.currency = currency
+                $0.balance = balance ?? 0
+                $0.isDefault = isDefault
+                $0.icon = icon
+            }
+        } else {
+            context.add(
+                model: Wallet(
+                    name: name,
+                    currency: currency,
+                    balance: balance ?? 0,
+                    isDefault: isDefault,
+                    icon: icon
+                )
+            )
+        }
+        dismiss()
+    }
+}
+
+#Preview {
+    WalletView(wallet: nil)
+        .modelContainer(for: models, inMemory: true)
+}
