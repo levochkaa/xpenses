@@ -48,7 +48,7 @@ struct TransactionView: View {
                 
                 HStack {
                     TextField("0", value: $amount, format: .number)
-                        .keyboardType(.numberPad)
+                        .keyboardType(.decimalPad)
                         .focused($focused, equals: .amount)
                         .onAppear { focused = .amount }
                     
