@@ -3,12 +3,14 @@
 import SwiftUI
 import SwiftData
 
+let topPaddingListConstant: CGFloat = -26
+let models: [any PersistentModel.Type] = [Wallet.self, Category.self, WalletTransaction.self]
+let isPreview = ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
+
 @main
 struct xpensesApp: App {
     var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
+        let schema = Schema(models)
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
         do {
@@ -20,7 +22,7 @@ struct xpensesApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
         }
         .modelContainer(sharedModelContainer)
     }

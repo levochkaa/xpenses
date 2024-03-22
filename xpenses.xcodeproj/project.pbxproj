@@ -8,21 +8,71 @@
 
 /* Begin PBXBuildFile section */
 		DF26F7AE2B66C49300FEDA1F /* xpensesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF26F7AD2B66C49300FEDA1F /* xpensesApp.swift */; };
-		DF26F7B02B66C49300FEDA1F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF26F7AF2B66C49300FEDA1F /* ContentView.swift */; };
-		DF26F7B22B66C49300FEDA1F /* Item.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF26F7B12B66C49300FEDA1F /* Item.swift */; };
+		DF26F7B02B66C49300FEDA1F /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF26F7AF2B66C49300FEDA1F /* RootView.swift */; };
 		DF26F7B42B66C49400FEDA1F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DF26F7B32B66C49400FEDA1F /* Assets.xcassets */; };
 		DF26F7B72B66C49400FEDA1F /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DF26F7B62B66C49400FEDA1F /* Preview Assets.xcassets */; };
+		DF3BC04B2B8A1AE20083FF97 /* WalletIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF3BC04A2B8A1AE20083FF97 /* WalletIcon.swift */; };
+		DF3BC04D2B8A1AFA0083FF97 /* View.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF3BC04C2B8A1AFA0083FF97 /* View.swift */; };
+		DF3BC04F2B8A345D0083FF97 /* CategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF3BC04E2B8A345D0083FF97 /* CategoryView.swift */; };
+		DF3BC0512B8A347A0083FF97 /* CategoryIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF3BC0502B8A347A0083FF97 /* CategoryIconView.swift */; };
+		DF3BC0532B8A34900083FF97 /* SelectCategoryIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF3BC0522B8A34900083FF97 /* SelectCategoryIconView.swift */; };
+		DF4421312B6D25E800A16BCF /* Picker.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4421302B6D25E800A16BCF /* Picker.swift */; };
+		DF4DAB922B66DCB400DF71EE /* Button.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4DAB912B66DCB400DF71EE /* Button.swift */; };
+		DF4DAB942B66EFF400DF71EE /* CategoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4DAB932B66EFF400DF71EE /* CategoriesView.swift */; };
+		DF4DAB962B66F00B00DF71EE /* TransactionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4DAB952B66F00B00DF71EE /* TransactionsView.swift */; };
+		DF4DAB982B66F03900DF71EE /* WalletsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4DAB972B66F03900DF71EE /* WalletsView.swift */; };
+		DF671A5E2B80E7E800FDDFCB /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF671A5D2B80E7E700FDDFCB /* Currency.swift */; };
+		DF671A602B810E5D00FDDFCB /* SelectWalletIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF671A5F2B810E5D00FDDFCB /* SelectWalletIconView.swift */; };
+		DF671A622B810E7700FDDFCB /* WalletIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF671A612B810E7700FDDFCB /* WalletIconView.swift */; };
+		DF99AC492B8A58FA002CB766 /* TransactionFocus.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF99AC482B8A58FA002CB766 /* TransactionFocus.swift */; };
+		DF99AC4B2B8A7A1F002CB766 /* SelectCategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF99AC4A2B8A7A1F002CB766 /* SelectCategoryView.swift */; };
+		DFDE60C12B6C522500C860E9 /* ModelContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60C02B6C522500C860E9 /* ModelContext.swift */; };
+		DFDE60C32B6C52ED00C860E9 /* Wallet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60C22B6C52ED00C860E9 /* Wallet.swift */; };
+		DFDE60C52B6C530100C860E9 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60C42B6C530100C860E9 /* Category.swift */; };
+		DFDE60C72B6C534800C860E9 /* WalletTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60C62B6C534800C860E9 /* WalletTransaction.swift */; };
+		DFDE60C92B6C536000C860E9 /* Color.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60C82B6C536000C860E9 /* Color.swift */; };
+		DFDE60CB2B6C537100C860E9 /* ColorComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60CA2B6C537100C860E9 /* ColorComponents.swift */; };
+		DFDE60CD2B6C537F00C860E9 /* TransactionType.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60CC2B6C537F00C860E9 /* TransactionType.swift */; };
+		DFDE60CF2B6C577C00C860E9 /* TransactionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60CE2B6C577C00C860E9 /* TransactionView.swift */; };
+		DFDE60D12B6C579000C860E9 /* WalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60D02B6C579000C860E9 /* WalletView.swift */; };
+		DFDE60D32B6C57A400C860E9 /* SelectWalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */; };
+		DFDE60D52B6C57BA00C860E9 /* Tab.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60D42B6C57BA00C860E9 /* Tab.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		DF26F7AA2B66C49300FEDA1F /* xpenses.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = xpenses.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DF26F7AD2B66C49300FEDA1F /* xpensesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = xpensesApp.swift; sourceTree = "<group>"; };
-		DF26F7AF2B66C49300FEDA1F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		DF26F7B12B66C49300FEDA1F /* Item.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Item.swift; sourceTree = "<group>"; };
+		DF26F7AF2B66C49300FEDA1F /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		DF26F7B32B66C49400FEDA1F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DF26F7B62B66C49400FEDA1F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		DF26F7B82B66C49400FEDA1F /* xpenses.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = xpenses.entitlements; sourceTree = "<group>"; };
 		DF26F7B92B66C49400FEDA1F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DF3BC04A2B8A1AE20083FF97 /* WalletIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletIcon.swift; sourceTree = "<group>"; };
+		DF3BC04C2B8A1AFA0083FF97 /* View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View.swift; sourceTree = "<group>"; };
+		DF3BC04E2B8A345D0083FF97 /* CategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryView.swift; sourceTree = "<group>"; };
+		DF3BC0502B8A347A0083FF97 /* CategoryIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryIconView.swift; sourceTree = "<group>"; };
+		DF3BC0522B8A34900083FF97 /* SelectCategoryIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectCategoryIconView.swift; sourceTree = "<group>"; };
+		DF4421302B6D25E800A16BCF /* Picker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Picker.swift; sourceTree = "<group>"; };
+		DF4DAB912B66DCB400DF71EE /* Button.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Button.swift; sourceTree = "<group>"; };
+		DF4DAB932B66EFF400DF71EE /* CategoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesView.swift; sourceTree = "<group>"; };
+		DF4DAB952B66F00B00DF71EE /* TransactionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionsView.swift; sourceTree = "<group>"; };
+		DF4DAB972B66F03900DF71EE /* WalletsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletsView.swift; sourceTree = "<group>"; };
+		DF671A5D2B80E7E700FDDFCB /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Currency.swift; sourceTree = "<group>"; };
+		DF671A5F2B810E5D00FDDFCB /* SelectWalletIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectWalletIconView.swift; sourceTree = "<group>"; };
+		DF671A612B810E7700FDDFCB /* WalletIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletIconView.swift; sourceTree = "<group>"; };
+		DF99AC482B8A58FA002CB766 /* TransactionFocus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionFocus.swift; sourceTree = "<group>"; };
+		DF99AC4A2B8A7A1F002CB766 /* SelectCategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectCategoryView.swift; sourceTree = "<group>"; };
+		DFDE60C02B6C522500C860E9 /* ModelContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelContext.swift; sourceTree = "<group>"; };
+		DFDE60C22B6C52ED00C860E9 /* Wallet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wallet.swift; sourceTree = "<group>"; };
+		DFDE60C42B6C530100C860E9 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
+		DFDE60C62B6C534800C860E9 /* WalletTransaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletTransaction.swift; sourceTree = "<group>"; };
+		DFDE60C82B6C536000C860E9 /* Color.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Color.swift; sourceTree = "<group>"; };
+		DFDE60CA2B6C537100C860E9 /* ColorComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorComponents.swift; sourceTree = "<group>"; };
+		DFDE60CC2B6C537F00C860E9 /* TransactionType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionType.swift; sourceTree = "<group>"; };
+		DFDE60CE2B6C577C00C860E9 /* TransactionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionView.swift; sourceTree = "<group>"; };
+		DFDE60D02B6C579000C860E9 /* WalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletView.swift; sourceTree = "<group>"; };
+		DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectWalletView.swift; sourceTree = "<group>"; };
+		DFDE60D42B6C57BA00C860E9 /* Tab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tab.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -55,23 +105,64 @@
 		DF26F7AC2B66C49300FEDA1F /* xpenses */ = {
 			isa = PBXGroup;
 			children = (
+				DF4DAB902B66DCA400DF71EE /* Extenstions */,
+				DF4DAB8F2B66DC5B00DF71EE /* Views */,
+				DF4DAB8E2B66DC4F00DF71EE /* Models */,
 				DF26F7AD2B66C49300FEDA1F /* xpensesApp.swift */,
-				DF26F7AF2B66C49300FEDA1F /* ContentView.swift */,
-				DF26F7B12B66C49300FEDA1F /* Item.swift */,
 				DF26F7B32B66C49400FEDA1F /* Assets.xcassets */,
+				DF26F7B62B66C49400FEDA1F /* Preview Assets.xcassets */,
 				DF26F7B82B66C49400FEDA1F /* xpenses.entitlements */,
 				DF26F7B92B66C49400FEDA1F /* Info.plist */,
-				DF26F7B52B66C49400FEDA1F /* Preview Content */,
 			);
 			path = xpenses;
 			sourceTree = "<group>";
 		};
-		DF26F7B52B66C49400FEDA1F /* Preview Content */ = {
+		DF4DAB8E2B66DC4F00DF71EE /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				DF26F7B62B66C49400FEDA1F /* Preview Assets.xcassets */,
+				DFDE60C22B6C52ED00C860E9 /* Wallet.swift */,
+				DFDE60C42B6C530100C860E9 /* Category.swift */,
+				DFDE60C62B6C534800C860E9 /* WalletTransaction.swift */,
+				DFDE60CA2B6C537100C860E9 /* ColorComponents.swift */,
+				DFDE60CC2B6C537F00C860E9 /* TransactionType.swift */,
+				DFDE60D42B6C57BA00C860E9 /* Tab.swift */,
+				DF671A5D2B80E7E700FDDFCB /* Currency.swift */,
+				DF3BC04A2B8A1AE20083FF97 /* WalletIcon.swift */,
+				DF99AC482B8A58FA002CB766 /* TransactionFocus.swift */,
 			);
-			path = "Preview Content";
+			path = Models;
+			sourceTree = "<group>";
+		};
+		DF4DAB8F2B66DC5B00DF71EE /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				DF26F7AF2B66C49300FEDA1F /* RootView.swift */,
+				DF4DAB932B66EFF400DF71EE /* CategoriesView.swift */,
+				DF4DAB952B66F00B00DF71EE /* TransactionsView.swift */,
+				DF4DAB972B66F03900DF71EE /* WalletsView.swift */,
+				DFDE60CE2B6C577C00C860E9 /* TransactionView.swift */,
+				DFDE60D02B6C579000C860E9 /* WalletView.swift */,
+				DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */,
+				DF671A5F2B810E5D00FDDFCB /* SelectWalletIconView.swift */,
+				DF671A612B810E7700FDDFCB /* WalletIconView.swift */,
+				DF3BC04E2B8A345D0083FF97 /* CategoryView.swift */,
+				DF3BC0502B8A347A0083FF97 /* CategoryIconView.swift */,
+				DF3BC0522B8A34900083FF97 /* SelectCategoryIconView.swift */,
+				DF99AC4A2B8A7A1F002CB766 /* SelectCategoryView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DF4DAB902B66DCA400DF71EE /* Extenstions */ = {
+			isa = PBXGroup;
+			children = (
+				DF4DAB912B66DCB400DF71EE /* Button.swift */,
+				DFDE60C02B6C522500C860E9 /* ModelContext.swift */,
+				DFDE60C82B6C536000C860E9 /* Color.swift */,
+				DF4421302B6D25E800A16BCF /* Picker.swift */,
+				DF3BC04C2B8A1AFA0083FF97 /* View.swift */,
+			);
+			path = Extenstions;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -144,9 +235,34 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DF26F7B02B66C49300FEDA1F /* ContentView.swift in Sources */,
-				DF26F7B22B66C49300FEDA1F /* Item.swift in Sources */,
+				DF4DAB942B66EFF400DF71EE /* CategoriesView.swift in Sources */,
+				DF671A622B810E7700FDDFCB /* WalletIconView.swift in Sources */,
+				DFDE60D52B6C57BA00C860E9 /* Tab.swift in Sources */,
+				DF3BC0532B8A34900083FF97 /* SelectCategoryIconView.swift in Sources */,
+				DFDE60C52B6C530100C860E9 /* Category.swift in Sources */,
+				DF26F7B02B66C49300FEDA1F /* RootView.swift in Sources */,
+				DFDE60CB2B6C537100C860E9 /* ColorComponents.swift in Sources */,
+				DFDE60C12B6C522500C860E9 /* ModelContext.swift in Sources */,
+				DFDE60D32B6C57A400C860E9 /* SelectWalletView.swift in Sources */,
+				DF4421312B6D25E800A16BCF /* Picker.swift in Sources */,
+				DF3BC04D2B8A1AFA0083FF97 /* View.swift in Sources */,
+				DFDE60CD2B6C537F00C860E9 /* TransactionType.swift in Sources */,
+				DFDE60C92B6C536000C860E9 /* Color.swift in Sources */,
+				DF3BC04B2B8A1AE20083FF97 /* WalletIcon.swift in Sources */,
+				DF99AC492B8A58FA002CB766 /* TransactionFocus.swift in Sources */,
+				DFDE60CF2B6C577C00C860E9 /* TransactionView.swift in Sources */,
+				DF99AC4B2B8A7A1F002CB766 /* SelectCategoryView.swift in Sources */,
+				DF3BC04F2B8A345D0083FF97 /* CategoryView.swift in Sources */,
 				DF26F7AE2B66C49300FEDA1F /* xpensesApp.swift in Sources */,
+				DF3BC0512B8A347A0083FF97 /* CategoryIconView.swift in Sources */,
+				DF4DAB922B66DCB400DF71EE /* Button.swift in Sources */,
+				DFDE60C32B6C52ED00C860E9 /* Wallet.swift in Sources */,
+				DF4DAB982B66F03900DF71EE /* WalletsView.swift in Sources */,
+				DF671A5E2B80E7E800FDDFCB /* Currency.swift in Sources */,
+				DFDE60D12B6C579000C860E9 /* WalletView.swift in Sources */,
+				DF4DAB962B66F00B00DF71EE /* TransactionsView.swift in Sources */,
+				DFDE60C72B6C534800C860E9 /* WalletTransaction.swift in Sources */,
+				DF671A602B810E5D00FDDFCB /* SelectWalletIconView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -205,7 +321,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -262,7 +378,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -280,26 +396,33 @@
 				CODE_SIGN_ENTITLEMENTS = xpenses/xpenses.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"xpenses/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "xpenses/Preview\\ Assets.xcassets";
 				DEVELOPMENT_TEAM = 7Z2WHPKU8W;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = xpenses/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = xpenses;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = org.levochkaa.xpenses;
+				PRODUCT_BUNDLE_IDENTIFIER = com.levochkaa.xpenses;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -311,26 +434,33 @@
 				CODE_SIGN_ENTITLEMENTS = xpenses/xpenses.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"xpenses/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "xpenses/Preview\\ Assets.xcassets";
 				DEVELOPMENT_TEAM = 7Z2WHPKU8W;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = xpenses/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = xpenses;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = org.levochkaa.xpenses;
+				PRODUCT_BUNDLE_IDENTIFIER = com.levochkaa.xpenses;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
