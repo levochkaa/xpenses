@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "bakai.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
