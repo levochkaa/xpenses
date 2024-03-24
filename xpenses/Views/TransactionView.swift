@@ -50,7 +50,9 @@ struct TransactionView: View {
                     TextField("0", value: $amount, format: .number)
                         .keyboardType(.decimalPad)
                         .focused($focused, equals: .amount)
-                        .onAppear { focused = .amount }
+                        .onAppear {
+                            if transaction == nil { focused = .amount }
+                        }
                     
                     Text(wallet?.currency.shortCode ?? "$")
                 }
