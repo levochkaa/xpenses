@@ -14,6 +14,12 @@ import SwiftData
     
     var rawDate: Date { Calendar.current.startOfDay(for: timestamp) }
     var rawAmount: Double { type == .income ? amount : -amount }
+    func displayAmount(code: String) -> String {
+        var string = type == .income ? "+" : ""
+        string.append(NumberFormatter.transaction.string(from: .init(value: rawAmount)) ?? "")
+        string.append(code)
+        return string
+    }
     
     init(
         timestamp: Date,

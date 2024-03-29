@@ -37,6 +37,7 @@
 		DFDE60D12B6C579000C860E9 /* WalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60D02B6C579000C860E9 /* WalletView.swift */; };
 		DFDE60D32B6C57A400C860E9 /* SelectWalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */; };
 		DFDE60D52B6C57BA00C860E9 /* Tab.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60D42B6C57BA00C860E9 /* Tab.swift */; };
+		DFEEC3132BB724820075453A /* NumberFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFEEC3122BB724820075453A /* NumberFormatter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -73,6 +74,7 @@
 		DFDE60D02B6C579000C860E9 /* WalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletView.swift; sourceTree = "<group>"; };
 		DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectWalletView.swift; sourceTree = "<group>"; };
 		DFDE60D42B6C57BA00C860E9 /* Tab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tab.swift; sourceTree = "<group>"; };
+		DFEEC3122BB724820075453A /* NumberFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberFormatter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -161,6 +163,7 @@
 				DFDE60C82B6C536000C860E9 /* Color.swift */,
 				DF4421302B6D25E800A16BCF /* Picker.swift */,
 				DF3BC04C2B8A1AFA0083FF97 /* View.swift */,
+				DFEEC3122BB724820075453A /* NumberFormatter.swift */,
 			);
 			path = Extenstions;
 			sourceTree = "<group>";
@@ -256,6 +259,7 @@
 				DF26F7AE2B66C49300FEDA1F /* xpensesApp.swift in Sources */,
 				DF3BC0512B8A347A0083FF97 /* CategoryIconView.swift in Sources */,
 				DF4DAB922B66DCB400DF71EE /* Button.swift in Sources */,
+				DFEEC3132BB724820075453A /* NumberFormatter.swift in Sources */,
 				DFDE60C32B6C52ED00C860E9 /* Wallet.swift in Sources */,
 				DF4DAB982B66F03900DF71EE /* WalletsView.swift in Sources */,
 				DF671A5E2B80E7E800FDDFCB /* Currency.swift in Sources */,

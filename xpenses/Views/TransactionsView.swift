@@ -150,20 +150,21 @@ struct TransactionsView: View {
                         CategoryIconView(icon: .creditcard)
                     }
                     VStack(alignment: .leading) {
-                        Text(category?.name ?? "no category")
-                            .bold()
+                        HStack(alignment: .top) {
+                            Text(category?.name ?? "no category")
+                                .bold()
+                            Spacer()
+                            Text(transaction.displayAmount(code: wallet?.currency.shortCode ?? "$"))
+                                .foregroundStyle(transaction.type == .income ? .green : .primary)
+                        }
                         Group {
                             Text(Image(systemName: "creditcard")) + Text(" ") + Text(wallet?.name ?? "no wallet")
                             if !transaction.comment.isEmpty {
                                 (Text(Image(systemName: "pencil.line")) + Text(transaction.comment))
-                                    .lineLimit(1)
                             }
                         }
                         .foregroundStyle(.gray)
                     }
-                    
-                    Spacer()
-                    Text(transaction.rawAmount, format: .currency(code: wallet?.currency.code ?? "usd"))
                 }
             }
         }
