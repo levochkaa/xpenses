@@ -3,8 +3,6 @@
 import SwiftUI
 import SwiftData
 
-let calendar: Calendar = .current
-
 struct RootView: View {
     @State private var selectedTab: Tab = .transactions
 
