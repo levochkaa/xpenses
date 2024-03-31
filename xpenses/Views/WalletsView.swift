@@ -45,16 +45,20 @@ struct WalletsView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("all") {
-                        showAll = true
+                    Button("edit") {
+                        
                     }
                     .bold()
                     .disabled(wallets.isEmpty)
                 }
                 
                 ToolbarItem(placement: .principal) {
-                    Text("wallets")
-                        .bold()
+                    Button("wallets") {
+                        showAll = true
+                    }
+                    .bold()
+                    .foregroundStyle(.primary)
+                    .disabled(wallets.isEmpty)
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {
@@ -115,14 +119,14 @@ struct AllWalletsView: View {
     
     @Environment(\.dismiss) private var dismiss
     
-    private var currencies: [Currency: Double] {
+    private var currencies: [(Currency, Double)] {
         var currencies = [Currency: Double]()
         wallets.forEach { currencies[$0.currency] = (currencies[$0.currency] ?? 0) + $0.balance }
-        return currencies
+        return currencies.sorted(by: { $0.key.shortCode < $1.key.shortCode })
     }
     
     var body: some View {
-        List(Array(currencies), id: \.key) { currency, amount in
+        List(currencies, id: \.0) { currency, amount in
             Text(amount, format: .currency(code: currency.code))
         }
         .disabled(true)

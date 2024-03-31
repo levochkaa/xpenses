@@ -18,7 +18,7 @@ enum Currency: String, Identifiable, CaseIterable, Codable {
         switch self {
         case .usd: "$"
         case .rub: "₽"
-        case .kgs: "KGS"
+        case .kgs: "c"
         }
     }
 }
