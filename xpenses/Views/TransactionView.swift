@@ -143,15 +143,14 @@ struct TransactionView: View {
             .onAppear {
                 if let wallet = wallets.first(where: { $0.isDefault }) {
                     self.wallet = wallet
-                } else if let walletID = transactions.last?.wallet,
-                   let wallet = wallets.first(where: { $0.id == walletID }) {
+                } else if let wallet = transactions.last?.wallet {
                     self.wallet = wallet
                 } else if let wallet = wallets.first {
                     self.wallet = wallet
                 }
                 if let transaction {
-                    self.wallet = wallets.first(where: { $0.id == transaction.wallet })
-                    self.category = categories.first(where: { $0.id == transaction.category })
+                    self.wallet = transaction.wallet
+                    self.category = transaction.category
                 }
             }
         }
@@ -163,8 +162,8 @@ struct TransactionView: View {
             context.edit(model: transaction) {
                 $0.timestamp = timestamp
                 $0.comment = comment
-                $0.category = category?.id
-                $0.wallet = wallet.id
+                $0.category = category
+                $0.wallet = wallet
                 $0.amount = amount
                 $0.type = type
             }
@@ -172,8 +171,8 @@ struct TransactionView: View {
             let transaction = WalletTransaction(
                 timestamp: timestamp,
                 comment: comment,
-                category: category?.id,
-                wallet: wallet.id,
+                category: category,
+                wallet: wallet,
                 amount: amount,
                 type: type
             )

@@ -21,11 +21,9 @@ struct TransactionsView: View {
         let query = query.lowercased()
         return transactions
             .filter { trx in
-                let wallet = wallets.first(where: { $0.id == trx.wallet })
-                let category = categories.first(where: { $0.id == trx.category })
-                return trx.comment.lowercased().contains(query)
-                || wallet?.name.lowercased().contains(query) == true
-                || (category?.name ?? "no category").lowercased().contains(query) == true
+                trx.comment.lowercased().contains(query)
+                || trx.wallet.name.lowercased().contains(query)
+                || (trx.category?.name ?? "no category").lowercased().contains(query) == true
                 || "\(trx.amount)".contains(query)
             }
     }
@@ -120,8 +118,6 @@ struct TransactionsView: View {
     }
     
     @ViewBuilder func item(_ transaction: WalletTransaction) -> some View {
-        let wallet = wallets.first { $0.id == transaction.wallet }
-        let category = categories.first { $0.id == transaction.category }
         Button {
             if editMode {
                 withAnimation {
@@ -150,24 +146,24 @@ struct TransactionsView: View {
                 }
                 
                 HStack(alignment: .top) {
-                    if let category {
+                    if let category = transaction.category {
                         CategoryIconView(icon: category.icon, color: category.color)
                     } else {
                         CategoryIconView(icon: .creditcard)
                     }
                     VStack(alignment: .leading) {
                         HStack(alignment: .top) {
-                            Text(category?.name ?? "no category")
+                            Text(transaction.category?.name ?? "no category")
                                 .bold()
                             Spacer()
-                            Text(transaction.displayAmount(code: wallet?.currency.shortCode ?? "$"))
+                            Text(transaction.displayAmount)
                                 .foregroundStyle(transaction.type == .income ? .green : .primary)
                         }
                         VStack(alignment: .leading) {
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 Image(systemName: "creditcard")
                                     .frame(width: 22)
-                                Text(wallet?.name ?? "no wallet")
+                                Text(transaction.wallet.name)
                             }
                             if !transaction.comment.isEmpty {
                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
