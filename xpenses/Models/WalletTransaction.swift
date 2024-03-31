@@ -3,7 +3,31 @@
 import SwiftUI
 import SwiftData
 
-typealias WalletTransaction = SchemaV2.WalletTransactionV2
+@Model final class WalletTransaction: Identifiable {
+    @Attribute(.unique) let id = UUID()
+    var timestamp: Date
+    var comment: String
+    var category: Category?
+    var wallet: Wallet
+    var amount: Double
+    var type: TransactionType
+    
+    init(
+        timestamp: Date,
+        comment: String,
+        category: Category?,
+        wallet: Wallet,
+        amount: Double,
+        type: TransactionType
+    ) {
+        self.timestamp = timestamp
+        self.comment = comment
+        self.category = category
+        self.wallet = wallet
+        self.amount = amount
+        self.type = type
+    }
+}
 
 extension WalletTransaction {
     var rawDate: Date { calendar.startOfDay(for: timestamp) }
