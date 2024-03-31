@@ -7,4 +7,8 @@ struct ColorComponents: Codable, Hashable {
     var green: Double
     var blue: Double
     var opacity: Double
+    
+    var color: Color {
+        Color(.sRGB, red: red, green: green, blue: blue, opacity: opacity)
+    }
 }
