@@ -50,7 +50,13 @@ struct TransactionsView: View {
                                     item(transaction)
                                 }
                             } header: {
-                                Text(date, style: .date)
+                                if calendar.isDateInToday(date) {
+                                    Text("today")
+                                } else if calendar.isDateInYesterday(date) {
+                                    Text("yesterday")
+                                } else {
+                                    Text(date, style: .date)
+                                }
                             }
                         }
                     }
