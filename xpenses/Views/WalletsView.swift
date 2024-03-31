@@ -7,9 +7,9 @@ struct WalletsView: View {
     @State private var showAddWallet = false
     @State private var editWallet: Wallet?
     @State private var showAll = false
+    @State private var editMode: EditMode = .inactive
     
-    @Query private var wallets: [Wallet]
-    @Query private var transactions: [WalletTransaction]
+    @Query(sort: \Wallet.order) private var wallets: [Wallet]
     
     @Environment(\.modelContext) private var context
     
@@ -23,10 +23,26 @@ struct WalletsView: View {
                         description: Text("create one with a plus button")
                     )
                 } else {
-                    List(wallets) { wallet in
-                        item(wallet)
+                    List {
+                        ForEach(wallets) { wallet in
+                            item(wallet)
+                        }
+                        .onDelete { indexSet in
+                            indexSet.forEach { context.delete(model: wallets[$0]) }
+                        }
+                        .onMove { from, to in
+                            var tempWallets = wallets
+                            tempWallets.move(fromOffsets: from, toOffset: to)
+                            tempWallets
+                                .enumerated()
+                                .forEach { index, temp in
+                                    guard let item = wallets.filter({ $0.id == temp.id }).first else { return }
+                                    item.order = index
+                                }
+                        }
                     }
                     .padding(.top, topPaddingListConstant)
+                    .environment(\.editMode, $editMode)
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
@@ -45,8 +61,10 @@ struct WalletsView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("edit") {
-                        
+                    Button(editMode == .active ? "done" : "edit") {
+                        withAnimation {
+                            editMode = editMode == .active ? .inactive : .active
+                        }
                     }
                     .bold()
                     .disabled(wallets.isEmpty)
@@ -115,7 +133,7 @@ struct WalletsView: View {
 }
 
 struct AllWalletsView: View {
-    @Query private var wallets: [Wallet]
+    @Query(sort: \Wallet.order) private var wallets: [Wallet]
     
     @Environment(\.dismiss) private var dismiss
     

@@ -18,8 +18,8 @@ struct TransactionView: View {
     
     @FocusState private var focused: TransactionFocus?
     
-    @Query private var transactions: [WalletTransaction]
-    @Query private var wallets: [Wallet]
+    @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
+    @Query(sort: \Wallet.order) private var wallets: [Wallet]
     @Query private var categories: [Category]
     
     @Environment(\.modelContext) private var context
@@ -146,14 +146,15 @@ struct TransactionView: View {
             .onAppear {
                 if let wallet = wallets.first(where: { $0.isDefault }) {
                     self.wallet = wallet
-                } else if let wallet = transactions.last?.wallet {
+                } else if let walletID = transactions.last?.walletID, 
+                          let wallet = wallets.first(where: { $0.id == walletID }) {
                     self.wallet = wallet
                 } else if let wallet = wallets.first {
                     self.wallet = wallet
                 }
                 if let transaction {
-                    self.wallet = transaction.wallet
-                    self.category = transaction.category
+                    self.wallet = wallets.first { $0.id == transaction.walletID }
+                    self.category = categories.first { $0.id == transaction.categoryID }
                 }
             }
         }
@@ -165,8 +166,8 @@ struct TransactionView: View {
             context.edit(model: transaction) {
                 $0.timestamp = timestamp
                 $0.comment = comment
-                $0.category = category
-                $0.wallet = wallet
+                $0.categoryID = category?.id
+                $0.walletID = wallet.id
                 $0.amount = amount
                 $0.type = type
             }
@@ -174,8 +175,8 @@ struct TransactionView: View {
             let transaction = WalletTransaction(
                 timestamp: timestamp,
                 comment: comment,
-                category: category,
-                wallet: wallet,
+                categoryID: category?.id,
+                walletID: wallet.id,
                 amount: amount,
                 type: type
             )

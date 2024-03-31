@@ -10,8 +10,7 @@ struct SelectWalletView: View {
     @State private var editWallet: Wallet?
     @State private var query = ""
     
-    @Query private var wallets: [Wallet]
-    @Query private var transactions: [WalletTransaction]
+    @Query(sort: \Wallet.order) private var wallets: [Wallet]
     
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss

@@ -25,7 +25,7 @@ struct WalletView: View {
     
     @State private var showSelectIcon = false
     
-    @Query private var wallets: [Wallet]
+    @Query(sort: \Wallet.order) private var wallets: [Wallet]
     
     @FocusState private var focused
     

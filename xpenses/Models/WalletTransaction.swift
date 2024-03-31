@@ -7,23 +7,23 @@ import SwiftData
     @Attribute(.unique) let id = UUID()
     var timestamp: Date
     var comment: String
-    var category: Category?
-    var wallet: Wallet
+    var categoryID: Category.ID?
+    var walletID: Wallet.ID
     var amount: Double
     var type: TransactionType
     
     init(
         timestamp: Date,
         comment: String,
-        category: Category?,
-        wallet: Wallet,
+        categoryID: Category.ID?,
+        walletID: Wallet.ID,
         amount: Double,
         type: TransactionType
     ) {
         self.timestamp = timestamp
         self.comment = comment
-        self.category = category
-        self.wallet = wallet
+        self.categoryID = categoryID
+        self.walletID = walletID
         self.amount = amount
         self.type = type
     }
@@ -32,9 +32,9 @@ import SwiftData
 extension WalletTransaction {
     var rawDate: Date { calendar.startOfDay(for: timestamp) }
     var rawAmount: Double { type == .income ? amount : -amount }
-    var displayAmount: String {
+    func displayAmount(code: String) -> String {
         var string = type == .income ? "+" : ""
-        string.append(NumberFormatter.transaction.string(from: rawAmount, code: wallet.currency.shortCode))
+        string.append(NumberFormatter.transaction.string(from: rawAmount, code: code))
         return string
     }
 }
