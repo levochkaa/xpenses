@@ -45,6 +45,9 @@ struct TransactionView: View {
                     }
                 }
                 .pickerStyle(.segmented)
+                .onChange(of: type) {
+                    withAnimation { category = nil }
+                }
                 
                 HStack {
                     TextField("0", value: $amount, format: .number)
@@ -118,7 +121,7 @@ struct TransactionView: View {
                     .presentationCornerRadius(30)
             }
             .sheet(isPresented: $showSelectCategory) {
-                SelectCategoryView(category: $category)
+                SelectCategoryView(category: $category, type: type)
                     .presentationCornerRadius(30)
             }
             .toolbar {

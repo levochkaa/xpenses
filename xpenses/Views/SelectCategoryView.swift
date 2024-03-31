@@ -5,6 +5,7 @@ import SwiftData
 
 struct SelectCategoryView: View {
     @Binding var category: Category?
+    let type: TransactionType
     
     @State private var showAddCategory = false
     @State private var editCategory: Category?
@@ -27,6 +28,7 @@ struct SelectCategoryView: View {
                 } else {
                     List(
                         categories
+                            .filter { $0.type == type }
                             .filter {
                                 guard !query.isEmpty else { return true }
                                 return $0.name.lowercased().contains(query.lowercased())
@@ -111,7 +113,7 @@ struct SelectCategoryView: View {
 }
 
 #Preview {
-    SelectCategoryView(category: .constant(nil))
+    SelectCategoryView(category: .constant(nil), type: .expense)
         .modelContainer(for: models, inMemory: true)
 }
 

@@ -9,6 +9,7 @@ struct CategoryView: View {
     @State private var name: String = ""
     @State private var icon: CategoryIcon = .creditcard
     @State private var color: Color = .accentColor
+    @State private var type: TransactionType = .expense
     
     @State private var showSelectIcon = false
     
@@ -23,12 +24,22 @@ struct CategoryView: View {
             self._name = State(initialValue: category.name)
             self._icon = State(initialValue: category.icon)
             self._color = State(initialValue: category.color)
+            self._type = State(initialValue: category.type)
         }
     }
     
     var body: some View {
         NavigationStack {
             Form {
+                Picker(selection: $type) {
+                    ForEach(TransactionType.allCases) { type in
+                        Text(type.name)
+                            .tag(type)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .listRowSeparator(.hidden)
+                
                 row(name: "name") {
                     TextField("name", text: $name)
                         .autocorrectionDisabled()
@@ -95,13 +106,15 @@ struct CategoryView: View {
                 $0.name = name
                 $0.icon = icon
                 $0.colorComponents = color.components
+                $0.type = type
             }
         } else {
             context.add(
                 model: Category(
                     name: name,
                     icon: icon,
-                    color: color
+                    color: color,
+                    type: type
                 )
             )
         }

@@ -18,6 +18,7 @@ enum CategoryIcon: String, Identifiable, CaseIterable, Codable {
     @Attribute(.unique) let id = UUID()
     var name: String
     var icon: CategoryIcon
+    var type = TransactionType.expense
     
     var colorComponents: ColorComponents
     var color: Color {
@@ -29,16 +30,10 @@ enum CategoryIcon: String, Identifiable, CaseIterable, Codable {
         )
     }
     
-    init(name: String, icon: CategoryIcon, color: Color) {
+    init(name: String, icon: CategoryIcon, color: Color, type: TransactionType) {
         self.name = name
         self.icon = icon
         self.colorComponents = color.components
+        self.type = type
     }
 }
-
-//enum CategoryType: String, Identifiable, CaseIterable, Codable {
-//    case expense, income
-//    
-//    var id: String { rawValue }
-//    var name: String { rawValue }
-//}
