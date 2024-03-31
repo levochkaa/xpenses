@@ -9,6 +9,7 @@ struct TransactionsView: View {
     @State private var editMode = false
     @State private var selectedTransactions = [WalletTransaction]()
     @State private var query = ""
+    @State private var showSettings = false
     
     @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
@@ -77,7 +78,7 @@ struct TransactionsView: View {
                 }
                 .padding()
             }
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("xpenses")
             .searchable(text: $query, prompt: Text("search transactions..."))
             .sheet(isPresented: $showAddTransaction) {
                 TransactionView(transaction: nil)
@@ -87,8 +88,19 @@ struct TransactionsView: View {
                 TransactionView(transaction: transaction)
                     .presentationCornerRadius(30)
             }
+            .fullScreenCover(isPresented: $showSettings) {
+                SettingsView()
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gear")
+                    }
+                }
+                
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     Button(editMode ? "done" : "edit") {
                         withAnimation {
                             editMode.toggle()
@@ -97,19 +109,7 @@ struct TransactionsView: View {
                     }
                     .bold()
                     .disabled(filteredTransaction.isEmpty)
-                }
-                
-                ToolbarItem(placement: .principal) {
-                    if selectedTransactions.isEmpty {
-                        Text("transactions")
-                            .bold()
-                    } else {
-                        Text(selectedTransactions.count, format: .number)
-                            .bold()
-                    }
-                }
-                
-                ToolbarItem(placement: .topBarTrailing) {
+                    
                     if editMode {
                         Button("delete", role: .destructive, action: deleteSelectedTransactions)
                             .bold()
