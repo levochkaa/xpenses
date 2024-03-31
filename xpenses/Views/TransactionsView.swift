@@ -62,6 +62,21 @@ struct TransactionsView: View {
                     }
                 }
             }
+            .overlay(alignment: .bottom) {
+                Button {
+                    showAddTransaction = true
+                } label: {
+                    Circle()
+                        .frame(width: 58, height: 58)
+                        .overlay {
+                            Image(systemName: "plus")
+                                .bold()
+                                .font(.title)
+                                .foregroundStyle(.white)
+                        }
+                }
+                .padding()
+            }
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $query, prompt: Text("search transactions..."))
             .sheet(isPresented: $showAddTransaction) {
