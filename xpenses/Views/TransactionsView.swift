@@ -163,10 +163,18 @@ struct TransactionsView: View {
                             Text(transaction.displayAmount(code: wallet?.currency.shortCode ?? "$"))
                                 .foregroundStyle(transaction.type == .income ? .green : .primary)
                         }
-                        Group {
-                            Text(Image(systemName: "creditcard")) + Text(" ") + Text(wallet?.name ?? "no wallet")
+                        VStack(alignment: .leading) {
+                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                Image(systemName: "creditcard")
+                                    .frame(width: 22)
+                                Text(wallet?.name ?? "no wallet")
+                            }
                             if !transaction.comment.isEmpty {
-                                (Text(Image(systemName: "pencil.line")) + Text(transaction.comment))
+                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                    Image(systemName: "pencil.line")
+                                        .frame(width: 22)
+                                    Text(transaction.comment)
+                                }
                             }
                         }
                         .foregroundStyle(.gray)
