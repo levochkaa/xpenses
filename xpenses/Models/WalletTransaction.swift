@@ -34,9 +34,7 @@ extension WalletTransaction {
     var rawAmount: Double { type == .income ? amount : -amount }
     var displayAmount: String {
         var string = type == .income ? "+" : ""
-        string.append(NumberFormatter.transaction.string(from: .init(value: rawAmount)) ?? "")
-        string.append(" ")
-        string.append(wallet.currency.code)
+        string.append(NumberFormatter.transaction.string(from: rawAmount, code: wallet.currency.shortCode))
         return string
     }
 }

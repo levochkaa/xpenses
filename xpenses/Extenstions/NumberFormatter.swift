@@ -13,4 +13,12 @@ extension NumberFormatter {
         formatter.usesGroupingSeparator = true
         return formatter
     }()
+    
+    func string(from double: Double, code: String) -> String {
+        var string = ""
+        string.append(self.string(from: .init(value: double)) ?? "")
+        string.append(" ")
+        string.append(code)
+        return string
+    }
 }

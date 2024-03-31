@@ -19,3 +19,9 @@ import SwiftData
         self.icon = icon
     }
 }
+
+extension Wallet {
+    var displayBalance: String {
+        NumberFormatter.transaction.string(from: balance, code: currency.shortCode)
+    }
+}

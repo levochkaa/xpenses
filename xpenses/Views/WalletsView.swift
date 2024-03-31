@@ -85,7 +85,7 @@ struct WalletsView: View {
                         .foregroundStyle(.yellow)
                 }
                 Spacer()
-                Text(wallet.balance, format: .currency(code: wallet.currency.code))
+                Text(wallet.displayBalance)
             }
         }
         .foregroundStyle(.primary)
@@ -127,7 +127,7 @@ struct AllWalletsView: View {
     
     var body: some View {
         List(currencies, id: \.0) { currency, amount in
-            Text(amount, format: .currency(code: currency.code))
+            Text(NumberFormatter.transaction.string(from: amount, code: currency.shortCode))
         }
         .disabled(true)
     }

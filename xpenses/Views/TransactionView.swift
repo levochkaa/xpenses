@@ -76,7 +76,7 @@ struct TransactionView: View {
                         }
                         Spacer()
                         if let wallet {
-                            Text(wallet.balance, format: .currency(code: wallet.currency.code))
+                            Text(wallet.displayBalance)
                         } else {
                             Text("select")
                                 .foregroundStyle(Color.accentColor)
