@@ -14,7 +14,7 @@ struct WalletsView: View {
     @Environment(\.modelContext) private var context
     
     var filteredWallets: [Wallet] {
-        guard query.isEmpty else { return wallets }
+        guard !query.isEmpty else { return wallets }
         return wallets.filter { $0.filtered(query: query.lowercased()) }
     }
     
