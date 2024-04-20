@@ -12,13 +12,13 @@ extension Wallet {
 }
 
 @Model final class Wallet1: Identifiable {
-    @Attribute(.unique) let id = UUID()
-    var name: String
-    var currency: Currency
-    var balance: Double
-    var isDefault: Bool
+    let id = UUID()
+    var name: String = ""
+    var currency: Currency = Currency.usd
+    var balance: Double = 0
+    var isDefault: Bool = false
     var icon: WalletIcon?
-    var order: Int
+    var order: Int = 0
     
     init(
         name: String,

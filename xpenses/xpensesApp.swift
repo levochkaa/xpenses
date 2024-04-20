@@ -25,7 +25,7 @@ struct xpensesApp: App {
                     isStoredInMemoryOnly: false,
                     allowsSave: true,
                     groupContainer: .automatic,
-                    cloudKitDatabase: .none
+                    cloudKitDatabase: .automatic
                 )
             )
         } catch {

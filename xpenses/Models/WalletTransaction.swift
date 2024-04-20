@@ -16,13 +16,13 @@ extension WalletTransaction {
 }
 
 @Model final class WalletTransaction1: Identifiable {
-    @Attribute(.unique) let id = UUID()
-    var timestamp: Date
-    var comment: String
+    let id = UUID()
+    var timestamp: Date = Date.now
+    var comment: String = ""
     var categoryID: Category.ID?
-    var walletID: Wallet.ID
-    var amount: Double
-    var type: TransactionType
+    var walletID: Wallet.ID = Wallet.ID()
+    var amount: Double = 0
+    var type: TransactionType = TransactionType.expense
     
     init(
         timestamp: Date,

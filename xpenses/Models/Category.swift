@@ -17,11 +17,11 @@ extension Category {
 }
 
 @Model final class Category1: Identifiable {
-    @Attribute(.unique) let id = UUID()
-    var name: String
-    var icon: CategoryIcon
-    var colorComponents: ColorComponents
-    var type = TransactionType.expense
+    let id = UUID()
+    var name: String = ""
+    var icon: CategoryIcon = CategoryIcon.creditcard
+    var colorComponents: ColorComponents = ColorComponents(red: 0, green: 0, blue: 0, opacity: 0)
+    var type: TransactionType = TransactionType.expense
     
     init(name: String, icon: CategoryIcon, color: Color, type: TransactionType) {
         self.name = name
