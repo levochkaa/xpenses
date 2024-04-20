@@ -66,7 +66,7 @@ struct CategoryView: View {
             .padding(.top, topPaddingListConstant)
             .bold()
             .multilineTextAlignment(.trailing)
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("\(category == nil ? "add" : "edit") category")
             .sheet(isPresented: $showSelectIcon) {
                 SelectCategoryIconView(icon: $icon)
                     .presentationCornerRadius(30)
@@ -77,11 +77,6 @@ struct CategoryView: View {
                         dismiss()
                     }
                     .bold()
-                }
-                
-                ToolbarItem(placement: .principal) {
-                    Text("\(category == nil ? "add" : "edit") category")
-                        .bold()
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {

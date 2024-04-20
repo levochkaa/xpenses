@@ -39,7 +39,7 @@ struct SelectCategoryView: View {
                 }
             }
             .padding(.top, topPaddingListConstant)
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("select category")
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("search categories..."))
             .sheet(isPresented: $showAddCategory) {
                 CategoryView(category: nil)
@@ -55,11 +55,6 @@ struct SelectCategoryView: View {
                         dismiss()
                     }
                     .bold()
-                }
-                
-                ToolbarItem(placement: .principal) {
-                    Text("select category")
-                        .bold()
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {

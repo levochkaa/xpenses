@@ -27,7 +27,7 @@ struct CategoriesView: View {
                 }
             }
             .padding(.top, topPaddingListConstant)
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("categories")
             .sheet(isPresented: $showAddCategory) {
                 CategoryView(category: nil)
                     .presentationCornerRadius(30)
@@ -37,11 +37,6 @@ struct CategoriesView: View {
                     .presentationCornerRadius(30)
             }
             .toolbar {
-                ToolbarItem(placement: .principal) {
-                    Text("categories")
-                        .bold()
-                }
-                
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(systemImage: "plus") {
                         showAddCategory = true

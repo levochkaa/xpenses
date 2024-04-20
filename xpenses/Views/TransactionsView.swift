@@ -78,7 +78,7 @@ struct TransactionsView: View {
                 }
                 .padding()
             }
-            .navigationTitle("xpenses")
+            .navigationTitle("transactions")
             .searchable(text: $query, prompt: Text("search transactions..."))
             .sheet(isPresented: $showAddTransaction) {
                 TransactionView(transaction: nil)

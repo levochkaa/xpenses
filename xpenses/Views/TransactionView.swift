@@ -115,7 +115,7 @@ struct TransactionView: View {
             .padding(.top, topPaddingListConstant)
             .multilineTextAlignment(.trailing)
             .bold()
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("\(transaction == nil ? "add" : "edit") transaction")
             .sheet(isPresented: $showSelectWallet) {
                 SelectWalletView(wallet: $wallet)
                     .presentationCornerRadius(30)
@@ -130,11 +130,6 @@ struct TransactionView: View {
                         dismiss()
                     }
                     .bold()
-                }
-                
-                ToolbarItem(placement: .principal) {
-                    Text("\(transaction == nil ? "add" : "edit") transaction")
-                        .bold()
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {

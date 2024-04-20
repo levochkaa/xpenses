@@ -37,7 +37,7 @@ struct SelectWalletView: View {
                     .padding(.top, topPaddingListConstant)
                 }
             }
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("select wallet")
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("search wallets..."))
             .sheet(isPresented: $showAddWallet) {
                 WalletView(wallet: nil)
@@ -53,11 +53,6 @@ struct SelectWalletView: View {
                         dismiss()
                     }
                     .bold()
-                }
-                
-                ToolbarItem(placement: .principal) {
-                    Text("select wallet")
-                        .bold()
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {

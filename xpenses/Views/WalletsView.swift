@@ -45,7 +45,7 @@ struct WalletsView: View {
                     .environment(\.editMode, $editMode)
                 }
             }
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("wallets")
             .sheet(isPresented: $showAddWallet) {
                 WalletView(wallet: nil)
                     .presentationCornerRadius(30)
@@ -53,11 +53,6 @@ struct WalletsView: View {
             .sheet(item: $editWallet) { wallet in
                 WalletView(wallet: wallet)
                     .presentationCornerRadius(30)
-            }
-            .sheet(isPresented: $showAll) {
-                AllWalletsView()
-                    .presentationCornerRadius(30)
-                    .presentationDetents([.fraction(0.3)])
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -67,15 +62,6 @@ struct WalletsView: View {
                         }
                     }
                     .bold()
-                    .disabled(wallets.isEmpty)
-                }
-                
-                ToolbarItem(placement: .principal) {
-                    Button("wallets") {
-                        showAll = true
-                    }
-                    .bold()
-                    .foregroundStyle(.primary)
                     .disabled(wallets.isEmpty)
                 }
                 
@@ -117,25 +103,6 @@ struct WalletsView: View {
             }
             .tint(.red)
         }
-    }
-}
-
-struct AllWalletsView: View {
-    @Query(sort: \Wallet.order) private var wallets: [Wallet]
-    
-    @Environment(\.dismiss) private var dismiss
-    
-    private var currencies: [(Currency, Double)] {
-        var currencies = [Currency: Double]()
-        wallets.forEach { currencies[$0.currency] = (currencies[$0.currency] ?? 0) + $0.balance }
-        return currencies.sorted(by: { $0.key.shortCode < $1.key.shortCode })
-    }
-    
-    var body: some View {
-        List(currencies, id: \.0) { currency, amount in
-            Text(NumberFormatter.transaction.string(from: amount, code: currency.shortCode))
-        }
-        .disabled(true)
     }
 }
 

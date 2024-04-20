@@ -35,7 +35,7 @@ struct SelectWalletIconView: View {
                 .foregroundStyle(.primary)
             }
             .padding(.top, topPaddingListConstant)
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("select icon")
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("search icons..."))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -43,11 +43,6 @@ struct SelectWalletIconView: View {
                         dismiss()
                     }
                     .bold()
-                }
-                
-                ToolbarItem(placement: .principal) {
-                    Text("select icon")
-                        .bold()
                 }
             }
         }

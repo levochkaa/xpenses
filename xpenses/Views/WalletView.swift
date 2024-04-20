@@ -81,7 +81,7 @@ struct WalletView: View {
             .padding(.top, topPaddingListConstant)
             .multilineTextAlignment(.trailing)
             .bold()
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("\(wallet == nil ? "add" : "edit") wallet")
             .sheet(isPresented: $showSelectIcon) {
                 SelectWalletIconView(icon: $icon)
                     .presentationCornerRadius(30)
@@ -92,11 +92,6 @@ struct WalletView: View {
                         dismiss()
                     }
                     .bold()
-                }
-                
-                ToolbarItem(placement: .principal) {
-                    Text("\(wallet == nil ? "add" : "edit") wallet")
-                        .bold()
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {
