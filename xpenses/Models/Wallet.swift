@@ -9,6 +9,14 @@ extension Wallet {
     var displayBalance: String {
         NumberFormatter.transaction.string(from: balance, code: currency.shortCode)
     }
+    
+    func filtered(query: String) -> Bool {
+        name.lowercased().contains(query)
+        || currency.name.lowercased().contains(query)
+        || currency.shortCode.contains(query)
+        || icon?.name.contains(query) ?? false
+        || icon?.image.contains(query) ?? false
+    }
 }
 
 @Model final class Wallet1: Identifiable {
@@ -34,13 +42,5 @@ extension Wallet {
         self.isDefault = isDefault
         self.icon = icon
         self.order = order
-    }
-    
-    func filtered(query: String) -> Bool {
-        name.lowercased().contains(query)
-        || currency.name.lowercased().contains(query)
-        || currency.shortCode.contains(query)
-        || icon?.name.contains(query) ?? false
-        || icon?.image.contains(query) ?? false
     }
 }

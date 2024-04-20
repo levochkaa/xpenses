@@ -6,10 +6,16 @@ import SwiftData
 struct CategoriesView: View {
     @State private var showAddCategory = false
     @State private var editCategory: Category?
+    @State private var query = ""
     
     @Query private var categories: [Category]
     
     @Environment(\.modelContext) private var context
+    
+    var filteredCategories: [Category] {
+        guard !query.isEmpty else { return categories }
+        return categories.filter { $0.filtered(query: query.lowercased()) }
+    }
     
     var body: some View {
         NavigationStack {
@@ -24,12 +30,13 @@ struct CategoriesView: View {
                         .frame(height: screenSize.height / 1.5)
                     }
                 } else {
-                    List(categories) { category in
+                    List(filteredCategories) { category in
                         item(category)
                     }
                 }
             }
             .navigationTitle("categories")
+            .searchable(text: $query, prompt: Text("search categories..."))
             .sheet(isPresented: $showAddCategory) {
                 CategoryView(category: nil)
                     .presentationCornerRadius(30)

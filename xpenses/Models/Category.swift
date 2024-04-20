@@ -14,6 +14,13 @@ extension Category {
             opacity: colorComponents.opacity
         )
     }
+    
+    func filtered(query: String) -> Bool {
+        name.lowercased().contains(query)
+        || icon.name.lowercased().contains(query)
+        || icon.image.lowercased().contains(query)
+        || type.name.lowercased().contains(query)
+    }
 }
 
 @Model final class Category1: Identifiable {

@@ -27,7 +27,8 @@ struct TransactionsView: View {
                 return trx.comment.lowercased().contains(query)
                 || (wallet?.name ?? "no wallet").lowercased().contains(query)
                 || wallet?.filtered(query: query) ?? false
-                || (category?.name ?? "no category").lowercased().contains(query) == true
+                || (category?.name ?? "no category").lowercased().contains(query)
+                || category?.filtered(query: query) ?? false
                 || "\(trx.amount)".contains(query)
             }
     }
