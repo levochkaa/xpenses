@@ -4,7 +4,6 @@ import SwiftUI
 import SwiftData
 
 struct CategoriesView: View {
-    @State private var showAddCategory = false
     @State private var editCategory: Category?
     @State private var query = ""
     
@@ -37,21 +36,9 @@ struct CategoriesView: View {
             }
             .navigationTitle("categories")
             .searchable(text: $query, prompt: Text("search categories..."))
-            .sheet(isPresented: $showAddCategory) {
-                CategoryView(category: nil)
-                    .presentationCornerRadius(30)
-            }
             .sheet(item: $editCategory) { category in
                 CategoryView(category: category)
                     .presentationCornerRadius(30)
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(systemImage: "plus") {
-                        showAddCategory = true
-                    }
-                    .bold()
-                }
             }
         }
     }

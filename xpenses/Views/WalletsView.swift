@@ -4,7 +4,6 @@ import SwiftUI
 import SwiftData
 
 struct WalletsView: View {
-    @State private var showAddWallet = false
     @State private var editWallet: Wallet?
     @State private var editMode: EditMode = .inactive
     @State private var query = ""
@@ -51,10 +50,6 @@ struct WalletsView: View {
             }
             .navigationTitle("wallets")
             .searchable(text: $query, prompt: Text("search wallets..."))
-            .sheet(isPresented: $showAddWallet) {
-                WalletView(wallet: nil)
-                    .presentationCornerRadius(30)
-            }
             .sheet(item: $editWallet) { wallet in
                 WalletView(wallet: wallet)
                     .presentationCornerRadius(30)
@@ -68,13 +63,6 @@ struct WalletsView: View {
                     }
                     .bold()
                     .disabled(wallets.isEmpty)
-                }
-                
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(systemImage: "plus") {
-                        showAddWallet = true
-                    }
-                    .bold()
                 }
             }
         }

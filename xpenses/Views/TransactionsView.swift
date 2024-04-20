@@ -4,7 +4,6 @@ import SwiftUI
 import SwiftData
 
 struct TransactionsView: View {
-    @State private var showAddTransaction = false
     @State private var editTransaction: WalletTransaction?
     @State private var editMode = false
     @State private var selectedTransactions = [WalletTransaction]()
@@ -67,27 +66,8 @@ struct TransactionsView: View {
                     }
                 }
             }
-            .overlay(alignment: .bottom) {
-                Button {
-                    showAddTransaction = true
-                } label: {
-                    Circle()
-                        .frame(width: 58, height: 58)
-                        .overlay {
-                            Image(systemName: "plus")
-                                .bold()
-                                .font(.title)
-                                .foregroundStyle(.white)
-                        }
-                }
-                .padding()
-            }
             .navigationTitle("transactions")
             .searchable(text: $query, prompt: Text("search transactions..."))
-            .sheet(isPresented: $showAddTransaction) {
-                TransactionView(transaction: nil)
-                    .presentationCornerRadius(30)
-            }
             .sheet(item: $editTransaction) { transaction in
                 TransactionView(transaction: transaction)
                     .presentationCornerRadius(30)
@@ -110,11 +90,6 @@ struct TransactionsView: View {
                             .bold()
                             .tint(.red)
                             .disabled(selectedTransactions.isEmpty)
-                    } else {
-                        Button(systemImage: "plus") {
-                            showAddTransaction = true
-                        }
-                        .bold()
                     }
                 }
             }
