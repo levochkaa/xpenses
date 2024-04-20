@@ -35,4 +35,12 @@ extension Wallet {
         self.icon = icon
         self.order = order
     }
+    
+    func filtered(query: String) -> Bool {
+        name.lowercased().contains(query)
+        || currency.name.lowercased().contains(query)
+        || currency.shortCode.contains(query)
+        || icon?.name.contains(query) ?? false
+        || icon?.image.contains(query) ?? false
+    }
 }

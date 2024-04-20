@@ -7,10 +7,16 @@ struct WalletsView: View {
     @State private var showAddWallet = false
     @State private var editWallet: Wallet?
     @State private var editMode: EditMode = .inactive
+    @State private var query = ""
     
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
     
     @Environment(\.modelContext) private var context
+    
+    var filteredWallets: [Wallet] {
+        guard query.isEmpty else { return wallets }
+        return wallets.filter { $0.filtered(query: query.lowercased()) }
+    }
     
     var body: some View {
         NavigationStack {
@@ -26,7 +32,7 @@ struct WalletsView: View {
                     }
                 } else {
                     List {
-                        ForEach(wallets) { wallet in
+                        ForEach(filteredWallets) { wallet in
                             item(wallet)
                         }
                         .onMove { from, to in
@@ -45,6 +51,7 @@ struct WalletsView: View {
                 }
             }
             .navigationTitle("wallets")
+            .searchable(text: $query, prompt: Text("search wallets..."))
             .sheet(isPresented: $showAddWallet) {
                 WalletView(wallet: nil)
                     .presentationCornerRadius(30)

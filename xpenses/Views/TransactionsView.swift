@@ -26,6 +26,7 @@ struct TransactionsView: View {
                 let category = categories.first { $0.id == trx.categoryID }
                 return trx.comment.lowercased().contains(query)
                 || (wallet?.name ?? "no wallet").lowercased().contains(query)
+                || wallet?.filtered(query: query) ?? false
                 || (category?.name ?? "no category").lowercased().contains(query) == true
                 || "\(trx.amount)".contains(query)
             }
