@@ -6,7 +6,6 @@ import SwiftData
 struct WalletsView: View {
     @State private var showAddWallet = false
     @State private var editWallet: Wallet?
-    @State private var showAll = false
     @State private var editMode: EditMode = .inactive
     
     @Query(sort: \Wallet.order) private var wallets: [Wallet]

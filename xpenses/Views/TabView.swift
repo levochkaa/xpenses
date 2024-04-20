@@ -5,17 +5,15 @@ import SwiftUI
 struct TabView: View {
     @Binding var selectedTab: Tab?
     
+    let columns = Array(repeating: GridItem(.fixed(screenSize.width / 3), spacing: 0, alignment: .bottom), count: 3)
+    
     var body: some View {
-        VStack {
+        VStack(spacing: 3) {
             Divider()
-            HStack(spacing: 0) {
-                Spacer()
+            LazyVGrid(columns: columns, spacing: 0) {
                 tab(.wallets, title: "wallets", systemImage: "creditcard.fill")
-                Spacer()
                 tab(.transactions, title: "transactions", systemImage: "arrow.left.arrow.right")
-                Spacer()
                 tab(.categories, title: "categories", systemImage: "bookmark.fill")
-                Spacer()
             }
         }
         .background(.ultraThinMaterial)
@@ -27,9 +25,10 @@ struct TabView: View {
                 selectedTab = tab
             }
         } label: {
-            VStack(spacing: 5) {
+            VStack(spacing: 3) {
                 Image(systemName: systemImage)
                     .font(.title2)
+                    .frame(height: 27)
                 
                 Text(title)
                     .font(.caption2)
