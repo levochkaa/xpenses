@@ -3,7 +3,15 @@
 import SwiftUI
 import SwiftData
 
-@Model final class Wallet: Identifiable {
+typealias Wallet = Wallet1
+
+extension Wallet {
+    var displayBalance: String {
+        NumberFormatter.transaction.string(from: balance, code: currency.shortCode)
+    }
+}
+
+@Model final class Wallet1: Identifiable {
     @Attribute(.unique) let id = UUID()
     var name: String
     var currency: Currency
@@ -26,11 +34,5 @@ import SwiftData
         self.isDefault = isDefault
         self.icon = icon
         self.order = order
-    }
-}
-
-extension Wallet {
-    var displayBalance: String {
-        NumberFormatter.transaction.string(from: balance, code: currency.shortCode)
     }
 }

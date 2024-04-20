@@ -3,7 +3,19 @@
 import SwiftUI
 import SwiftData
 
-@Model final class WalletTransaction: Identifiable {
+typealias WalletTransaction = WalletTransaction1
+
+extension WalletTransaction {
+    var rawDate: Date { calendar.startOfDay(for: timestamp) }
+    var rawAmount: Double { type == .income ? amount : -amount }
+    func displayAmount(code: String) -> String {
+        var string = type == .income ? "+" : ""
+        string.append(NumberFormatter.transaction.string(from: rawAmount, code: code))
+        return string
+    }
+}
+
+@Model final class WalletTransaction1: Identifiable {
     @Attribute(.unique) let id = UUID()
     var timestamp: Date
     var comment: String
@@ -26,15 +38,5 @@ import SwiftData
         self.walletID = walletID
         self.amount = amount
         self.type = type
-    }
-}
-
-extension WalletTransaction {
-    var rawDate: Date { calendar.startOfDay(for: timestamp) }
-    var rawAmount: Double { type == .income ? amount : -amount }
-    func displayAmount(code: String) -> String {
-        var string = type == .income ? "+" : ""
-        string.append(NumberFormatter.transaction.string(from: rawAmount, code: code))
-        return string
     }
 }
