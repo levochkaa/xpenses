@@ -29,7 +29,6 @@ struct CategoriesView: View {
                     }
                 }
             }
-            .padding(.top, topPaddingListConstant)
             .navigationTitle("categories")
             .sheet(isPresented: $showAddCategory) {
                 CategoryView(category: nil)

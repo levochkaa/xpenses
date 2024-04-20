@@ -112,7 +112,6 @@ struct TransactionView: View {
                         focused = .comment
                     }
             }
-            .padding(.top, topPaddingListConstant)
             .multilineTextAlignment(.trailing)
             .bold()
             .navigationTitle("\(transaction == nil ? "add" : "edit") transaction")

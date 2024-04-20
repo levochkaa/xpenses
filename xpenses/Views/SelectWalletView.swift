@@ -37,7 +37,6 @@ struct SelectWalletView: View {
                     ) { wallet in
                         item(wallet)
                     }
-                    .padding(.top, topPaddingListConstant)
                 }
             }
             .navigationTitle("select wallet")

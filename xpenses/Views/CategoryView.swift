@@ -63,7 +63,6 @@ struct CategoryView: View {
                 
                 ColorPicker("color", selection: $color, supportsOpacity: true)
             }
-            .padding(.top, topPaddingListConstant)
             .bold()
             .multilineTextAlignment(.trailing)
             .navigationTitle("\(category == nil ? "add" : "edit") category")

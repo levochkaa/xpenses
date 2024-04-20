@@ -41,7 +41,6 @@ struct SelectCategoryView: View {
                     }
                 }
             }
-            .padding(.top, topPaddingListConstant)
             .navigationTitle("select category")
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("search categories..."))
             .sheet(isPresented: $showAddCategory) {

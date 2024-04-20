@@ -46,7 +46,6 @@ struct WalletsView: View {
                                 }
                         }
                     }
-                    .padding(.top, topPaddingListConstant)
                     .environment(\.editMode, $editMode)
                 }
             }

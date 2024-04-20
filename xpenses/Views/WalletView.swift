@@ -78,7 +78,6 @@ struct WalletView: View {
                 }
                 .foregroundStyle(.primary)
             }
-            .padding(.top, topPaddingListConstant)
             .multilineTextAlignment(.trailing)
             .bold()
             .navigationTitle("\(wallet == nil ? "add" : "edit") wallet")
