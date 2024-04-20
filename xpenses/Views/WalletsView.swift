@@ -30,9 +30,6 @@ struct WalletsView: View {
                         ForEach(wallets) { wallet in
                             item(wallet)
                         }
-                        .onDelete { indexSet in
-                            indexSet.forEach { context.delete(model: wallets[$0]) }
-                        }
                         .onMove { from, to in
                             var tempWallets = wallets
                             tempWallets.move(fromOffsets: from, toOffset: to)
