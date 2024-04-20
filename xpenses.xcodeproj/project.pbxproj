@@ -40,7 +40,6 @@
 		DFDE60D32B6C57A400C860E9 /* SelectWalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */; };
 		DFDE60D52B6C57BA00C860E9 /* Tab.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60D42B6C57BA00C860E9 /* Tab.swift */; };
 		DFEEC3132BB724820075453A /* NumberFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFEEC3122BB724820075453A /* NumberFormatter.swift */; };
-		DFEEC31A2BB9AD5A0075453A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFEEC3192BB9AD5A0075453A /* SettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -80,7 +79,6 @@
 		DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectWalletView.swift; sourceTree = "<group>"; };
 		DFDE60D42B6C57BA00C860E9 /* Tab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tab.swift; sourceTree = "<group>"; };
 		DFEEC3122BB724820075453A /* NumberFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberFormatter.swift; sourceTree = "<group>"; };
-		DFEEC3192BB9AD5A0075453A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -158,7 +156,6 @@
 				DF3BC0502B8A347A0083FF97 /* CategoryIconView.swift */,
 				DF3BC0522B8A34900083FF97 /* SelectCategoryIconView.swift */,
 				DF99AC4A2B8A7A1F002CB766 /* SelectCategoryView.swift */,
-				DFEEC3192BB9AD5A0075453A /* SettingsView.swift */,
 				DF72BC682BD42CAA00B23124 /* TabView.swift */,
 			);
 			path = Views;
@@ -262,7 +259,6 @@
 				DFDE60C92B6C536000C860E9 /* Color.swift in Sources */,
 				DF3BC04B2B8A1AE20083FF97 /* WalletIcon.swift in Sources */,
 				DF99AC492B8A58FA002CB766 /* TransactionFocus.swift in Sources */,
-				DFEEC31A2BB9AD5A0075453A /* SettingsView.swift in Sources */,
 				DFDE60CF2B6C577C00C860E9 /* TransactionView.swift in Sources */,
 				DF99AC4B2B8A7A1F002CB766 /* SelectCategoryView.swift in Sources */,
 				DF3BC04F2B8A345D0083FF97 /* CategoryView.swift in Sources */,
