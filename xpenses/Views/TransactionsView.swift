@@ -224,35 +224,6 @@ struct TransactionsView: View {
                 .tint(.blue)
             }
         }
-        .swipeActions(edge: .leading, allowsFullSwipe: true) {
-            if selectedTransactions.contains(transaction) {
-                Button("deselect", systemImage: "circle") {
-                    withAnimation {
-                        selectedTransactions.removeAll(where: { $0 == transaction })
-                    }
-                }
-                .tint(.blue)
-            } else {
-                Button("select", systemImage: "checkmark.circle") {
-                    withAnimation {
-                        editMode = true
-                        selectedTransactions.append(transaction)
-                    }
-                }
-                .tint(.blue)
-            }
-            
-            Button("edit", systemImage: "pencil") {
-                editTransaction = transaction
-            }
-            .tint(.orange)
-        }
-        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: transaction)
-            }
-            .tint(.red)
-        }
     }
 }
 

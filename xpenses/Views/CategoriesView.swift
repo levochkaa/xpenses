@@ -73,18 +73,6 @@ struct CategoriesView: View {
             }
             .tint(.red)
         }
-        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: category)
-            }
-            .tint(.red)
-        }
-        .swipeActions(edge: .leading, allowsFullSwipe: true) {
-            Button("edit", systemImage: "pencil") {
-                editCategory = category
-            }
-            .tint(.orange)
-        }
     }
 }
 
