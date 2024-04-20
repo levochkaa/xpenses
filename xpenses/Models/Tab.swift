@@ -2,6 +2,6 @@
 
 import Foundation
 
-enum Tab: String {
-    case wallets, transactions, settings
+enum Tab: Hashable {
+    case wallets, transactions, categories
 }

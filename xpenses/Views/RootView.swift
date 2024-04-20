@@ -3,24 +3,35 @@
 import SwiftUI
 import SwiftData
 
-struct RootView: View {
-//    @State private var selectedTab: Tab = .transactions
+var screenSize: CGSize { UIScreen.main.bounds.size }
 
+struct RootView: View {
+    @State private var tab: Tab? = .transactions
+    
     var body: some View {
-        TransactionsView()
-//        TabView(selection: $selectedTab) {
-//            WalletsView()
-//                .tabItem { Label("wallets", systemImage: "creditcard") }
-//                .tag(Tab.wallets)
-//            
-//            TransactionsView()
-//                .tabItem { Label("transactions", systemImage: "arrow.left.arrow.right") }
-//                .tag(Tab.transactions)
-//            
-//            CategoriesView()
-//                .tabItem { Label("categories", systemImage: "bookmark") }
-//                .tag(Tab.settings)
-//        }
+        ScrollView(.horizontal) {
+            LazyHStack(spacing: 0) {
+                WalletsView()
+                    .frame(size: screenSize)
+                    .id(Tab.wallets)
+                
+                TransactionsView()
+                    .frame(size: screenSize)
+                    .id(Tab.transactions)
+                
+                CategoriesView()
+                    .frame(size: screenSize)
+                    .id(Tab.categories)
+            }
+            .scrollTargetLayout()
+        }
+        .ignoresSafeArea()
+        .scrollPosition(id: $tab)
+        .scrollTargetBehavior(.viewAligned)
+        .scrollIndicators(.hidden)
+        .overlay(alignment: .bottom) {
+            TabView(selectedTab: $tab)
+        }
     }
 }
 
