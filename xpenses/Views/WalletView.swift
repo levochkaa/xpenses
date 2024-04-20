@@ -80,6 +80,7 @@ struct WalletView: View {
             }
             .multilineTextAlignment(.trailing)
             .bold()
+            .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("\(wallet == nil ? "add" : "edit") wallet")
             .sheet(isPresented: $showSelectIcon) {
                 SelectWalletIconView(icon: $icon)

@@ -114,6 +114,7 @@ struct TransactionView: View {
             }
             .multilineTextAlignment(.trailing)
             .bold()
+            .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("\(transaction == nil ? "add" : "edit") transaction")
             .sheet(isPresented: $showSelectWallet) {
                 SelectWalletView(wallet: $wallet)

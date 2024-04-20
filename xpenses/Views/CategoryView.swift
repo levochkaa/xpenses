@@ -65,6 +65,7 @@ struct CategoryView: View {
             }
             .bold()
             .multilineTextAlignment(.trailing)
+            .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("\(category == nil ? "add" : "edit") category")
             .sheet(isPresented: $showSelectIcon) {
                 SelectCategoryIconView(icon: $icon)

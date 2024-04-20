@@ -39,6 +39,7 @@ struct SelectWalletView: View {
                     }
                 }
             }
+            .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("select wallet")
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("search wallets..."))
             .sheet(isPresented: $showAddWallet) {
