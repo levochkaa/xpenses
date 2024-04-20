@@ -38,11 +38,14 @@ struct TransactionsView: View {
         NavigationStack {
             ZStack {
                 if filteredTransaction.isEmpty {
-                    ContentUnavailableView(
-                        "no transactions available",
-                        systemImage: "arrow.left.arrow.right.square",
-                        description: Text("create one with a plus button")
-                    )
+                    ScrollView {
+                        ContentUnavailableView(
+                            "no transactions available",
+                            systemImage: "arrow.left.arrow.right.square",
+                            description: Text("create one with a plus button")
+                        )
+                        .frame(height: screenSize.height / 1.5)
+                    }
                 } else {
                     List {
                         ForEach(dates, id: \.0) { date, transactions in

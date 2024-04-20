@@ -19,11 +19,14 @@ struct SelectWalletView: View {
         NavigationStack {
             ZStack {
                 if wallets.isEmpty {
-                    ContentUnavailableView(
-                        "no wallets available",
-                        systemImage: "creditcard.viewfinder",
-                        description: Text("create one with a plus button")
-                    )
+                    ScrollView {
+                        ContentUnavailableView(
+                            "no wallets available",
+                            systemImage: "creditcard.viewfinder",
+                            description: Text("create one with a plus button")
+                        )
+                        .frame(height: screenSize.height / 1.5)
+                    }
                 } else {
                     List(
                         wallets

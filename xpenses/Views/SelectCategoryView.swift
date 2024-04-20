@@ -20,11 +20,14 @@ struct SelectCategoryView: View {
         NavigationStack {
             ZStack {
                 if categories.isEmpty {
-                    ContentUnavailableView(
-                        "no categories available",
-                        systemImage: "bookmark.slash",
-                        description: Text("create one with a plus button")
-                    )
+                    ScrollView {
+                        ContentUnavailableView(
+                            "no categories available",
+                            systemImage: "bookmark.slash",
+                            description: Text("create one with a plus button")
+                        )
+                        .frame(height: screenSize.height / 1.5)
+                    }
                 } else {
                     List(
                         categories
