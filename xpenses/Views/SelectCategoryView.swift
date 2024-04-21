@@ -11,10 +11,15 @@ struct SelectCategoryView: View {
     @State private var editCategory: Category?
     @State private var query = ""
     
-    @Query private var categories: [Category]
+    @Query(sort: \Category.order) private var categories: [Category]
     
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    
+    var filteredCategories: [Category] {
+        guard !query.isEmpty else { return categories }
+        return categories.filter { $0.filtered(query: query.lowercased()) }
+    }
     
     var body: some View {
         NavigationStack {
@@ -29,14 +34,7 @@ struct SelectCategoryView: View {
                         .frame(height: screenSize.height / 1.5)
                     }
                 } else {
-                    List(
-                        categories
-                            .filter { $0.type == type }
-                            .filter {
-                                guard !query.isEmpty else { return true }
-                                return $0.name.lowercased().contains(query.lowercased())
-                            }
-                    ) { category in
+                    List(filteredCategories.filter { $0.type == type }) { category in
                         item(category)
                     }
                 }

@@ -5,9 +5,10 @@ import SwiftData
 
 struct CategoriesView: View {
     @State private var editCategory: Category?
+    @State private var editMode: EditMode = .inactive
     @State private var query = ""
     
-    @Query private var categories: [Category]
+    @Query(sort: \Category.order) private var categories: [Category]
     
     @Environment(\.modelContext) private var context
     
@@ -29,9 +30,21 @@ struct CategoriesView: View {
                         .frame(height: screenSize.height / 1.5)
                     }
                 } else {
-                    List(filteredCategories) { category in
-                        item(category)
+                    List {
+                        ForEach(filteredCategories) { category in
+                            item(category)
+                        }
+                        .onMove { from, to in
+                            var tempCategories = categories
+                            tempCategories.move(fromOffsets: from, toOffset: to)
+                            tempCategories
+                                .enumerated()
+                                .forEach { index, temp in
+                                    categories.first(where: { $0.id == temp.id })?.order = index
+                                }
+                        }
                     }
+                    .environment(\.editMode, $editMode)
                 }
             }
             .navigationTitle("categories")
@@ -39,6 +52,17 @@ struct CategoriesView: View {
             .sheet(item: $editCategory) { category in
                 CategoryView(category: category)
                     .presentationCornerRadius(30)
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(editMode == .active ? "done" : "edit") {
+                        withAnimation {
+                            editMode = editMode == .active ? .inactive : .active
+                        }
+                    }
+                    .bold()
+                    .disabled(categories.isEmpty)
+                }
             }
         }
     }

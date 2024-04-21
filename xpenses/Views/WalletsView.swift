@@ -40,8 +40,7 @@ struct WalletsView: View {
                             tempWallets
                                 .enumerated()
                                 .forEach { index, temp in
-                                    guard let item = wallets.filter({ $0.id == temp.id }).first else { return }
-                                    item.order = index
+                                    wallets.first(where: { $0.id == temp.id })?.order = index
                                 }
                         }
                     }

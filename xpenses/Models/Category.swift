@@ -29,11 +29,13 @@ extension Category {
     var icon: CategoryIcon = CategoryIcon.creditcard
     var colorComponents: ColorComponents = ColorComponents(red: 0, green: 0, blue: 0, opacity: 0)
     var type: TransactionType = TransactionType.expense
+    var order: Int = 0
     
-    init(name: String, icon: CategoryIcon, color: Color, type: TransactionType) {
+    init(name: String, icon: CategoryIcon, color: Color, type: TransactionType, order: Int = 0) {
         self.name = name
         self.icon = icon
         self.colorComponents = color.components
         self.type = type
+        self.order = 0
     }
 }

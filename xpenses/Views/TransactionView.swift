@@ -20,7 +20,7 @@ struct TransactionView: View {
     
     @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
-    @Query private var categories: [Category]
+    @Query(sort: \Category.order) private var categories: [Category]
     
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
