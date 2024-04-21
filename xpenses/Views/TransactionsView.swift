@@ -5,8 +5,8 @@ import SwiftData
 
 struct TransactionsView: View {
     @State private var editTransaction: WalletTransaction?
-    @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
     @State private var editMode: EditMode = .inactive
+    @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
     @State private var query = ""
     
     @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
@@ -88,8 +88,8 @@ struct TransactionsView: View {
                     if editMode == .active {
                         Button("delete", role: .destructive) {
                             var transactionsToDelete = [WalletTransaction]()
-                            for selectionTransactionID in selectedTransactionsIDs {
-                                guard let transaction = transactions.first(where: { $0.id == selectionTransactionID }) else { continue }
+                            for selectedTransactionID in selectedTransactionsIDs {
+                                guard let transaction = transactions.first(where: { $0.id == selectedTransactionID }) else { continue }
                                 transactionsToDelete.append(transaction)
                             }
                             context.delete(models: transactionsToDelete)
@@ -153,29 +153,24 @@ struct TransactionsView: View {
             Button("edit", systemImage: "pencil") {
                 editTransaction = transaction
             }
+            
             Button("delete", systemImage: "trash", role: .destructive) {
                 context.delete(transaction)
             }
-            .tint(.red)
             Divider()
             if selectedTransactionsIDs.contains(transaction.id) {
                 Button("deselect", systemImage: "circle") {
                     withAnimation {
                         _ = selectedTransactionsIDs.remove(transaction.id)
-                        if selectedTransactionsIDs.isEmpty {
-                            editMode = .inactive
-                        }
                     }
                 }
-                .tint(.blue)
             } else {
                 Button("select", systemImage: "checkmark.circle") {
                     withAnimation {
                         editMode = .active
-                        _ = selectedTransactionsIDs.insert(transaction.id)
+                        selectedTransactionsIDs.insert(transaction.id)
                     }
                 }
-                .tint(.blue)
             }
         }
     }

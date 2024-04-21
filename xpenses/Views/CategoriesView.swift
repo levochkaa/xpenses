@@ -6,6 +6,7 @@ import SwiftData
 struct CategoriesView: View {
     @State private var editCategory: Category?
     @State private var editMode: EditMode = .inactive
+    @State private var selectedCategoriesIDs = Set<Category.ID>()
     @State private var query = ""
     
     @Query(sort: \Category.order) private var categories: [Category]
@@ -29,7 +30,7 @@ struct CategoriesView: View {
                     .frame(height: screenSize.height / 1.5)
                 }
             } else: {
-                List {
+                List(selection: $selectedCategoriesIDs) {
                     ForEach(filteredCategories) { category in
                         item(category)
                     }
@@ -63,8 +64,25 @@ struct CategoriesView: View {
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(systemImage: "plus") {
-                        Navigation.shared.showAddCategory = true
+                    if editMode == .active {
+                        Button("delete", role: .destructive) {
+                            var categoriesToDelete = [Category]()
+                            for selectedCategoryID in selectedCategoriesIDs {
+                                guard let category = categories.first(where: { $0.id == selectedCategoryID }) else { continue }
+                                categoriesToDelete.append(category)
+                            }
+                            context.delete(models: categoriesToDelete)
+                            withAnimation {
+                                editMode = .inactive
+                            }
+                        }
+                        .bold()
+                        .tint(.red)
+                        .disabled(selectedCategoriesIDs.isEmpty)
+                    } else {
+                        Button(systemImage: "plus") {
+                            Navigation.shared.showAddCategory = true
+                        }
                     }
                 }
             }
@@ -90,7 +108,21 @@ struct CategoriesView: View {
             Button("delete", systemImage: "trash", role: .destructive) {
                 context.delete(model: category)
             }
-            .tint(.red)
+            Divider()
+            if selectedCategoriesIDs.contains(category.id) {
+                Button("deselect", systemImage: "circle") {
+                    withAnimation {
+                        _ = selectedCategoriesIDs.remove(category.id)
+                    }
+                }
+            } else {
+                Button("select", systemImage: "checkmark.circle") {
+                    withAnimation {
+                        editMode = .active
+                        selectedCategoriesIDs.insert(category.id)
+                    }
+                }
+            }
         }
     }
 }

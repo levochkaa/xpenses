@@ -6,6 +6,7 @@ import SwiftData
 struct WalletsView: View {
     @State private var editWallet: Wallet?
     @State private var editMode: EditMode = .inactive
+    @State private var selectedWalletsIDs = Set<Wallet.ID>()
     @State private var query = ""
     
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
@@ -29,7 +30,7 @@ struct WalletsView: View {
                     .frame(height: screenSize.height / 1.5)
                 }
             } else: {
-                List {
+                List(selection: $selectedWalletsIDs) {
                     ForEach(filteredWallets) { wallet in
                         item(wallet)
                     }
@@ -63,10 +64,27 @@ struct WalletsView: View {
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(systemImage: "plus") {
-                        Navigation.shared.showAddWallet = true
+                    if editMode == .active {
+                        Button("delete", role: .destructive) {
+                            var walletsToDelete = [Wallet]()
+                            for selectedWalletID in selectedWalletsIDs {
+                                guard let wallet = wallets.first(where: { $0.id == selectedWalletID }) else { continue }
+                                walletsToDelete.append(wallet)
+                            }
+                            context.delete(models: walletsToDelete)
+                            withAnimation {
+                                editMode = .inactive
+                            }
+                        }
+                        .bold()
+                        .tint(.red)
+                        .disabled(selectedWalletsIDs.isEmpty)
+                    } else {
+                        Button(systemImage: "plus") {
+                            Navigation.shared.showAddWallet = true
+                        }
+                        .bold()
                     }
-                    .bold()
                 }
             }
         }
@@ -98,7 +116,21 @@ struct WalletsView: View {
             Button("delete", systemImage: "trash", role: .destructive) {
                 context.delete(model: wallet)
             }
-            .tint(.red)
+            Divider()
+            if selectedWalletsIDs.contains(wallet.id) {
+                Button("deselect", systemImage: "circle") {
+                    withAnimation {
+                        _ = selectedWalletsIDs.remove(wallet.id)
+                    }
+                }
+            } else {
+                Button("select", systemImage: "checkmark.circle") {
+                    withAnimation {
+                        editMode = .active
+                        selectedWalletsIDs.insert(wallet.id)
+                    }
+                }
+            }
         }
     }
 }
