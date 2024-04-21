@@ -15,7 +15,7 @@ struct TransactionsView: View {
     
     @Environment(\.modelContext) private var context
     
-    private var filteredTransaction: [WalletTransaction] {
+    private var filteredTransactions: [WalletTransaction] {
         guard !query.isEmpty else { return transactions }
         let query = query.lowercased()
         return transactions
@@ -31,7 +31,7 @@ struct TransactionsView: View {
             }
     }
     private var dates: [(date: Date, transactions: [WalletTransaction])] {
-        Dictionary(grouping: filteredTransaction, by: { $0.rawDate })
+        Dictionary(grouping: filteredTransactions, by: { $0.rawDate })
             .sorted(by: { $0.key > $1.key })
             .map { (date: $0, transactions: $1) }
     }
@@ -83,7 +83,7 @@ struct TransactionsView: View {
                         }
                     }
                     .bold()
-                    .disabled(filteredTransaction.isEmpty)
+                    .disabled(filteredTransactions.isEmpty)
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {
