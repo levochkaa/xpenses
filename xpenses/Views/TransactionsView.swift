@@ -30,8 +30,10 @@ struct TransactionsView: View {
                 || "\(trx.amount)".contains(query)
             }
     }
-    private var dates: [(Date, [WalletTransaction])] {
-        Dictionary(grouping: filteredTransaction, by: { $0.rawDate }).sorted(by: { $0.key > $1.key })
+    private var dates: [(date: Date, transactions: [WalletTransaction])] {
+        Dictionary(grouping: filteredTransaction, by: { $0.rawDate })
+            .sorted(by: { $0.key > $1.key })
+            .map { (date: $0, transactions: $1) }
     }
     
     var body: some View {
@@ -48,7 +50,7 @@ struct TransactionsView: View {
                     }
                 } else {
                     List(selection: $selectedTransactionsIDs) {
-                        ForEach(dates, id: \.0) { date, transactions in
+                        ForEach(dates, id: \.date) { date, transactions in
                             Section {
                                 ForEach(transactions) { transaction in
                                     item(transaction)
