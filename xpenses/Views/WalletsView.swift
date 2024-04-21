@@ -19,33 +19,31 @@ struct WalletsView: View {
     
     var body: some View {
         NavigationStack {
-            ZStack {
-                if wallets.isEmpty {
-                    ScrollView {
-                        ContentUnavailableView(
-                            "no wallets available",
-                            systemImage: "creditcard.viewfinder",
-                            description: Text("create one with a plus button")
-                        )
-                        .frame(height: screenSize.height / 1.5)
-                    }
-                } else {
-                    List {
-                        ForEach(filteredWallets) { wallet in
-                            item(wallet)
-                        }
-                        .onMove { from, to in
-                            var tempWallets = wallets
-                            tempWallets.move(fromOffsets: from, toOffset: to)
-                            tempWallets
-                                .enumerated()
-                                .forEach { index, temp in
-                                    wallets.first(where: { $0.id == temp.id })?.order = index
-                                }
-                        }
-                    }
-                    .environment(\.editMode, $editMode)
+            If(wallets.isEmpty) {
+                ScrollView {
+                    ContentUnavailableView(
+                        "no wallets available",
+                        systemImage: "creditcard.viewfinder",
+                        description: Text("create one with a plus button")
+                    )
+                    .frame(height: screenSize.height / 1.5)
                 }
+            } else: {
+                List {
+                    ForEach(filteredWallets) { wallet in
+                        item(wallet)
+                    }
+                    .onMove { from, to in
+                        var tempWallets = wallets
+                        tempWallets.move(fromOffsets: from, toOffset: to)
+                        tempWallets
+                            .enumerated()
+                            .forEach { index, temp in
+                                wallets.first(where: { $0.id == temp.id })?.order = index
+                            }
+                    }
+                }
+                .environment(\.editMode, $editMode)
             }
             .navigationTitle("wallets")
             .searchable(text: $query, prompt: Text("search wallets..."))

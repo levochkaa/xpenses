@@ -27,6 +27,7 @@
 		DF72BC642BD3F67800B23124 /* CategoryIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF72BC632BD3F67800B23124 /* CategoryIcon.swift */; };
 		DF72BC692BD42CAA00B23124 /* TabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF72BC682BD42CAA00B23124 /* TabView.swift */; };
 		DF72BC6B2BD535BD00B23124 /* Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF72BC6A2BD535BD00B23124 /* Navigation.swift */; };
+		DF72BC6D2BD538B400B23124 /* If.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF72BC6C2BD538B400B23124 /* If.swift */; };
 		DF99AC492B8A58FA002CB766 /* TransactionFocus.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF99AC482B8A58FA002CB766 /* TransactionFocus.swift */; };
 		DF99AC4B2B8A7A1F002CB766 /* SelectCategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF99AC4A2B8A7A1F002CB766 /* SelectCategoryView.swift */; };
 		DFDE60C12B6C522500C860E9 /* ModelContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60C02B6C522500C860E9 /* ModelContext.swift */; };
@@ -67,6 +68,7 @@
 		DF72BC632BD3F67800B23124 /* CategoryIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryIcon.swift; sourceTree = "<group>"; };
 		DF72BC682BD42CAA00B23124 /* TabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabView.swift; sourceTree = "<group>"; };
 		DF72BC6A2BD535BD00B23124 /* Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Navigation.swift; sourceTree = "<group>"; };
+		DF72BC6C2BD538B400B23124 /* If.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = If.swift; sourceTree = "<group>"; };
 		DF99AC482B8A58FA002CB766 /* TransactionFocus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionFocus.swift; sourceTree = "<group>"; };
 		DF99AC4A2B8A7A1F002CB766 /* SelectCategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectCategoryView.swift; sourceTree = "<group>"; };
 		DFDE60C02B6C522500C860E9 /* ModelContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelContext.swift; sourceTree = "<group>"; };
@@ -160,6 +162,7 @@
 				DF3BC0522B8A34900083FF97 /* SelectCategoryIconView.swift */,
 				DF99AC4A2B8A7A1F002CB766 /* SelectCategoryView.swift */,
 				DF72BC682BD42CAA00B23124 /* TabView.swift */,
+				DF72BC6C2BD538B400B23124 /* If.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -261,6 +264,7 @@
 				DFDE60CD2B6C537F00C860E9 /* TransactionType.swift in Sources */,
 				DFDE60C92B6C536000C860E9 /* Color.swift in Sources */,
 				DF3BC04B2B8A1AE20083FF97 /* WalletIcon.swift in Sources */,
+				DF72BC6D2BD538B400B23124 /* If.swift in Sources */,
 				DF99AC492B8A58FA002CB766 /* TransactionFocus.swift in Sources */,
 				DFDE60CF2B6C577C00C860E9 /* TransactionView.swift in Sources */,
 				DF99AC4B2B8A7A1F002CB766 /* SelectCategoryView.swift in Sources */,

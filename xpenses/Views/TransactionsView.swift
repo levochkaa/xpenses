@@ -38,36 +38,34 @@ struct TransactionsView: View {
     
     var body: some View {
         NavigationStack {
-            ZStack {
-                if filteredTransaction.isEmpty {
-                    ScrollView {
-                        ContentUnavailableView(
-                            "no transactions available",
-                            systemImage: "arrow.left.arrow.right.square",
-                            description: Text("create one with a plus button")
-                        )
-                        .frame(height: screenSize.height / 1.5)
-                    }
-                } else {
-                    List(selection: $selectedTransactionsIDs) {
-                        ForEach(dates, id: \.date) { date, transactions in
-                            Section {
-                                ForEach(transactions) { transaction in
-                                    item(transaction)
-                                }
-                            } header: {
-                                if calendar.isDateInToday(date) {
-                                    Text("today")
-                                } else if calendar.isDateInYesterday(date) {
-                                    Text("yesterday")
-                                } else {
-                                    Text(date, style: .date)
-                                }
+            If(filteredTransactions.isEmpty) {
+                ScrollView {
+                    ContentUnavailableView(
+                        "no transactions available",
+                        systemImage: "arrow.left.arrow.right.square",
+                        description: Text("create one with a plus button")
+                    )
+                    .frame(height: screenSize.height / 1.5)
+                }
+            } else: {
+                List(selection: $selectedTransactionsIDs) {
+                    ForEach(dates, id: \.date) { date, transactions in
+                        Section {
+                            ForEach(transactions) { transaction in
+                                item(transaction)
+                            }
+                        } header: {
+                            if calendar.isDateInToday(date) {
+                                Text("today")
+                            } else if calendar.isDateInYesterday(date) {
+                                Text("yesterday")
+                            } else {
+                                Text(date, style: .date)
                             }
                         }
                     }
-                    .environment(\.editMode, $editMode)
                 }
+                .environment(\.editMode, $editMode)
             }
             .navigationTitle("transactions")
             .searchable(text: $query, prompt: Text("search transactions..."))

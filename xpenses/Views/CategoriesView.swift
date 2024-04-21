@@ -19,33 +19,31 @@ struct CategoriesView: View {
     
     var body: some View {
         NavigationStack {
-            ZStack {
-                if categories.isEmpty {
-                    ScrollView {
-                        ContentUnavailableView(
-                            "no categories available",
-                            systemImage: "bookmark.slash",
-                            description: Text("create one with a plus button")
-                        )
-                        .frame(height: screenSize.height / 1.5)
-                    }
-                } else {
-                    List {
-                        ForEach(filteredCategories) { category in
-                            item(category)
-                        }
-                        .onMove { from, to in
-                            var tempCategories = categories
-                            tempCategories.move(fromOffsets: from, toOffset: to)
-                            tempCategories
-                                .enumerated()
-                                .forEach { index, temp in
-                                    categories.first(where: { $0.id == temp.id })?.order = index
-                                }
-                        }
-                    }
-                    .environment(\.editMode, $editMode)
+            If(categories.isEmpty) {
+                ScrollView {
+                    ContentUnavailableView(
+                        "no categories available",
+                        systemImage: "bookmark.slash",
+                        description: Text("create one with a plus button")
+                    )
+                    .frame(height: screenSize.height / 1.5)
                 }
+            } else: {
+                List {
+                    ForEach(filteredCategories) { category in
+                        item(category)
+                    }
+                    .onMove { from, to in
+                        var tempCategories = categories
+                        tempCategories.move(fromOffsets: from, toOffset: to)
+                        tempCategories
+                            .enumerated()
+                            .forEach { index, temp in
+                                categories.first(where: { $0.id == temp.id })?.order = index
+                            }
+                    }
+                }
+                .environment(\.editMode, $editMode)
             }
             .navigationTitle("categories")
             .searchable(text: $query, prompt: Text("search categories..."))
