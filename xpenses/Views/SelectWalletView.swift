@@ -15,10 +15,15 @@ struct SelectWalletView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     
+    var filteredWallets: [Wallet] {
+        guard !query.isEmpty else { return wallets }
+        return wallets.filter { $0.filtered(query: query.lowercased()) }
+    }
+    
     var body: some View {
         NavigationStack {
             ZStack {
-                if wallets.isEmpty {
+                if filteredWallets.isEmpty {
                     ScrollView {
                         ContentUnavailableView(
                             "no wallets available",
@@ -28,13 +33,7 @@ struct SelectWalletView: View {
                         .frame(height: screenSize.height / 1.5)
                     }
                 } else {
-                    List(
-                        wallets
-                            .filter {
-                                guard !query.isEmpty else { return true }
-                                return $0.name.lowercased().contains(query.lowercased())
-                            }
-                    ) { wallet in
+                    List(filteredWallets) { wallet in
                         item(wallet)
                     }
                     .listTopPadding()
