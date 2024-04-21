@@ -63,6 +63,7 @@ struct CategoryView: View {
                 
                 ColorPicker("color", selection: $color, supportsOpacity: true)
             }
+            .listTopPadding()
             .bold()
             .multilineTextAlignment(.trailing)
             .navigationBarTitleDisplayMode(.inline)

@@ -37,6 +37,7 @@ struct SelectWalletView: View {
                     ) { wallet in
                         item(wallet)
                     }
+                    .listTopPadding()
                 }
             }
             .navigationBarTitleDisplayMode(.inline)

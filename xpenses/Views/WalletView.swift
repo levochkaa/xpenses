@@ -78,6 +78,7 @@ struct WalletView: View {
                 }
                 .foregroundStyle(.primary)
             }
+            .listTopPadding()
             .multilineTextAlignment(.trailing)
             .bold()
             .navigationBarTitleDisplayMode(.inline)

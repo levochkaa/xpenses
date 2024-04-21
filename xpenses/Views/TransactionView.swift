@@ -112,6 +112,7 @@ struct TransactionView: View {
                         focused = .comment
                     }
             }
+            .listTopPadding()
             .multilineTextAlignment(.trailing)
             .bold()
             .navigationBarTitleDisplayMode(.inline)

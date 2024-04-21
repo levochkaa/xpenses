@@ -37,6 +37,7 @@ struct SelectCategoryView: View {
                     List(filteredCategories.filter { $0.type == type }) { category in
                         item(category)
                     }
+                    .listTopPadding()
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
