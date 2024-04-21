@@ -142,8 +142,7 @@ struct TransactionView: View {
             .onAppear {
                 if let wallet = wallets.first(where: { $0.isDefault }) {
                     self.wallet = wallet
-                } else if let walletID = transactions.last?.walletID, 
-                          let wallet = wallets.first(where: { $0.id == walletID }) {
+                } else if let walletID = transactions.first?.walletID, let wallet = wallets.first(where: { $0.id == walletID }) {
                     self.wallet = wallet
                 } else if let wallet = wallets.first {
                     self.wallet = wallet
