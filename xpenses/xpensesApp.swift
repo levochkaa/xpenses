@@ -3,14 +3,10 @@
 import SwiftUI
 import SwiftData
 
-let topPaddingListConstant: CGFloat = -26
-let models: [any PersistentModel.Type] = [
-    Wallet.self,
-    Category.self,
-    WalletTransaction.self
-]
 let isPreview = ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
 let calendar: Calendar = .current
+let topPaddingListConstant: CGFloat = -26
+let models: [any PersistentModel.Type] = [Wallet.self, Category.self, WalletTransaction.self]
 
 @main
 struct xpensesApp: App {
