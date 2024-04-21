@@ -5,8 +5,8 @@ import SwiftData
 
 struct TransactionsView: View {
     @State private var editTransaction: WalletTransaction?
-    @State private var editMode = false
-    @State private var selectedTransactions = [WalletTransaction]()
+    @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
+    @State private var editMode: EditMode = .inactive
     @State private var query = ""
     
     @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
@@ -47,7 +47,7 @@ struct TransactionsView: View {
                         .frame(height: screenSize.height / 1.5)
                     }
                 } else {
-                    List {
+                    List(selection: $selectedTransactionsIDs) {
                         ForEach(dates, id: \.0) { date, transactions in
                             Section {
                                 ForEach(transactions) { transaction in
@@ -64,6 +64,7 @@ struct TransactionsView: View {
                             }
                         }
                     }
+                    .environment(\.editMode, $editMode)
                 }
             }
             .navigationTitle("transactions")
@@ -74,10 +75,9 @@ struct TransactionsView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(editMode ? "done" : "edit") {
+                    Button(editMode == .active ? "done" : "edit") {
                         withAnimation {
-                            editMode.toggle()
-                            selectedTransactions.removeAll()
+                            editMode = editMode == .active ? .inactive : .active
                         }
                     }
                     .bold()
@@ -85,11 +85,21 @@ struct TransactionsView: View {
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {
-                    if editMode {
-                        Button("delete", role: .destructive, action: deleteSelectedTransactions)
-                            .bold()
-                            .tint(.red)
-                            .disabled(selectedTransactions.isEmpty)
+                    if editMode == .active {
+                        Button("delete", role: .destructive) {
+                            var transactionsToDelete = [WalletTransaction]()
+                            for selectionTransactionID in selectedTransactionsIDs {
+                                guard let transaction = transactions.first(where: { $0.id == selectionTransactionID }) else { continue }
+                                transactionsToDelete.append(transaction)
+                            }
+                            context.delete(models: transactionsToDelete)
+                            withAnimation {
+                                editMode = .inactive
+                            }
+                        }
+                        .bold()
+                        .tint(.red)
+                        .disabled(selectedTransactionsIDs.isEmpty)
                     } else {
                         Button(systemImage: "plus") {
                             Navigation.shared.showAddTransaction = true
@@ -100,74 +110,41 @@ struct TransactionsView: View {
         }
     }
     
-    func deleteSelectedTransactions() {
-        context.delete(models: selectedTransactions)
-        withAnimation {
-            editMode = false
-            selectedTransactions.removeAll()
-        }
-    }
-    
     @ViewBuilder func item(_ transaction: WalletTransaction) -> some View {
         let category = categories.first { $0.id == transaction.categoryID }
         let wallet = wallets.first { $0.id == transaction.walletID }
         Button {
-            if editMode {
-                withAnimation {
-                    if let index = selectedTransactions.firstIndex(of: transaction) {
-                        selectedTransactions.remove(at: index)
-                    } else {
-                        selectedTransactions.append(transaction)
-                    }
-                }
-            } else {
-                editTransaction = transaction
-            }
+            editTransaction = transaction
         } label: {
-            HStack {
-                if editMode {
-                    Group {
-                        if selectedTransactions.contains(transaction) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(Color.accentColor)
-                        } else {
-                            Image(systemName: "circle")
-                                .foregroundStyle(.gray)
-                        }
-                    }
-                    .font(.system(.title3, weight: .bold))
+            HStack(alignment: .top) {
+                if let category {
+                    CategoryIconView(icon: category.icon, color: category.color)
+                } else {
+                    CategoryIconView(icon: .creditcard)
                 }
-                
-                HStack(alignment: .top) {
-                    if let category {
-                        CategoryIconView(icon: category.icon, color: category.color)
-                    } else {
-                        CategoryIconView(icon: .creditcard)
+                VStack(alignment: .leading) {
+                    HStack(alignment: .top) {
+                        Text(category?.name ?? "no category")
+                            .bold()
+                        Spacer()
+                        Text(transaction.displayAmount(code: wallet?.currency.shortCode ?? "$"))
+                            .foregroundStyle(transaction.type == .income ? .green : .primary)
                     }
                     VStack(alignment: .leading) {
-                        HStack(alignment: .top) {
-                            Text(category?.name ?? "no category")
-                                .bold()
-                            Spacer()
-                            Text(transaction.displayAmount(code: wallet?.currency.shortCode ?? "$"))
-                                .foregroundStyle(transaction.type == .income ? .green : .primary)
+                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            Image(systemName: "creditcard")
+                                .frame(width: 22)
+                            Text(wallet?.name ?? "no wallet")
                         }
-                        VStack(alignment: .leading) {
+                        if !transaction.comment.isEmpty {
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Image(systemName: "creditcard")
+                                Image(systemName: "pencil.line")
                                     .frame(width: 22)
-                                Text(wallet?.name ?? "no wallet")
-                            }
-                            if !transaction.comment.isEmpty {
-                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    Image(systemName: "pencil.line")
-                                        .frame(width: 22)
-                                    Text(transaction.comment)
-                                }
+                                Text(transaction.comment)
                             }
                         }
-                        .foregroundStyle(.gray)
                     }
+                    .foregroundStyle(.gray)
                 }
             }
         }
@@ -181,18 +158,21 @@ struct TransactionsView: View {
             }
             .tint(.red)
             Divider()
-            if selectedTransactions.contains(transaction) {
+            if selectedTransactionsIDs.contains(transaction.id) {
                 Button("deselect", systemImage: "circle") {
                     withAnimation {
-                        selectedTransactions.removeAll(where: { $0 == transaction })
+                        _ = selectedTransactionsIDs.remove(transaction.id)
+                        if selectedTransactionsIDs.isEmpty {
+                            editMode = .inactive
+                        }
                     }
                 }
                 .tint(.blue)
             } else {
                 Button("select", systemImage: "checkmark.circle") {
                     withAnimation {
-                        editMode = true
-                        selectedTransactions.append(transaction)
+                        editMode = .active
+                        _ = selectedTransactionsIDs.insert(transaction.id)
                     }
                 }
                 .tint(.blue)
