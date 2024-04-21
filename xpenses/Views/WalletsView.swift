@@ -63,6 +63,13 @@ struct WalletsView: View {
                     .bold()
                     .disabled(wallets.isEmpty)
                 }
+                
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(systemImage: "plus") {
+                        Navigation.shared.showAddWallet = true
+                    }
+                    .bold()
+                }
             }
         }
     }

@@ -7,9 +7,7 @@ var screenSize: CGSize { UIScreen.main.bounds.size }
 
 struct RootView: View {
     @State private var tab: Tab? = .transactions
-    @State private var showAddCategory = false
-    @State private var showAddTransaction = false
-    @State private var showAddWallet = false
+    @State private var navigation: Navigation = .shared
     
     var body: some View {
         ScrollView(.horizontal) {
@@ -32,15 +30,15 @@ struct RootView: View {
         .scrollPosition(id: $tab)
         .scrollTargetBehavior(.viewAligned)
         .scrollIndicators(.hidden)
-        .sheet(isPresented: $showAddCategory) {
+        .sheet(isPresented: $navigation.showAddCategory) {
             CategoryView(category: nil)
                 .presentationCornerRadius(30)
         }
-        .sheet(isPresented: $showAddTransaction) {
+        .sheet(isPresented: $navigation.showAddTransaction) {
             TransactionView(transaction: nil)
                 .presentationCornerRadius(30)
         }
-        .sheet(isPresented: $showAddWallet) {
+        .sheet(isPresented: $navigation.showAddWallet) {
             WalletView(wallet: nil)
                 .presentationCornerRadius(30)
         }
@@ -49,9 +47,9 @@ struct RootView: View {
                 Button {
                     guard let tab else { return }
                     switch tab {
-                        case .wallets: showAddWallet = true
-                        case .transactions: showAddTransaction = true
-                        case .categories: showAddCategory = true
+                        case .wallets: navigation.showAddWallet = true
+                        case .transactions: navigation.showAddTransaction = true
+                        case .categories: navigation.showAddCategory = true
                     }
                 } label: {
                     Circle()

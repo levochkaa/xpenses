@@ -63,6 +63,12 @@ struct CategoriesView: View {
                     .bold()
                     .disabled(categories.isEmpty)
                 }
+                
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(systemImage: "plus") {
+                        Navigation.shared.showAddCategory = true
+                    }
+                }
             }
         }
     }

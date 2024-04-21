@@ -90,6 +90,10 @@ struct TransactionsView: View {
                             .bold()
                             .tint(.red)
                             .disabled(selectedTransactions.isEmpty)
+                    } else {
+                        Button(systemImage: "plus") {
+                            Navigation.shared.showAddTransaction = true
+                        }
                     }
                 }
             }
