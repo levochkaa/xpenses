@@ -66,12 +66,11 @@ struct WalletsView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     if editMode == .active {
                         Button("delete", role: .destructive) {
-                            var walletsToDelete = [Wallet]()
-                            for selectedWalletID in selectedWalletsIDs {
-                                guard let wallet = wallets.first(where: { $0.id == selectedWalletID }) else { continue }
-                                walletsToDelete.append(wallet)
-                            }
-                            context.delete(models: walletsToDelete)
+                            context.delete(
+                                models: selectedWalletsIDs.compactMap { id in
+                                    wallets.first { $0.id == id }
+                                }
+                            )
                             withAnimation {
                                 editMode = .inactive
                             }

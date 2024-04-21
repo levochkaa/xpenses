@@ -87,12 +87,11 @@ struct TransactionsView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     if editMode == .active {
                         Button("delete", role: .destructive) {
-                            var transactionsToDelete = [WalletTransaction]()
-                            for selectedTransactionID in selectedTransactionsIDs {
-                                guard let transaction = transactions.first(where: { $0.id == selectedTransactionID }) else { continue }
-                                transactionsToDelete.append(transaction)
-                            }
-                            context.delete(models: transactionsToDelete)
+                            context.delete(
+                                models: selectedTransactionsIDs.compactMap { id in
+                                    transactions.first { $0.id == id }
+                                }
+                            )
                             withAnimation {
                                 editMode = .inactive
                             }

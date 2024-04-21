@@ -66,12 +66,11 @@ struct CategoriesView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     if editMode == .active {
                         Button("delete", role: .destructive) {
-                            var categoriesToDelete = [Category]()
-                            for selectedCategoryID in selectedCategoriesIDs {
-                                guard let category = categories.first(where: { $0.id == selectedCategoryID }) else { continue }
-                                categoriesToDelete.append(category)
-                            }
-                            context.delete(models: categoriesToDelete)
+                            context.delete(
+                                models: selectedCategoriesIDs.compactMap { id in
+                                    categories.first { $0.id == id }
+                                }
+                            )
                             withAnimation {
                                 editMode = .inactive
                             }
