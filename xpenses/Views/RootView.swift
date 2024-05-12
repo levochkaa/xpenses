@@ -78,6 +78,23 @@ struct RootView: View {
                     }
                 }
                 .environment(\.editMode, $editMode)
+                .contextMenu(forSelectionType: WalletTransaction.ID.self) { _ in
+                    Button("deselect", systemImage: "circle") {
+                        withAnimation {
+                            editMode = .inactive
+                        }
+                    }
+                    Button("delete", systemImage: "trash", role: .destructive) {
+                        context.delete(
+                            models: selectedTransactionsIDs.compactMap { id in
+                                transactions.first { $0.id == id }
+                            }
+                        )
+                        withAnimation {
+                            editMode = .inactive
+                        }
+                    }
+                }
             }
             .navigationTitle("xpenses")
             .searchable(text: $query, prompt: "search transactions...")

@@ -53,6 +53,23 @@ struct CategoriesView: View {
                     }
                 }
                 .environment(\.editMode, $editMode)
+                .contextMenu(forSelectionType: Category.ID.self) { _ in
+                    Button("deselect", systemImage: "circle") {
+                        withAnimation {
+                            editMode = .inactive
+                        }
+                    }
+                    Button("delete", systemImage: "trash", role: .destructive) {
+                        context.delete(
+                            models: selectedCategoriesIDs.compactMap { id in
+                                categories.first { $0.id == id }
+                            }
+                        )
+                        withAnimation {
+                            editMode = .inactive
+                        }
+                    }
+                }
             }
             .navigationTitle("categories")
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search categories...")

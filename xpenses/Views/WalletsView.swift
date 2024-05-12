@@ -53,6 +53,23 @@ struct WalletsView: View {
                     }
                 }
                 .environment(\.editMode, $editMode)
+                .contextMenu(forSelectionType: Wallet.ID.self) { _ in
+                    Button("deselect", systemImage: "circle") {
+                        withAnimation {
+                            editMode = .inactive
+                        }
+                    }
+                    Button("delete", systemImage: "trash", role: .destructive) {
+                        context.delete(
+                            models: selectedWalletsIDs.compactMap { id in
+                                wallets.first { $0.id == id }
+                            }
+                        )
+                        withAnimation {
+                            editMode = .inactive
+                        }
+                    }
+                }
             }
             .navigationTitle("wallets")
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search wallets...")
