@@ -1,9 +1,11 @@
-// TransactionsView.swift
+// RootView.swift
 
 import SwiftUI
 import SwiftData
 
-struct TransactionsView: View {
+var screenSize: CGSize { UIScreen.main.bounds.size }
+
+struct RootView: View {
     @State private var showWalletsView = false
     @State private var showCategoriesView = false
     @State private var showAddTransaction = false
@@ -211,6 +213,6 @@ struct TransactionsView: View {
 }
 
 #Preview {
-    TransactionsView()
+    RootView()
         .modelContainer(for: models, inMemory: true)
 }
