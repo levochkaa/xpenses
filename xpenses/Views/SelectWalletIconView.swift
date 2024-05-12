@@ -37,7 +37,7 @@ struct SelectWalletIconView: View {
             .listTopPadding()
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("select icon")
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("search icons..."))
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search icons...")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("cancel") {

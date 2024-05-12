@@ -73,7 +73,7 @@ struct RootView: View {
                 .environment(\.editMode, $editMode)
             }
             .navigationTitle("xpenses")
-            .searchable(text: $query, prompt: Text("search transactions..."))
+            .searchable(text: $query, prompt: "search transactions...")
             .sheet(item: $editTransaction) { transaction in
                 TransactionView(transaction: transaction)
                     .presentationCornerRadius(30)

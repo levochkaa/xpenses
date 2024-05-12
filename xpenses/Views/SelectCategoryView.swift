@@ -42,7 +42,7 @@ struct SelectCategoryView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("select category")
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("search categories..."))
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search categories...")
             .sheet(isPresented: $showAddCategory) {
                 CategoryView(category: nil)
                     .presentationCornerRadius(30)

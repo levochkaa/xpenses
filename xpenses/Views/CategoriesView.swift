@@ -48,7 +48,7 @@ struct CategoriesView: View {
                 .environment(\.editMode, $editMode)
             }
             .navigationTitle("categories")
-            .searchable(text: $query, prompt: Text("search categories..."))
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search categories...")
             .sheet(item: $editCategory) { category in
                 CategoryView(category: category)
                     .presentationCornerRadius(30)

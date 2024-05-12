@@ -48,7 +48,7 @@ struct WalletsView: View {
                 .environment(\.editMode, $editMode)
             }
             .navigationTitle("wallets")
-            .searchable(text: $query, prompt: Text("search wallets..."))
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search wallets...")
             .sheet(item: $editWallet) { wallet in
                 WalletView(wallet: wallet)
                     .presentationCornerRadius(30)
