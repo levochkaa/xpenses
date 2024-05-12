@@ -119,15 +119,18 @@ struct WalletsView: View {
             }
         }
         .foregroundStyle(.primary)
-        .contextMenu {
+        .swipeActions(edge: .leading) {
             Button("edit", systemImage: "pencil") {
                 editWallet = wallet
             }
-            
+            .tint(.orange)
+        }
+        .swipeActions(edge: .trailing) {
             Button("delete", systemImage: "trash", role: .destructive) {
                 context.delete(model: wallet)
             }
-            Divider()
+        }
+        .contextMenu {
             if selectedWalletsIDs.contains(wallet.id) {
                 Button("deselect", systemImage: "circle") {
                     withAnimation {
@@ -141,6 +144,12 @@ struct WalletsView: View {
                         selectedWalletsIDs.insert(wallet.id)
                     }
                 }
+            }
+            Button("edit", systemImage: "pencil") {
+                editWallet = wallet
+            }
+            Button("delete", systemImage: "trash", role: .destructive) {
+                context.delete(model: wallet)
             }
         }
     }

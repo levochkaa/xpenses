@@ -111,15 +111,18 @@ struct CategoriesView: View {
             }
         }
         .foregroundStyle(.primary)
-        .contextMenu {
+        .swipeActions(edge: .leading) {
             Button("edit", systemImage: "pencil") {
                 editCategory = category
             }
-            
+            .tint(.orange)
+        }
+        .swipeActions(edge: .trailing) {
             Button("delete", systemImage: "trash", role: .destructive) {
                 context.delete(model: category)
             }
-            Divider()
+        }
+        .contextMenu {
             if selectedCategoriesIDs.contains(category.id) {
                 Button("deselect", systemImage: "circle") {
                     withAnimation {
@@ -133,6 +136,12 @@ struct CategoriesView: View {
                         selectedCategoriesIDs.insert(category.id)
                     }
                 }
+            }
+            Button("edit", systemImage: "pencil") {
+                editCategory = category
+            }
+            Button("delete", systemImage: "trash", role: .destructive) {
+                context.delete(model: category)
             }
         }
     }

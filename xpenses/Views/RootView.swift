@@ -192,15 +192,18 @@ struct RootView: View {
             }
         }
         .foregroundStyle(.primary)
-        .contextMenu {
+        .swipeActions(edge: .leading) {
             Button("edit", systemImage: "pencil") {
                 editTransaction = transaction
             }
-            
+            .tint(.orange)
+        }
+        .swipeActions(edge: .trailing) {
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(transaction)
+                context.delete(model: transaction)
             }
-            Divider()
+        }
+        .contextMenu {
             if selectedTransactionsIDs.contains(transaction.id) {
                 Button("deselect", systemImage: "circle") {
                     withAnimation {
@@ -214,6 +217,12 @@ struct RootView: View {
                         selectedTransactionsIDs.insert(transaction.id)
                     }
                 }
+            }
+            Button("edit", systemImage: "pencil") {
+                editTransaction = transaction
+            }
+            Button("delete", systemImage: "trash", role: .destructive) {
+                context.delete(model: transaction)
             }
         }
     }

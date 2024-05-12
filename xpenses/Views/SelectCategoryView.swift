@@ -91,25 +91,24 @@ struct SelectCategoryView: View {
             }
         }
         .foregroundStyle(.primary)
-        .contextMenu {
-            Button("edit", systemImage: "pencil") {
-                editCategory = category
-            }
-            
-            Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: category)
-            }
-        }
-        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: category)
-            }
-        }
-        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+        .swipeActions(edge: .leading) {
             Button("edit", systemImage: "pencil") {
                 editCategory = category
             }
             .tint(.orange)
+        }
+        .swipeActions(edge: .trailing) {
+            Button("delete", systemImage: "trash", role: .destructive) {
+                context.delete(model: category)
+            }
+        }
+        .contextMenu {
+            Button("edit", systemImage: "pencil") {
+                editCategory = category
+            }
+            Button("delete", systemImage: "trash", role: .destructive) {
+                context.delete(model: category)
+            }
         }
     }
 }

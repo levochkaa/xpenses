@@ -96,25 +96,24 @@ struct SelectWalletView: View {
             }
         }
         .foregroundStyle(.primary)
-        .contextMenu {
-            Button("edit", systemImage: "pencil") {
-                editWallet = wallet
-            }
-            
-            Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: wallet)
-            }
-        }
-        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: wallet)
-            }
-        }
-        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+        .swipeActions(edge: .leading) {
             Button("edit", systemImage: "pencil") {
                 editWallet = wallet
             }
             .tint(.orange)
+        }
+        .swipeActions(edge: .trailing) {
+            Button("delete", systemImage: "trash", role: .destructive) {
+                context.delete(model: wallet)
+            }
+        }
+        .contextMenu {
+            Button("edit", systemImage: "pencil") {
+                editWallet = wallet
+            }
+            Button("delete", systemImage: "trash", role: .destructive) {
+                context.delete(model: wallet)
+            }
         }
     }
 }
