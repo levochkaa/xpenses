@@ -4,6 +4,7 @@ import SwiftUI
 import SwiftData
 
 struct WalletsView: View {
+    @State private var showAddWallet = false
     @State private var editWallet: Wallet?
     @State private var editMode: EditMode = .inactive
     @State private var selectedWalletsIDs = Set<Wallet.ID>()
@@ -52,6 +53,10 @@ struct WalletsView: View {
                 WalletView(wallet: wallet)
                     .presentationCornerRadius(30)
             }
+            .sheet(isPresented: $showAddWallet) {
+                WalletView(wallet: nil)
+                    .presentationCornerRadius(30)
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(editMode == .active ? "done" : "edit") {
@@ -80,7 +85,7 @@ struct WalletsView: View {
                         .disabled(selectedWalletsIDs.isEmpty)
                     } else {
                         Button(systemImage: "plus") {
-                            Navigation.shared.showAddWallet = true
+                            showAddWallet = true
                         }
                         .bold()
                     }

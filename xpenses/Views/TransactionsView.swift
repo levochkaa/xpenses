@@ -4,6 +4,9 @@ import SwiftUI
 import SwiftData
 
 struct TransactionsView: View {
+    @State private var showWalletsView = false
+    @State private var showCategoriesView = false
+    @State private var showAddTransaction = false
     @State private var editTransaction: WalletTransaction?
     @State private var editMode: EditMode = .inactive
     @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
@@ -67,11 +70,38 @@ struct TransactionsView: View {
                 }
                 .environment(\.editMode, $editMode)
             }
-            .navigationTitle("transactions")
+            .navigationTitle("xpenses")
             .searchable(text: $query, prompt: Text("search transactions..."))
             .sheet(item: $editTransaction) { transaction in
                 TransactionView(transaction: transaction)
                     .presentationCornerRadius(30)
+            }
+            .sheet(isPresented: $showAddTransaction) {
+                TransactionView(transaction: nil)
+                    .presentationCornerRadius(30)
+            }
+            .sheet(isPresented: $showWalletsView) {
+                WalletsView()
+                    .presentationCornerRadius(30)
+            }
+            .sheet(isPresented: $showCategoriesView) {
+                CategoriesView()
+                    .presentationCornerRadius(30)
+            }
+            .overlay(alignment: .bottomTrailing) {
+                Button {
+                    showAddTransaction = true
+                } label: {
+                    Circle()
+                        .frame(width: 58, height: 58)
+                        .overlay {
+                            Image(systemName: "plus")
+                                .bold()
+                                .font(.title)
+                                .foregroundStyle(.white)
+                        }
+                }
+                .padding()
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -84,7 +114,7 @@ struct TransactionsView: View {
                     .disabled(filteredTransactions.isEmpty)
                 }
                 
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     if editMode == .active {
                         Button("delete", role: .destructive) {
                             context.delete(
@@ -100,9 +130,14 @@ struct TransactionsView: View {
                         .tint(.red)
                         .disabled(selectedTransactionsIDs.isEmpty)
                     } else {
-                        Button(systemImage: "plus") {
-                            Navigation.shared.showAddTransaction = true
+                        Button(systemImage: "creditcard") {
+                            showWalletsView = true
                         }
+                        .bold()
+                        Button(systemImage: "bookmark") {
+                            showCategoriesView = true
+                        }
+                        .bold()
                     }
                 }
             }

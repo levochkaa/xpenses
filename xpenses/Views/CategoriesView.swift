@@ -4,6 +4,7 @@ import SwiftUI
 import SwiftData
 
 struct CategoriesView: View {
+    @State private var showAddCategory = false
     @State private var editCategory: Category?
     @State private var editMode: EditMode = .inactive
     @State private var selectedCategoriesIDs = Set<Category.ID>()
@@ -52,6 +53,10 @@ struct CategoriesView: View {
                 CategoryView(category: category)
                     .presentationCornerRadius(30)
             }
+            .sheet(isPresented: $showAddCategory) {
+                CategoryView(category: nil)
+                    .presentationCornerRadius(30)
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(editMode == .active ? "done" : "edit") {
@@ -80,7 +85,7 @@ struct CategoriesView: View {
                         .disabled(selectedCategoriesIDs.isEmpty)
                     } else {
                         Button(systemImage: "plus") {
-                            Navigation.shared.showAddCategory = true
+                            showAddCategory = true
                         }
                     }
                 }
