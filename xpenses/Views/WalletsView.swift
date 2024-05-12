@@ -23,11 +23,18 @@ struct WalletsView: View {
         NavigationStack {
             If(wallets.isEmpty) {
                 ScrollView {
-                    ContentUnavailableView(
-                        "no wallets available",
-                        systemImage: "creditcard.viewfinder",
-                        description: Text("create one with a plus button")
-                    )
+                    ContentUnavailableView {
+                        Label("no wallets available", systemImage: "creditcard.viewfinder")
+                    } description: {
+                        Text("create one with a plus button")
+                    } actions: {
+                        Button {
+                            showAddWallet = true
+                        } label: {
+                            Label("add wallet", systemImage: "plus")
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
                     .frame(height: screenSize.height / 1.5)
                 }
             } else: {

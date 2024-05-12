@@ -23,11 +23,18 @@ struct CategoriesView: View {
         NavigationStack {
             If(categories.isEmpty) {
                 ScrollView {
-                    ContentUnavailableView(
-                        "no categories available",
-                        systemImage: "bookmark.slash",
-                        description: Text("create one with a plus button")
-                    )
+                    ContentUnavailableView {
+                        Label("no categories available", systemImage: "bookmark.slash")
+                    } description: {
+                        Text("create one with a plus button")
+                    } actions: {
+                        Button {
+                            showAddCategory = true
+                        } label: {
+                            Label("add category", systemImage: "plus")
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
                     .frame(height: screenSize.height / 1.5)
                 }
             } else: {

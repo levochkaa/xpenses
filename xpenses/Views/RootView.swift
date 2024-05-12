@@ -45,11 +45,18 @@ struct RootView: View {
         NavigationStack {
             If(filteredTransactions.isEmpty) {
                 ScrollView {
-                    ContentUnavailableView(
-                        "no transactions available",
-                        systemImage: "arrow.left.arrow.right.square",
-                        description: Text("create one with a plus button")
-                    )
+                    ContentUnavailableView {
+                        Label("no transactions available", systemImage: "arrow.left.arrow.right.square")
+                    } description: {
+                        Text("create one with a plus button")
+                    } actions: {
+                        Button {
+                            showAddTransaction = true
+                        } label: {
+                            Label("add transaction", systemImage: "plus")
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
                     .frame(height: screenSize.height / 1.5)
                 }
             } else: {
