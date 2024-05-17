@@ -3,7 +3,7 @@
 import SwiftUI
 
 enum Currency: String, Identifiable, CaseIterable, Codable {
-    case usd, rub, kgs
+    case usd, rub, kgs, `try`
     
     var id: String { rawValue }
     var name: String { rawValue }
@@ -12,6 +12,7 @@ enum Currency: String, Identifiable, CaseIterable, Codable {
         case .usd: "USD"
         case .rub: "RUB"
         case .kgs: "KGS"
+        case .try: "TRY"
         }
     }
     var shortCode: String {
@@ -19,6 +20,7 @@ enum Currency: String, Identifiable, CaseIterable, Codable {
         case .usd: "$"
         case .rub: "₽"
         case .kgs: "c"
+        case .try: "₺"
         }
     }
 }
