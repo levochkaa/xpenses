@@ -156,12 +156,12 @@ struct RootView: View {
                         .tint(.red)
                         .disabled(selectedTransactionsIDs.isEmpty)
                     } else {
-                        Button(systemImage: "creditcard") {
-                            showWalletsView = true
-                        }
-                        .bold()
                         Button(systemImage: "bookmark") {
                             showCategoriesView = true
+                        }
+                        .bold()
+                        Button(systemImage: "creditcard") {
+                            showWalletsView = true
                         }
                         .bold()
                     }
