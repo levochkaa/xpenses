@@ -9,7 +9,7 @@ struct CategoryView: View {
     @State private var name: String = ""
     @State private var icon: CategoryIcon = .creditcard
     @State private var color: Color = .accentColor
-    @State private var type: TransactionType = .expense
+    @State private var type: CategoryType = .expense
     
     @State private var showSelectIcon = false
     
@@ -32,7 +32,7 @@ struct CategoryView: View {
         NavigationStack {
             Form {
                 Picker(selection: $type) {
-                    ForEach(TransactionType.allCases) { type in
+                    ForEach(CategoryType.allCases) { type in
                         Text(type.name)
                             .tag(type)
                     }

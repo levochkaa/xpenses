@@ -37,6 +37,7 @@
 		DFDE60CF2B6C577C00C860E9 /* TransactionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60CE2B6C577C00C860E9 /* TransactionView.swift */; };
 		DFDE60D12B6C579000C860E9 /* WalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60D02B6C579000C860E9 /* WalletView.swift */; };
 		DFDE60D32B6C57A400C860E9 /* SelectWalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */; };
+		DFEA82602BF79D65007193AE /* CategoryType.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFEA825F2BF79D65007193AE /* CategoryType.swift */; };
 		DFEEC3132BB724820075453A /* NumberFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFEEC3122BB724820075453A /* NumberFormatter.swift */; };
 /* End PBXBuildFile section */
 
@@ -74,6 +75,7 @@
 		DFDE60CE2B6C577C00C860E9 /* TransactionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionView.swift; sourceTree = "<group>"; };
 		DFDE60D02B6C579000C860E9 /* WalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletView.swift; sourceTree = "<group>"; };
 		DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectWalletView.swift; sourceTree = "<group>"; };
+		DFEA825F2BF79D65007193AE /* CategoryType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryType.swift; sourceTree = "<group>"; };
 		DFEEC3122BB724820075453A /* NumberFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberFormatter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -131,6 +133,7 @@
 				DF3BC04A2B8A1AE20083FF97 /* WalletIcon.swift */,
 				DF99AC482B8A58FA002CB766 /* TransactionFocus.swift */,
 				DF72BC632BD3F67800B23124 /* CategoryIcon.swift */,
+				DFEA825F2BF79D65007193AE /* CategoryType.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -261,6 +264,7 @@
 				DFEEC3132BB724820075453A /* NumberFormatter.swift in Sources */,
 				DFDE60C32B6C52ED00C860E9 /* Wallet.swift in Sources */,
 				DF4DAB982B66F03900DF71EE /* WalletsView.swift in Sources */,
+				DFEA82602BF79D65007193AE /* CategoryType.swift in Sources */,
 				DF671A5E2B80E7E800FDDFCB /* Currency.swift in Sources */,
 				DFDE60D12B6C579000C860E9 /* WalletView.swift in Sources */,
 				DF4DAB962B66F00B00DF71EE /* RootView.swift in Sources */,

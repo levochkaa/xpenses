@@ -41,7 +41,7 @@ struct SelectCategoryView: View {
                         .frame(height: screenSize.height / 1.5)
                     }
                 } else {
-                    List(filteredCategories.filter { $0.type == type }) { category in
+                    List(filteredCategories.filter { $0.type.rawValue == type.rawValue }) { category in
                         item(category)
                     }
                     .listTopPadding()
