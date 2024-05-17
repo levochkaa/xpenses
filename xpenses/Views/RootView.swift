@@ -173,38 +173,67 @@ struct RootView: View {
     @ViewBuilder func item(_ transaction: WalletTransaction) -> some View {
         let category = categories.first { $0.id == transaction.categoryID }
         let wallet = wallets.first { $0.id == transaction.walletID }
+        let transferWallet = wallets.first { $0.id == transaction.transferWalletID }
         Button {
             editTransaction = transaction
         } label: {
-            HStack(alignment: .top) {
-                if let category {
-                    CategoryIconView(icon: category.icon, color: category.color)
-                } else {
-                    CategoryIconView(icon: .creditcard)
-                }
-                VStack(alignment: .leading) {
-                    HStack(alignment: .top) {
-                        Text(category?.name ?? "no category")
-                            .bold()
-                        Spacer()
-                        Text(transaction.displayAmount(code: wallet?.currency.shortCode ?? "$"))
-                            .foregroundStyle(transaction.type == .income ? .green : .primary)
-                    }
+            if transaction.type == .transfer {
+                HStack(alignment: .top) {
+                    CategoryIconView(systemImage: "arrow.triangle.swap")
+                    
                     VStack(alignment: .leading) {
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Image(systemName: "creditcard")
-                                .frame(width: 22)
-                            Text(wallet?.name ?? "no wallet")
-                        }
+                        Text(transferWallet?.name ?? "no wallet")
+                        Text(wallet?.name ?? "no wallet")
+                            .foregroundStyle(.gray)
                         if !transaction.comment.isEmpty {
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 Image(systemName: "pencil.line")
                                     .frame(width: 22)
                                 Text(transaction.comment)
                             }
+                            .foregroundStyle(.gray)
                         }
                     }
-                    .foregroundStyle(.gray)
+                    
+                    Spacer()
+                    
+                    VStack(alignment: .trailing) {
+                        Text(transaction.displayTransferAmount(code: transferWallet?.currency.shortCode ?? "$"))
+                        Text(transaction.displayAmount(code: wallet?.currency.shortCode ?? "$"))
+                            .foregroundStyle(.gray)
+                    }
+                }
+            } else {
+                HStack(alignment: .top) {
+                    if let category {
+                        CategoryIconView(icon: category.icon, color: category.color)
+                    } else {
+                        CategoryIconView(icon: .creditcard)
+                    }
+                    VStack(alignment: .leading) {
+                        HStack(alignment: .top) {
+                            Text(category?.name ?? "no category")
+                                .bold()
+                            Spacer()
+                            Text(transaction.displayAmount(code: wallet?.currency.shortCode ?? "$"))
+                                .foregroundStyle(transaction.type == .income ? .green : .primary)
+                        }
+                        VStack(alignment: .leading) {
+                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                Image(systemName: "creditcard")
+                                    .frame(width: 22)
+                                Text(wallet?.name ?? "no wallet")
+                            }
+                            if !transaction.comment.isEmpty {
+                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                    Image(systemName: "pencil.line")
+                                        .frame(width: 22)
+                                    Text(transaction.comment)
+                                }
+                            }
+                        }
+                        .foregroundStyle(.gray)
+                    }
                 }
             }
         }
