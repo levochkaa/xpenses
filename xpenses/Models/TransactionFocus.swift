@@ -3,5 +3,5 @@
 import Foundation
 
 enum TransactionFocus {
-    case amount, comment
+    case amount, comment, transferAmount
 }

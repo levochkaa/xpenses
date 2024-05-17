@@ -10,9 +10,12 @@ struct TransactionView: View {
     @State private var comment = ""
     @State private var category: Category?
     @State private var wallet: Wallet?
+    @State private var transferWallet: Wallet?
     @State private var amount: Double?
+    @State private var transferAmount: Double?
     @State private var type: TransactionType = .expense
     
+    @State private var showSelectTransferWallet = false
     @State private var showSelectWallet = false
     @State private var showSelectCategory = false
     
@@ -31,6 +34,7 @@ struct TransactionView: View {
             self._timestamp = State(initialValue: transaction.timestamp)
             self._comment = State(initialValue: transaction.comment)
             self._amount = State(initialValue: transaction.amount)
+            self._transferAmount = State(initialValue: transaction.transferAmount)
             self._type = State(initialValue: transaction.type)
         }
     }
@@ -38,79 +42,62 @@ struct TransactionView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Picker(selection: $type) {
-                    ForEach(TransactionType.allCases) { type in
-                        Text(type.name)
-                            .tag(type)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .onChange(of: type) {
-                    withAnimation { category = nil }
-                }
-                
-                HStack {
-                    TextField("0", value: $amount, format: .number)
-                        .keyboardType(.decimalPad)
-                        .focused($focused, equals: .amount)
-                        .onAppear {
-                            if transaction == nil { focused = .amount }
+                Section {
+                    Picker(selection: $type) {
+                        ForEach(TransactionType.allCases) { type in
+                            Text(type.name)
+                                .tag(type)
                         }
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowSeparator(.hidden, edges: .bottom)
+                    .onChange(of: type) {
+                        withAnimation { category = nil }
+                    }
                     
-                    Text(wallet?.currency.shortCode ?? "$")
-                }
-                .font(.system(.title, design: .rounded, weight: .bold))
-                .listRowSeparator(.hidden)
-                
-                Button {
-                    showSelectWallet = true
-                } label: {
-                    HStack {
-                        if let icon = wallet?.icon {
-                            WalletIconView(icon: icon)
-                        }
-                        Text(wallet?.name ?? "wallet")
-                        if wallet?.isDefault == true {
-                            Image(systemName: "star.fill")
-                                .foregroundStyle(.yellow)
-                        }
-                        Spacer()
-                        if let wallet {
-                            Text(wallet.displayBalance)
-                        } else {
-                            Text("select")
-                                .foregroundStyle(Color.accentColor)
-                        }
+                    makeAmountView(value: $amount, focus: .amount, wallet: wallet)
+                    
+                    makeWalletView(name: "wallet", wallet: wallet, showSelectWallet: $showSelectWallet)
+                    
+                    if type == .transfer {
+                        makeWalletView(name: "transfer wallet", wallet: transferWallet, showSelectWallet: $showSelectTransferWallet)
+                            .listRowSeparator(.hidden, edges: .bottom)
+                        makeAmountView(value: $transferAmount, focus: .transferAmount, wallet: transferWallet)
                     }
                 }
-                .foregroundStyle(.primary)
                 
-                Button {
-                    showSelectCategory = true
-                } label: {
-                    HStack {
-                        if let category {
-                            CategoryIconView(icon: category.icon, color: category.color)
+                Section {
+                    if type != .transfer {
+                        Button {
+                            showSelectCategory = true
+                        } label: {
+                            HStack {
+                                if let category {
+                                    CategoryIconView(icon: category.icon, color: category.color)
+                                }
+                                Text(category?.name ?? "category")
+                                Spacer()
+                                if category == nil {
+                                    Text("select")
+                                        .foregroundStyle(Color.accentColor)
+                                }
+                            }
                         }
-                        Text(category?.name ?? "category")
-                        Spacer()
-                        if category == nil {
-                            Text("select")
-                                .foregroundStyle(Color.accentColor)
-                        }
+                        .foregroundStyle(.primary)
                     }
+                    
+                    DatePicker("date", selection: $timestamp, displayedComponents: .date)
+                    
+                    TextField("comment", text: $comment, axis: .vertical)
+                        .multilineTextAlignment(.leading)
+                        .focused($focused, equals: .comment)
+                        .onSubmit {
+                            comment += "\n"
+                            focused = .comment
+                        }
+                } header: {
+                    Text("other")
                 }
-                .foregroundStyle(.primary)
-                
-                DatePicker("date", selection: $timestamp, displayedComponents: .date)
-                
-                TextField("comment", text: $comment, axis: .vertical)
-                    .multilineTextAlignment(.leading)
-                    .focused($focused, equals: .comment)
-                    .onSubmit {
-                        comment += "\n"
-                        focused = .comment
-                    }
             }
             .listTopPadding()
             .multilineTextAlignment(.trailing)
@@ -119,6 +106,10 @@ struct TransactionView: View {
             .navigationTitle("\(transaction == nil ? "add" : "edit") transaction")
             .sheet(isPresented: $showSelectWallet) {
                 SelectWalletView(wallet: $wallet)
+                    .presentationCornerRadius(30)
+            }
+            .sheet(isPresented: $showSelectTransferWallet) {
+                SelectWalletView(wallet: $transferWallet)
                     .presentationCornerRadius(30)
             }
             .sheet(isPresented: $showSelectCategory) {
@@ -136,10 +127,16 @@ struct TransactionView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("save", action: save)
                         .bold()
-                        .disabled(amount == nil || wallet == nil)
+                        .disabled(
+                            type == .transfer
+                                ? transferAmount == nil || transferWallet == nil || amount == nil || wallet == nil
+                                : amount == nil || wallet == nil
+                        )
                 }
             }
             .onAppear {
+                if transaction == nil { focused = .amount }
+                
                 if let wallet = wallets.first(where: { $0.isDefault }) {
                     self.wallet = wallet
                 } else if let walletID = transactions.first?.walletID, let wallet = wallets.first(where: { $0.id == walletID }) {
@@ -147,12 +144,59 @@ struct TransactionView: View {
                 } else if let wallet = wallets.first {
                     self.wallet = wallet
                 }
+                
                 if let transaction {
                     self.wallet = wallets.first { $0.id == transaction.walletID }
                     self.category = categories.first { $0.id == transaction.categoryID }
+                    self.transferWallet = wallets.first { $0.id == transaction.transferWalletID }
                 }
             }
         }
+    }
+    
+    func makeAmountView(
+        value: Binding<Double?>,
+        focus: TransactionFocus,
+        wallet: Wallet?
+    ) -> some View {
+        HStack {
+            TextField("0", value: value, format: .number)
+                .keyboardType(.decimalPad)
+                .focused($focused, equals: focus)
+            
+            Text(wallet?.currency.shortCode ?? "$")
+        }
+        .font(.system(.title, design: .rounded, weight: .bold))
+        .listRowSeparator(.hidden, edges: .bottom)
+    }
+    
+    func makeWalletView(
+        name: String,
+        wallet: Wallet?,
+        showSelectWallet: Binding<Bool>
+    ) -> some View {
+        Button {
+            showSelectWallet.wrappedValue = true
+        } label: {
+            HStack {
+                if let icon = wallet?.icon {
+                    WalletIconView(icon: icon)
+                }
+                Text(wallet?.name ?? name)
+                if wallet?.isDefault == true {
+                    Image(systemName: "star.fill")
+                        .foregroundStyle(.yellow)
+                }
+                Spacer()
+                if let wallet {
+                    Text(wallet.displayBalance)
+                } else {
+                    Text("select")
+                        .foregroundStyle(Color.accentColor)
+                }
+            }
+        }
+        .foregroundStyle(.primary)
     }
     
     func save() {
@@ -163,7 +207,9 @@ struct TransactionView: View {
                 $0.comment = comment
                 $0.categoryID = category?.id
                 $0.walletID = wallet.id
+                $0.transferWalletID = transferWallet?.id
                 $0.amount = amount
+                $0.transferAmount = transferAmount ?? 0
                 $0.type = type
             }
         } else {
@@ -172,11 +218,18 @@ struct TransactionView: View {
                 comment: comment,
                 categoryID: category?.id,
                 walletID: wallet.id,
+                transferWalletID: transferWallet?.id,
                 amount: amount,
+                transferAmount: transferAmount ?? 0,
                 type: type
             )
+            if let transferWallet, let transferAmount {
+                wallet.balance -= transaction.amount
+                transferWallet.balance += transferAmount
+            } else {
+                wallet.balance += transaction.rawAmount
+            }
             context.add(model: transaction)
-            wallet.balance += transaction.rawAmount
         }
         dismiss()
     }
