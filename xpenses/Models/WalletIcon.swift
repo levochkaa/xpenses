@@ -3,7 +3,7 @@
 import SwiftUI
 
 enum WalletIcon: String, Identifiable, CaseIterable, Codable {
-    case tinkoff, bakai, binance, ozon, qiwi, trust, cryptobot, telegram
+    case tinkoff, bakai, binance, ozon, qiwi, trust, cryptobot, telegram, ininal
     
     var id: String { rawValue }
     var image: String { "walletIcons/\(rawValue)" }
@@ -17,6 +17,7 @@ enum WalletIcon: String, Identifiable, CaseIterable, Codable {
         case .trust: "Trust Wallet"
         case .cryptobot: "CryptoBot"
         case .telegram: "Telegram Wallet"
+        case .ininal: "ininal"
         }
     }
 }
