@@ -63,6 +63,14 @@ struct TransactionView: View {
                         makeWalletView(name: "transfer wallet", wallet: transferWallet, showSelectWallet: $showSelectTransferWallet)
                             .listRowSeparator(.hidden, edges: .bottom)
                         makeAmountView(value: $transferAmount, focus: .transferAmount, wallet: transferWallet)
+                            .onChange(of: transferWallet) { oldTransferWallet, newTransferWallet in
+                                guard newTransferWallet == wallet else { return }
+                                wallet = oldTransferWallet
+                            }
+                            .onChange(of: wallet) { oldWallet, newWallet in
+                                guard newWallet == transferWallet else { return }
+                                transferWallet = oldWallet
+                            }
                     }
                 }
                 
