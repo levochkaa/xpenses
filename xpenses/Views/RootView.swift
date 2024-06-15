@@ -4,6 +4,7 @@ import SwiftUI
 import SwiftData
 
 struct RootView: View {
+    @State private var showAnalyticsView = false
     @State private var showWalletsView = false
     @State private var showCategoriesView = false
     @State private var showAddTransaction = false
@@ -104,6 +105,10 @@ struct RootView: View {
                 TransactionView(transaction: nil)
                     .presentationCornerRadius(30)
             }
+            .fullScreenCover(isPresented: $showAnalyticsView) {
+                AnalyticsView()
+                    .presentationCornerRadius(30)
+            }
             .fullScreenCover(isPresented: $showWalletsView) {
                 WalletsView()
                     .presentationCornerRadius(30)
@@ -154,6 +159,10 @@ struct RootView: View {
                         .tint(.red)
                         .disabled(selectedTransactionsIDs.isEmpty)
                     } else {
+                        Button(systemImage: "chart.xyaxis.line") {
+                            showAnalyticsView = true
+                        }
+                        .bold()
                         Button(systemImage: "bookmark") {
                             showCategoriesView = true
                         }
