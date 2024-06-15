@@ -24,6 +24,7 @@ struct WalletView: View {
     }
     
     @State private var showSelectIcon = false
+    @State private var showSelectCurrency = false
     
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
     
@@ -45,14 +46,16 @@ struct WalletView: View {
                         }
                 }
                 
-                row(name: "currency") {
-                    Picker(selection: $currency) {
-                        ForEach(Currency.allCases) { currency in
-                            Text(currency.name)
-                                .tag(currency)
-                        }
+                Button {
+                    showSelectCurrency = true
+                } label: {
+                    HStack {
+                        Text("currency")
+                        Spacer()
+                        Text(currency.shortCode)
                     }
                 }
+                .foregroundStyle(.primary)
                 
                 row(name: "balance") {
                     TextField("0", value: $balance, format: .number)
@@ -85,6 +88,10 @@ struct WalletView: View {
             .navigationTitle("\(wallet == nil ? "add" : "edit") wallet")
             .sheet(isPresented: $showSelectIcon) {
                 SelectWalletIconView(icon: $icon)
+                    .presentationCornerRadius(30)
+            }
+            .sheet(isPresented: $showSelectCurrency) {
+                SelectCurrencyView(currency: $currency)
                     .presentationCornerRadius(30)
             }
             .toolbar {
