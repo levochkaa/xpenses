@@ -151,8 +151,8 @@ struct TransactionView: View {
                     self.wallet = wallet
                 } else if let walletID = transactions.first?.walletID, let wallet = wallets.first(where: { $0.id == walletID }) {
                     self.wallet = wallet
-                } else if let wallet = wallets.first {
-                    self.wallet = wallet
+                } else {
+                    self.wallet = wallets.first
                 }
                 
                 if let transaction {
