@@ -3,6 +3,7 @@
 import SwiftUI
 import SwiftData
 
+var screenSize: CGSize { UIScreen.main.bounds.size }
 let isPreview = ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
 let calendar: Calendar = .current
 let topPaddingListConstant: CGFloat = -26

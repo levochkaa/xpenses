@@ -114,8 +114,8 @@
 			isa = PBXGroup;
 			children = (
 				DF4DAB902B66DCA400DF71EE /* Extenstions */,
-				DF4DAB8F2B66DC5B00DF71EE /* Views */,
 				DF4DAB8E2B66DC4F00DF71EE /* Models */,
+				DF4DAB8F2B66DC5B00DF71EE /* Views */,
 				DF26F7AD2B66C49300FEDA1F /* xpensesApp.swift */,
 				DF26F7B32B66C49400FEDA1F /* Assets.xcassets */,
 				DF26F7B62B66C49400FEDA1F /* Preview Assets.xcassets */,
@@ -128,16 +128,10 @@
 		DF4DAB8E2B66DC4F00DF71EE /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				DFDE60C22B6C52ED00C860E9 /* Wallet.swift */,
-				DFDE60C42B6C530100C860E9 /* Category.swift */,
-				DFDE60C62B6C534800C860E9 /* WalletTransaction.swift */,
-				DFDE60CA2B6C537100C860E9 /* ColorComponents.swift */,
-				DFDE60CC2B6C537F00C860E9 /* TransactionType.swift */,
-				DF671A5D2B80E7E700FDDFCB /* Currency.swift */,
-				DF3BC04A2B8A1AE20083FF97 /* WalletIcon.swift */,
+				DF51E43E2C1DF94300A0D46D /* Transaction */,
+				DF51E43D2C1DF93000A0D46D /* Wallet */,
+				DF51E43C2C1DF92200A0D46D /* Group */,
 				DF99AC482B8A58FA002CB766 /* TransactionFocus.swift */,
-				DF72BC632BD3F67800B23124 /* CategoryIcon.swift */,
-				DFEA825F2BF79D65007193AE /* CategoryType.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -145,20 +139,12 @@
 		DF4DAB8F2B66DC5B00DF71EE /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				DF51E4332C1DE0DF00A0D46D /* SelectCurrencyView.swift */,
-				DF4DAB932B66EFF400DF71EE /* CategoriesView.swift */,
+				DF51E4402C1DF96B00A0D46D /* Wallet */,
+				DF51E43F2C1DF95D00A0D46D /* Category */,
+				DF51E43A2C1DF8F700A0D46D /* Common */,
+				DF51E4372C1DF8DA00A0D46D /* Select */,
 				DF4DAB952B66F00B00DF71EE /* RootView.swift */,
-				DF4DAB972B66F03900DF71EE /* WalletsView.swift */,
 				DFDE60CE2B6C577C00C860E9 /* TransactionView.swift */,
-				DFDE60D02B6C579000C860E9 /* WalletView.swift */,
-				DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */,
-				DF671A5F2B810E5D00FDDFCB /* SelectWalletIconView.swift */,
-				DF671A612B810E7700FDDFCB /* WalletIconView.swift */,
-				DF3BC04E2B8A345D0083FF97 /* CategoryView.swift */,
-				DF3BC0502B8A347A0083FF97 /* CategoryIconView.swift */,
-				DF3BC0522B8A34900083FF97 /* SelectCategoryIconView.swift */,
-				DF99AC4A2B8A7A1F002CB766 /* SelectCategoryView.swift */,
-				DF72BC6C2BD538B400B23124 /* If.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -175,6 +161,76 @@
 				DFEEC3122BB724820075453A /* NumberFormatter.swift */,
 			);
 			path = Extenstions;
+			sourceTree = "<group>";
+		};
+		DF51E4372C1DF8DA00A0D46D /* Select */ = {
+			isa = PBXGroup;
+			children = (
+				DF51E4332C1DE0DF00A0D46D /* SelectCurrencyView.swift */,
+				DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */,
+				DF671A5F2B810E5D00FDDFCB /* SelectWalletIconView.swift */,
+				DF3BC0522B8A34900083FF97 /* SelectCategoryIconView.swift */,
+				DF99AC4A2B8A7A1F002CB766 /* SelectCategoryView.swift */,
+			);
+			path = Select;
+			sourceTree = "<group>";
+		};
+		DF51E43A2C1DF8F700A0D46D /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				DF72BC6C2BD538B400B23124 /* If.swift */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		DF51E43C2C1DF92200A0D46D /* Group */ = {
+			isa = PBXGroup;
+			children = (
+				DFDE60C42B6C530100C860E9 /* Category.swift */,
+				DF72BC632BD3F67800B23124 /* CategoryIcon.swift */,
+				DFEA825F2BF79D65007193AE /* CategoryType.swift */,
+				DFDE60CA2B6C537100C860E9 /* ColorComponents.swift */,
+			);
+			path = Group;
+			sourceTree = "<group>";
+		};
+		DF51E43D2C1DF93000A0D46D /* Wallet */ = {
+			isa = PBXGroup;
+			children = (
+				DFDE60C22B6C52ED00C860E9 /* Wallet.swift */,
+				DF3BC04A2B8A1AE20083FF97 /* WalletIcon.swift */,
+				DF671A5D2B80E7E700FDDFCB /* Currency.swift */,
+			);
+			path = Wallet;
+			sourceTree = "<group>";
+		};
+		DF51E43E2C1DF94300A0D46D /* Transaction */ = {
+			isa = PBXGroup;
+			children = (
+				DFDE60C62B6C534800C860E9 /* WalletTransaction.swift */,
+				DFDE60CC2B6C537F00C860E9 /* TransactionType.swift */,
+			);
+			path = Transaction;
+			sourceTree = "<group>";
+		};
+		DF51E43F2C1DF95D00A0D46D /* Category */ = {
+			isa = PBXGroup;
+			children = (
+				DF4DAB932B66EFF400DF71EE /* CategoriesView.swift */,
+				DF3BC04E2B8A345D0083FF97 /* CategoryView.swift */,
+				DF3BC0502B8A347A0083FF97 /* CategoryIconView.swift */,
+			);
+			path = Category;
+			sourceTree = "<group>";
+		};
+		DF51E4402C1DF96B00A0D46D /* Wallet */ = {
+			isa = PBXGroup;
+			children = (
+				DF4DAB972B66F03900DF71EE /* WalletsView.swift */,
+				DFDE60D02B6C579000C860E9 /* WalletView.swift */,
+				DF671A612B810E7700FDDFCB /* WalletIconView.swift */,
+			);
+			path = Wallet;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

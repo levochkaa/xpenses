@@ -3,8 +3,6 @@
 import SwiftUI
 import SwiftData
 
-var screenSize: CGSize { UIScreen.main.bounds.size }
-
 struct RootView: View {
     @State private var showWalletsView = false
     @State private var showCategoriesView = false
