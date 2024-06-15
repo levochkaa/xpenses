@@ -90,6 +90,7 @@ struct SelectWalletView: View {
                         .foregroundStyle(.yellow)
                 }
                 Spacer()
+                Text(wallet.displayBalance)
                 if self.wallet == wallet {
                     Image(systemName: "checkmark")
                 }
