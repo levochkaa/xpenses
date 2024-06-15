@@ -214,6 +214,23 @@ struct TransactionView: View {
     func save() {
         guard let wallet, let amount else { return }
         if let transaction {
+            let prevTrxWallet = wallets.first(where: { $0.id == transaction.walletID })
+            if type == .transfer {
+                prevTrxWallet?.balance += transaction.rawAmount
+                wallet.balance -= WalletTransaction.rawAmount(type: type, amount: amount)
+            } else {
+                prevTrxWallet?.balance -= transaction.rawAmount
+                wallet.balance += WalletTransaction.rawAmount(type: type, amount: amount)
+            }
+            
+            if let transferAmount = transaction.transferAmount {
+                let prevTrxTransferWallet = wallets.first(where: { $0.id == transaction.transferWalletID })
+                prevTrxTransferWallet?.balance -= transferAmount
+            }
+            if let transferAmount {
+                transferWallet?.balance += transferAmount
+            }
+            
             context.edit(model: transaction) {
                 $0.timestamp = timestamp
                 $0.comment = comment

@@ -8,6 +8,7 @@ typealias WalletTransaction = WalletTransaction1
 extension WalletTransaction {
     var rawDate: Date { calendar.startOfDay(for: timestamp) }
     var rawAmount: Double { type == .expense ? -amount : amount }
+    static func rawAmount(type: TransactionType, amount: Double) -> Double { type == .expense ? -amount : amount }
     
     func displayAmount(code: String) -> String {
         "\(type == .income ? "+" : "-")\(NumberFormatter.transaction.string(from: amount, code: code))"
