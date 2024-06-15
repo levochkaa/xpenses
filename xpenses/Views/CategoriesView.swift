@@ -13,6 +13,7 @@ struct CategoriesView: View {
     @Query(sort: \Category.order) private var categories: [Category]
     
     @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
     
     var filteredCategories: [Category] {
         guard !query.isEmpty else { return categories }
@@ -72,7 +73,22 @@ struct CategoriesView: View {
                 }
             }
             .navigationTitle("categories")
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search categories...")
+            .searchable(text: $query, prompt: "search categories...")
+            .overlay(alignment: .bottomTrailing) {
+                Button {
+                    dismiss()
+                } label: {
+                    Circle()
+                        .frame(width: 58, height: 58)
+                        .overlay {
+                            Image(systemName: "xmark")
+                                .bold()
+                                .font(.title)
+                                .foregroundStyle(.white)
+                        }
+                }
+                .padding()
+            }
             .sheet(item: $editCategory) { category in
                 CategoryView(category: category)
                     .presentationCornerRadius(30)

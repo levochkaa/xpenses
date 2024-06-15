@@ -106,11 +106,11 @@ struct RootView: View {
                 TransactionView(transaction: nil)
                     .presentationCornerRadius(30)
             }
-            .sheet(isPresented: $showWalletsView) {
+            .fullScreenCover(isPresented: $showWalletsView) {
                 WalletsView()
                     .presentationCornerRadius(30)
             }
-            .sheet(isPresented: $showCategoriesView) {
+            .fullScreenCover(isPresented: $showCategoriesView) {
                 CategoriesView()
                     .presentationCornerRadius(30)
             }

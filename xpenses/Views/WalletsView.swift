@@ -13,6 +13,7 @@ struct WalletsView: View {
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
     
     @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
     
     var filteredWallets: [Wallet] {
         guard !query.isEmpty else { return wallets }
@@ -72,7 +73,22 @@ struct WalletsView: View {
                 }
             }
             .navigationTitle("wallets")
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search wallets...")
+            .searchable(text: $query, prompt: "search wallets...")
+            .overlay(alignment: .bottomTrailing) {
+                Button {
+                    dismiss()
+                } label: {
+                    Circle()
+                        .frame(width: 58, height: 58)
+                        .overlay {
+                            Image(systemName: "xmark")
+                                .bold()
+                                .font(.title)
+                                .foregroundStyle(.white)
+                        }
+                }
+                .padding()
+            }
             .sheet(item: $editWallet) { wallet in
                 WalletView(wallet: wallet)
                     .presentationCornerRadius(30)
