@@ -52,7 +52,7 @@ struct WalletView: View {
                     HStack {
                         Text("currency")
                         Spacer()
-                        Text(currency.shortCode)
+                        Text("\(currency.name) \(currency.shortCode)")
                     }
                 }
                 .foregroundStyle(.primary)
