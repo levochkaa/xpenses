@@ -219,7 +219,7 @@ struct TransactionView: View {
                 $0.walletID = wallet.id
                 $0.transferWalletID = transferWallet?.id
                 $0.amount = amount
-                $0.transferAmount = transferAmount ?? 0
+                $0.transferAmount = transferAmount
                 $0.type = type
             }
         } else {

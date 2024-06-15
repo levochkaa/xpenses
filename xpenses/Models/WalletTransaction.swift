@@ -14,7 +14,8 @@ extension WalletTransaction {
     }
     
     func displayTransferAmount(code: String) -> String {
-        "+\(NumberFormatter.transaction.string(from: transferAmount, code: code))"
+        guard let transferAmount else { return "..." }
+        return "+\(NumberFormatter.transaction.string(from: transferAmount, code: code))"
     }
 }
 
@@ -26,7 +27,7 @@ extension WalletTransaction {
     var walletID: Wallet.ID = Wallet.ID()
     var transferWalletID: Wallet.ID?
     var amount: Double = 0
-    var transferAmount: Double = 0
+    var transferAmount: Double?
     var type: TransactionType = TransactionType.expense
     
     init(
