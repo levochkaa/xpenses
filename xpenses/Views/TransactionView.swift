@@ -68,10 +68,12 @@ struct TransactionView: View {
                             .onChange(of: transferWallet) { oldTransferWallet, newTransferWallet in
                                 guard newTransferWallet == wallet else { return }
                                 wallet = oldTransferWallet
+                                (transferAmount, amount) = (amount, transferAmount)
                             }
                             .onChange(of: wallet) { oldWallet, newWallet in
                                 guard newWallet == transferWallet else { return }
                                 transferWallet = oldWallet
+                                (transferAmount, amount) = (amount, transferAmount)
                             }
                     }
                 }
