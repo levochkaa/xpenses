@@ -20,4 +20,8 @@ enum WalletIcon: String, Identifiable, CaseIterable, Codable {
         case .ininal: "ininal"
         }
     }
+    
+    func filtered(query: String) -> Bool {
+        name.lowercased().contains(query)
+    }
 }

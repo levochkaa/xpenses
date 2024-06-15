@@ -16,10 +16,8 @@ extension Wallet {
     
     func filtered(query: String) -> Bool {
         name.lowercased().contains(query)
-        || currency.name.lowercased().contains(query)
-        || currency.shortCode.contains(query)
-        || icon?.name.contains(query) ?? false
-        || icon?.image.contains(query) ?? false
+        || currency.filtered(query: query)
+        || icon?.filtered(query: query) ?? false
     }
 }
 

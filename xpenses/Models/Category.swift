@@ -17,8 +17,7 @@ extension Category {
     
     func filtered(query: String) -> Bool {
         name.lowercased().contains(query)
-        || icon.name.lowercased().contains(query)
-        || icon.image.lowercased().contains(query)
+        || icon.filtered(query: query)
         || type.name.lowercased().contains(query)
     }
 }

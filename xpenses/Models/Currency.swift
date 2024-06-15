@@ -23,4 +23,9 @@ enum Currency: String, Identifiable, CaseIterable, Codable {
         case .try: "₺"
         }
     }
+    
+    func filtered(query: String) -> Bool {
+        name.lowercased().contains(query)
+        || shortCode.contains(query)
+    }
 }

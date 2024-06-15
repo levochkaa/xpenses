@@ -10,15 +10,15 @@ struct SelectWalletIconView: View {
     
     @Environment(\.dismiss) private var dismiss
     
+    private let icons: [WalletIcon] = .allCases
+    private var filteredIcons: [WalletIcon] {
+        guard !query.isEmpty else { return icons }
+        return icons.filter { $0.filtered(query: query.lowercased()) }
+    }
+    
     var body: some View {
         NavigationStack {
-            List(
-                WalletIcon.allCases
-                    .filter {
-                        guard !query.isEmpty else { return true }
-                        return $0.name.lowercased().contains(query.lowercased())
-                    }
-            ) { icon in
+            List(filteredIcons) { icon in
                 Button {
                     withAnimation { self.icon = icon }
                     dismiss()

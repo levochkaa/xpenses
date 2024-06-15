@@ -11,4 +11,8 @@ enum CategoryIcon: String, Identifiable, CaseIterable, Codable {
     var name: String {
         rawValue.map { $0.isUppercase ? " \($0.lowercased())" : "\($0)" }.joined().capitalized
     }
+    
+    func filtered(query: String) -> Bool {
+        name.lowercased().contains(query)
+    }
 }
