@@ -43,16 +43,18 @@ struct TransactionView: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker(selection: $type) {
-                        ForEach(TransactionType.allCases) { type in
-                            Text(type.name)
-                                .tag(type)
+                    if transaction == nil {
+                        Picker(selection: $type) {
+                            ForEach(TransactionType.allCases) { type in
+                                Text(type.name)
+                                    .tag(type)
+                            }
                         }
-                    }
-                    .pickerStyle(.segmented)
-                    .listRowSeparator(.hidden, edges: .bottom)
-                    .onChange(of: type) {
-                        withAnimation { category = nil }
+                        .pickerStyle(.segmented)
+                        .listRowSeparator(.hidden, edges: .bottom)
+                        .onChange(of: type) {
+                            withAnimation { category = nil }
+                        }
                     }
                     
                     makeAmountView(value: $amount, focus: .amount, wallet: wallet)
