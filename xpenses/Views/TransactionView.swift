@@ -62,19 +62,37 @@ struct TransactionView: View {
                     makeWalletView(
                         name: "wallet",
                         wallet: wallet,
-                        showSelectWallet: $showSelectWallet,
-                        amount: amount,
-                        transactionAmount: transaction?.amount
-                    )
+                        showSelectWallet: $showSelectWallet
+                    ) { wallet in
+                        if let amount {
+                            if let transactionAmount = transaction?.amount {
+                                let amount = amount - transactionAmount
+                                Text(wallet.display(type == .income ? amount : -amount))
+                            } else {
+                                Text(wallet.display(type == .income ? amount : -amount))
+                            }
+                        } else {
+                            Text(wallet.display)
+                        }
+                    }
                     
                     if type == .transfer {
                         makeWalletView(
                             name: "transfer wallet",
                             wallet: transferWallet,
-                            showSelectWallet: $showSelectTransferWallet,
-                            amount: transferAmount,
-                            transactionAmount: transaction?.transferAmount
-                        )
+                            showSelectWallet: $showSelectTransferWallet
+                        ) { wallet in
+                            if let amount = transferAmount {
+                                if let transactionAmount = transaction?.transferAmount {
+                                    let amount = amount - transactionAmount
+                                    Text(wallet.display(type == .expense ? -amount : amount))
+                                } else {
+                                    Text(wallet.display(type == .expense ? -amount : amount))
+                                }
+                            } else {
+                                Text(wallet.display)
+                            }
+                        }
                         .listRowSeparator(.hidden, edges: .bottom)
                         
                         makeAmountView(value: $transferAmount, focus: .transferAmount, wallet: transferWallet)
@@ -195,12 +213,11 @@ struct TransactionView: View {
         .listRowSeparator(.hidden, edges: .bottom)
     }
     
-    func makeWalletView(
+    func makeWalletView<Amount: View>(
         name: String,
         wallet: Wallet?,
         showSelectWallet: Binding<Bool>,
-        amount: Double?,
-        transactionAmount: Double?
+        @ViewBuilder amount: (Wallet) -> Amount
     ) -> some View {
         Button {
             showSelectWallet.wrappedValue = true
@@ -216,20 +233,7 @@ struct TransactionView: View {
                 }
                 Spacer()
                 if let wallet {
-                    if let amount {
-                        if let transactionAmount {
-                            Text(
-                                wallet.displayBalance(
-                                    amount: amount - transactionAmount,
-                                    type: type
-                                )
-                            )
-                        } else {
-                            Text(wallet.displayBalance(amount: amount, type: type))
-                        }
-                    } else {
-                        Text(wallet.displayBalance)
-                    }
+                    amount(wallet)
                 } else {
                     Text("select")
                         .foregroundStyle(Color.accentColor)

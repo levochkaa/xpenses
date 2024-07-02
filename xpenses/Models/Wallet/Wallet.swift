@@ -6,10 +6,10 @@ import SwiftData
 typealias Wallet = Wallet1
 
 extension Wallet {
-    var displayBalance: String { displayBalance(amount: 0, type: .expense) }
-    func displayBalance(amount: Double, type: TransactionType) -> String {
+    var display: String { display(0) }
+    func display(_ amount: Double) -> String {
         NumberFormatter.transaction.string(
-            from: balance + WalletTransaction.rawAmount(type: type, amount: amount),
+            from: balance + amount,
             code: currency.shortCode
         )
     }

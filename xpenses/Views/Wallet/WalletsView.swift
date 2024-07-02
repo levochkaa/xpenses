@@ -148,7 +148,7 @@ struct WalletsView: View {
                         .foregroundStyle(.yellow)
                 }
                 Spacer()
-                Text(wallet.displayBalance)
+                Text(wallet.display)
             }
         }
         .foregroundStyle(.primary)

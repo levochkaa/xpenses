@@ -90,7 +90,7 @@ struct SelectWalletView: View {
                         .foregroundStyle(.yellow)
                 }
                 Spacer()
-                Text(wallet.displayBalance)
+                Text(wallet.display)
             }
         }
         .foregroundStyle(.primary)
