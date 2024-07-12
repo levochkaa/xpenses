@@ -1,0 +1,16 @@
+.DS_Store
+
+.idea
+.vscode
+
+xcuserdata/
+xcshareddata/
+
+xpenses.app
+xpenses.dmg
+xpenses.ipa
+
+*.cer
+*.mobileprovision
+api_key.json
+report.xml
