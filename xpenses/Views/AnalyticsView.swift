@@ -13,21 +13,6 @@ struct AnalyticsView: View {
                     .frame(maxWidth: .infinity)
             }
             .navigationTitle("analytics")
-            .overlay(alignment: .bottomTrailing) {
-                Button {
-                    dismiss()
-                } label: {
-                    Circle()
-                        .frame(width: 58, height: 58)
-                        .overlay {
-                            Image(systemName: "xmark")
-                                .bold()
-                                .font(.title)
-                                .foregroundStyle(.white)
-                        }
-                }
-                .padding()
-            }
         }
     }
 }

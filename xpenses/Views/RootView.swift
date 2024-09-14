@@ -105,17 +105,14 @@ struct RootView: View {
                 TransactionView(transaction: nil)
                     .presentationCornerRadius(30)
             }
-            .fullScreenCover(isPresented: $showAnalyticsView) {
+            .navigationDestination(isPresented: $showAnalyticsView) {
                 AnalyticsView()
-                    .presentationCornerRadius(30)
             }
-            .fullScreenCover(isPresented: $showWalletsView) {
+            .navigationDestination(isPresented: $showWalletsView) {
                 WalletsView()
-                    .presentationCornerRadius(30)
             }
-            .fullScreenCover(isPresented: $showCategoriesView) {
+            .navigationDestination(isPresented: $showCategoriesView) {
                 CategoriesView()
-                    .presentationCornerRadius(30)
             }
             .overlay(alignment: .bottomTrailing) {
                 Button {

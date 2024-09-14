@@ -74,21 +74,6 @@ struct WalletsView: View {
             }
             .navigationTitle("wallets")
             .searchable(text: $query, prompt: "search wallets...")
-            .overlay(alignment: .bottomTrailing) {
-                Button {
-                    dismiss()
-                } label: {
-                    Circle()
-                        .frame(width: 58, height: 58)
-                        .overlay {
-                            Image(systemName: "xmark")
-                                .bold()
-                                .font(.title)
-                                .foregroundStyle(.white)
-                        }
-                }
-                .padding()
-            }
             .sheet(item: $editWallet) { wallet in
                 WalletView(wallet: wallet)
                     .presentationCornerRadius(30)
@@ -98,7 +83,7 @@ struct WalletsView: View {
                     .presentationCornerRadius(30)
             }
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     Button(editMode == .active ? "done" : "edit") {
                         withAnimation {
                             editMode = editMode == .active ? .inactive : .active
@@ -106,9 +91,7 @@ struct WalletsView: View {
                     }
                     .bold()
                     .disabled(wallets.isEmpty)
-                }
-                
-                ToolbarItem(placement: .topBarTrailing) {
+                    
                     if editMode == .active {
                         Button("delete", role: .destructive) {
                             context.delete(

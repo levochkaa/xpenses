@@ -74,21 +74,6 @@ struct CategoriesView: View {
             }
             .navigationTitle("categories")
             .searchable(text: $query, prompt: "search categories...")
-            .overlay(alignment: .bottomTrailing) {
-                Button {
-                    dismiss()
-                } label: {
-                    Circle()
-                        .frame(width: 58, height: 58)
-                        .overlay {
-                            Image(systemName: "xmark")
-                                .bold()
-                                .font(.title)
-                                .foregroundStyle(.white)
-                        }
-                }
-                .padding()
-            }
             .sheet(item: $editCategory) { category in
                 CategoryView(category: category)
                     .presentationCornerRadius(30)
@@ -98,7 +83,7 @@ struct CategoriesView: View {
                     .presentationCornerRadius(30)
             }
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     Button(editMode == .active ? "done" : "edit") {
                         withAnimation {
                             editMode = editMode == .active ? .inactive : .active
@@ -106,9 +91,7 @@ struct CategoriesView: View {
                     }
                     .bold()
                     .disabled(categories.isEmpty)
-                }
-                
-                ToolbarItem(placement: .topBarTrailing) {
+                    
                     if editMode == .active {
                         Button("delete", role: .destructive) {
                             context.delete(
