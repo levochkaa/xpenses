@@ -24,6 +24,7 @@ struct TransactionView: View {
     @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
     @Query(sort: \Category.order) private var categories: [Category]
+    @Query private var currencies: [DynamicCurrency]
     
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -64,15 +65,16 @@ struct TransactionView: View {
                         wallet: wallet,
                         showSelectWallet: $showSelectWallet
                     ) { wallet in
+                        let currency = currencies.first(where: { $0.id == wallet.currencyID })
                         if let amount {
                             if let transactionAmount = transaction?.amount {
                                 let amount = amount - transactionAmount
-                                Text(wallet.display(type == .income ? amount : -amount))
+                                Text(wallet.display(type == .income ? amount : -amount, code: currency?.currencyCode ?? "USD"))
                             } else {
-                                Text(wallet.display(type == .income ? amount : -amount))
+                                Text(wallet.display(type == .income ? amount : -amount, code: currency?.currencyCode ?? "USD"))
                             }
                         } else {
-                            Text(wallet.display)
+                            Text(wallet.display(code: currency?.currencyCode ?? "USD"))
                         }
                     }
                     
@@ -82,15 +84,16 @@ struct TransactionView: View {
                             wallet: transferWallet,
                             showSelectWallet: $showSelectTransferWallet
                         ) { wallet in
+                            let currency = currencies.first(where: { $0.id == wallet.currencyID })
                             if let amount = transferAmount {
                                 if let transactionAmount = transaction?.transferAmount {
                                     let amount = amount - transactionAmount
-                                    Text(wallet.display(type == .expense ? -amount : amount))
+                                    Text(wallet.display(type == .expense ? -amount : amount, code: currency?.currencyCode ?? "USD"))
                                 } else {
-                                    Text(wallet.display(type == .expense ? -amount : amount))
+                                    Text(wallet.display(type == .expense ? -amount : amount, code: currency?.currencyCode ?? "USD"))
                                 }
                             } else {
-                                Text(wallet.display)
+                                Text(wallet.display(code: currency?.currencyCode ?? "USD"))
                             }
                         }
                         .listRowSeparator(.hidden, edges: .bottom)
@@ -197,13 +200,14 @@ struct TransactionView: View {
         }
     }
     
-    func makeAmountView(
+    @ViewBuilder func makeAmountView(
         value: Binding<Double?>,
         focus: TransactionFocus,
         wallet: Wallet?
     ) -> some View {
+        let walletCurrency = currencies.first { $0.id == wallet?.currencyID }
         HStack {
-            Text(wallet?.currency.shortCode ?? "$")
+            Text(walletCurrency?.shortCode ?? "$")
             
             TextField("0", value: value, format: .number)
                 .keyboardType(.decimalPad)

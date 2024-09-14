@@ -7,7 +7,7 @@ struct WalletView: View {
     private let wallet: Wallet?
     
     @State private var name = ""
-    @State private var currency: Currency = .usd
+    @State private var currency: DynamicCurrency = .usd
     @State private var balance: Double?
     @State private var isDefault = false
     @State private var icon: WalletIcon?
@@ -16,7 +16,6 @@ struct WalletView: View {
         self.wallet = wallet
         if let wallet {
             self._name = State(initialValue: wallet.name)
-            self._currency = State(initialValue: wallet.currency)
             self._balance = State(initialValue: wallet.balance)
             self._isDefault = State(initialValue: wallet.isDefault)
             self._icon = State(initialValue: wallet.icon)
@@ -27,6 +26,7 @@ struct WalletView: View {
     @State private var showSelectCurrency = false
     
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
+    @Query private var currencies: [DynamicCurrency]
     
     @FocusState private var focused
     
@@ -52,7 +52,7 @@ struct WalletView: View {
                     HStack {
                         Text("currency")
                         Spacer()
-                        Text("\(currency.name) \(currency.shortCode)")
+                        Text("\(currency.symbol ?? "") \(currency.currencyCode)")
                     }
                 }
                 .foregroundStyle(.primary)
@@ -109,6 +109,11 @@ struct WalletView: View {
                 }
             }
         }
+        .onAppear {
+            if let wallet, let currency = currencies.first(where: { $0.id == wallet.currencyID }) {
+                self.currency = currency
+            }
+        }
     }
     
     func row(name: String, @ViewBuilder _ content: () -> some View) -> some View {
@@ -126,7 +131,7 @@ struct WalletView: View {
         if let wallet {
             context.edit(model: wallet) {
                 $0.name = name
-                $0.currency = currency
+                $0.currencyID = currency.id
                 $0.balance = balance ?? 0
                 $0.isDefault = isDefault
                 $0.icon = icon
@@ -135,7 +140,7 @@ struct WalletView: View {
             context.add(
                 model: Wallet(
                     name: name,
-                    currency: currency,
+                    currencyID: currency.id,
                     balance: balance ?? 0,
                     isDefault: isDefault,
                     icon: icon

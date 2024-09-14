@@ -11,13 +11,17 @@ struct WalletsView: View {
     @State private var query = ""
     
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
+    @Query private var currencies: [DynamicCurrency]
     
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     
     var filteredWallets: [Wallet] {
         guard !query.isEmpty else { return wallets }
-        return wallets.filter { $0.filtered(query: query.lowercased()) }
+        return wallets.filter { wallet in
+            let currency = currencies.first(where: { $0.id == wallet.currencyID })
+            return wallet.filtered(query: query.lowercased(), currency: currency)
+        }
     }
     
     var body: some View {
@@ -117,7 +121,8 @@ struct WalletsView: View {
         }
     }
     
-    func item(_ wallet: Wallet) -> some View {
+    @ViewBuilder func item(_ wallet: Wallet) -> some View {
+        let currency = currencies.first(where: { $0.id == wallet.currencyID })
         Button {
             editWallet = wallet
         } label: {
@@ -131,7 +136,7 @@ struct WalletsView: View {
                         .foregroundStyle(.yellow)
                 }
                 Spacer()
-                Text(wallet.display)
+                Text(wallet.display(code: currency?.currencyCode ?? "USD"))
             }
         }
         .foregroundStyle(.primary)

@@ -16,6 +16,7 @@ struct RootView: View {
     @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
     @Query(sort: \Category.order) private var categories: [Category]
+    @Query private var currencies: [DynamicCurrency]
     
     @Environment(\.modelContext) private var context
     
@@ -26,9 +27,10 @@ struct RootView: View {
             .filter { trx in
                 let wallet = wallets.first { $0.id == trx.walletID }
                 let category = categories.first { $0.id == trx.categoryID }
+                let currency = currencies.first(where: { $0.id == wallet?.currencyID })
                 return trx.comment.lowercased().contains(query)
                 || (wallet?.name ?? "no wallet").lowercased().contains(query)
-                || wallet?.filtered(query: query) ?? false
+                || wallet?.filtered(query: query, currency: currency) ?? false
                 || (category?.name ?? "no category").lowercased().contains(query)
                 || category?.filtered(query: query) ?? false
                 || "\(trx.amount)".contains(query)
@@ -177,7 +179,9 @@ struct RootView: View {
     @ViewBuilder func item(_ transaction: WalletTransaction) -> some View {
         let category = categories.first { $0.id == transaction.categoryID }
         let wallet = wallets.first { $0.id == transaction.walletID }
+        let walletCurrency = currencies.first { $0.id == wallet?.currencyID }
         let transferWallet = wallets.first { $0.id == transaction.transferWalletID }
+        let transferWalletCurrency = currencies.first { $0.id == transferWallet?.currencyID }
         Button {
             editTransaction = transaction
         } label: {
@@ -202,8 +206,8 @@ struct RootView: View {
                     Spacer()
                     
                     VStack(alignment: .trailing) {
-                        Text(transaction.displayTransferAmount(code: transferWallet?.currency.shortCode ?? "$"))
-                        Text(transaction.displayAmount(code: wallet?.currency.shortCode ?? "$"))
+                        Text(transaction.displayTransferAmount(code: transferWalletCurrency?.shortCode ?? "$"))
+                        Text(transaction.displayAmount(code: walletCurrency?.shortCode ?? "$"))
                             .foregroundStyle(.gray)
                     }
                 }
@@ -219,7 +223,7 @@ struct RootView: View {
                             Text(category?.name ?? "no category")
                                 .bold()
                             Spacer()
-                            Text(transaction.displayAmount(code: wallet?.currency.shortCode ?? "$"))
+                            Text(transaction.displayAmount(code: walletCurrency?.shortCode ?? "$"))
                                 .foregroundStyle(transaction.type == .income ? .green : .primary)
                         }
                         VStack(alignment: .leading) {
