@@ -4,10 +4,10 @@ import SwiftUI
 import SwiftData
 
 struct WalletIconView: View {
-    let icon: WalletIcon
+    let icon: DynamicWalletIcon
     
     var body: some View {
-        Image(icon.image)
+        icon.image
             .resizable()
             .scaledToFit()
             .frame(width: 32, height: 32)

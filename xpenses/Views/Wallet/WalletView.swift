@@ -10,7 +10,7 @@ struct WalletView: View {
     @State private var currency: DynamicCurrency = .usd
     @State private var balance: Double?
     @State private var isDefault = false
-    @State private var icon: WalletIcon?
+    @State private var walletIcon: DynamicWalletIcon?
     
     init(wallet: Wallet?) {
         self.wallet = wallet
@@ -18,7 +18,6 @@ struct WalletView: View {
             self._name = State(initialValue: wallet.name)
             self._balance = State(initialValue: wallet.balance)
             self._isDefault = State(initialValue: wallet.isDefault)
-            self._icon = State(initialValue: wallet.icon)
         }
     }
     
@@ -27,6 +26,7 @@ struct WalletView: View {
     
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
     @Query private var currencies: [DynamicCurrency]
+    @Query private var walletIcons: [DynamicWalletIcon]
     
     @FocusState private var focused
     
@@ -70,8 +70,8 @@ struct WalletView: View {
                     HStack {
                         Text("icon")
                         Spacer()
-                        if let icon {
-                            WalletIconView(icon: icon)
+                        if let walletIcon {
+                            WalletIconView(icon: walletIcon)
                         } else {
                             Text("select")
                                 .foregroundStyle(Color.accentColor)
@@ -87,7 +87,7 @@ struct WalletView: View {
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("\(wallet == nil ? "add" : "edit") wallet")
             .sheet(isPresented: $showSelectIcon) {
-                SelectWalletIconView(icon: $icon)
+                SelectWalletIconView(icon: $walletIcon)
                     .presentationCornerRadius(30)
             }
             .sheet(isPresented: $showSelectCurrency) {
@@ -110,9 +110,10 @@ struct WalletView: View {
             }
         }
         .onAppear {
-            if let wallet, let currency = currencies.first(where: { $0.id == wallet.currencyID }) {
+            if let currency = currencies.first(where: { $0.id == wallet?.currencyID }) {
                 self.currency = currency
             }
+            walletIcon = walletIcons.first(where: { $0.id == wallet?.iconID })
         }
     }
     
@@ -134,7 +135,7 @@ struct WalletView: View {
                 $0.currencyID = currency.id
                 $0.balance = balance ?? 0
                 $0.isDefault = isDefault
-                $0.icon = icon
+                $0.iconID = walletIcon?.id
             }
         } else {
             context.add(
@@ -143,7 +144,7 @@ struct WalletView: View {
                     currencyID: currency.id,
                     balance: balance ?? 0,
                     isDefault: isDefault,
-                    icon: icon
+                    iconID: walletIcon?.id
                 )
             )
         }

@@ -1,29 +1,65 @@
 // WalletIcon.swift
 
 import SwiftUI
+import SwiftData
 
-enum WalletIcon: String, Identifiable, CaseIterable, Codable {
+enum WalletIcon: String, Codable {
     case tinkoff, bakai, binance, ozon, qiwi, trust, cryptobot, telegram, ininal, tonkeeper, sberbank
+}
+
+@Model final class DynamicWalletIcon: Identifiable {
+    var id: String = ""
+    var name: String = ""
+    var imageData: Data?
+    var imageName: String?
     
-    var id: String { rawValue }
-    var image: String { "walletIcons/\(rawValue)" }
-    var name: String {
-        switch self {
-            case .tinkoff: "Tinkoff"
-            case .bakai: "Bakai Bank"
-            case .binance: "Binance"
-            case .ozon: "Ozon Bank"
-            case .qiwi: "Qiwi"
-            case .trust: "Trust Wallet"
-            case .cryptobot: "CryptoBot"
-            case .telegram: "Telegram Wallet"
-            case .ininal: "ininal"
-            case .tonkeeper: "Tonkeeper"
-            case .sberbank: "Sberbank"
+    var image: Image {
+        guard let imageData, let uiImage = UIImage(data: imageData) else {
+            return Image(systemName: "exclamationmark.triangle")
         }
+        return Image(uiImage: uiImage)
+    }
+    
+    var optionalImage: Image? {
+        guard let imageData, let uiImage = UIImage(data: imageData) else {
+            return nil
+        }
+        return Image(uiImage: uiImage)
     }
     
     func filtered(query: String) -> Bool {
         name.lowercased().contains(query)
+    }
+    
+    static var tinkoff: DynamicWalletIcon { .init(name: "Tinkoff", imageName: "tinkoff") }
+    static var bakai: DynamicWalletIcon { .init(name: "Bakai Bank", imageName: "bakai") }
+    static var binance: DynamicWalletIcon { .init(name: "Binance", imageName: "binance") }
+    static var ozon: DynamicWalletIcon { .init(name: "Ozon Bank", imageName: "ozon") }
+    static var qiwi: DynamicWalletIcon { .init(name: "Qiwi", imageName: "qiwi") }
+    static var trust: DynamicWalletIcon { .init(name: "Trust Wallet", imageName: "trust") }
+    static var cryptobot: DynamicWalletIcon { .init(name: "CryptoBot", imageName: "cryptobot") }
+    static var telegram: DynamicWalletIcon { .init(name: "Telegram Wallet", imageName: "telegram") }
+    static var ininal: DynamicWalletIcon { .init(name: "ininal", imageName: "ininal") }
+    static var tonkeeper: DynamicWalletIcon { .init(name: "Tonkeeper", imageName: "tonkeeper") }
+    static var sberbank: DynamicWalletIcon { .init(name: "Sberbank", imageName: "sberbank") }
+    
+    init(
+        id: String = UUID().uuidString,
+        name: String,
+        imageData: Data
+    ) {
+        self.id = id
+        self.name = name
+        self.imageData = imageData
+    }
+    
+    init(
+        name: String,
+        imageName: String
+    ) {
+        self.id = imageName
+        self.name = name
+        self.imageName = imageName
+        self.imageData = UIImage(named: "walletIcons/\(imageName)")?.pngData()
     }
 }

@@ -25,6 +25,7 @@ struct TransactionView: View {
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
     @Query(sort: \Category.order) private var categories: [Category]
     @Query private var currencies: [DynamicCurrency]
+    @Query private var walletIcons: [DynamicWalletIcon]
     
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -217,18 +218,19 @@ struct TransactionView: View {
         .listRowSeparator(.hidden, edges: .bottom)
     }
     
-    func makeWalletView<Amount: View>(
+    @ViewBuilder func makeWalletView<Amount: View>(
         name: String,
         wallet: Wallet?,
         showSelectWallet: Binding<Bool>,
         @ViewBuilder amount: (Wallet) -> Amount
     ) -> some View {
+        let walletIcon = walletIcons.first(where: { $0.id == wallet?.iconID })
         Button {
             showSelectWallet.wrappedValue = true
         } label: {
             HStack {
-                if let icon = wallet?.icon {
-                    WalletIconView(icon: icon)
+                if let walletIcon {
+                    WalletIconView(icon: walletIcon)
                 }
                 Text(wallet?.name ?? name)
                 if wallet?.isDefault == true {

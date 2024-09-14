@@ -1,0 +1,123 @@
+// AddWalletIconView.swift
+
+import SwiftUI
+import SwiftData
+import PhotosUI
+
+struct ImageWithData: Transferable {
+    let image: Image
+    let data: Data
+    
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(importedContentType: .image) { data in
+            guard let uiImage = UIImage(data: data) else {
+                throw NSError(domain: "Corrupted data", code: 0)
+            }
+            return ImageWithData(image: Image(uiImage: uiImage), data: data)
+        }
+    }
+}
+
+struct AddWalletIconView: View {
+    private let icon: DynamicWalletIcon?
+    
+    @State var name = ""
+    @State var image: Image?
+    
+    init(icon: DynamicWalletIcon?) {
+        self.icon = icon
+        if let icon {
+            self._name = State(initialValue: icon.name)
+            self._image = State(initialValue: icon.optionalImage)
+        }
+    }
+    
+    @State private var loadImageTask: Task<Void, Never>?
+    @State private var item: PhotosPickerItem?
+    @State private var data: Data?
+    
+    @FocusState private var focused
+    
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    
+    var body: some View {
+        NavigationStack {
+            VStack {
+                if let imageName = icon?.imageName {
+                    Button("reset") {
+                        guard let uiImage = UIImage(named: "walletIcons/\(imageName)"), let pngData = uiImage.pngData() else { return }
+                        image = Image(uiImage: uiImage)
+                        data = pngData
+                    }
+                    .bold()
+                }
+                
+                PhotosPicker(selection: $item, matching: .images) {
+                    (image ?? Image(systemName: "plus.circle.fill"))
+                        .resizable()
+                        .scaledToFit()
+                        .clipShape(.rect(cornerRadius: 32))
+                        .padding(32)
+                }
+                .onChange(of: [item ?? .init(itemIdentifier: "")]) { _, items in
+                    guard let item = items.first else { return }
+                    loadImageTask?.cancel()
+                    loadImageTask = Task {
+                        guard let imageWithData = try? await item.loadTransferable(type: ImageWithData.self) else { return }
+                        await MainActor.run {
+                            self.image = imageWithData.image
+                            self.data = imageWithData.data
+                        }
+                    }
+                }
+                
+                TextField("name", text: $name)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    .focused($focused)
+                    .onAppear {
+                        if icon == nil { focused = true }
+                    }
+                    .multilineTextAlignment(.center)
+                    .font(.largeTitle)
+                    .bold()
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("\(icon == nil ? "add" : "edit") icon")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("cancel") {
+                        dismiss()
+                    }
+                    .bold()
+                }
+                
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("save", action: save)
+                        .bold()
+                        .disabled(name.isEmpty || data == nil)
+                }
+            }
+        }
+    }
+    
+    func save() {
+        if let icon {
+            context.edit(model: icon) {
+                $0.name = name
+                if let data {
+                    $0.imageData = data
+                }
+            }
+        } else if let data {
+            context.add(
+                model: DynamicWalletIcon(
+                    name: name,
+                    imageData: data
+                )
+            )
+        }
+        dismiss()
+    }
+}

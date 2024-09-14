@@ -19,13 +19,13 @@ enum Currency: String, Codable {
     }
     
     init(
-        _ id: String? = nil,
+        _ id: String = UUID().uuidString,
         name: String,
         currencyCode: String,
         symbol: String?,
         abbreviation: String?
     ) {
-        self.id = id ?? UUID().uuidString
+        self.id = id
         self.name = name
         self.currencyCode = currencyCode
         self.symbol = symbol

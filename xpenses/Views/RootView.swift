@@ -17,6 +17,7 @@ struct RootView: View {
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
     @Query(sort: \Category.order) private var categories: [Category]
     @Query private var currencies: [DynamicCurrency]
+    @Query private var walletIcons: [DynamicWalletIcon]
     
     @Environment(\.modelContext) private var context
     
@@ -28,9 +29,10 @@ struct RootView: View {
                 let wallet = wallets.first { $0.id == trx.walletID }
                 let category = categories.first { $0.id == trx.categoryID }
                 let currency = currencies.first(where: { $0.id == wallet?.currencyID })
+                let walletIcon = walletIcons.first(where: { $0.id == wallet?.iconID })
                 return trx.comment.lowercased().contains(query)
                 || (wallet?.name ?? "no wallet").lowercased().contains(query)
-                || wallet?.filtered(query: query, currency: currency) ?? false
+                || wallet?.filtered(query: query, currency: currency, icon: walletIcon) ?? false
                 || (category?.name ?? "no category").lowercased().contains(query)
                 || category?.filtered(query: query) ?? false
                 || "\(trx.amount)".contains(query)

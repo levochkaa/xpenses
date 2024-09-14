@@ -12,6 +12,7 @@ struct WalletsView: View {
     
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
     @Query private var currencies: [DynamicCurrency]
+    @Query private var walletIcons: [DynamicWalletIcon]
     
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -20,7 +21,8 @@ struct WalletsView: View {
         guard !query.isEmpty else { return wallets }
         return wallets.filter { wallet in
             let currency = currencies.first(where: { $0.id == wallet.currencyID })
-            return wallet.filtered(query: query.lowercased(), currency: currency)
+            let walletIcon = walletIcons.first(where: { $0.id == wallet.iconID })
+            return wallet.filtered(query: query.lowercased(), currency: currency, icon: walletIcon)
         }
     }
     
@@ -123,12 +125,13 @@ struct WalletsView: View {
     
     @ViewBuilder func item(_ wallet: Wallet) -> some View {
         let currency = currencies.first(where: { $0.id == wallet.currencyID })
+        let walletIcon = walletIcons.first(where: { $0.id == wallet.iconID })
         Button {
             editWallet = wallet
         } label: {
             HStack {
-                if let icon = wallet.icon {
-                    WalletIconView(icon: icon)
+                if let walletIcon {
+                    WalletIconView(icon: walletIcon)
                 }
                 Text(wallet.name)
                 if wallet.isDefault {
