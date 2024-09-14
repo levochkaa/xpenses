@@ -4,7 +4,7 @@ import SwiftUI
 import SwiftData
 
 enum Currency: String, Codable {
-    case usd, rub, `try`, gel, kgs
+    case usd, rub, `try`, gel, kgs, eur, czk
 }
 
 @Model final class DynamicCurrency: Identifiable {
@@ -37,6 +37,8 @@ enum Currency: String, Codable {
     static var gel: DynamicCurrency { .init("gel", name: "Georgian Lari", currencyCode: "GEL", symbol: "₾", abbreviation: nil) }
     static var kgs: DynamicCurrency { .init("kgs", name: "Kyrgyzstan Som", currencyCode: "KGS", symbol: nil, abbreviation: "som") }
     static var `try`: DynamicCurrency { .init("try", name: "Turkish Lira", currencyCode: "TRY", symbol: "₺", abbreviation: "TL") }
+    static var eur: DynamicCurrency { .init("eur", name: "Euro", currencyCode: "EUR", symbol: "€", abbreviation: nil) }
+    static var czk: DynamicCurrency { .init("czk", name: "Czech Koruna", currencyCode: "CZK", symbol: "Kč", abbreviation: nil) }
     
     func filtered(query: String) -> Bool {
         name.lowercased().contains(query)
