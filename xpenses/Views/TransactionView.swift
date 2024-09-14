@@ -143,7 +143,7 @@ struct TransactionView: View {
                 }
             }
             .listTopPadding()
-            .multilineTextAlignment(.trailing)
+            .multilineTextAlignment(.leading)
             .bold()
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("\(transaction == nil ? "add" : "edit") transaction")
@@ -203,11 +203,11 @@ struct TransactionView: View {
         wallet: Wallet?
     ) -> some View {
         HStack {
+            Text(wallet?.currency.shortCode ?? "$")
+            
             TextField("0", value: value, format: .number)
                 .keyboardType(.decimalPad)
                 .focused($focused, equals: focus)
-            
-            Text(wallet?.currency.shortCode ?? "$")
         }
         .font(.system(.title, design: .rounded, weight: .bold))
         .listRowSeparator(.hidden, edges: .bottom)
