@@ -139,7 +139,7 @@ struct WalletsView: View {
                         .foregroundStyle(.yellow)
                 }
                 Spacer()
-                Text(wallet.display(code: currency?.currencyCode ?? "USD"))
+                Text(wallet.display(code: currency?.shortCode ?? "$"))
             }
         }
         .foregroundStyle(.primary)

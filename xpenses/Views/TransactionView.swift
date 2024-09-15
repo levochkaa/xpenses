@@ -78,12 +78,12 @@ struct TransactionView: View {
                         if let amount {
                             if let transactionAmount = transaction?.amount {
                                 let amount = amount - transactionAmount
-                                Text(wallet.display(type == .income ? amount : -amount, code: currency?.currencyCode ?? "USD"))
+                                Text(wallet.display(type == .income ? amount : -amount, code: currency?.shortCode ?? "$"))
                             } else {
-                                Text(wallet.display(type == .income ? amount : -amount, code: currency?.currencyCode ?? "USD"))
+                                Text(wallet.display(type == .income ? amount : -amount, code: currency?.shortCode ?? "$"))
                             }
                         } else {
-                            Text(wallet.display(code: currency?.currencyCode ?? "USD"))
+                            Text(wallet.display(code: currency?.shortCode ?? "$"))
                         }
                     }
                     
@@ -97,12 +97,12 @@ struct TransactionView: View {
                             if let amount = transferAmount {
                                 if let transactionAmount = transaction?.transferAmount {
                                     let amount = amount - transactionAmount
-                                    Text(wallet.display(type == .expense ? -amount : amount, code: currency?.currencyCode ?? "USD"))
+                                    Text(wallet.display(type == .expense ? -amount : amount, code: currency?.shortCode ?? "$"))
                                 } else {
-                                    Text(wallet.display(type == .expense ? -amount : amount, code: currency?.currencyCode ?? "USD"))
+                                    Text(wallet.display(type == .expense ? -amount : amount, code: currency?.shortCode ?? "$"))
                                 }
                             } else {
-                                Text(wallet.display(code: currency?.currencyCode ?? "USD"))
+                                Text(wallet.display(code: currency?.shortCode ?? "$"))
                             }
                         }
                         .listRowSeparator(.hidden, edges: .bottom)

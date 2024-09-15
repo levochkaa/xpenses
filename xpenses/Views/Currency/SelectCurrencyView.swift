@@ -62,10 +62,7 @@ struct SelectCurrencyView: View {
             HStack {
                 Text(currency.name)
                 Spacer()
-                if let symbol = currency.symbol {
-                    Text(symbol)
-                }
-                Text(currency.currencyCode)
+                Text("\(currency.symbol ?? "") \(currency.currencyCode)")
             }
         }
         .foregroundStyle(.primary)
