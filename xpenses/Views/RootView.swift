@@ -70,7 +70,9 @@ struct RootView: View {
                                 item(transaction)
                             }
                         } header: {
-                            if calendar.isDateInToday(date) {
+                            if calendar.isDateInTomorrow(date) {
+                                Text("tomorrow")
+                            } else if calendar.isDateInToday(date) {
                                 Text("today")
                             } else if calendar.isDateInYesterday(date) {
                                 Text("yesterday")
