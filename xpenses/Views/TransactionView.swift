@@ -11,8 +11,8 @@ struct TransactionView: View {
     @State private var category: Category?
     @State private var wallet: Wallet?
     @State private var transferWallet: Wallet?
-    @State private var amount: Double?
-    @State private var transferAmount: Double?
+    @State private var amountString = ""
+    @State private var transferAmountString = ""
     @State private var type: TransactionType = .expense
     
     @State private var showSelectTransferWallet = false
@@ -30,13 +30,20 @@ struct TransactionView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     
+    private var amount: Double? { getAmount(from: amountString) }
+    private var transferAmount: Double? { getAmount(from: transferAmountString) }
+    private var currentAmountString: Binding<String> { focused == .transferAmount ? $transferAmountString : $amountString }
+    private var transferCalculatorDisabled: Bool {  transferAmountString.last.map({ String($0) })?.isOperation ?? true }
+    private var amountCalculatorDisabled: Bool { amountString.last.map({ String($0) })?.isOperation ?? true }
+    private var currentCalculatorDisabled: Bool { focused == .transferAmount ? transferCalculatorDisabled : amountCalculatorDisabled }
+    
     init(transaction: WalletTransaction?) {
         self.transaction = transaction
         if let transaction {
             self._timestamp = State(initialValue: transaction.timestamp)
             self._comment = State(initialValue: transaction.comment)
-            self._amount = State(initialValue: transaction.amount)
-            self._transferAmount = State(initialValue: transaction.transferAmount)
+            self._amountString = State(initialValue: String(transaction.amount))
+            self._transferAmountString = State(initialValue: String(transaction.transferAmount ?? 0))
             self._type = State(initialValue: transaction.type)
         }
     }
@@ -59,7 +66,8 @@ struct TransactionView: View {
                         }
                     }
                     
-                    makeAmountView(value: $amount, focus: .amount, wallet: wallet)
+                    makeAmountView(value: $amountString, focus: .amount, wallet: wallet)
+                    // Text(amount ?? 0, format: .number)
                     
                     makeWalletView(
                         name: "wallet",
@@ -99,16 +107,16 @@ struct TransactionView: View {
                         }
                         .listRowSeparator(.hidden, edges: .bottom)
                         
-                        makeAmountView(value: $transferAmount, focus: .transferAmount, wallet: transferWallet)
+                        makeAmountView(value: $transferAmountString, focus: .transferAmount, wallet: transferWallet)
                             .onChange(of: transferWallet) { oldTransferWallet, newTransferWallet in
                                 guard newTransferWallet == wallet else { return }
                                 wallet = oldTransferWallet
-                                (transferAmount, amount) = (amount, transferAmount)
+                                (transferAmountString, amountString) = (amountString, transferAmountString)
                             }
                             .onChange(of: wallet) { oldWallet, newWallet in
                                 guard newWallet == transferWallet else { return }
                                 transferWallet = oldWallet
-                                (transferAmount, amount) = (amount, transferAmount)
+                                (transferAmountString, amountString) = (amountString, transferAmountString)
                             }
                     }
                 }
@@ -163,6 +171,24 @@ struct TransactionView: View {
                 SelectCategoryView(category: $category, type: type)
                     .presentationCornerRadius(30)
             }
+            .safeAreaInset(edge: .bottom) {
+                if let focused, focused != .comment {
+                    let disabled = currentCalculatorDisabled
+                    HStack(spacing: 10) {
+                        keyboardButton(icon: "plus.circle") {
+                            currentAmountString.wrappedValue += .plus
+                        }
+                        keyboardButton(icon: "minus.circle") {
+                            currentAmountString.wrappedValue += .minus
+                        }
+                    }
+                    .disabled(disabled)
+                    .padding(.horizontal, 10)
+                    .foregroundStyle(disabled ? Color.secondary : Color.primary)
+                    .font(.title)
+                    .padding(.bottom, 5)
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("cancel") {
@@ -176,8 +202,9 @@ struct TransactionView: View {
                         .bold()
                         .disabled(
                             type == .transfer
-                                ? transferAmount == nil || transferWallet == nil || amount == nil || wallet == nil
-                                : amount == nil || wallet == nil
+                                ? transferAmount == nil || transferWallet == nil || transferCalculatorDisabled
+                                    || amount == nil || wallet == nil || amountCalculatorDisabled
+                                : amount == nil || wallet == nil || amountCalculatorDisabled
                         )
                 }
             }
@@ -201,8 +228,18 @@ struct TransactionView: View {
         }
     }
     
+    func keyboardButton(icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(.ultraThinMaterial)
+                .clipShape(.rect(cornerRadius: 30))
+        }
+    }
+    
     @ViewBuilder func makeAmountView(
-        value: Binding<Double?>,
+        value: Binding<String>,
         focus: TransactionFocus,
         wallet: Wallet?
     ) -> some View {
@@ -210,7 +247,7 @@ struct TransactionView: View {
         HStack {
             Text(walletCurrency?.shortCode ?? "$")
             
-            TextField("0", value: value, format: .number)
+            TextField("0", text: value)
                 .keyboardType(.decimalPad)
                 .focused($focused, equals: focus)
         }
@@ -247,6 +284,24 @@ struct TransactionView: View {
             }
         }
         .foregroundStyle(.primary)
+    }
+    
+    private func getAmount(from string: String) -> Double? {
+        let string = string.replacingOccurrences(of: ",", with: ".")
+        var numbers = string
+            .components(separatedBy: [.plus, .minus])
+            .compactMap { Double($0) }
+            .reversed() as [Double]
+        let operations = string.filter { String($0).isOperation }
+        var result = numbers.popLast() ?? 0
+        for operation in operations {
+            switch operation {
+            case .plus: result += numbers.popLast() ?? 0
+            case .minus: result -= numbers.popLast() ?? 0
+            default: break
+            }
+        }
+        return result
     }
     
     func save() {
