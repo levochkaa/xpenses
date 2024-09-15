@@ -210,9 +210,16 @@ struct RootView: View {
                     Spacer()
                     
                     VStack(alignment: .trailing) {
-                        Text(transaction.displayTransferAmount(code: transferWalletCurrency?.shortCode ?? "$"))
-                        Text(transaction.displayAmount(code: walletCurrency?.shortCode ?? "$"))
-                            .foregroundStyle(.gray)
+                        if transaction.transferAmount == transaction.amount {
+                            Text(NumberFormatter.transaction.string(
+                                from: transaction.transferAmount ?? 0,
+                                code: transferWalletCurrency?.shortCode ?? "$"
+                            ))
+                        } else {
+                            Text(transaction.displayTransferAmount(code: transferWalletCurrency?.shortCode ?? "$"))
+                            Text(transaction.displayAmount(code: walletCurrency?.shortCode ?? "$"))
+                                .foregroundStyle(.gray)
+                        }
                     }
                 }
             } else {
