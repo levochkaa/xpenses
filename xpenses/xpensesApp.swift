@@ -21,6 +21,7 @@ struct xpensesApp: App {
     
     init() {
         _ = ModelActor.shared
+        Rates.shared.fetch()
     }
 
     var body: some Scene {

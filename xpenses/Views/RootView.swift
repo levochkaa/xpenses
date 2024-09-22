@@ -15,6 +15,7 @@ struct RootView: View {
     
     @Environment(\.modelActor) private var modelActor
     @Environment(\.dataStore) private var dataStore
+    @Environment(\.usdRates) private var usdRates
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
     private var categories: [Category] { dataStore.categories.sorted(by: { $0.order < $1.order }) }
     private var currencies: [DynamicCurrency] { dataStore.currencies }
@@ -251,6 +252,12 @@ struct RootView: View {
                                 Image(systemName: "creditcard")
                                     .frame(width: 22)
                                 Text(wallet?.name ?? "no wallet")
+                                Spacer()
+                                if let walletCurrency,
+                                   walletCurrency.shortCode != "$",
+                                   let rate = usdRates[walletCurrency.currencyCode.lowercased()] {
+                                    Text(transaction.displayAmountUSD(rate: rate))
+                                }
                             }
                             if !transaction.comment.isEmpty {
                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
