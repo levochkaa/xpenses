@@ -7,6 +7,7 @@ typealias WalletTransaction = WalletTransaction1
 
 extension WalletTransaction {
     var rawDate: Date { calendar.startOfDay(for: timestamp) }
+    var month: Date { calendar.date(from: calendar.dateComponents([.year, .month], from: timestamp)) ?? .now }
     var rawAmount: Double { type == .expense ? -amount : amount }
     static func rawAmount(type: TransactionType, amount: Double) -> Double { type == .expense ? -amount : amount }
     
