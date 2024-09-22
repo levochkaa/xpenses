@@ -10,21 +10,20 @@ struct WalletsView: View {
     @State private var selectedWalletsIDs = Set<Wallet.ID>()
     @State private var query = ""
     
-    @Query(sort: \Wallet.order) private var wallets: [Wallet]
-    @Query private var currencies: [DynamicCurrency]
-    @Query private var walletIcons: [DynamicWalletIcon]
-    
-    @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    
-    var filteredWallets: [Wallet] {
+    @Environment(\.modelActor) private var modelActor
+    @Environment(\.dataStore) private var dataStore
+    private var wallets: [Wallet] {
+        let wallets = dataStore.wallets.sorted(by: { $0.order < $1.order })
         guard !query.isEmpty else { return wallets }
         return wallets.filter { wallet in
             let currency = currencies.first(where: { $0.id == wallet.currencyID })
-            let walletIcon = walletIcons.first(where: { $0.id == wallet.iconID })
-            return wallet.filtered(query: query.lowercased(), currency: currency, icon: walletIcon)
+            let icon = icons.first(where: { $0.id == wallet.iconID })
+            return wallet.filtered(query: query.lowercased(), currency: currency, icon: icon)
         }
     }
+    private var currencies: [DynamicCurrency] { dataStore.currencies }
+    private var icons: [DynamicWalletIcon] { dataStore.icons }
     
     var body: some View {
         NavigationStack {
@@ -46,7 +45,7 @@ struct WalletsView: View {
                 }
             } else: {
                 List(selection: $selectedWalletsIDs) {
-                    ForEach(filteredWallets) { wallet in
+                    ForEach(wallets) { wallet in
                         item(wallet)
                     }
                     .onMove { from, to in
@@ -67,13 +66,18 @@ struct WalletsView: View {
                         }
                     }
                     Button("delete", systemImage: "trash", role: .destructive) {
-                        context.delete(
-                            models: selectedWalletsIDs.compactMap { id in
-                                wallets.first { $0.id == id }
+                        Task.background {
+                            let wallets = await wallets
+                            await modelActor.delete(
+                                models: selectedWalletsIDs.compactMap { id in
+                                    wallets.first { $0.id == id }
+                                }
+                            )
+                            await main {
+                                withAnimation {
+                                    editMode = .inactive
+                                }
                             }
-                        )
-                        withAnimation {
-                            editMode = .inactive
                         }
                     }
                 }
@@ -100,13 +104,18 @@ struct WalletsView: View {
                     
                     if editMode == .active {
                         Button("delete", role: .destructive) {
-                            context.delete(
-                                models: selectedWalletsIDs.compactMap { id in
-                                    wallets.first { $0.id == id }
+                            Task.background {
+                                let wallets = await wallets
+                                await modelActor.delete(
+                                    models: selectedWalletsIDs.compactMap { id in
+                                        wallets.first { $0.id == id }
+                                    }
+                                )
+                                await main {
+                                    withAnimation {
+                                        editMode = .inactive
+                                    }
                                 }
-                            )
-                            withAnimation {
-                                editMode = .inactive
                             }
                         }
                         .bold()
@@ -125,13 +134,13 @@ struct WalletsView: View {
     
     @ViewBuilder func item(_ wallet: Wallet) -> some View {
         let currency = currencies.first(where: { $0.id == wallet.currencyID })
-        let walletIcon = walletIcons.first(where: { $0.id == wallet.iconID })
+        let icon = icons.first(where: { $0.id == wallet.iconID })
         Button {
             editWallet = wallet
         } label: {
             HStack {
-                if let walletIcon {
-                    WalletIconView(icon: walletIcon)
+                if let icon {
+                    WalletIconView(icon: icon)
                 }
                 Text(wallet.name)
                 if wallet.isDefault {
@@ -151,7 +160,9 @@ struct WalletsView: View {
         }
         .swipeActions(edge: .trailing) {
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: wallet)
+                Task.background {
+                    await modelActor.delete(model: wallet)
+                }
             }
         }
         .contextMenu {
@@ -173,7 +184,9 @@ struct WalletsView: View {
                 editWallet = wallet
             }
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: wallet)
+                Task.background {
+                    await modelActor.delete(model: wallet)
+                }
             }
         }
     }

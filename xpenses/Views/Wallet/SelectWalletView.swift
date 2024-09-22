@@ -10,26 +10,25 @@ struct SelectWalletView: View {
     @State private var editWallet: Wallet?
     @State private var query = ""
     
-    @Query(sort: \Wallet.order) private var wallets: [Wallet]
-    @Query private var currencies: [DynamicCurrency]
-    @Query private var walletIcons: [DynamicWalletIcon]
-    
-    @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    
-    var filteredWallets: [Wallet] {
+    @Environment(\.modelActor) private var modelActor
+    @Environment(\.dataStore) private var dataStore
+    private var wallets: [Wallet] {
+        let wallets = dataStore.wallets.sorted(by: { $0.order < $1.order })
         guard !query.isEmpty else { return wallets }
         return wallets.filter { wallet in
             let currency = currencies.first(where: { $0.id == wallet.currencyID })
-            let walletIcon = walletIcons.first(where: { $0.id == wallet.iconID })
-            return wallet.filtered(query: query.lowercased(), currency: currency, icon: walletIcon)
+            let icon = icons.first(where: { $0.id == wallet.iconID })
+            return wallet.filtered(query: query.lowercased(), currency: currency, icon: icon)
         }
     }
+    private var currencies: [DynamicCurrency] { dataStore.currencies }
+    private var icons: [DynamicWalletIcon] { dataStore.icons }
     
     var body: some View {
         NavigationStack {
             ZStack {
-                if filteredWallets.isEmpty {
+                if wallets.isEmpty {
                     ScrollView {
                         ContentUnavailableView {
                             Label("no wallets available", systemImage: "creditcard.viewfinder")
@@ -46,7 +45,7 @@ struct SelectWalletView: View {
                         .frame(height: screenSize.height / 1.5)
                     }
                 } else {
-                    List(filteredWallets) { wallet in
+                    List(wallets) { wallet in
                         item(wallet)
                     }
                     .listTopPadding()
@@ -83,14 +82,14 @@ struct SelectWalletView: View {
     
     @ViewBuilder func item(_ wallet: Wallet) -> some View {
         let currency = currencies.first(where: { $0.id == wallet.currencyID })
-        let walletIcon = walletIcons.first(where: { $0.id == wallet.iconID })
+        let icon = icons.first(where: { $0.id == wallet.iconID })
         Button {
             withAnimation { self.wallet = wallet }
             dismiss()
         } label: {
             HStack {
-                if let walletIcon {
-                    WalletIconView(icon: walletIcon)
+                if let icon {
+                    WalletIconView(icon: icon)
                 }
                 Text(wallet.name)
                 if wallet.isDefault {
@@ -110,7 +109,9 @@ struct SelectWalletView: View {
         }
         .swipeActions(edge: .trailing) {
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: wallet)
+                Task.background {
+                    await modelActor.delete(model: wallet)
+                }
             }
         }
         .contextMenu {
@@ -118,7 +119,9 @@ struct SelectWalletView: View {
                 editWallet = wallet
             }
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: wallet)
+                Task.background {
+                    await modelActor.delete(model: wallet)
+                }
             }
         }
     }

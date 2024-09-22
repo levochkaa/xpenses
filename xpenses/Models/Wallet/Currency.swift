@@ -7,7 +7,7 @@ enum Currency: String, Codable {
     case usd, rub, `try`, gel, kgs, eur, czk
 }
 
-@Model final class DynamicCurrency: Identifiable {
+@Model final class DynamicCurrency: Identifiable, DataModel {
     var id: String = ""
     var name: String = ""
     var currencyCode: String = ""

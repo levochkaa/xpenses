@@ -11,12 +11,13 @@ struct SelectCategoryView: View {
     @State private var editCategory: Category?
     @State private var query = ""
     
-    @Query(sort: \Category.order) private var categories: [Category]
-    
-    @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    
-    var filteredCategories: [Category] {
+    @Environment(\.modelActor) private var modelActor
+    @Environment(\.dataStore) private var dataStore
+    private var categories: [Category] {
+        let categories = dataStore.categories
+            .sorted(by: { $0.order < $1.order })
+            .filter { $0.type.rawValue == type.rawValue }
         guard !query.isEmpty else { return categories }
         return categories.filter { $0.filtered(query: query.lowercased()) }
     }
@@ -41,7 +42,7 @@ struct SelectCategoryView: View {
                         .frame(height: screenSize.height / 1.5)
                     }
                 } else {
-                    List(filteredCategories.filter { $0.type.rawValue == type.rawValue }) { category in
+                    List(categories) { category in
                         item(category)
                     }
                     .listTopPadding()
@@ -99,7 +100,9 @@ struct SelectCategoryView: View {
         }
         .swipeActions(edge: .trailing) {
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: category)
+                Task.background {
+                    await modelActor.delete(model: category)
+                }
             }
         }
         .contextMenu {
@@ -107,7 +110,9 @@ struct SelectCategoryView: View {
                 editCategory = category
             }
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: category)
+                Task.background {
+                    await modelActor.delete(model: category)
+                }
             }
         }
     }

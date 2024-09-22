@@ -11,17 +11,17 @@ struct SelectWalletIconView: View {
     @State private var editWalletIcon: DynamicWalletIcon?
     
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var context
-    
-    @Query private var walletIcons: [DynamicWalletIcon]
-    private var filteredWalletIcons: [DynamicWalletIcon] {
-        guard !query.isEmpty else { return walletIcons }
-        return walletIcons.filter { $0.filtered(query: query.lowercased()) }
+    @Environment(\.modelActor) private var modelActor
+    @Environment(\.dataStore) private var dataStore
+    private var icons: [DynamicWalletIcon] {
+        let icons = dataStore.icons
+        guard !query.isEmpty else { return icons }
+        return icons.filter { $0.filtered(query: query.lowercased()) }
     }
     
     var body: some View {
         NavigationStack {
-            List(filteredWalletIcons) { icon in
+            List(icons) { icon in
                 item(icon)
             }
             .listTopPadding()
@@ -32,8 +32,8 @@ struct SelectWalletIconView: View {
                 AddWalletIconView(icon: nil)
                     .presentationCornerRadius(30)
             }
-            .sheet(item: $editWalletIcon) { walletIcon in
-                AddWalletIconView(icon: walletIcon)
+            .sheet(item: $editWalletIcon) { icon in
+                AddWalletIconView(icon: icon)
                     .presentationCornerRadius(30)
             }
             .toolbar {
@@ -77,7 +77,9 @@ struct SelectWalletIconView: View {
         }
         .swipeActions(edge: .trailing) {
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: icon)
+                Task.background {
+                    await modelActor.delete(model: icon)
+                }
             }
         }
         .contextMenu {
@@ -85,7 +87,9 @@ struct SelectWalletIconView: View {
                 editWalletIcon = icon
             }
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: icon)
+                Task.background {
+                    await modelActor.delete(model: icon)
+                }
             }
         }
     }

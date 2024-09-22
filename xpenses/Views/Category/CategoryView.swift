@@ -16,7 +16,7 @@ struct CategoryView: View {
     @FocusState private var focused
     
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var context
+    @Environment(\.modelActor) private var modelActor
     
     init(category: Category?) {
         self.category = category
@@ -98,21 +98,25 @@ struct CategoryView: View {
     
     func save() {
         if let category {
-            context.edit(model: category) {
-                $0.name = name
-                $0.icon = icon
-                $0.colorComponents = color.components
-                $0.type = type
+            Task.background {
+                await modelActor.edit(model: category) {
+                    $0.name = await name
+                    $0.icon = await icon
+                    $0.colorComponents = await color.components
+                    $0.type = await type
+                }
             }
         } else {
-            context.add(
-                model: Category(
-                    name: name,
-                    icon: icon,
-                    color: color,
-                    type: type
+            Task.background {
+                await modelActor.add(
+                    model: Category(
+                        name: name,
+                        icon: icon,
+                        color: color,
+                        type: type
+                    )
                 )
-            )
+            }
         }
         dismiss()
     }

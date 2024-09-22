@@ -10,12 +10,11 @@ struct CategoriesView: View {
     @State private var selectedCategoriesIDs = Set<Category.ID>()
     @State private var query = ""
     
-    @Query(sort: \Category.order) private var categories: [Category]
-    
-    @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    
-    var filteredCategories: [Category] {
+    @Environment(\.modelActor) private var modelActor
+    @Environment(\.dataStore) private var dataStore
+    private var categories: [Category] {
+        let categories = dataStore.categories.sorted(by: { $0.order < $1.order })
         guard !query.isEmpty else { return categories }
         return categories.filter { $0.filtered(query: query.lowercased()) }
     }
@@ -40,7 +39,7 @@ struct CategoriesView: View {
                 }
             } else: {
                 List(selection: $selectedCategoriesIDs) {
-                    ForEach(filteredCategories) { category in
+                    ForEach(categories) { category in
                         item(category)
                     }
                     .onMove { from, to in
@@ -61,13 +60,18 @@ struct CategoriesView: View {
                         }
                     }
                     Button("delete", systemImage: "trash", role: .destructive) {
-                        context.delete(
-                            models: selectedCategoriesIDs.compactMap { id in
-                                categories.first { $0.id == id }
+                        Task.background {
+                            let categories = await categories
+                            await modelActor.delete(
+                                models: selectedCategoriesIDs.compactMap { id in
+                                    categories.first { $0.id == id }
+                                }
+                            )
+                            await main {
+                                withAnimation {
+                                    editMode = .inactive
+                                }
                             }
-                        )
-                        withAnimation {
-                            editMode = .inactive
                         }
                     }
                 }
@@ -94,13 +98,18 @@ struct CategoriesView: View {
                     
                     if editMode == .active {
                         Button("delete", role: .destructive) {
-                            context.delete(
-                                models: selectedCategoriesIDs.compactMap { id in
-                                    categories.first { $0.id == id }
+                            Task.background {
+                                let categories = await categories
+                                await modelActor.delete(
+                                    models: selectedCategoriesIDs.compactMap { id in
+                                        categories.first { $0.id == id }
+                                    }
+                                )
+                                await main {
+                                    withAnimation {
+                                        editMode = .inactive
+                                    }
                                 }
-                            )
-                            withAnimation {
-                                editMode = .inactive
                             }
                         }
                         .bold()
@@ -135,7 +144,9 @@ struct CategoriesView: View {
         }
         .swipeActions(edge: .trailing) {
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: category)
+                Task.background {
+                    await modelActor.delete(model: category)
+                }
             }
         }
         .contextMenu {
@@ -157,7 +168,9 @@ struct CategoriesView: View {
                 editCategory = category
             }
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: category)
+                Task.background {
+                    await modelActor.delete(model: category)
+                }
             }
         }
     }

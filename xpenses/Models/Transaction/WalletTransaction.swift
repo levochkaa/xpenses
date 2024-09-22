@@ -20,8 +20,8 @@ extension WalletTransaction {
     }
 }
 
-@Model final class WalletTransaction1: Identifiable {
-    let id = UUID()
+@Model final class WalletTransaction1: Identifiable, DataModel {
+    var id = UUID()
     var timestamp: Date = Date.now
     var comment: String = ""
     var categoryID: Category.ID?

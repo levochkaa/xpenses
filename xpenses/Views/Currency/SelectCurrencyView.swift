@@ -11,17 +11,16 @@ struct SelectCurrencyView: View {
     @State private var editCurrency: DynamicCurrency?
     
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var context
-    
-    @Query private var currencies: [DynamicCurrency]
-    private var filteredCurrencies: [DynamicCurrency] {
-        guard !query.isEmpty else { return currencies }
-        return currencies.filter { $0.filtered(query: query.lowercased()) }
+    @Environment(\.modelActor) private var modelActor
+    @Environment(\.dataStore) private var dataStore
+    private var currencies: [DynamicCurrency] {
+        guard !query.isEmpty else { return dataStore.currencies }
+        return dataStore.currencies.filter { $0.filtered(query: query.lowercased()) }
     }
     
     var body: some View {
         NavigationStack {
-            List(filteredCurrencies) { currency in
+            List(currencies) { currency in
                 item(currency)
             }
             .listTopPadding()
@@ -74,7 +73,9 @@ struct SelectCurrencyView: View {
         }
         .swipeActions(edge: .trailing) {
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: currency)
+                Task.background {
+                    await modelActor.delete(model: currency)
+                }
             }
         }
         .contextMenu {
@@ -82,7 +83,9 @@ struct SelectCurrencyView: View {
                 editCurrency = currency
             }
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: currency)
+                Task.background {
+                    await modelActor.delete(model: currency)
+                }
             }
         }
     }

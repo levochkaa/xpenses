@@ -10,7 +10,7 @@ struct WalletView: View {
     @State private var currency: DynamicCurrency = .usd
     @State private var balance: Double?
     @State private var isDefault = false
-    @State private var walletIcon: DynamicWalletIcon?
+    @State private var icon: DynamicWalletIcon?
     
     init(wallet: Wallet?) {
         self.wallet = wallet
@@ -24,14 +24,14 @@ struct WalletView: View {
     @State private var showSelectIcon = false
     @State private var showSelectCurrency = false
     
-    @Query(sort: \Wallet.order) private var wallets: [Wallet]
-    @Query private var currencies: [DynamicCurrency]
-    @Query private var walletIcons: [DynamicWalletIcon]
-    
     @FocusState private var focused
     
-    @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelActor) private var modelActor
+    @Environment(\.dataStore) private var dataStore
+    private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
+    private var currencies: [DynamicCurrency] { dataStore.currencies }
+    private var icons: [DynamicWalletIcon] { dataStore.icons }
     
     var body: some View {
         NavigationStack {
@@ -70,8 +70,8 @@ struct WalletView: View {
                     HStack {
                         Text("icon")
                         Spacer()
-                        if let walletIcon {
-                            WalletIconView(icon: walletIcon)
+                        if let icon {
+                            WalletIconView(icon: icon)
                         } else {
                             Text("select")
                                 .foregroundStyle(Color.accentColor)
@@ -87,7 +87,7 @@ struct WalletView: View {
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("\(wallet == nil ? "add" : "edit") wallet")
             .sheet(isPresented: $showSelectIcon) {
-                SelectWalletIconView(icon: $walletIcon)
+                SelectWalletIconView(icon: $icon)
                     .presentationCornerRadius(30)
             }
             .sheet(isPresented: $showSelectCurrency) {
@@ -113,7 +113,7 @@ struct WalletView: View {
             if let currency = currencies.first(where: { $0.id == wallet?.currencyID }) {
                 self.currency = currency
             }
-            walletIcon = walletIcons.first(where: { $0.id == wallet?.iconID })
+            icon = icons.first(where: { $0.id == wallet?.iconID })
         }
     }
     
@@ -130,23 +130,27 @@ struct WalletView: View {
         }
         
         if let wallet {
-            context.edit(model: wallet) {
-                $0.name = name
-                $0.currencyID = currency.id
-                $0.balance = balance ?? 0
-                $0.isDefault = isDefault
-                $0.iconID = walletIcon?.id
+            Task.background {
+                await modelActor.edit(model: wallet) {
+                    $0.name = await name
+                    $0.currencyID = await currency.id
+                    $0.balance = await balance ?? 0
+                    $0.isDefault = await isDefault
+                    $0.iconID = await icon?.id
+                }
             }
         } else {
-            context.add(
-                model: Wallet(
-                    name: name,
-                    currencyID: currency.id,
-                    balance: balance ?? 0,
-                    isDefault: isDefault,
-                    iconID: walletIcon?.id
+            Task.background {
+                await modelActor.add(
+                    model: Wallet(
+                        name: name,
+                        currencyID: currency.id,
+                        balance: balance ?? 0,
+                        isDefault: isDefault,
+                        iconID: icon?.id
+                    )
                 )
-            )
+            }
         }
         dismiss()
     }

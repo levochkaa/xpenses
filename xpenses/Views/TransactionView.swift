@@ -21,14 +21,20 @@ struct TransactionView: View {
     
     @FocusState private var focused: TransactionFocus?
     
-    @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
-    @Query(sort: \Wallet.order) private var wallets: [Wallet]
-    @Query(sort: \Category.order) private var categories: [Category]
-    @Query private var currencies: [DynamicCurrency]
-    @Query private var walletIcons: [DynamicWalletIcon]
-    
-    @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelActor) private var modelActor
+    @Environment(\.dataStore) private var dataStore
+    private var transactions: [WalletTransaction] {
+        dataStore.transactions.sorted(by: { $0.timestamp > $1.timestamp })
+    }
+    private var wallets: [Wallet] {
+        dataStore.wallets.sorted(by: { $0.order < $1.order })
+    }
+    private var categories: [Category] {
+        dataStore.categories.sorted(by: { $0.order < $1.order })
+    }
+    private var currencies: [DynamicCurrency] { dataStore.currencies }
+    private var icons: [DynamicWalletIcon] { dataStore.icons }
     
     private var amount: Double? { getAmount(from: amountString) }
     private var transferAmount: Double? { getAmount(from: transferAmountString) }
@@ -261,13 +267,13 @@ struct TransactionView: View {
         showSelectWallet: Binding<Bool>,
         @ViewBuilder amount: (Wallet) -> Amount
     ) -> some View {
-        let walletIcon = walletIcons.first(where: { $0.id == wallet?.iconID })
+        let icon = icons.first(where: { $0.id == wallet?.iconID })
         Button {
             showSelectWallet.wrappedValue = true
         } label: {
             HStack {
-                if let walletIcon {
-                    WalletIconView(icon: walletIcon)
+                if let icon {
+                    WalletIconView(icon: icon)
                 }
                 Text(wallet?.name ?? name)
                 if wallet?.isDefault == true {
@@ -324,15 +330,17 @@ struct TransactionView: View {
                 transferWallet?.balance += transferAmount
             }
             
-            context.edit(model: transaction) {
-                $0.timestamp = timestamp
-                $0.comment = comment
-                $0.categoryID = category?.id
-                $0.walletID = wallet.id
-                $0.transferWalletID = transferWallet?.id
-                $0.amount = amount
-                $0.transferAmount = transferAmount
-                $0.type = type
+            Task.background {
+                await modelActor.edit(model: transaction) {
+                    $0.timestamp = await timestamp
+                    $0.comment = await comment
+                    $0.categoryID = await category?.id
+                    $0.walletID = wallet.id
+                    $0.transferWalletID = await transferWallet?.id
+                    $0.amount = amount
+                    $0.transferAmount = await transferAmount
+                    $0.type = await type
+                }
             }
         } else {
             let transaction = WalletTransaction(
@@ -351,7 +359,9 @@ struct TransactionView: View {
             } else {
                 wallet.balance += transaction.rawAmount
             }
-            context.add(model: transaction)
+            Task.background {
+                await modelActor.add(model: transaction)
+            }
         }
         dismiss()
     }

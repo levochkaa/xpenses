@@ -2,6 +2,8 @@
 
 import SwiftUI
 
+let topPaddingListConstant: CGFloat = -26
+
 extension View {
     func listTopPadding() -> some View {
         padding(.top, topPaddingListConstant)

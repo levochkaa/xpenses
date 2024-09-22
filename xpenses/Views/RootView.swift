@@ -13,15 +13,14 @@ struct RootView: View {
     @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
     @State private var query = ""
     
-    @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
-    @Query(sort: \Wallet.order) private var wallets: [Wallet]
-    @Query(sort: \Category.order) private var categories: [Category]
-    @Query private var currencies: [DynamicCurrency]
-    @Query private var walletIcons: [DynamicWalletIcon]
-    
-    @Environment(\.modelContext) private var context
-    
-    private var filteredTransactions: [WalletTransaction] {
+    @Environment(\.modelActor) private var modelActor
+    @Environment(\.dataStore) private var dataStore
+    private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
+    private var categories: [Category] { dataStore.categories.sorted(by: { $0.order < $1.order }) }
+    private var currencies: [DynamicCurrency] { dataStore.currencies }
+    private var icons: [DynamicWalletIcon] { dataStore.icons }
+    private var transactions: [WalletTransaction] {
+        let transactions = dataStore.transactions.sorted(by: { $0.timestamp > $1.timestamp })
         guard !query.isEmpty else { return transactions }
         let query = query.lowercased()
         return transactions
@@ -29,24 +28,24 @@ struct RootView: View {
                 let wallet = wallets.first { $0.id == trx.walletID }
                 let category = categories.first { $0.id == trx.categoryID }
                 let currency = currencies.first(where: { $0.id == wallet?.currencyID })
-                let walletIcon = walletIcons.first(where: { $0.id == wallet?.iconID })
+                let icon = icons.first(where: { $0.id == wallet?.iconID })
                 return trx.comment.lowercased().contains(query)
                 || (wallet?.name ?? "no wallet").lowercased().contains(query)
-                || wallet?.filtered(query: query, currency: currency, icon: walletIcon) ?? false
+                || wallet?.filtered(query: query, currency: currency, icon: icon) ?? false
                 || (category?.name ?? "no category").lowercased().contains(query)
                 || category?.filtered(query: query) ?? false
                 || "\(trx.amount)".contains(query)
             }
     }
     private var dates: [(date: Date, transactions: [WalletTransaction])] {
-        Dictionary(grouping: filteredTransactions, by: { $0.rawDate })
+        Dictionary(grouping: transactions, by: { $0.rawDate })
             .sorted(by: { $0.key > $1.key })
             .map { (date: $0, transactions: $1) }
     }
     
     var body: some View {
         NavigationStack {
-            If(filteredTransactions.isEmpty) {
+            If(transactions.isEmpty) {
                 ScrollView {
                     ContentUnavailableView {
                         Label("no transactions available", systemImage: "arrow.left.arrow.right.square")
@@ -90,13 +89,18 @@ struct RootView: View {
                         }
                     }
                     Button("delete", systemImage: "trash", role: .destructive) {
-                        context.delete(
-                            models: selectedTransactionsIDs.compactMap { id in
-                                transactions.first { $0.id == id }
+                        Task.background {
+                            let transactions = await transactions
+                            await modelActor.delete(
+                                models: selectedTransactionsIDs.compactMap { id in
+                                    transactions.first { $0.id == id }
+                                }
+                            )
+                            await main {
+                                withAnimation {
+                                    editMode = .inactive
+                                }
                             }
-                        )
-                        withAnimation {
-                            editMode = .inactive
                         }
                     }
                 }
@@ -143,19 +147,24 @@ struct RootView: View {
                         }
                     }
                     .bold()
-                    .disabled(filteredTransactions.isEmpty)
+                    .disabled(transactions.isEmpty)
                 }
                 
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if editMode == .active {
                         Button("delete", role: .destructive) {
-                            context.delete(
-                                models: selectedTransactionsIDs.compactMap { id in
-                                    transactions.first { $0.id == id }
+                            Task.background {
+                                let transactions = await transactions
+                                await modelActor.delete(
+                                    models: selectedTransactionsIDs.compactMap { id in
+                                        transactions.first { $0.id == id }
+                                    }
+                                )
+                                await main {
+                                    withAnimation {
+                                        editMode = .inactive
+                                    }
                                 }
-                            )
-                            withAnimation {
-                                editMode = .inactive
                             }
                         }
                         .bold()
@@ -265,7 +274,9 @@ struct RootView: View {
         }
         .swipeActions(edge: .trailing) {
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: transaction)
+                Task.background {
+                    await modelActor.delete(model: transaction)
+                }
             }
         }
         .contextMenu {
@@ -287,7 +298,9 @@ struct RootView: View {
                 editTransaction = transaction
             }
             Button("delete", systemImage: "trash", role: .destructive) {
-                context.delete(model: transaction)
+                Task.background {
+                    await modelActor.delete(model: transaction)
+                }
             }
         }
     }

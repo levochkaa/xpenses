@@ -20,8 +20,8 @@ extension Wallet {
     }
 }
 
-@Model final class Wallet1: Identifiable {
-    let id = UUID()
+@Model final class Wallet1: Identifiable, DataModel {
+    var id = UUID()
     var name: String = ""
     /// @available(*, deprecated, renamed: "currencyID", message: "Dynamic currency is now used")
     var currency: Currency = Currency.usd

@@ -1,7 +1,6 @@
 // CurrencyView.swift
 
 import SwiftUI
-import SwiftData
 
 struct CurrencyView: View {
     private let currency: DynamicCurrency?
@@ -24,13 +23,13 @@ struct CurrencyView: View {
     @State private var showSelectIcon = false
     @State private var showSelectCurrency = false
     
-    @Query(sort: \Wallet.order) private var wallets: [Wallet]
-    @Query private var currencies: [DynamicCurrency]
-    
     @FocusState private var focused
     
-    @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelActor) private var modelActor
+    @Environment(\.dataStore) private var dataStore
+    var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
+    var currencies: [DynamicCurrency] { dataStore.currencies }
     
     var body: some View {
         NavigationStack {
@@ -96,21 +95,25 @@ struct CurrencyView: View {
         let symbol = symbol.isEmpty ? nil : symbol
         let abbreviation = abbreviation.isEmpty ? nil : abbreviation
         if let currency {
-            context.edit(model: currency) {
-                $0.name = name
-                $0.currencyCode = currencyCode
-                $0.symbol = symbol
-                $0.abbreviation = abbreviation
+            Task.background {
+                await modelActor.edit(model: currency) {
+                    $0.name = await name
+                    $0.currencyCode = await currencyCode
+                    $0.symbol = symbol
+                    $0.abbreviation = abbreviation
+                }
             }
         } else {
-            context.add(
-                model: DynamicCurrency(
-                    name: name,
-                    currencyCode: currencyCode,
-                    symbol: symbol,
-                    abbreviation: abbreviation
+            Task.background {
+                await modelActor.add(
+                    model: DynamicCurrency(
+                        name: name,
+                        currencyCode: currencyCode,
+                        symbol: symbol,
+                        abbreviation: abbreviation
+                    )
                 )
-            )
+            }
         }
         dismiss()
     }

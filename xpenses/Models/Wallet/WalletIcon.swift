@@ -7,7 +7,7 @@ enum WalletIcon: String, Codable {
     case tinkoff, bakai, binance, ozon, qiwi, trust, cryptobot, telegram, ininal, tonkeeper, sberbank
 }
 
-@Model final class DynamicWalletIcon: Identifiable {
+@Model final class DynamicWalletIcon: Identifiable, DataModel {
     var id: String = ""
     var name: String = ""
     var imageData: Data?

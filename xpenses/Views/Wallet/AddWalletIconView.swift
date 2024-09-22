@@ -38,8 +38,8 @@ struct AddWalletIconView: View {
     
     @FocusState private var focused
     
-    @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelActor) private var modelActor
     
     var body: some View {
         NavigationStack {
@@ -104,19 +104,23 @@ struct AddWalletIconView: View {
     
     func save() {
         if let icon {
-            context.edit(model: icon) {
-                $0.name = name
-                if let data {
-                    $0.imageData = data
+            Task.background {
+                await modelActor.edit(model: icon) {
+                    $0.name = await name
+                    if let data = await data {
+                        $0.imageData = data
+                    }
                 }
             }
         } else if let data {
-            context.add(
-                model: DynamicWalletIcon(
-                    name: name,
-                    imageData: data
+            Task.background {
+                await modelActor.add(
+                    model: DynamicWalletIcon(
+                        name: name,
+                        imageData: data
+                    )
                 )
-            )
+            }
         }
         dismiss()
     }
