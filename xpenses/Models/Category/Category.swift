@@ -22,8 +22,8 @@ extension Category {
     }
 }
 
-@Model final class Category1: Identifiable {
-    let id = UUID()
+@Model final class Category1: Identifiable, DataModel {
+    var id = UUID()
     var name: String = ""
     var icon: CategoryIcon = CategoryIcon.creditcard
     var colorComponents: ColorComponents = ColorComponents(red: 0, green: 0, blue: 0, opacity: 0)
