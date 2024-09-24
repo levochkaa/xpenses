@@ -70,14 +70,23 @@ struct RootView: View {
                                 item(transaction)
                             }
                         } header: {
-                            if calendar.isDateInTomorrow(date) {
-                                Text("tomorrow")
-                            } else if calendar.isDateInToday(date) {
-                                Text("today")
-                            } else if calendar.isDateInYesterday(date) {
-                                Text("yesterday")
-                            } else {
-                                Text(date, style: .date)
+                            HStack {
+                                if calendar.isDateInTomorrow(date) {
+                                    Text("tomorrow")
+                                } else if calendar.isDateInToday(date) {
+                                    Text("today")
+                                } else if calendar.isDateInYesterday(date) {
+                                    Text("yesterday")
+                                } else {
+                                    Text(date, style: .date)
+                                }
+                                
+                                Spacer()
+                                
+                                let sum = sum(transactions)
+                                if sum != 0 {
+                                    Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: "$"))")
+                                }
                             }
                         }
                     }
@@ -310,6 +319,28 @@ struct RootView: View {
                 }
             }
         }
+    }
+    
+    func sum(_ transactions: [WalletTransaction]) -> Double {
+        var sum = 0.0
+        for transaction in transactions {
+            let wallet = wallets.first { $0.id == transaction.walletID }
+            let currency = currencies.first { $0.id == wallet?.currencyID }
+            guard let currency, let rate = usdRates[currency.currencyCode.lowercased()] else { continue }
+            if transaction.type == .transfer {
+                let transferWallet = wallets.first { $0.id == transaction.transferWalletID }
+                let transferWalletCurrency = currencies.first { $0.id == transferWallet?.currencyID }
+                if let transferWalletCurrency,
+                   let transferRate = usdRates[transferWalletCurrency.currencyCode.lowercased()],
+                   let transferAmount = transaction.transferAmount {
+                    sum -= transaction.amount / rate
+                    sum += transferAmount / transferRate
+                }
+            } else {
+                sum += transaction.rawAmount / rate
+            }
+        }
+        return sum
     }
 }
 
