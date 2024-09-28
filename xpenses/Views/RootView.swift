@@ -84,9 +84,7 @@ struct RootView: View {
                                 Spacer()
                                 
                                 let sum = sum(transactions)
-                                if sum != 0 {
-                                    Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: "$"))")
-                                }
+                                Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: "$"))")
                             }
                         }
                     }
