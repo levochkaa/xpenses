@@ -15,24 +15,24 @@ import Observation
         "com.levochkaa.xpenses.plus.month",
     ]
     
-    func initialize() {
-        updates()
-        fetch()
-    }
+//    func initialize() {
+//        updates()
+//        fetch()
+//    }
     
-    func fetch() {
-        Task.background(priority: .high) { [self] in
-            defer {
-                Task.main(delay: 5) {
-                    self.fetch()
-                }
-            }
-            await update()
-            await finishTransactionsIfNeeded()
-        }
-    }
+//    func fetch() {
+//        Task.background(priority: .high) { [self] in
+//            defer {
+//                Task.main(delay: 5) {
+//                    self.fetch()
+//                }
+//            }
+//            await update()
+//            await finishTransactionsIfNeeded()
+//        }
+//    }
     
-    private func update(_ subscriptionStatus: Product.SubscriptionInfo.Status? = nil) async {
+    func update(_ subscriptionStatus: Product.SubscriptionInfo.Status? = nil) async {
         do {
             let status = try await Product.SubscriptionInfo.status(for: groupID)
                 .sorted { $0.state.isSubscribed && !$1.state.isSubscribed }
@@ -48,32 +48,32 @@ import Observation
         }
     }
     
-    func verify<T>(_ verificationResult: VerificationResult<T>) -> T? {
-        switch verificationResult {
-        case let .verified(signedType):
-            return signedType
-        case let .unverified(_, verificationError):
-            print("error verifying result: \(verificationError)")
-            return nil
-        }
-    }
-    
-    private func finishTransactionsIfNeeded() async {
-        // guard isSubscribed else { return }
-        for await result in Transaction.unfinished {
-            await verify(result)?.finish()
-        }
-    }
-    
-    private func updates() {
-        Task.detached(priority: .background) {
-            for await result in Transaction.updates {
-                guard let verified = self.verify(result) else { continue }
-                await verified.finish()
-                await self.update(verified.subscriptionStatus)
-            }
-        }
-    }
+//    func verify<T>(_ verificationResult: VerificationResult<T>) -> T? {
+//        switch verificationResult {
+//        case let .verified(signedType):
+//            return signedType
+//        case let .unverified(_, verificationError):
+//            print("error verifying result: \(verificationError)")
+//            return nil
+//        }
+//    }
+//    
+//    private func finishTransactionsIfNeeded() async {
+//        // guard isSubscribed else { return }
+//        for await result in Transaction.unfinished {
+//            await verify(result)?.finish()
+//        }
+//    }
+//    
+//    private func updates() {
+//        Task.detached(priority: .background) {
+//            for await result in Transaction.updates {
+//                guard let verified = self.verify(result) else { continue }
+//                await verified.finish()
+//                await self.update(verified.subscriptionStatus)
+//            }
+//        }
+//    }
 }
 
 extension Product.SubscriptionInfo.RenewalState {

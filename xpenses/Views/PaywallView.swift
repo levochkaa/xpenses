@@ -5,6 +5,7 @@ import StoreKit
 
 struct PaywallView: View {
     @Environment(\.store) private var store
+    @Environment(\.dismiss) private var dismiss
     
     var body: some View {
         SubscriptionStoreView(productIDs: store.ids)
@@ -13,19 +14,20 @@ struct PaywallView: View {
             .storeButton(.visible, for: .cancellation)
             .subscriptionStoreControlStyle(.prominentPicker)
             .subscriptionStoreButtonLabel(.action)
-            .subscriptionStoreControlBackground(.gradientMaterial)
-            .subscriptionStorePolicyDestination(for: .termsOfService) {
-                ScrollView {
-                    Text(Constants.termsOfService)
-                        .frame(width: screenSize.width - 10)
-                }
+            .subscriptionStorePolicyDestination(for: .termsOfService) { policy(Constants.termsOfService) }
+            .subscriptionStorePolicyDestination(for: .privacyPolicy) { policy(Constants.privacyPolicy) }
+            .onInAppPurchaseCompletion { product, result in
+                guard case .success(.success(.verified(let transaction))) = result else { return }
+                await store.update(transaction.subscriptionStatus)
+                dismiss()
             }
-            .subscriptionStorePolicyDestination(for: .privacyPolicy) {
-                ScrollView {
-                    Text(Constants.privacyPolicy)
-                        .frame(width: screenSize.width - 10)
-                }
-            }
+    }
+    
+    func policy(_ text: String) -> some View {
+        ScrollView {
+            Text(text)
+                .frame(width: screenSize.width - 10)
+        }
     }
 }
 
