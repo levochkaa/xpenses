@@ -15,7 +15,8 @@ import Observation
         "com.levochkaa.xpenses.plus.month",
     ]
     
-    func update(_ status: Product.SubscriptionInfo.Status) async {
+    func update(_ status: Product.SubscriptionInfo.Status?) async {
+        guard let status else { return }
         let isSubscribed = status.state.isSubscribed
         guard self.isSubscribed != isSubscribed else { return }
         await main { self.isSubscribed = isSubscribed }
