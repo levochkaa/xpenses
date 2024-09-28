@@ -46,6 +46,10 @@ final class Rates {
         }
     }
     
+    func initialize() {
+        fetch()
+    }
+    
     func fetch() {
         Task {
             await fetchCurrencies()

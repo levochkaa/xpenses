@@ -9,6 +9,7 @@ struct RootView: View {
     @State private var showCategoriesView = false
     @State private var showAddTransaction = false
     @State private var showSumView = false
+    @State private var showPaywallView = false
     @State private var editTransaction: WalletTransaction?
     @State private var editMode: EditMode = .inactive
     @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
@@ -17,6 +18,7 @@ struct RootView: View {
     @Environment(\.modelActor) private var modelActor
     @Environment(\.dataStore) private var dataStore
     @Environment(\.usdRates) private var usdRates
+    @Environment(\.isSubscribed) private var isSubscribed
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
     private var categories: [Category] { dataStore.categories.sorted(by: { $0.order < $1.order }) }
     private var currencies: [DynamicCurrency] { dataStore.currencies }
@@ -65,6 +67,14 @@ struct RootView: View {
                 }
             } else: {
                 List(selection: $selectedTransactionsIDs) {
+                    if !isSubscribed {
+                        Button("xpenses+") {
+                            showPaywallView = true
+                        }
+                        .sheet(isPresented: $showPaywallView) {
+                            PaywallView()
+                        }
+                    }
                     ForEach(dates, id: \.date) { date, transactions in
                         Section {
                             ForEach(transactions) { transaction in
@@ -191,10 +201,12 @@ struct RootView: View {
                         .tint(.red)
                         .disabled(selectedTransactionsIDs.isEmpty)
                     } else {
-                        Button(systemImage: "chart.xyaxis.line") {
-                            showAnalyticsView = true
+                        if !transactions.isEmpty {
+                            Button(systemImage: "chart.xyaxis.line") {
+                                showAnalyticsView = true
+                            }
+                            .bold()
                         }
-                        .bold()
                         Button(systemImage: "bookmark") {
                             showCategoriesView = true
                         }

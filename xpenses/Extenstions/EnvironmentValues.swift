@@ -5,5 +5,8 @@ import SwiftUI
 extension EnvironmentValues {
     var modelActor: ModelActor { .shared }
     @MainActor var dataStore: DataStore { .shared }
-    var usdRates: [String: Double] { Rates.shared.usdRates }
+    var rates: Rates { .shared }
+    var usdRates: [String: Double] { rates.usdRates }
+    var store: Store { .shared }
+    var isSubscribed: Bool { store.isSubscribed }
 }
