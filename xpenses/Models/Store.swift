@@ -9,11 +9,17 @@ import Observation
     
     var isSubscribed = false
     
-    @ObservationIgnored let groupID = getppid() != 0 ? "23B3B9E4" : ""
+    // @ObservationIgnored let groupID = getppid() != 0 ? "23B3B9E4" : "21548865"
     @ObservationIgnored let ids = [
         "com.levochkaa.xpenses.plus.year",
         "com.levochkaa.xpenses.plus.month",
     ]
+    
+    func update(_ status: Product.SubscriptionInfo.Status) async {
+        let isSubscribed = status.state.isSubscribed
+        guard self.isSubscribed != isSubscribed else { return }
+        await main { self.isSubscribed = isSubscribed }
+    }
     
 //    func initialize() {
 //        updates()
@@ -32,21 +38,21 @@ import Observation
 //        }
 //    }
     
-    func update(_ subscriptionStatus: Product.SubscriptionInfo.Status? = nil) async {
-        do {
-            let status = try await Product.SubscriptionInfo.status(for: groupID)
-                .sorted { $0.state.isSubscribed && !$1.state.isSubscribed }
-                .first
-            guard let status else { return }
-            let isSubscribed = status.state.isSubscribed
-            guard self.isSubscribed != isSubscribed else { return }
-            await MainActor.run {
-                self.isSubscribed = isSubscribed
-            }
-        } catch {
-            print("error fetching status: \(error)")
-        }
-    }
+//    func update(_ subscriptionStatus: Product.SubscriptionInfo.Status? = nil) async {
+//        do {
+//            let status = try await Product.SubscriptionInfo.status(for: groupID)
+//                .sorted { $0.state.isSubscribed && !$1.state.isSubscribed }
+//                .first
+//            guard let status else { return }
+//            let isSubscribed = status.state.isSubscribed
+//            guard self.isSubscribed != isSubscribed else { return }
+//            await MainActor.run {
+//                self.isSubscribed = isSubscribed
+//            }
+//        } catch {
+//            print("error fetching status: \(error)")
+//        }
+//    }
     
 //    func verify<T>(_ verificationResult: VerificationResult<T>) -> T? {
 //        switch verificationResult {
@@ -57,14 +63,14 @@ import Observation
 //            return nil
 //        }
 //    }
-//    
+    
 //    private func finishTransactionsIfNeeded() async {
 //        // guard isSubscribed else { return }
 //        for await result in Transaction.unfinished {
 //            await verify(result)?.finish()
 //        }
 //    }
-//    
+    
 //    private func updates() {
 //        Task.detached(priority: .background) {
 //            for await result in Transaction.updates {
