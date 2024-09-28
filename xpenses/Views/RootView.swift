@@ -158,8 +158,8 @@ struct RootView: View {
                 SumView()
             }
             .toolbar {
-                ToolbarItem(placement: .bottomBar) {
-                    if !isSubscribed {
+                if !isSubscribed {
+                    ToolbarItem(placement: .bottomBar) {
                         Button("subscribe to xpenses+") {
                             showPaywallView = true
                         }

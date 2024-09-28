@@ -4,8 +4,8 @@ import SwiftUI
 import SwiftData
 
 struct AnalyticsView: View {
-    @State private var month: Month
-    @State private var year: Int
+    @State private var month: Month = .from(calendar.component(.month, from: .now))
+    @State private var year: Int = calendar.component(.year, from: .now)
     @State private var transactionType: TransactionType = .expense
     
     @Environment(\.dismiss) private var dismiss
@@ -43,16 +43,6 @@ struct AnalyticsView: View {
             years.insert(calendar.component(.year, from: transaction.timestamp))
         }
         return Array(years).sorted()
-    }
-    
-    init() {
-        if let transaction = DataStore.shared.transactions.last {
-            _month = State(initialValue: .from(calendar.component(.month, from: transaction.timestamp)))
-            _year = State(initialValue: calendar.component(.year, from: transaction.timestamp))
-        } else {
-            _month = State(initialValue: .from(calendar.component(.month, from: .now)))
-            _year = State(initialValue: calendar.component(.year, from: .now))
-        }
     }
     
     var body: some View {
@@ -103,6 +93,12 @@ struct AnalyticsView: View {
                 }
             }
             .navigationTitle("analytics")
+        }
+        .onAppear {
+            if let transaction = transactions.first {
+                month = .from(calendar.component(.month, from: transaction.timestamp))
+                year = calendar.component(.year, from: transaction.timestamp)
+            }
         }
     }
     

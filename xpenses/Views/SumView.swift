@@ -20,19 +20,17 @@ struct SumView: View {
                 sums[currency] = wallet.balance
             }
         }
-        return sums
+        return sums.filter { $1 != 0 }
     }
     
     var body: some View {
         List {
             Section {
                 ForEach(Array(sums).sorted(by: { $0.0.name < $1.0.name }), id: \.0) { currency, amount in
-                    if amount != 0 {
-                        HStack {
-                            Text("\(currency.name) \(currency.currencyCode)")
-                            Spacer()
-                            Text(NumberFormatter.transaction.string(from: amount, code: currency.shortCode))
-                        }
+                    HStack {
+                        Text("\(currency.name) \(currency.currencyCode)")
+                        Spacer()
+                        Text(NumberFormatter.transaction.string(from: amount, code: currency.shortCode))
                     }
                 }
             } header: {
