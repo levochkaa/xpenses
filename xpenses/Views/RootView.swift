@@ -8,6 +8,7 @@ struct RootView: View {
     @State private var showWalletsView = false
     @State private var showCategoriesView = false
     @State private var showAddTransaction = false
+    @State private var showSumView = false
     @State private var editTransaction: WalletTransaction?
     @State private var editMode: EditMode = .inactive
     @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
@@ -147,8 +148,11 @@ struct RootView: View {
                 }
                 .padding()
             }
+            .sheet(isPresented: $showSumView) {
+                SumView()
+            }
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItemGroup(placement: .topBarLeading) {
                     Button(editMode == .active ? "done" : "edit") {
                         withAnimation {
                             editMode = editMode == .active ? .inactive : .active
@@ -156,6 +160,13 @@ struct RootView: View {
                     }
                     .bold()
                     .disabled(transactions.isEmpty)
+                    
+                    if !wallets.isEmpty, editMode != .active {
+                        Button(NumberFormatter.transaction.string(from: sum(wallets), code: "$")) {
+                            showSumView = true
+                        }
+                        .bold()
+                    }
                 }
                 
                 ToolbarItemGroup(placement: .topBarTrailing) {
@@ -317,6 +328,21 @@ struct RootView: View {
                 }
             }
         }
+    }
+    
+    @ViewBuilder func sumText(_ transactions: [WalletTransaction]) -> some View {
+        let sum = sum(transactions)
+        Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: "$"))")
+    }
+    
+    func sum(_ wallets: [Wallet]) -> Double {
+        var sum = 0.0
+        for wallet in wallets {
+            let currency = currencies.first { $0.id == wallet.currencyID }
+            guard let currency, let rate = usdRates[currency.currencyCode.lowercased()] else { continue }
+            sum += wallet.balance / rate
+        }
+        return sum
     }
     
     func sum(_ transactions: [WalletTransaction]) -> Double {
