@@ -92,13 +92,13 @@
           "localizations" : [
             {
               "description" : "plus version for a month",
-              "displayName" : "xpenses+ montly",
+              "displayName" : "xpenses+ monthly",
               "locale" : "en_US"
             }
           ],
           "productID" : "com.levochkaa.xpenses.plus.month",
           "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "xpenses+ montly",
+          "referenceName" : "xpenses+ monthly",
           "subscriptionGroupID" : "23B3B9E4",
           "type" : "RecurringSubscription",
           "winbackOffers" : [
