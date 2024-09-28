@@ -67,14 +67,6 @@ struct RootView: View {
                 }
             } else: {
                 List(selection: $selectedTransactionsIDs) {
-                    if !isSubscribed {
-                        Button("xpenses+") {
-                            showPaywallView = true
-                        }
-                        .sheet(isPresented: $showPaywallView) {
-                            PaywallView()
-                        }
-                    }
                     ForEach(dates, id: \.date) { date, transactions in
                         Section {
                             ForEach(transactions) { transaction in
@@ -127,6 +119,9 @@ struct RootView: View {
             .navigationTitle("xpenses")
             .navigationBarTitleDisplayMode(.large)
             .searchable(text: $query, prompt: "search transactions...")
+            .sheet(isPresented: $showPaywallView) {
+                PaywallView()
+            }
             .sheet(item: $editTransaction) { transaction in
                 TransactionView(transaction: transaction)
                     .presentationCornerRadius(30)
@@ -163,6 +158,15 @@ struct RootView: View {
                 SumView()
             }
             .toolbar {
+                ToolbarItem(placement: .bottomBar) {
+                    if !isSubscribed {
+                        Button("subscribe to xpenses+") {
+                            showPaywallView = true
+                        }
+                        .bold()
+                    }
+                }
+                
                 ToolbarItemGroup(placement: .topBarLeading) {
                     Button(editMode == .active ? "done" : "edit") {
                         withAnimation {
