@@ -91,13 +91,12 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "",
+              "description" : "plus version for a month",
               "displayName" : "xpenses+ montly",
               "locale" : "en_US"
             }
           ],
           "productID" : "com.levochkaa.xpenses.plus.month",
-          "promotionalImageID" : "A23BCFA0",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "xpenses+ montly",
           "subscriptionGroupID" : "23B3B9E4",
@@ -124,13 +123,12 @@
           },
           "localizations" : [
             {
-              "description" : "",
+              "description" : "plus version for a year",
               "displayName" : "xpenses+ yearly",
               "locale" : "en_US"
             }
           ],
           "productID" : "com.levochkaa.xpenses.plus.year",
-          "promotionalImageID" : "A23BCFA0",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "xpenses+ yearly",
           "subscriptionGroupID" : "23B3B9E4",
