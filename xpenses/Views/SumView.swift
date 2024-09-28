@@ -4,6 +4,7 @@ import SwiftUI
 
 struct SumView: View {
     @Environment(\.dataStore) private var dataStore
+    @Environment(\.usdRates) private var usdRates
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
     private var categories: [Category] { dataStore.categories.sorted(by: { $0.order < $1.order }) }
     private var currencies: [DynamicCurrency] { dataStore.currencies }
@@ -23,16 +24,36 @@ struct SumView: View {
     }
     
     var body: some View {
-        List(Array(sums).sorted(by: { $0.0.name < $1.0.name }), id: \.0) { currency, amount in
-            if amount != 0 {
+        List {
+            Section {
+                ForEach(Array(sums).sorted(by: { $0.0.name < $1.0.name }), id: \.0) { currency, amount in
+                    if amount != 0 {
+                        HStack {
+                            Text("\(currency.name) \(currency.currencyCode)")
+                            Spacer()
+                            Text(NumberFormatter.transaction.string(from: amount, code: currency.shortCode))
+                        }
+                    }
+                }
+            } header: {
                 HStack {
-                    Text("\(currency.name) \(currency.currencyCode)")
+                    Text("currencies")
                     Spacer()
-                    Text(NumberFormatter.transaction.string(from: amount, code: currency.shortCode))
+                    Text(NumberFormatter.transaction.string(from: sum(wallets), code: "$"))
                 }
             }
         }
         .frame(height: height)
         .presentationDetents([.height(height)])
+    }
+    
+    func sum(_ wallets: [Wallet]) -> Double {
+        var sum = 0.0
+        for wallet in wallets {
+            let currency = currencies.first { $0.id == wallet.currencyID }
+            guard let currency, let rate = usdRates[currency.currencyCode.lowercased()] else { continue }
+            sum += wallet.balance / rate
+        }
+        return sum
     }
 }

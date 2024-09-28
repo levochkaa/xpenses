@@ -115,6 +115,7 @@ struct RootView: View {
                 }
             }
             .navigationTitle("xpenses")
+            .navigationBarTitleDisplayMode(.large)
             .searchable(text: $query, prompt: "search transactions...")
             .sheet(item: $editTransaction) { transaction in
                 TransactionView(transaction: transaction)
@@ -162,7 +163,7 @@ struct RootView: View {
                     .disabled(transactions.isEmpty)
                     
                     if !wallets.isEmpty, editMode != .active {
-                        Button(NumberFormatter.transaction.string(from: sum(wallets), code: "$")) {
+                        Button(systemImage: "dollarsign") {
                             showSumView = true
                         }
                         .bold()
@@ -333,16 +334,6 @@ struct RootView: View {
     @ViewBuilder func sumText(_ transactions: [WalletTransaction]) -> some View {
         let sum = sum(transactions)
         Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: "$"))")
-    }
-    
-    func sum(_ wallets: [Wallet]) -> Double {
-        var sum = 0.0
-        for wallet in wallets {
-            let currency = currencies.first { $0.id == wallet.currencyID }
-            guard let currency, let rate = usdRates[currency.currencyCode.lowercased()] else { continue }
-            sum += wallet.balance / rate
-        }
-        return sum
     }
     
     func sum(_ transactions: [WalletTransaction]) -> Double {
