@@ -56,7 +56,6 @@
 		DFDE60D32B6C57A400C860E9 /* SelectWalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE60D22B6C57A400C860E9 /* SelectWalletView.swift */; };
 		DFE1725A2C96235C00835E35 /* CurrencyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFE172592C96235C00835E35 /* CurrencyView.swift */; };
 		DFE1725C2C96497E00835E35 /* AddWalletIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFE1725B2C96497E00835E35 /* AddWalletIconView.swift */; };
-		DFE1725F2C97490700835E35 /* SwiftUIIntrospect in Frameworks */ = {isa = PBXBuildFile; productRef = DFE1725E2C97490700835E35 /* SwiftUIIntrospect */; };
 		DFE172612C975CDE00835E35 /* Collection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFE172602C975CDC00835E35 /* Collection.swift */; };
 		DFEA82602BF79D65007193AE /* CategoryType.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFEA825F2BF79D65007193AE /* CategoryType.swift */; };
 		DFEEC3132BB724820075453A /* NumberFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFEEC3122BB724820075453A /* NumberFormatter.swift */; };
@@ -125,7 +124,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DFE1725F2C97490700835E35 /* SwiftUIIntrospect in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -334,7 +332,6 @@
 			);
 			mainGroup = DF26F7A12B66C49300FEDA1F;
 			packageReferences = (
-				DFE1725D2C97490700835E35 /* XCRemoteSwiftPackageReference "swiftui-introspect" */,
 			);
 			productRefGroup = DF26F7AB2B66C49300FEDA1F /* Products */;
 			projectDirPath = "";
@@ -635,25 +632,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		DFE1725D2C97490700835E35 /* XCRemoteSwiftPackageReference "swiftui-introspect" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/siteline/swiftui-introspect";
-			requirement = {
-				kind = exactVersion;
-				version = 1.3.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		DFE1725E2C97490700835E35 /* SwiftUIIntrospect */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = DFE1725D2C97490700835E35 /* XCRemoteSwiftPackageReference "swiftui-introspect" */;
-			productName = SwiftUIIntrospect;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = DF26F7A22B66C49300FEDA1F /* Project object */;
 }
