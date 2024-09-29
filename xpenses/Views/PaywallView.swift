@@ -30,7 +30,7 @@ struct PaywallView: View {
     @Environment(\.store) private var store
     @Environment(\.dismiss) private var dismiss
     
-    private var width: CGFloat { screenSize.width / 2 - 32 }
+    private var width: CGFloat { screenSize.width / 2 - 16 }
     
     var body: some View {
         SubscriptionStoreView(productIDs: store.ids) {
@@ -38,8 +38,9 @@ struct PaywallView: View {
                 Image("icon")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 100, height: 100)
+                    .frame(width: 80, height: 80)
                     .clipShape(.rect(cornerRadius: 20))
+                    .padding(.top)
                 
                 Text("xpenses+")
                     .font(.largeTitle)
