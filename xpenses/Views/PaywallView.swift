@@ -7,21 +7,20 @@ enum Feature: String, Identifiable, CaseIterable {
     case edit, analytics, icons, currencies
     
     var id: String { rawValue }
-    var title: String { rawValue.capitalized }
-    var description: String {
+    var title: String {
         switch self {
-        case .edit: "Transactions anytime"
-        case .analytics: "Analyze your xpenses"
-        case .icons: "Customize wallet icons"
-        case .currencies: "Add custom currencies"
+        case .edit: "Edit transactions"
+        case .analytics: "Analyze xpenses"
+        case .icons: "Custom icons"
+        case .currencies: "Custom currencies"
         }
     }
-    var icon: Image {
+    var icon: String {
         switch self {
-        case .edit: Image(systemName: "pencil")
-        case .analytics: Image(systemName: "chart.xyaxis.line")
-        case .icons: Image(systemName: "star")
-        case .currencies: Image(systemName: "dollarsign.circle")
+        case .edit: "pencil"
+        case .analytics: "chart.xyaxis.line"
+        case .icons: "star"
+        case .currencies: "dollarsign.circle"
         }
     }
 }
@@ -51,34 +50,11 @@ struct PaywallView: View {
                     .init(.fixed(width), spacing: 5, alignment: .leading)
                 ]) {
                     ForEach(Feature.allCases) { feature in
-                        VStack(alignment: .leading) {
-                            HStack {
-                                feature.icon
-                                Text(feature.title)
-                            }
-                            .font(.headline)
-                            Text(feature.description)
-                                .font(.subheadline)
-                                .lineLimit(1)
-                        }
-                        .padding(5)
-                        .frame(width: width, alignment: .leading)
-                        .background(.bar)
-                        .clipShape(.rect(cornerRadius: 10))
+                        self.feature(icon: feature.icon, title: feature.title)
                     }
                 }
                 
-                VStack(alignment: .leading) {
-                    HStack {
-                        Image(systemName: "lock.open")
-                        Text("No limits")
-                    }
-                    .font(.headline)
-                }
-                .padding(5)
-                .frame(width: width * 2 + 5, alignment: .center)
-                .background(.bar)
-                .clipShape(.rect(cornerRadius: 10))
+                feature(icon: "lock.open", title: "No limits", width: width * 2 + 5, alignment: .center)
             }
         }
         .storeButton(.visible, for: .redeemCode)
@@ -93,6 +69,21 @@ struct PaywallView: View {
             await store.update(transaction.subscriptionStatus)
             dismiss()
         }
+    }
+    
+    func feature(icon: String, title: String, width: CGFloat? = nil, alignment: Alignment? = nil) -> some View {
+        VStack(alignment: .leading) {
+            HStack {
+                Image(systemName: icon)
+                Text(title)
+                    .lineLimit(1)
+            }
+            .font(.headline)
+        }
+        .padding(5)
+        .frame(width: width ?? self.width, alignment: alignment ?? .leading)
+        .background(.bar)
+        .clipShape(.rect(cornerRadius: 10))
     }
     
     func policy(_ text: String) -> some View {
