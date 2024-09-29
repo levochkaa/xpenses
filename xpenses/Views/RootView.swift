@@ -122,6 +122,9 @@ struct RootView: View {
             .sheet(isPresented: $showPaywallView) {
                 PaywallView()
             }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
+                showPaywallView = true
+            }
             .sheet(item: $editTransaction) { transaction in
                 TransactionView(transaction: transaction)
                     .presentationCornerRadius(30)
