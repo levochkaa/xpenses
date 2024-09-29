@@ -24,6 +24,12 @@ import Observation
     
     func initialize() {
         updates()
+        Task.background(priority: .high) {
+            for await result in Transaction.currentEntitlements {
+                guard case .verified(let transaction) = result else { continue }
+                await self.update(transaction.subscriptionStatus)
+            }
+        }
 //        fetch()
     }
     
