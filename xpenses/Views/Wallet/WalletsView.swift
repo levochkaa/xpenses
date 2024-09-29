@@ -5,6 +5,7 @@ import SwiftData
 
 struct WalletsView: View {
     @State private var showAddWallet = false
+    @State private var showPaywallView = false
     @State private var editWallet: Wallet?
     @State private var editMode: EditMode = .inactive
     @State private var selectedWalletsIDs = Set<Wallet.ID>()
@@ -13,6 +14,7 @@ struct WalletsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
     @Environment(\.dataStore) private var dataStore
+    @Environment(\.isSubscribed) private var isSubscribed
     private var wallets: [Wallet] {
         let wallets = dataStore.wallets.sorted(by: { $0.order < $1.order })
         guard !query.isEmpty else { return wallets }
@@ -84,6 +86,9 @@ struct WalletsView: View {
             }
             .navigationTitle("wallets")
             .searchable(text: $query, prompt: "search wallets...")
+            .sheet(isPresented: $showPaywallView) {
+                PaywallView()
+            }
             .sheet(item: $editWallet) { wallet in
                 WalletView(wallet: wallet)
                     .presentationCornerRadius(30)
@@ -123,7 +128,11 @@ struct WalletsView: View {
                         .disabled(selectedWalletsIDs.isEmpty)
                     } else {
                         Button(systemImage: "plus") {
-                            showAddWallet = true
+                            if wallets.count < 3 || isSubscribed {
+                                showAddWallet = true
+                            } else {
+                                showPaywallView = true
+                            }
                         }
                         .bold()
                     }

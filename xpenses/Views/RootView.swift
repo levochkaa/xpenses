@@ -179,7 +179,7 @@ struct RootView: View {
                     .disabled(transactions.isEmpty)
                     
                     if !wallets.isEmpty, editMode != .active {
-                        Button(systemImage: "dollarsign") {
+                        Button(systemImage: "dollarsign.circle") {
                             showSumView = true
                         }
                         .bold()
@@ -209,7 +209,11 @@ struct RootView: View {
                     } else {
                         if !transactions.isEmpty {
                             Button(systemImage: "chart.xyaxis.line") {
-                                showAnalyticsView = true
+                                if isSubscribed {
+                                    showAnalyticsView = true
+                                } else {
+                                    showPaywallView = true
+                                }
                             }
                             .bold()
                         }
@@ -234,7 +238,11 @@ struct RootView: View {
         let transferWallet = wallets.first { $0.id == transaction.transferWalletID }
         let transferWalletCurrency = currencies.first { $0.id == transferWallet?.currencyID }
         Button {
-            editTransaction = transaction
+            if isSubscribed {
+                editTransaction = transaction
+            } else {
+                showPaywallView = true
+            }
         } label: {
             if transaction.type == .transfer {
                 HStack(alignment: .top) {
@@ -312,7 +320,11 @@ struct RootView: View {
         .foregroundStyle(.primary)
         .swipeActions(edge: .leading) {
             Button("edit", systemImage: "pencil") {
-                editTransaction = transaction
+                if isSubscribed {
+                    editTransaction = transaction
+                } else {
+                    showPaywallView = true
+                }
             }
             .tint(.orange)
         }
@@ -339,7 +351,11 @@ struct RootView: View {
                 }
             }
             Button("edit", systemImage: "pencil") {
-                editTransaction = transaction
+                if isSubscribed {
+                    editTransaction = transaction
+                } else {
+                    showPaywallView = true
+                }
             }
             Button("delete", systemImage: "trash", role: .destructive) {
                 Task.background {

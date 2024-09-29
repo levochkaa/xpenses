@@ -5,6 +5,7 @@ import SwiftData
 
 struct CategoriesView: View {
     @State private var showAddCategory = false
+    @State private var showPaywallView = false
     @State private var editCategory: Category?
     @State private var editMode: EditMode = .inactive
     @State private var selectedCategoriesIDs = Set<Category.ID>()
@@ -13,6 +14,7 @@ struct CategoriesView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
     @Environment(\.dataStore) private var dataStore
+    @Environment(\.isSubscribed) private var isSubscribed
     private var categories: [Category] {
         let categories = dataStore.categories.sorted(by: { $0.order < $1.order })
         guard !query.isEmpty else { return categories }
@@ -78,6 +80,9 @@ struct CategoriesView: View {
             }
             .navigationTitle("categories")
             .searchable(text: $query, prompt: "search categories...")
+            .sheet(isPresented: $showPaywallView) {
+                PaywallView()
+            }
             .sheet(item: $editCategory) { category in
                 CategoryView(category: category)
                     .presentationCornerRadius(30)
@@ -117,7 +122,11 @@ struct CategoriesView: View {
                         .disabled(selectedCategoriesIDs.isEmpty)
                     } else {
                         Button(systemImage: "plus") {
-                            showAddCategory = true
+                            if categories.count < 5 || isSubscribed {
+                                showAddCategory = true
+                            } else {
+                                showPaywallView = true
+                            }
                         }
                     }
                 }

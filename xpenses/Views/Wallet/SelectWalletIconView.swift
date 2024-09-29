@@ -7,12 +7,14 @@ struct SelectWalletIconView: View {
     @Binding var icon: DynamicWalletIcon?
     
     @State private var showAddWalletIcon = false
+    @State private var showPaywallView = false
     @State private var query = ""
     @State private var editWalletIcon: DynamicWalletIcon?
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
     @Environment(\.dataStore) private var dataStore
+    @Environment(\.isSubscribed) private var isSubscribed
     private var icons: [DynamicWalletIcon] {
         let icons = dataStore.icons
         guard !query.isEmpty else { return icons }
@@ -28,6 +30,9 @@ struct SelectWalletIconView: View {
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("select icon")
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search icons...")
+            .sheet(isPresented: $showPaywallView) {
+                PaywallView()
+            }
             .sheet(isPresented: $showAddWalletIcon) {
                 AddWalletIconView(icon: nil)
                     .presentationCornerRadius(30)
@@ -46,7 +51,11 @@ struct SelectWalletIconView: View {
                 
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(systemImage: "plus") {
-                        showAddWalletIcon = true
+                        if isSubscribed {
+                            showAddWalletIcon = true
+                        } else {
+                            showPaywallView = true
+                        }
                     }
                     .bold()
                 }

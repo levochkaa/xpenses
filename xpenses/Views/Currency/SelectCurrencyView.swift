@@ -8,11 +8,13 @@ struct SelectCurrencyView: View {
     
     @State private var query = ""
     @State private var showAddCurrency = false
+    @State private var showPaywallView = false
     @State private var editCurrency: DynamicCurrency?
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
     @Environment(\.dataStore) private var dataStore
+    @Environment(\.isSubscribed) private var isSubscribed
     private var currencies: [DynamicCurrency] {
         guard !query.isEmpty else { return dataStore.currencies }
         return dataStore.currencies.filter { $0.filtered(query: query.lowercased()) }
@@ -27,6 +29,9 @@ struct SelectCurrencyView: View {
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("select currency")
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search currencies...")
+            .sheet(isPresented: $showPaywallView) {
+                PaywallView()
+            }
             .sheet(isPresented: $showAddCurrency) {
                 CurrencyView(currency: nil)
                     .presentationCornerRadius(30)
@@ -45,7 +50,11 @@ struct SelectCurrencyView: View {
                 
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(systemImage: "plus") {
-                        showAddCurrency = true
+                        if isSubscribed {
+                            showAddCurrency = true
+                        } else {
+                            showPaywallView = true
+                        }
                     }
                     .bold()
                 }

@@ -20,7 +20,6 @@ struct CurrencyView: View {
         }
     }
     
-    @State private var showSelectIcon = false
     @State private var showSelectCurrency = false
     
     @FocusState private var focused
