@@ -22,10 +22,10 @@ import Observation
         await main { self.isSubscribed = isSubscribed }
     }
     
-//    func initialize() {
-//        updates()
+    func initialize() {
+        updates()
 //        fetch()
-//    }
+    }
     
 //    func fetch() {
 //        Task.background(priority: .high) { [self] in
@@ -72,15 +72,15 @@ import Observation
 //        }
 //    }
     
-//    private func updates() {
-//        Task.detached(priority: .background) {
-//            for await result in Transaction.updates {
-//                guard let verified = self.verify(result) else { continue }
-//                await verified.finish()
-//                await self.update(verified.subscriptionStatus)
-//            }
-//        }
-//    }
+    private func updates() {
+        Task.detached(priority: .background) {
+            for await result in Transaction.updates {
+                guard case .verified(let transaction) = result else { continue }
+                await transaction.finish()
+                await self.update(transaction.subscriptionStatus)
+            }
+        }
+    }
 }
 
 extension Product.SubscriptionInfo.RenewalState {
