@@ -116,7 +116,7 @@ struct RootView: View {
                     }
                 }
             }
-            .navigationTitle("xpenses")
+            .navigationTitle(isSubscribed ? "xpenses+" : "xpenses")
             .navigationBarTitleDisplayMode(.large)
             .searchable(text: $query, prompt: "search transactions...")
             .sheet(isPresented: $showPaywallView) {
@@ -157,16 +157,18 @@ struct RootView: View {
             .sheet(isPresented: $showSumView) {
                 SumView()
             }
-            .toolbar {
+            .safeAreaInset(edge: .bottom) {
                 if !isSubscribed {
-                    ToolbarItem(placement: .bottomBar) {
-                        Button("subscribe to xpenses+") {
-                            showPaywallView = true
-                        }
-                        .bold()
+                    Button("subscribe to xpenses+") {
+                        showPaywallView = true
                     }
+                    .bold()
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical)
+                    .background(.bar)
                 }
-                
+            }
+            .toolbar {
                 ToolbarItemGroup(placement: .topBarLeading) {
                     Button(editMode == .active ? "done" : "edit") {
                         withAnimation {

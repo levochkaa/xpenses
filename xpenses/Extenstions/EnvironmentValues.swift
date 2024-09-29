@@ -9,4 +9,5 @@ extension EnvironmentValues {
     var usdRates: [String: Double] { rates.usdRates }
     var store: Store { .shared }
     var isSubscribed: Bool { store.isSubscribed }
+    var safeAreaInsets: EdgeInsets { UIApplication.keyWindow?.safeAreaInsets.swiftUIInsets ?? .init() }
 }

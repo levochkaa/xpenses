@@ -32,6 +32,8 @@
 		DF6DB5192CA8A81300FA1058 /* Configuration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = DF6DB5182CA8A81300FA1058 /* Configuration.storekit */; };
 		DF6DB51B2CA8BB3700FA1058 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6DB51A2CA8BB3500FA1058 /* Constants.swift */; };
 		DF6DB51D2CA8BFF500FA1058 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6DB51C2CA8BFF400FA1058 /* PaywallView.swift */; };
+		DF6DB51F2CA9800800FA1058 /* UIEdgeInsets.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6DB51E2CA9800500FA1058 /* UIEdgeInsets.swift */; };
+		DF6DB5212CA9802700FA1058 /* UIApplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6DB5202CA9802400FA1058 /* UIApplication.swift */; };
 		DF72BC642BD3F67800B23124 /* CategoryIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF72BC632BD3F67800B23124 /* CategoryIcon.swift */; };
 		DF72BC6D2BD538B400B23124 /* If.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF72BC6C2BD538B400B23124 /* If.swift */; };
 		DF816C9B2C97730200633A28 /* String.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF816C9A2C97730000633A28 /* String.swift */; };
@@ -89,6 +91,8 @@
 		DF6DB5182CA8A81300FA1058 /* Configuration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Configuration.storekit; sourceTree = "<group>"; };
 		DF6DB51A2CA8BB3500FA1058 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		DF6DB51C2CA8BFF400FA1058 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		DF6DB51E2CA9800500FA1058 /* UIEdgeInsets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIEdgeInsets.swift; sourceTree = "<group>"; };
+		DF6DB5202CA9802400FA1058 /* UIApplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIApplication.swift; sourceTree = "<group>"; };
 		DF72BC632BD3F67800B23124 /* CategoryIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryIcon.swift; sourceTree = "<group>"; };
 		DF72BC6C2BD538B400B23124 /* If.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = If.swift; sourceTree = "<group>"; };
 		DF816C9A2C97730000633A28 /* String.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = String.swift; sourceTree = "<group>"; };
@@ -196,6 +200,8 @@
 		DF4DAB902B66DCA400DF71EE /* Extenstions */ = {
 			isa = PBXGroup;
 			children = (
+				DF6DB5202CA9802400FA1058 /* UIApplication.swift */,
+				DF6DB51E2CA9800500FA1058 /* UIEdgeInsets.swift */,
 				DFA1BFB52CA0C094007BC58C /* EnvironmentValues.swift */,
 				DFA1BFB12C9DCE9A007BC58C /* Task.swift */,
 				DF816C9A2C97730000633A28 /* String.swift */,
@@ -365,6 +371,7 @@
 				DFDE60CB2B6C537100C860E9 /* ColorComponents.swift in Sources */,
 				DF51E4362C1DE0FA00A0D46D /* Array.swift in Sources */,
 				DFDE60C12B6C522500C860E9 /* ModelContext.swift in Sources */,
+				DF6DB5212CA9802700FA1058 /* UIApplication.swift in Sources */,
 				DFDE60D32B6C57A400C860E9 /* SelectWalletView.swift in Sources */,
 				DF4421312B6D25E800A16BCF /* Picker.swift in Sources */,
 				DF3BC04D2B8A1AFA0083FF97 /* View.swift in Sources */,
@@ -395,6 +402,7 @@
 				DF816C9B2C97730200633A28 /* String.swift in Sources */,
 				DFE172612C975CDE00835E35 /* Collection.swift in Sources */,
 				DF671A5E2B80E7E800FDDFCB /* Currency.swift in Sources */,
+				DF6DB51F2CA9800800FA1058 /* UIEdgeInsets.swift in Sources */,
 				DFA1BFB82CA0C0A5007BC58C /* ModelActor.swift in Sources */,
 				DF6DB5152CA89F2100FA1058 /* SumView.swift in Sources */,
 				DF51E4422C1E254400A0D46D /* AnalyticsView.swift in Sources */,
