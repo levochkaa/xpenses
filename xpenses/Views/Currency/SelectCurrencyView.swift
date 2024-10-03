@@ -31,6 +31,7 @@ struct SelectCurrencyView: View {
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search currencies...")
             .sheet(isPresented: $showPaywallView) {
                 PaywallView()
+                    .presentationCornerRadius(30)
             }
             .sheet(isPresented: $showAddCurrency) {
                 CurrencyView(currency: nil)

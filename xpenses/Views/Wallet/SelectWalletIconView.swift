@@ -32,6 +32,7 @@ struct SelectWalletIconView: View {
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search icons...")
             .sheet(isPresented: $showPaywallView) {
                 PaywallView()
+                    .presentationCornerRadius(30)
             }
             .sheet(isPresented: $showAddWalletIcon) {
                 AddWalletIconView(icon: nil)

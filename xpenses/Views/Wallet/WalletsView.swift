@@ -88,6 +88,7 @@ struct WalletsView: View {
             .searchable(text: $query, prompt: "search wallets...")
             .sheet(isPresented: $showPaywallView) {
                 PaywallView()
+                    .presentationCornerRadius(30)
             }
             .sheet(item: $editWallet) { wallet in
                 WalletView(wallet: wallet)

@@ -121,6 +121,7 @@ struct RootView: View {
             .searchable(text: $query, prompt: "search transactions...")
             .sheet(isPresented: $showPaywallView) {
                 PaywallView()
+                    .presentationCornerRadius(30)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
                 showPaywallView = true

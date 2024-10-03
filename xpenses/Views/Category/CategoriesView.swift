@@ -82,6 +82,7 @@ struct CategoriesView: View {
             .searchable(text: $query, prompt: "search categories...")
             .sheet(isPresented: $showPaywallView) {
                 PaywallView()
+                    .presentationCornerRadius(30)
             }
             .sheet(item: $editCategory) { category in
                 CategoryView(category: category)
