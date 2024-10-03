@@ -57,7 +57,7 @@ struct PaywallView: View {
                 feature(icon: "lock.open", title: "No limits", width: width * 2 + 5, alignment: .center)
             }
         }
-        .storeButton(.visible, for: .redeemCode)
+        .storeButton(.hidden, for: .redeemCode)
         .storeButton(.visible, for: .restorePurchases)
         .storeButton(.visible, for: .cancellation)
         .subscriptionStoreControlStyle(.prominentPicker)
@@ -69,6 +69,7 @@ struct PaywallView: View {
             await store.update(transaction.subscriptionStatus)
             dismiss()
         }
+        .interactiveDismissDisabled()
     }
     
     func feature(icon: String, title: String, width: CGFloat? = nil, alignment: Alignment? = nil) -> some View {
