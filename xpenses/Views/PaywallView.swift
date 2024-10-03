@@ -34,7 +34,7 @@ struct PaywallView: View {
     var body: some View {
         SubscriptionStoreView(productIDs: store.ids) {
             VStack(spacing: 10) {
-                Image("icon")
+                Image(.icon)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 80, height: 80)

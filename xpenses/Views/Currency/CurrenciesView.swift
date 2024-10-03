@@ -1,8 +1,8 @@
-// SumView.swift
+// CurrenciesView.swift
 
 import SwiftUI
 
-struct SumView: View {
+struct CurrenciesView: View {
     @Environment(\.dataStore) private var dataStore
     @Environment(\.usdRates) private var usdRates
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }

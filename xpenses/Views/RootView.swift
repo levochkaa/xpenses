@@ -8,7 +8,7 @@ struct RootView: View {
     @State private var showWalletsView = false
     @State private var showCategoriesView = false
     @State private var showAddTransaction = false
-    @State private var showSumView = false
+    @State private var showCurrenciesView = false
     @State private var showPaywallView = false
     @State private var editTransaction: WalletTransaction?
     @State private var editMode: EditMode = .inactive
@@ -133,6 +133,9 @@ struct RootView: View {
                 TransactionView(transaction: nil)
                     .presentationCornerRadius(30)
             }
+            .sheet(isPresented: $showCurrenciesView) {
+                CurrenciesView()
+            }
             .navigationDestination(isPresented: $showAnalyticsView) {
                 AnalyticsView()
             }
@@ -157,9 +160,6 @@ struct RootView: View {
                 }
                 .padding()
             }
-            .sheet(isPresented: $showSumView) {
-                SumView()
-            }
             .safeAreaInset(edge: .bottom) {
                 if !isSubscribed {
                     Button("subscribe to xpenses+") {
@@ -183,7 +183,7 @@ struct RootView: View {
                     
                     if !wallets.isEmpty, editMode != .active {
                         Button(systemImage: "dollarsign.circle") {
-                            showSumView = true
+                            showCurrenciesView = true
                         }
                         .bold()
                     }
