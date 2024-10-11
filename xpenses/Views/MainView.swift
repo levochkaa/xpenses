@@ -337,7 +337,7 @@ struct MainView: View {
         }
         .foregroundStyle(.primary)
         .swipeActions(edge: .leading) {
-            Button("edit", systemImage: "pencil") {
+            Button(systemImage: "pencil") {
                 if isSubscribed {
                     editTransaction = transaction
                 } else {
@@ -347,7 +347,7 @@ struct MainView: View {
             .tint(.orange)
         }
         .swipeActions(edge: .trailing) {
-            Button("delete", systemImage: "trash", role: .destructive) {
+            Button(systemImage: "trash", role: .destructive) {
                 Task.background {
                     await modelActor.delete(model: transaction)
                 }

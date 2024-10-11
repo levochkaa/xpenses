@@ -94,7 +94,7 @@ struct CategoriesView: View {
             }
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button(editMode == .active ? "done" : "edit") {
+                    Button(systemImage: editMode == .active ? "checkmark" : "pencil") {
                         withAnimation {
                             editMode = editMode == .active ? .inactive : .active
                         }
@@ -103,7 +103,7 @@ struct CategoriesView: View {
                     .disabled(categories.isEmpty)
                     
                     if editMode == .active {
-                        Button("delete", role: .destructive) {
+                        Button(systemImage: "trash", role: .destructive) {
                             Task.background {
                                 let categories = await categories
                                 await modelActor.delete(
@@ -147,13 +147,13 @@ struct CategoriesView: View {
         }
         .foregroundStyle(.primary)
         .swipeActions(edge: .leading) {
-            Button("edit", systemImage: "pencil") {
+            Button(systemImage: "pencil") {
                 editCategory = category
             }
             .tint(.orange)
         }
         .swipeActions(edge: .trailing) {
-            Button("delete", systemImage: "trash", role: .destructive) {
+            Button(systemImage: "trash", role: .destructive) {
                 Task.background {
                     await modelActor.delete(model: category)
                 }

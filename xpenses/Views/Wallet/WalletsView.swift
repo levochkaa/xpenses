@@ -100,7 +100,7 @@ struct WalletsView: View {
             }
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button(editMode == .active ? "done" : "edit") {
+                    Button(systemImage: editMode == .active ? "checkmark" : "pencil") {
                         withAnimation {
                             editMode = editMode == .active ? .inactive : .active
                         }
@@ -109,7 +109,7 @@ struct WalletsView: View {
                     .disabled(wallets.isEmpty)
                     
                     if editMode == .active {
-                        Button("delete", role: .destructive) {
+                        Button(systemImage: "trash", role: .destructive) {
                             Task.background {
                                 let wallets = await wallets
                                 await modelActor.delete(
@@ -163,13 +163,13 @@ struct WalletsView: View {
         }
         .foregroundStyle(.primary)
         .swipeActions(edge: .leading) {
-            Button("edit", systemImage: "pencil") {
+            Button(systemImage: "pencil") {
                 editWallet = wallet
             }
             .tint(.orange)
         }
         .swipeActions(edge: .trailing) {
-            Button("delete", systemImage: "trash", role: .destructive) {
+            Button(systemImage: "trash", role: .destructive) {
                 Task.background {
                     await modelActor.delete(model: wallet)
                 }
