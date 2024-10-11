@@ -24,7 +24,7 @@ struct RootView: View {
                     FirstLaunchView()
                 }
             }
-            .transition(.asymmetric(insertion: .move(edge: .bottom), removal: .opacity))
+            .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .opacity))
         }
         .animation(animation, value: firstLaunchViewShown)
         .animation(animation, value: initialized)
