@@ -39,7 +39,7 @@ struct SelectCategoryIconView: View {
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search icons...")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("cancel") {
+                    Button(systemImage: "xmark") {
                         dismiss()
                     }
                     .bold()

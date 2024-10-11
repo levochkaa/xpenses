@@ -61,7 +61,7 @@ struct SelectCategoryView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("cancel") {
+                    Button(systemImage: "xmark") {
                         dismiss()
                     }
                     .bold()

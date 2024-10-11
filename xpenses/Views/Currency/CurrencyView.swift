@@ -68,7 +68,7 @@ struct CurrencyView: View {
             .navigationTitle("\(currency == nil ? "add" : "edit") currency")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("cancel") {
+                    Button(systemImage: "xmark") {
                         dismiss()
                     }
                     .bold()

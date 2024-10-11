@@ -96,7 +96,7 @@ struct WalletView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("cancel") {
+                    Button(systemImage: "xmark") {
                         dismiss()
                     }
                     .bold()

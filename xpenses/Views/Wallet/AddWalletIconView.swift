@@ -87,7 +87,7 @@ struct AddWalletIconView: View {
             .navigationTitle("\(icon == nil ? "add" : "edit") icon")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("cancel") {
+                    Button(systemImage: "xmark") {
                         dismiss()
                     }
                     .bold()
