@@ -49,3 +49,26 @@ extension Wallet {
         self.order = order
     }
 }
+
+extension [Wallet] {
+    static var `default`: [Wallet] {
+        [
+            .init(
+                name: "bank account",
+                currencyID: "usd",
+                balance: 5000,
+                isDefault: true,
+                iconID: nil,
+                order: 0
+            ),
+            .init(
+                name: "crypto wallet",
+                currencyID: "usdt",
+                balance: 2000,
+                isDefault: false,
+                iconID: "trust",
+                order: 1
+            )
+        ]
+    }
+}

@@ -170,7 +170,7 @@ struct MainView: View {
                     Button("remove example transactions") {
                         isLoading = true
                         Task.main(priority: .high) {
-                            await modelActor.removeExampleData()
+                            await modelActor.removeExampleTransactions()
                             isLoading = false
                             dataStore.example = false
                         }

@@ -59,7 +59,7 @@ actor ModelActor {
         }
     }
     
-    func fullfillExampleData() async {
+    func addDefaultData() async {
         for currency in [DynamicCurrency].default {
             await add(model: currency, save: false)
         }
@@ -68,17 +68,21 @@ actor ModelActor {
             await add(model: icon, save: false)
         }
         
-//        for category in [Category].default {
-//            await add(model: category, save: false)
-//        }
-//        
-//        for wallet in [Wallet].default {
-//            await add(model: wallet, save: false)
-//        }
-//        
-//        for transaction in [WalletTransaction].example {
-//            await add(model: transaction, save: false)
-//        }
+        for category in [Category].default {
+            await add(model: category, save: false)
+        }
+        
+        for wallet in [Wallet].default {
+            await add(model: wallet, save: false)
+        }
+        
+        saveIfNeeded()
+    }
+    
+    func addExampleTransactions() async {
+        for transaction in [WalletTransaction].example {
+            await add(model: transaction, save: false)
+        }
         
         saveIfNeeded()
     }

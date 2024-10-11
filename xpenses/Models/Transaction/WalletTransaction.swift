@@ -59,3 +59,9 @@ extension WalletTransaction {
         self.example = example
     }
 }
+
+extension [WalletTransaction] {
+    static var example: [WalletTransaction] {
+        []
+    }
+}

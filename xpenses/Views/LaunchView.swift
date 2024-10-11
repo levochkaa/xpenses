@@ -29,7 +29,8 @@ struct FirstLaunchView: View {
             Button("add example transactions") {
                 isLoading = true
                 Task.main {
-                    await modelActor.fullfillExampleData()
+                    await modelActor.addDefaultData()
+                    await modelActor.addExampleTransactions()
                     dataStore.example = true
                     isLoading = false
                     firstLaunchViewShown = true

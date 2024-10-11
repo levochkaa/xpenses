@@ -35,6 +35,69 @@ extension Category {
         self.icon = icon
         self.colorComponents = color.components
         self.type = type
-        self.order = 0
+        self.order = order
+    }
+}
+
+extension [Category] {
+    static var `default`: [Category] {
+        [
+            .init(
+                name: "salary",
+                icon: .dollarsign,
+                color: .green,
+                type: .income,
+                order: 0
+            ),
+            .init(
+                name: "transport",
+                icon: .carSide,
+                color: .blue,
+                type: .expense,
+                order: 1
+            ),
+            .init(
+                name: "home",
+                icon: .house,
+                color: .cyan,
+                type: .expense,
+                order: 2
+            ),
+            .init(
+                name: "groceries",
+                icon: .basket,
+                color: .orange,
+                type: .expense,
+                order: 3
+            ),
+            .init(
+                name: "eating out",
+                icon: .forkKnife,
+                color: .green,
+                type: .expense,
+                order: 4
+            ),
+            .init(
+                name: "cloths",
+                icon: .tshirt,
+                color: .indigo,
+                type: .expense,
+                order: 5
+            ),
+            .init(
+                name: "entertainment",
+                icon: .gamecontroller,
+                color: .red,
+                type: .expense,
+                order: 6
+            ),
+            .init(
+                name: "subscriptions",
+                icon: .creditcard,
+                color: .teal,
+                type: .expense,
+                order: 7
+            ),
+        ]
     }
 }
