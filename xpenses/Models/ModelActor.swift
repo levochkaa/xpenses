@@ -68,11 +68,11 @@ actor ModelActor {
             await add(model: icon, save: false)
         }
         
-//        for category in [Category].example {
+//        for category in [Category].default {
 //            await add(model: category, save: false)
 //        }
 //        
-//        for wallet in [Wallet].example {
+//        for wallet in [Wallet].default {
 //            await add(model: wallet, save: false)
 //        }
 //        
@@ -80,6 +80,12 @@ actor ModelActor {
 //            await add(model: transaction, save: false)
 //        }
         
+        saveIfNeeded()
+    }
+    
+    func removeExampleTransactions() async {
+        let dataStore: DataStore = await .shared
+        await delete(models: dataStore.transactions.filter(\.example), save: false)
         saveIfNeeded()
     }
     
@@ -110,11 +116,11 @@ actor ModelActor {
         }
     }
     
-    func delete(models: [any DataModel]) async {
+    func delete(models: [any DataModel], save: Bool = true) async {
         for model in models {
             await delete(model: model, save: false)
         }
-        saveIfNeeded()
+        if save { saveIfNeeded() }
     }
     
     func saveIfNeeded() {

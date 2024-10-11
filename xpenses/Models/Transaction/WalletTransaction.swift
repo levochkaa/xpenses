@@ -35,6 +35,7 @@ extension WalletTransaction {
     var amount: Double = 0
     var transferAmount: Double?
     var type: TransactionType = TransactionType.expense
+    var example: Bool = false
     
     init(
         timestamp: Date,
@@ -44,7 +45,8 @@ extension WalletTransaction {
         transferWalletID: Wallet.ID?,
         amount: Double,
         transferAmount: Double,
-        type: TransactionType
+        type: TransactionType,
+        example: Bool = false
     ) {
         self.timestamp = timestamp
         self.comment = comment
@@ -54,5 +56,6 @@ extension WalletTransaction {
         self.amount = amount
         self.transferAmount = transferAmount
         self.type = type
+        self.example = example
     }
 }

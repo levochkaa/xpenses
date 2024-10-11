@@ -11,6 +11,7 @@ struct LaunchView: View {
 struct FirstLaunchView: View {
     @AppStorage("firstLaunchViewShown", store: .shared) private var firstLaunchViewShown = false
     @Environment(\.modelActor) private var modelActor
+    @Environment(\.dataStore) private var dataStore
     @State private var isLoading = false
     
     var body: some View {
@@ -29,6 +30,7 @@ struct FirstLaunchView: View {
                 isLoading = true
                 Task.main {
                     await modelActor.fullfillExampleData()
+                    dataStore.example = true
                     isLoading = false
                     firstLaunchViewShown = true
                 }

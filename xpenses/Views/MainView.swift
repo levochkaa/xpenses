@@ -14,6 +14,7 @@ struct MainView: View {
     @State private var editMode: EditMode = .inactive
     @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
     @State private var query = ""
+    @State private var isLoading = false
     
     @Environment(\.modelActor) private var modelActor
     @Environment(\.dataStore) private var dataStore
@@ -165,7 +166,22 @@ struct MainView: View {
                 .padding()
             }
             .safeAreaInset(edge: .bottom) {
-                if !isSubscribed {
+                if dataStore.example {
+                    Button("remove example transactions") {
+                        isLoading = true
+                        Task.main(priority: .high) {
+                            await modelActor.removeExampleData()
+                            isLoading = false
+                            dataStore.example = false
+                        }
+                    }
+                    .disabled(isLoading)
+                    .animation(.default, value: isLoading)
+                    .bold()
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical)
+                    .background(.bar)
+                } else if !isSubscribed {
                     Button("subscribe to xpenses+") {
                         showPaywallView = true
                     }

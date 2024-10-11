@@ -10,6 +10,7 @@ protocol DataModel: PersistentModel {}
     static let shared = DataStore()
     
     var initialized = false
+    var example = false
     
     var wallets = [Wallet]()
     var categories = [Category]()
