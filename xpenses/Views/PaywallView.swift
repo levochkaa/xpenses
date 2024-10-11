@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StoreKit
+import SafariServices
 
 enum Feature: String, Identifiable, CaseIterable {
     case edit, analytics, icons, currencies
@@ -58,8 +59,8 @@ struct PaywallView: View {
         .storeButton(.visible, for: .cancellation)
         .subscriptionStoreControlStyle(.prominentPicker)
         .subscriptionStoreButtonLabel(.action)
-        .subscriptionStorePolicyDestination(for: .termsOfService) { policy(Constants.termsOfService) }
-        .subscriptionStorePolicyDestination(for: .privacyPolicy) { policy(Constants.privacyPolicy) }
+        .subscriptionStorePolicyDestination(for: .termsOfService) { policy(.terms) }
+        .subscriptionStorePolicyDestination(for: .privacyPolicy) { policy(.privacy) }
         .onInAppPurchaseCompletion { product, result in
             guard case .success(.success(.verified(let transaction))) = result else { return }
             await store.update(transaction.subscriptionStatus)
@@ -83,12 +84,21 @@ struct PaywallView: View {
         .clipShape(.rect(cornerRadius: 10))
     }
     
-    func policy(_ text: String) -> some View {
-        ScrollView {
-            Text(text)
-                .frame(width: screenSize.width - 10)
-        }
+    func policy(_ url: URL) -> some View {
+        Safari(url: url)
+            .frame(width: screenSize.width)
+            .ignoresSafeArea()
     }
+}
+
+struct Safari: UIViewControllerRepresentable {
+    let url: URL
+    
+    func makeUIViewController(context: Context) -> SFSafariViewController {
+        SFSafariViewController(url: url)
+    }
+    
+    func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {}
 }
 
 #Preview {
