@@ -9,6 +9,7 @@ struct MainView: View {
     @State private var showAddTransaction = false
     @State private var showCurrenciesView = false
     @State private var showPaywallView = false
+    @State private var showMailView = false
     @State private var editTransaction: WalletTransaction?
     @State private var editMode: EditMode = .inactive
     @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
@@ -136,6 +137,9 @@ struct MainView: View {
             .sheet(isPresented: $showCurrenciesView) {
                 CurrenciesView()
             }
+            .sheet(isPresented: $showMailView) {
+                mailView
+            }
             .navigationDestination(isPresented: $showAnalyticsView) {
                 AnalyticsView()
             }
@@ -173,7 +177,7 @@ struct MainView: View {
             }
             .toolbar {
                 ToolbarItemGroup(placement: .topBarLeading) {
-                    Button(editMode == .active ? "done" : "edit") {
+                    Button(systemImage: editMode == .active ? "checkmark" : "pencil") {
                         withAnimation {
                             editMode = editMode == .active ? .inactive : .active
                         }
@@ -181,9 +185,20 @@ struct MainView: View {
                     .bold()
                     .disabled(transactions.isEmpty)
                     
-                    if !wallets.isEmpty, editMode != .active {
-                        Button(systemImage: "dollarsign.circle") {
-                            showCurrenciesView = true
+                    if editMode != .active {
+                        if !wallets.isEmpty {
+                            Button(systemImage: "dollarsign") {
+                                showCurrenciesView = true
+                            }
+                            .bold()
+                        }
+                        
+                        Button(systemImage: "envelope") {
+                            if MailView.canSendMail {
+                                showMailView = true
+                            } else {
+                                mailView.sendMailByURL()
+                            }
                         }
                         .bold()
                     }
@@ -191,7 +206,7 @@ struct MainView: View {
                 
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if editMode == .active {
-                        Button("delete", role: .destructive) {
+                        Button(systemImage: "trash", role: .destructive) {
                             Task.background {
                                 let transactions = await transactions
                                 await modelActor.delete(
@@ -366,6 +381,14 @@ struct MainView: View {
                 }
             }
         }
+    }
+    
+    var mailView: MailView {
+        MailView(
+            subject: "xpenses: suggestion/issue",
+            toRecipients: ["levochkaaa@icloud.com"],
+            body: ""
+        )
     }
     
     @ViewBuilder func sumText(_ transactions: [WalletTransaction]) -> some View {
