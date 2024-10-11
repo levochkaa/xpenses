@@ -63,3 +63,9 @@ enum WalletIcon: String, Codable {
         self.imageData = UIImage(named: "walletIcons/\(imageName)")?.pngData()
     }
 }
+
+extension [DynamicWalletIcon] {
+    static var `default`: [DynamicWalletIcon] {
+        [.tinkoff, .bakai, .binance, .ozon, .qiwi, .trust, .cryptobot, .telegram, .ininal, .tonkeeper, .sberbank]
+    }
+}

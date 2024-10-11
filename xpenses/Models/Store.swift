@@ -8,6 +8,7 @@ import Observation
     static let shared = Store()
     
     var isSubscribed = false
+    var initialized = false
     
     // @ObservationIgnored let groupID = getppid() != 0 ? "23B3B9E4" : "21548865"
     @ObservationIgnored let ids = [
@@ -29,6 +30,7 @@ import Observation
                 guard case .verified(let transaction) = result else { continue }
                 await self.update(transaction.subscriptionStatus)
             }
+            await main { self.initialized = true }
         }
 //        fetch()
     }
@@ -79,7 +81,7 @@ import Observation
 //    }
     
     private func updates() {
-        Task.detached(priority: .background) {
+        Task.background(priority: .background) {
             for await result in Transaction.updates {
                 guard case .verified(let transaction) = result else { continue }
                 await transaction.finish()

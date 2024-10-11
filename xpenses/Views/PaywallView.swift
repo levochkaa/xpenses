@@ -34,11 +34,7 @@ struct PaywallView: View {
     var body: some View {
         SubscriptionStoreView(productIDs: store.ids) {
             VStack(spacing: 10) {
-                Image(.icon)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 80, height: 80)
-                    .clipShape(.rect(cornerRadius: 20))
+                AppIconView()
                     .padding(.top)
                 
                 Text("xpenses+")

@@ -3,6 +3,7 @@
 import SwiftUI
 import SwiftData
 
+// @ModelActor
 actor ModelActor {
     static let shared = ModelActor()
     
@@ -29,42 +30,20 @@ actor ModelActor {
             self.context = context
             
             self.executor = DefaultSerialModelExecutor(modelContext: context)
-            
+        } catch {
+            fatalError("\(error)")
+        }
+    }
+    
+    func initialize() async {
+        do {
             let wallets = try context.fetch(FetchDescriptor<Wallet>())
             let categories = try context.fetch(FetchDescriptor<Category>())
             let transactions = try context.fetch(FetchDescriptor<WalletTransaction>())
+            let currencies = try context.fetch(FetchDescriptor<DynamicCurrency>())
+            let icons = try context.fetch(FetchDescriptor<DynamicWalletIcon>())
             
-            var currencies = try context.fetch(FetchDescriptor<DynamicCurrency>())
-            func add(_ model: DynamicCurrency) {
-                context.insert(model)
-                currencies.append(model)
-            }
-            if !currencies.contains(where: { $0.id == DynamicCurrency.usd.id }) { add(DynamicCurrency.usd) }
-            if !currencies.contains(where: { $0.id == DynamicCurrency.rub.id }) { add(DynamicCurrency.rub) }
-            if !currencies.contains(where: { $0.id == DynamicCurrency.gel.id }) { add(DynamicCurrency.gel) }
-            if !currencies.contains(where: { $0.id == DynamicCurrency.kgs.id }) { add(DynamicCurrency.kgs) }
-            if !currencies.contains(where: { $0.id == DynamicCurrency.try.id }) { add(DynamicCurrency.try) }
-            if !currencies.contains(where: { $0.id == DynamicCurrency.eur.id }) { add(DynamicCurrency.eur) }
-            if !currencies.contains(where: { $0.id == DynamicCurrency.czk.id }) { add(DynamicCurrency.czk) }
-            
-            var icons = try context.fetch(FetchDescriptor<DynamicWalletIcon>())
-            func add(_ model: DynamicWalletIcon) {
-                context.insert(model)
-                icons.append(model)
-            }
-            if !icons.contains(where: { $0.id == DynamicWalletIcon.tinkoff.id }) { add(DynamicWalletIcon.tinkoff) }
-            if !icons.contains(where: { $0.id == DynamicWalletIcon.bakai.id }) { add(DynamicWalletIcon.bakai) }
-            if !icons.contains(where: { $0.id == DynamicWalletIcon.binance.id }) { add(DynamicWalletIcon.binance) }
-            if !icons.contains(where: { $0.id == DynamicWalletIcon.ozon.id }) { add(DynamicWalletIcon.ozon) }
-            if !icons.contains(where: { $0.id == DynamicWalletIcon.qiwi.id }) { add(DynamicWalletIcon.qiwi) }
-            if !icons.contains(where: { $0.id == DynamicWalletIcon.trust.id }) { add(DynamicWalletIcon.trust) }
-            if !icons.contains(where: { $0.id == DynamicWalletIcon.cryptobot.id }) { add(DynamicWalletIcon.cryptobot) }
-            if !icons.contains(where: { $0.id == DynamicWalletIcon.telegram.id }) { add(DynamicWalletIcon.telegram) }
-            if !icons.contains(where: { $0.id == DynamicWalletIcon.ininal.id }) { add(DynamicWalletIcon.ininal) }
-            if !icons.contains(where: { $0.id == DynamicWalletIcon.tonkeeper.id }) { add(DynamicWalletIcon.tonkeeper) }
-            if !icons.contains(where: { $0.id == DynamicWalletIcon.sberbank.id }) { add(DynamicWalletIcon.sberbank) }
-            
-            Task.main { [currencies, icons] in
+            await main {
                 let dataStore: DataStore = .shared
                 dataStore.wallets = wallets
                 dataStore.categories = categories
@@ -73,13 +52,40 @@ actor ModelActor {
                 dataStore.icons = icons
             }
         } catch {
-            fatalError("\(error)")
+            print("error fetching data: \(error)")
+        }
+        await main {
+            DataStore.shared.initialized = true
         }
     }
     
-    func add(model: any DataModel) async {
-        context.insert(model)
+    func fullfillExampleData() async {
+        for currency in [DynamicCurrency].default {
+            await add(model: currency, save: false)
+        }
+        
+        for icon in [DynamicWalletIcon].default {
+            await add(model: icon, save: false)
+        }
+        
+//        for category in [Category].example {
+//            await add(model: category, save: false)
+//        }
+//        
+//        for wallet in [Wallet].example {
+//            await add(model: wallet, save: false)
+//        }
+//        
+//        for transaction in [WalletTransaction].example {
+//            await add(model: transaction, save: false)
+//        }
+        
         saveIfNeeded()
+    }
+    
+    func add(model: any DataModel, save: Bool = true) async {
+        context.insert(model)
+        if save { saveIfNeeded() }
         
         await main {
             withAnimation {

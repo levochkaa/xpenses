@@ -1,0 +1,47 @@
+// LaunchView.swift
+
+import SwiftUI
+
+struct LaunchView: View {
+    var body: some View {
+        AppIconView(scale: 2)
+    }
+}
+
+struct FirstLaunchView: View {
+    @AppStorage("firstLaunchViewShown") private var firstLaunchViewShown = false
+    @Environment(\.modelActor) private var modelActor
+    @State private var isLoading = false
+    
+    var body: some View {
+        VStack(spacing: 10) {
+            AppIconView(scale: 2)
+                .padding(.bottom)
+            
+            Text("welcome to xpenses")
+                .font(.largeTitle)
+                .bold()
+            
+            Text("simple. fast. secure.")
+                .font(.headline)
+            
+            Button("add example transactions") {
+                isLoading = true
+                Task.main {
+                    await modelActor.fullfillExampleData()
+                    isLoading = false
+                    firstLaunchViewShown = true
+                }
+            }
+            .disabled(isLoading)
+            .animation(.default, value: isLoading)
+            .buttonStyle(.borderedProminent)
+            .padding(.top)
+        }
+    }
+}
+
+#Preview {
+    FirstLaunchView()
+        .modelContainer(for: models, inMemory: true)
+}

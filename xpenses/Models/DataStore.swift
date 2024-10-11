@@ -9,6 +9,8 @@ protocol DataModel: PersistentModel {}
 @MainActor @Observable final class DataStore {
     static let shared = DataStore()
     
+    var initialized = false
+    
     var wallets = [Wallet]()
     var categories = [Category]()
     var transactions = [WalletTransaction]()

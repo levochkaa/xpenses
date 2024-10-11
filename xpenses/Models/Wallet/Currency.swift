@@ -47,3 +47,9 @@ enum Currency: String, Codable {
         || abbreviation?.lowercased().contains(query) ?? false
     }
 }
+
+extension [DynamicCurrency] {
+    static var `default`: [DynamicCurrency] {
+        [.usd, .rub, .gel, .kgs, .try, .eur, .czk]
+    }
+}

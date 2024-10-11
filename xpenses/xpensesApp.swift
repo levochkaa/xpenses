@@ -20,9 +20,9 @@ struct xpensesApp: App {
     @State private var dataStore: DataStore = .shared
     
     init() {
-        _ = ModelActor.shared
         Rates.shared.initialize()
         Store.shared.initialize()
+        Task.main(priority: .high) { await ModelActor.shared.initialize() }
     }
 
     var body: some Scene {
