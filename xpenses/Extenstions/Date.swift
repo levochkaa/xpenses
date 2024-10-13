@@ -4,6 +4,6 @@ import SwiftUI
 
 extension Date {
     func decreasingDays(_ days: Int) -> Date {
-        addingTimeInterval(-(days * 60 * 60 * 24))
+        addingTimeInterval(-TimeInterval(days * 60 * 60 * 24))
     }
 }
