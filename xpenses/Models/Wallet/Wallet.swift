@@ -21,7 +21,7 @@ extension Wallet {
 }
 
 @Model final class Wallet1: Identifiable, DataModel {
-    var id = UUID()
+    var id: UUID = UUID()
     var name: String = ""
     /// @available(*, deprecated, renamed: "currencyID", message: "Dynamic currency is now used")
     var currency: Currency = Currency.usd
@@ -34,6 +34,7 @@ extension Wallet {
     var order: Int = 0
     
     init(
+        id: String = UUID().uuidString,
         name: String,
         currencyID: DynamicCurrency.ID,
         balance: Double,
@@ -41,6 +42,7 @@ extension Wallet {
         iconID: DynamicWalletIcon.ID?,
         order: Int = 0
     ) {
+        self.id = UUID(uuidString: id) ?? UUID()
         self.name = name
         self.currencyID = currencyID
         self.balance = balance
@@ -54,6 +56,7 @@ extension [Wallet] {
     static var `default`: [Wallet] {
         [
             .init(
+                id: "00000000-0000-0000-0000-000000000000",
                 name: "bank account",
                 currencyID: "usd",
                 balance: 5000,
@@ -62,6 +65,7 @@ extension [Wallet] {
                 order: 0
             ),
             .init(
+                id: "00000000-0000-0000-0000-000000000001",
                 name: "crypto wallet",
                 currencyID: "usdt",
                 balance: 2000,

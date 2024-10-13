@@ -23,14 +23,22 @@ extension Category {
 }
 
 @Model final class Category1: Identifiable, DataModel {
-    var id = UUID()
+    var id: UUID = UUID()
     var name: String = ""
     var icon: CategoryIcon = CategoryIcon.creditcard
     var colorComponents: ColorComponents = ColorComponents(red: 0, green: 0, blue: 0, opacity: 0)
     var type: CategoryType = CategoryType.expense
     var order: Int = 0
     
-    init(name: String, icon: CategoryIcon, color: Color, type: CategoryType, order: Int = 0) {
+    init(
+        id: String = UUID().uuidString,
+        name: String,
+        icon: CategoryIcon,
+        color: Color,
+        type: CategoryType,
+        order: Int = 0
+    ) {
+        self.id = UUID(uuidString: id) ?? UUID()
         self.name = name
         self.icon = icon
         self.colorComponents = color.components
@@ -43,6 +51,7 @@ extension [Category] {
     static var `default`: [Category] {
         [
             .init(
+                id: "00000000-0000-0000-0000-000000000000",
                 name: "salary",
                 icon: .dollarsign,
                 color: .green,
@@ -50,6 +59,7 @@ extension [Category] {
                 order: 0
             ),
             .init(
+                id: "00000000-0000-0000-0000-000000000001",
                 name: "transport",
                 icon: .carSide,
                 color: .blue,
@@ -57,6 +67,7 @@ extension [Category] {
                 order: 1
             ),
             .init(
+                id: "00000000-0000-0000-0000-000000000002",
                 name: "home",
                 icon: .house,
                 color: .cyan,
@@ -64,6 +75,7 @@ extension [Category] {
                 order: 2
             ),
             .init(
+                id: "00000000-0000-0000-0000-000000000003",
                 name: "groceries",
                 icon: .basket,
                 color: .orange,
@@ -71,6 +83,7 @@ extension [Category] {
                 order: 3
             ),
             .init(
+                id: "00000000-0000-0000-0000-000000000004",
                 name: "eating out",
                 icon: .forkKnife,
                 color: .green,
@@ -78,6 +91,7 @@ extension [Category] {
                 order: 4
             ),
             .init(
+                id: "00000000-0000-0000-0000-000000000005",
                 name: "cloths",
                 icon: .tshirt,
                 color: .indigo,
@@ -85,6 +99,7 @@ extension [Category] {
                 order: 5
             ),
             .init(
+                id: "00000000-0000-0000-0000-000000000006",
                 name: "entertainment",
                 icon: .gamecontroller,
                 color: .red,
@@ -92,6 +107,7 @@ extension [Category] {
                 order: 6
             ),
             .init(
+                id: "00000000-0000-0000-0000-000000000007",
                 name: "subscriptions",
                 icon: .creditcard,
                 color: .teal,

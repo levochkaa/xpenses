@@ -58,10 +58,352 @@ extension WalletTransaction {
         self.type = type
         self.example = example
     }
+    
+    init(
+        timestamp: Date,
+        comment: String,
+        categoryID: String?,
+        walletID: String,
+        transferWalletID: Wallet.ID?,
+        amount: Double,
+        transferAmount: Double,
+        type: TransactionType,
+        example: Bool = false
+    ) {
+        self.timestamp = timestamp
+        self.comment = comment
+        self.categoryID = UUID(uuidString: categoryID ?? "")
+        self.walletID = UUID(uuidString: walletID) ?? UUID()
+        self.transferWalletID = transferWalletID
+        self.amount = amount
+        self.transferAmount = transferAmount
+        self.type = type
+        self.example = example
+    }
 }
 
 extension [WalletTransaction] {
     static var example: [WalletTransaction] {
-        []
+        [
+            WalletTransaction(
+                timestamp: .now,
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000001",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 450.0,
+                transferAmount: 0,
+                type: .income,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now,
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000004",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 35.6,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(1),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 14.6,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(3),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 67.5,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(3),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000005",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 79.0,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(3),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000001",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 12.8,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+        WalletTransaction(
+                timestamp: .now.decreasingDays(4),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 13.0,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+        WalletTransaction(
+                timestamp: .now.decreasingDays(4),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000001",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 900.0,
+                transferAmount: 0,
+                type: .income,
+                example: true
+            ),
+        WalletTransaction(
+                timestamp: .now.decreasingDays(5),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000002",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 95.6,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+        WalletTransaction(
+                timestamp: .now.decreasingDays(5),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000002",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 540.0,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(6),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 9.66,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(8),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000001",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 12.7,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(8),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 24.95,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(8),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000005",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 34.0,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(9),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000004",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 82.64,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(10),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000007",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 15.0,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(10),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 11.45,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(12),
+                comment: "",
+                categoryID: Optional(CF0D860A-026E-4E3A-8AF3-A288CA6B2224),
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 39.99,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(12),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000001",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 1720.0,
+                transferAmount: 0,
+                type: .income,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(12),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 8.6,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(14),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 9.0,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(16),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000007",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 12.0,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(17),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 57.8,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(17),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000001",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 705.0,
+                transferAmount: 0,
+                type: .income,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(17),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000001",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 19.0,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(20),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 42.0,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(22),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 17.16,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(22),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000005",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 14.65,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+            WalletTransaction(
+                timestamp: .now.decreasingDays(23),
+                comment: "",
+                categoryID: "00000000-0000-0000-0000-000000000003",
+                walletID: "00000000-0000-0000-0000-000000000000",
+                transferWalletID: nil,
+                amount: 8.77,
+                transferAmount: 0,
+                type: .expense,
+                example: true
+            ),
+        ]
     }
 }
