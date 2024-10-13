@@ -151,7 +151,7 @@ extension [WalletTransaction] {
                 type: .expense,
                 example: true
             ),
-        WalletTransaction(
+            WalletTransaction(
                 timestamp: .now.decreasingDays(4),
                 comment: "",
                 categoryID: "00000000-0000-0000-0000-000000000003",
@@ -162,7 +162,7 @@ extension [WalletTransaction] {
                 type: .expense,
                 example: true
             ),
-        WalletTransaction(
+            WalletTransaction(
                 timestamp: .now.decreasingDays(4),
                 comment: "",
                 categoryID: "00000000-0000-0000-0000-000000000001",
@@ -173,7 +173,7 @@ extension [WalletTransaction] {
                 type: .income,
                 example: true
             ),
-        WalletTransaction(
+            WalletTransaction(
                 timestamp: .now.decreasingDays(5),
                 comment: "",
                 categoryID: "00000000-0000-0000-0000-000000000002",
@@ -184,7 +184,7 @@ extension [WalletTransaction] {
                 type: .expense,
                 example: true
             ),
-        WalletTransaction(
+            WalletTransaction(
                 timestamp: .now.decreasingDays(5),
                 comment: "",
                 categoryID: "00000000-0000-0000-0000-000000000002",
@@ -275,7 +275,7 @@ extension [WalletTransaction] {
             WalletTransaction(
                 timestamp: .now.decreasingDays(12),
                 comment: "",
-                categoryID: Optional(CF0D860A-026E-4E3A-8AF3-A288CA6B2224),
+                categoryID: "00000000-0000-0000-0000-000000000006",
                 walletID: "00000000-0000-0000-0000-000000000000",
                 transferWalletID: nil,
                 amount: 39.99,
