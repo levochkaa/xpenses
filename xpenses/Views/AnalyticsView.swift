@@ -18,7 +18,13 @@ struct AnalyticsView: View {
             .filter { $0.type != .transfer }
     }
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
-    private var categories: [Category] { dataStore.categories.sorted(by: { $0.order < $1.order }) }
+    private var categories: [(Category, Double)] {
+        dataStore.categories.map { category in
+            let transactions = currentTransactions.filter { $0.categoryID == category.id }
+            let sum = sum(transactions)
+            return (category, sum)
+        }.sorted(by: { $0.1 < $1.1 })
+    }
     private var currencies: [DynamicCurrency] { dataStore.currencies }
     private var icons: [DynamicWalletIcon] { dataStore.icons }
     
@@ -49,23 +55,27 @@ struct AnalyticsView: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker(selection: $year) {
-                        ForEach(years, id: \.self) { year in
-                            Text(year, format: .number)
-                                .tag(year)
+                    if years.count > 1 {
+                        Picker(selection: $year) {
+                            ForEach(years, id: \.self) { year in
+                                Text(year, format: .number)
+                                    .tag(year)
+                            }
                         }
+                        .pickerStyle(.segmented)
+                        .listRowSeparator(.hidden, edges: .bottom)
                     }
-                    .pickerStyle(.segmented)
-                    .listRowSeparator(.hidden, edges: .bottom)
                     
-                    Picker(selection: $month) {
-                        ForEach(months) { month in
-                            Text(month.shortCode)
-                                .tag(month)
+                    if months.count > 1 {
+                        Picker(selection: $month) {
+                            ForEach(months) { month in
+                                Text(month.shortCode)
+                                    .tag(month)
+                            }
                         }
+                        .pickerStyle(.segmented)
+                        .listRowSeparator(.hidden, edges: .bottom)
                     }
-                    .pickerStyle(.segmented)
-                    .listRowSeparator(.hidden, edges: .bottom)
                     
                     Picker(selection: $transactionType) {
                         ForEach(TransactionType.allCases.filter { $0 != .transfer }) { type in
@@ -80,8 +90,8 @@ struct AnalyticsView: View {
                 }
                 
                 Section {
-                    ForEach(categories) { category in
-                        categoryView(category)
+                    ForEach(categories, id: \.0) { category, sum in
+                        categoryView(category, sum: sum)
                     }
                     categoryView()
                 } header: {
@@ -102,7 +112,7 @@ struct AnalyticsView: View {
         }
     }
     
-    @ViewBuilder func categoryView(_ category: Category? = nil) -> some View {
+    @ViewBuilder func categoryView(_ category: Category? = nil, sum: Double? = nil) -> some View {
         let transactions = currentTransactions.filter { $0.categoryID == category?.id }
         if !transactions.isEmpty {
             HStack {
@@ -113,13 +123,13 @@ struct AnalyticsView: View {
                 }
                 Text(category?.name ?? "no category")
                 Spacer()
-                sumText(transactions)
+                sumText(transactions, sum: sum)
             }
         }
     }
     
-    @ViewBuilder func sumText(_ transactions: [WalletTransaction]) -> some View {
-        let sum = sum(transactions)
+    @ViewBuilder func sumText(_ transactions: [WalletTransaction], sum: Double? = nil) -> some View {
+        let sum = sum ?? self.sum(transactions)
         Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: "$"))")
     }
     
