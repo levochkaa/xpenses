@@ -81,7 +81,7 @@ struct CategoryView: View {
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("save", action: save)
+                    Button(systemImage: "checkmark", action: save)
                         .bold()
                         .disabled(name.isEmpty)
                 }
