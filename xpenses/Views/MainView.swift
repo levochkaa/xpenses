@@ -128,11 +128,11 @@ struct MainView: View {
                 guard !isSubscribed else { return }
                 showPaywallView = true
             }
-            .sheet(item: $editTransaction) { transaction in
+            .navigationDestination(item: $editTransaction) { transaction in
                 TransactionView(transaction: transaction)
                     .presentationCornerRadius(30)
             }
-            .sheet(isPresented: $showAddTransaction) {
+            .navigationDestination(isPresented: $showAddTransaction) {
                 TransactionView(transaction: nil)
                     .presentationCornerRadius(30)
             }

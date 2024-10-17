@@ -190,12 +190,12 @@ struct TransactionView: View {
                 }
             }
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(systemImage: "xmark") {
-                        dismiss()
-                    }
-                    .bold()
-                }
+//                ToolbarItem(placement: .topBarLeading) {
+//                    Button(systemImage: "xmark") {
+//                        dismiss()
+//                    }
+//                    .bold()
+//                }
                 
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("save", action: save)
