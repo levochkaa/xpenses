@@ -23,12 +23,14 @@ struct WalletView: View {
     
     @State private var showSelectIcon = false
     @State private var showSelectCurrency = false
+    @State private var showPaywallView = false
     
     @FocusState private var focused
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
     @Environment(\.dataStore) private var dataStore
+    @Environment(\.isSubscribed) private var isSubscribed
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
     private var currencies: [DynamicCurrency] { dataStore.currencies }
     private var icons: [DynamicWalletIcon] { dataStore.icons }
@@ -47,7 +49,11 @@ struct WalletView: View {
                 }
                 
                 Button {
-                    showSelectCurrency = true
+                    if isSubscribed {
+                        showSelectCurrency = true
+                    } else {
+                        showPaywallView = true
+                    }
                 } label: {
                     HStack {
                         Text("currency")
@@ -86,6 +92,10 @@ struct WalletView: View {
             .bold()
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("\(wallet == nil ? "add" : "edit") wallet")
+            .sheet(isPresented: $showPaywallView) {
+                PaywallView()
+                    .presentationCornerRadius(30)
+            }
             .sheet(isPresented: $showSelectIcon) {
                 SelectWalletIconView(icon: $icon)
                     .presentationCornerRadius(30)
