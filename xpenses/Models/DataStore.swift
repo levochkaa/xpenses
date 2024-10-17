@@ -10,7 +10,17 @@ protocol DataModel: PersistentModel {}
     static let shared = DataStore()
     
     var initialized = false
-    var example = false
+    var example: Bool {
+        get {
+            access(keyPath: \.example)
+            return UserDefaults.shared.bool(forKey: "example")
+        }
+        set {
+            withMutation(keyPath: \.example) {
+                UserDefaults.shared.set(newValue, forKey: "example")
+            }
+        }
+    }
     
     var wallets = [Wallet]()
     var categories = [Category]()
