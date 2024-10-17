@@ -39,7 +39,7 @@ enum Currency: String, Codable {
     static var `try`: DynamicCurrency { .init("try", name: "Turkish Lira", currencyCode: "TRY", symbol: "₺", abbreviation: "TL") }
     static var eur: DynamicCurrency { .init("eur", name: "Euro", currencyCode: "EUR", symbol: "€", abbreviation: nil) }
     static var czk: DynamicCurrency { .init("czk", name: "Czech Koruna", currencyCode: "CZK", symbol: "Kč", abbreviation: nil) }
-    static var usdt: DynamicCurrency { .init("usdt", name: "Tether USDT", currencyCode: "USDT", symbol: "$", abbreviation: "$USDT") }
+    static var usdt: DynamicCurrency { .init("usdt", name: "Tether", currencyCode: "USDT", symbol: "$", abbreviation: "$USDT") }
     
     func filtered(query: String) -> Bool {
         name.lowercased().contains(query)
