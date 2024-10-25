@@ -10,10 +10,10 @@ enum Feature: String, Identifiable, CaseIterable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .edit: "Edit transactions"
-        case .analytics: "Analyze xpenses"
-        case .icons: "Custom icons"
-        case .currencies: "Custom currencies"
+        case .edit:       "edit transactions"
+        case .analytics:  "analyze"
+        case .icons:      "custom icons"
+        case .currencies: "currencies"
         }
     }
     var icon: String {
@@ -51,7 +51,7 @@ struct PaywallView: View {
                     }
                 }
                 
-                feature(icon: "lock.open", title: "No limits", width: width * 2 + 5, alignment: .center)
+                feature(icon: "lock.open", title: "no limits", width: width * 2 + 5, alignment: .center)
             }
         }
         .storeButton(.hidden, for: .redeemCode)
