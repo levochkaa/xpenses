@@ -17,9 +17,11 @@ struct MainView: View {
     @State private var isLoading = false
     
     @Environment(\.modelActor) private var modelActor
-    @Environment(\.dataStore) private var dataStore
-    @Environment(\.usdRates) private var usdRates
-    @Environment(\.isSubscribed) private var isSubscribed
+    @State private var dataStore: DataStore = .shared
+    @State private var rates: Rates = .shared
+    private var usdRates: [String: Double] { rates.usdRates }
+    @State private var store: Store = .shared
+    private var isSubscribed: Bool { store.isSubscribed }
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
     private var categories: [Category] { dataStore.categories.sorted(by: { $0.order < $1.order }) }
     private var currencies: [DynamicCurrency] { dataStore.currencies }

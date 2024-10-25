@@ -10,8 +10,9 @@ struct AnalyticsView: View {
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
-    @Environment(\.dataStore) private var dataStore
-    @Environment(\.usdRates) private var usdRates
+    @State private var dataStore: DataStore = .shared
+    @State private var rates: Rates = .shared
+    private var usdRates: [String: Double] { rates.usdRates }
     private var transactions: [WalletTransaction] {
         dataStore.transactions
             .sorted(by: { $0.timestamp > $1.timestamp })

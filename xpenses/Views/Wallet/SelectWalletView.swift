@@ -12,7 +12,7 @@ struct SelectWalletView: View {
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
-    @Environment(\.dataStore) private var dataStore
+    @State private var dataStore: DataStore = .shared
     private var wallets: [Wallet] {
         let wallets = dataStore.wallets.sorted(by: { $0.order < $1.order })
         guard !query.isEmpty else { return wallets }

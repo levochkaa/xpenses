@@ -6,8 +6,8 @@ import SwiftData
 struct RootView: View {
     @AppStorage("firstLaunchViewShown", store: .shared) private var firstLaunchViewShown = false
     
-    @Environment(\.store) private var store
-    @Environment(\.dataStore) private var dataStore
+    @State private var store: Store = .shared
+    @State private var dataStore: DataStore = .shared
     private var initialized: Bool { store.initialized && dataStore.initialized }
     private var animation: Animation { .smooth(duration: 0.35) }
     

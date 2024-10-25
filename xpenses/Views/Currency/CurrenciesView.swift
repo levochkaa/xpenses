@@ -3,8 +3,9 @@
 import SwiftUI
 
 struct CurrenciesView: View {
-    @Environment(\.dataStore) private var dataStore
-    @Environment(\.usdRates) private var usdRates
+    @State private var dataStore: DataStore = .shared
+    @State private var rates: Rates = .shared
+    private var usdRates: [String: Double] { rates.usdRates }
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
     private var categories: [Category] { dataStore.categories.sorted(by: { $0.order < $1.order }) }
     private var currencies: [DynamicCurrency] { dataStore.currencies }

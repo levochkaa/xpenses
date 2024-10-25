@@ -26,7 +26,7 @@ struct CurrencyView: View {
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
-    @Environment(\.dataStore) private var dataStore
+    @State private var dataStore: DataStore = .shared
     var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
     var currencies: [DynamicCurrency] { dataStore.currencies }
     

@@ -13,8 +13,9 @@ struct SelectWalletIconView: View {
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
-    @Environment(\.dataStore) private var dataStore
-    @Environment(\.isSubscribed) private var isSubscribed
+    @State private var dataStore: DataStore = .shared
+    @State private var store: Store = .shared
+    private var isSubscribed: Bool { store.isSubscribed }
     private var icons: [DynamicWalletIcon] {
         let icons = dataStore.icons
         guard !query.isEmpty else { return icons }

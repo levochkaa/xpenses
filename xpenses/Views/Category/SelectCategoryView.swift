@@ -13,7 +13,7 @@ struct SelectCategoryView: View {
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
-    @Environment(\.dataStore) private var dataStore
+    @State private var dataStore: DataStore = .shared
     private var categories: [Category] {
         let categories = dataStore.categories
             .sorted(by: { $0.order < $1.order })

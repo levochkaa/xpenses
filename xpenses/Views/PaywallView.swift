@@ -27,7 +27,7 @@ enum Feature: String, Identifiable, CaseIterable {
 }
 
 struct PaywallView: View {
-    @Environment(\.store) private var store
+    @State private var store: Store = .shared
     @Environment(\.dismiss) private var dismiss
     
     private var width: CGFloat { screenSize.width / 2 - 16 }

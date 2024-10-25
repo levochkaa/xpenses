@@ -11,7 +11,7 @@ struct LaunchView: View {
 struct FirstLaunchView: View {
     @AppStorage("firstLaunchViewShown", store: .shared) private var firstLaunchViewShown = false
     @Environment(\.modelActor) private var modelActor
-    @Environment(\.dataStore) private var dataStore
+    @State private var dataStore: DataStore = .shared
     @State private var isLoading = false
     
     var body: some View {

@@ -23,7 +23,7 @@ struct TransactionView: View {
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
-    @Environment(\.dataStore) private var dataStore
+    @State private var dataStore: DataStore = .shared
     private var transactions: [WalletTransaction] { dataStore.transactions.sorted(by: { $0.timestamp > $1.timestamp }) }
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
     private var categories: [Category] { dataStore.categories.sorted(by: { $0.order < $1.order }) }

@@ -1,8 +1,9 @@
 // Rates.swift
 
 import Foundation
+import Observation
 
-final class Rates {
+@Observable final class Rates {
     static let shared = Rates()
     
     /// currencyCode: Currency Name
