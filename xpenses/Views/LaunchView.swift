@@ -4,7 +4,11 @@ import SwiftUI
 
 struct LaunchView: View {
     var body: some View {
-        AppIconView(scale: 2)
+        Color.clear
+            .overlay {
+                AppIconView(scale: 2)
+            }
+            .ignoresSafeArea()
     }
 }
 
