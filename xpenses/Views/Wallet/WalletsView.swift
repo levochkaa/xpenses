@@ -100,7 +100,7 @@ struct WalletsView: View {
                     .presentationCornerRadius(30)
             }
             .toolbar {
-                ToolbarItemGroup(placement: .topBarTrailing) {
+                ToolbarItem(placement: .topBarLeading) {
                     Button(systemImage: editMode == .active ? "checkmark" : "pencil") {
                         withAnimation {
                             editMode = editMode == .active ? .inactive : .active
@@ -108,7 +108,9 @@ struct WalletsView: View {
                     }
                     .bold()
                     .disabled(wallets.isEmpty)
-                    
+                }
+                
+                ToolbarItem(placement: .topBarTrailing) {
                     if editMode == .active {
                         Button(systemImage: "trash", role: .destructive) {
                             Task.background {

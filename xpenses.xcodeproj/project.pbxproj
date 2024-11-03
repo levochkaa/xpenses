@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		DF26EF9D2CB9384A007E6645 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF26EF9C2CB93847007E6645 /* MainView.swift */; };
+		DF26EF9D2CB9384A007E6645 /* TransactionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF26EF9C2CB93847007E6645 /* TransactionsView.swift */; };
 		DF26EFA12CB938B2007E6645 /* AppIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF26EFA02CB938B0007E6645 /* AppIconView.swift */; };
 		DF26EFA32CB938C7007E6645 /* LaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF26EFA22CB938C7007E6645 /* LaunchView.swift */; };
 		DF26EFA52CB93923007E6645 /* UserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF26EFA42CB93920007E6645 /* UserDefaults.swift */; };
@@ -30,6 +30,11 @@
 		DF51E4342C1DE0E000A0D46D /* SelectCurrencyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF51E4332C1DE0DF00A0D46D /* SelectCurrencyView.swift */; };
 		DF51E4362C1DE0FA00A0D46D /* Array.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF51E4352C1DE0F900A0D46D /* Array.swift */; };
 		DF51E4422C1E254400A0D46D /* AnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF51E4412C1E254000A0D46D /* AnalyticsView.swift */; };
+		DF6428402CD8153900FF5871 /* Bundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF64283F2CD8153700FF5871 /* Bundle.swift */; };
+		DF6428422CD817B800FF5871 /* Tab.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6428412CD817B700FF5871 /* Tab.swift */; };
+		DF6428442CD817D200FF5871 /* SafeAreaInsetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6428432CD817D200FF5871 /* SafeAreaInsetView.swift */; };
+		DF6428462CD817E600FF5871 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6428452CD817E600FF5871 /* SettingsView.swift */; };
+		DF6428482CD817F400FF5871 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6428472CD817F400FF5871 /* MainView.swift */; };
 		DF671A5E2B80E7E800FDDFCB /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF671A5D2B80E7E700FDDFCB /* Currency.swift */; };
 		DF671A602B810E5D00FDDFCB /* SelectWalletIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF671A5F2B810E5D00FDDFCB /* SelectWalletIconView.swift */; };
 		DF671A622B810E7700FDDFCB /* WalletIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF671A612B810E7700FDDFCB /* WalletIconView.swift */; };
@@ -69,7 +74,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		DF26EF9C2CB93847007E6645 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		DF26EF9C2CB93847007E6645 /* TransactionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionsView.swift; sourceTree = "<group>"; };
 		DF26EFA02CB938B0007E6645 /* AppIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconView.swift; sourceTree = "<group>"; };
 		DF26EFA22CB938C7007E6645 /* LaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchView.swift; sourceTree = "<group>"; };
 		DF26EFA42CB93920007E6645 /* UserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaults.swift; sourceTree = "<group>"; };
@@ -95,6 +100,11 @@
 		DF51E4332C1DE0DF00A0D46D /* SelectCurrencyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectCurrencyView.swift; sourceTree = "<group>"; };
 		DF51E4352C1DE0F900A0D46D /* Array.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Array.swift; sourceTree = "<group>"; };
 		DF51E4412C1E254000A0D46D /* AnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsView.swift; sourceTree = "<group>"; };
+		DF64283F2CD8153700FF5871 /* Bundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bundle.swift; sourceTree = "<group>"; };
+		DF6428412CD817B700FF5871 /* Tab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tab.swift; sourceTree = "<group>"; };
+		DF6428432CD817D200FF5871 /* SafeAreaInsetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeAreaInsetView.swift; sourceTree = "<group>"; };
+		DF6428452CD817E600FF5871 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		DF6428472CD817F400FF5871 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		DF671A5D2B80E7E700FDDFCB /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Currency.swift; sourceTree = "<group>"; };
 		DF671A5F2B810E5D00FDDFCB /* SelectWalletIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectWalletIconView.swift; sourceTree = "<group>"; };
 		DF671A612B810E7700FDDFCB /* WalletIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletIconView.swift; sourceTree = "<group>"; };
@@ -186,6 +196,7 @@
 				DF6DB5162CA8A60100FA1058 /* Store.swift */,
 				DFA1BFB92CA0D15C007BC58C /* Rates.swift */,
 				DF6DB51A2CA8BB3500FA1058 /* Constants.swift */,
+				DF6428412CD817B700FF5871 /* Tab.swift */,
 				DFA1BFB72CA0C0A3007BC58C /* ModelActor.swift */,
 				DFA1BFB32CA0C07C007BC58C /* DataStore.swift */,
 				DF99AC482B8A58FA002CB766 /* TransactionFocus.swift */,
@@ -202,7 +213,10 @@
 				DF51E43A2C1DF8F700A0D46D /* Common */,
 				DF4DAB952B66F00B00DF71EE /* RootView.swift */,
 				DF26EFA22CB938C7007E6645 /* LaunchView.swift */,
-				DF26EF9C2CB93847007E6645 /* MainView.swift */,
+				DF6428432CD817D200FF5871 /* SafeAreaInsetView.swift */,
+				DF6428452CD817E600FF5871 /* SettingsView.swift */,
+				DF6428472CD817F400FF5871 /* MainView.swift */,
+				DF26EF9C2CB93847007E6645 /* TransactionsView.swift */,
 				DF6DB51C2CA8BFF400FA1058 /* PaywallView.swift */,
 				DFDE60CE2B6C577C00C860E9 /* TransactionView.swift */,
 				DF51E4412C1E254000A0D46D /* AnalyticsView.swift */,
@@ -213,6 +227,7 @@
 		DF4DAB902B66DCA400DF71EE /* Extenstions */ = {
 			isa = PBXGroup;
 			children = (
+				DF64283F2CD8153700FF5871 /* Bundle.swift */,
 				DF26EFAA2CBBD1BB007E6645 /* Date.swift */,
 				DF26EFA62CB93FBF007E6645 /* URL.swift */,
 				DF26EFA42CB93920007E6645 /* UserDefaults.swift */,
@@ -384,12 +399,14 @@
 				DF4DAB942B66EFF400DF71EE /* CategoriesView.swift in Sources */,
 				DF671A622B810E7700FDDFCB /* WalletIconView.swift in Sources */,
 				DF3BC0532B8A34900083FF97 /* SelectCategoryIconView.swift in Sources */,
+				DF6428482CD817F400FF5871 /* MainView.swift in Sources */,
 				DFE1725A2C96235C00835E35 /* CurrencyView.swift in Sources */,
 				DF26EFA92CB9576D007E6645 /* MailView.swift in Sources */,
 				DFDE60C52B6C530100C860E9 /* Category.swift in Sources */,
 				DFDE60CB2B6C537100C860E9 /* ColorComponents.swift in Sources */,
 				DF51E4362C1DE0FA00A0D46D /* Array.swift in Sources */,
 				DFDE60C12B6C522500C860E9 /* ModelContext.swift in Sources */,
+				DF6428442CD817D200FF5871 /* SafeAreaInsetView.swift in Sources */,
 				DF26EFA12CB938B2007E6645 /* AppIconView.swift in Sources */,
 				DF6DB5212CA9802700FA1058 /* UIApplication.swift in Sources */,
 				DFDE60D32B6C57A400C860E9 /* SelectWalletView.swift in Sources */,
@@ -397,12 +414,13 @@
 				DF4421312B6D25E800A16BCF /* Picker.swift in Sources */,
 				DF3BC04D2B8A1AFA0083FF97 /* View.swift in Sources */,
 				DFDE60CD2B6C537F00C860E9 /* TransactionType.swift in Sources */,
-				DF26EF9D2CB9384A007E6645 /* MainView.swift in Sources */,
+				DF26EF9D2CB9384A007E6645 /* TransactionsView.swift in Sources */,
 				DFDE60C92B6C536000C860E9 /* Color.swift in Sources */,
 				DF6DB5172CA8A60A00FA1058 /* Store.swift in Sources */,
 				DFA1BFB42CA0C07C007BC58C /* DataStore.swift in Sources */,
 				DF51E4342C1DE0E000A0D46D /* SelectCurrencyView.swift in Sources */,
 				DFA1BFB62CA0C094007BC58C /* EnvironmentValues.swift in Sources */,
+				DF6428402CD8153900FF5871 /* Bundle.swift in Sources */,
 				DF3BC04B2B8A1AE20083FF97 /* WalletIcon.swift in Sources */,
 				DF6DB5132CA894E500FA1058 /* Month.swift in Sources */,
 				DF72BC6D2BD538B400B23124 /* If.swift in Sources */,
@@ -424,7 +442,9 @@
 				DFA1BFB22C9DCE9B007BC58C /* Task.swift in Sources */,
 				DFEA82602BF79D65007193AE /* CategoryType.swift in Sources */,
 				DF816C9B2C97730200633A28 /* String.swift in Sources */,
+				DF6428462CD817E600FF5871 /* SettingsView.swift in Sources */,
 				DFE172612C975CDE00835E35 /* Collection.swift in Sources */,
+				DF6428422CD817B800FF5871 /* Tab.swift in Sources */,
 				DF671A5E2B80E7E800FDDFCB /* Currency.swift in Sources */,
 				DF6DB51F2CA9800800FA1058 /* UIEdgeInsets.swift in Sources */,
 				DFA1BFB82CA0C0A5007BC58C /* ModelActor.swift in Sources */,
