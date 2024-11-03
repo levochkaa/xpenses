@@ -2,7 +2,6 @@
 
 import SwiftUI
 import StoreKit
-import SafariServices
 
 enum Feature: String, Identifiable, CaseIterable {
     case edit, analytics, icons, currencies
@@ -55,12 +54,12 @@ struct PaywallView: View {
             }
         }
         .storeButton(.hidden, for: .redeemCode)
-        .storeButton(.visible, for: .restorePurchases)
+        .storeButton(.hidden, for: .restorePurchases)
         .storeButton(.visible, for: .cancellation)
         .subscriptionStoreControlStyle(.prominentPicker)
         .subscriptionStoreButtonLabel(.action)
-        .subscriptionStorePolicyDestination(for: .termsOfService) { policy(.terms) }
-        .subscriptionStorePolicyDestination(for: .privacyPolicy) { policy(.privacy) }
+//        .subscriptionStorePolicyDestination(for: .termsOfService) { policy(.terms) }
+//        .subscriptionStorePolicyDestination(for: .privacyPolicy) { policy(.privacy) }
         .onInAppPurchaseCompletion { product, result in
             guard case .success(.success(.verified(let transaction))) = result else { return }
             await store.update(transaction.subscriptionStatus)
@@ -83,22 +82,6 @@ struct PaywallView: View {
         .background(.bar)
         .clipShape(.rect(cornerRadius: 10))
     }
-    
-    func policy(_ url: URL) -> some View {
-        Safari(url: url)
-            .frame(width: screenSize.width)
-            .ignoresSafeArea()
-    }
-}
-
-struct Safari: UIViewControllerRepresentable {
-    let url: URL
-    
-    func makeUIViewController(context: Context) -> SFSafariViewController {
-        SFSafariViewController(url: url)
-    }
-    
-    func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {}
 }
 
 #Preview {

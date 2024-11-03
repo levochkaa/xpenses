@@ -36,6 +36,7 @@
 		DF6428462CD817E600FF5871 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6428452CD817E600FF5871 /* SettingsView.swift */; };
 		DF6428482CD817F400FF5871 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6428472CD817F400FF5871 /* MainView.swift */; };
 		DF64284A2CD81C6200FF5871 /* Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6428492CD81C6200FF5871 /* Navigation.swift */; };
+		DF64284C2CD81D4E00FF5871 /* Safari.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF64284B2CD81D4C00FF5871 /* Safari.swift */; };
 		DF671A5E2B80E7E800FDDFCB /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF671A5D2B80E7E700FDDFCB /* Currency.swift */; };
 		DF671A602B810E5D00FDDFCB /* SelectWalletIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF671A5F2B810E5D00FDDFCB /* SelectWalletIconView.swift */; };
 		DF671A622B810E7700FDDFCB /* WalletIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF671A612B810E7700FDDFCB /* WalletIconView.swift */; };
@@ -107,6 +108,7 @@
 		DF6428452CD817E600FF5871 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		DF6428472CD817F400FF5871 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		DF6428492CD81C6200FF5871 /* Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Navigation.swift; sourceTree = "<group>"; };
+		DF64284B2CD81D4C00FF5871 /* Safari.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Safari.swift; sourceTree = "<group>"; };
 		DF671A5D2B80E7E700FDDFCB /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Currency.swift; sourceTree = "<group>"; };
 		DF671A5F2B810E5D00FDDFCB /* SelectWalletIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectWalletIconView.swift; sourceTree = "<group>"; };
 		DF671A612B810E7700FDDFCB /* WalletIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletIconView.swift; sourceTree = "<group>"; };
@@ -221,6 +223,7 @@
 				DF6428472CD817F400FF5871 /* MainView.swift */,
 				DF26EF9C2CB93847007E6645 /* TransactionsView.swift */,
 				DF6DB51C2CA8BFF400FA1058 /* PaywallView.swift */,
+				DF64284B2CD81D4C00FF5871 /* Safari.swift */,
 				DFDE60CE2B6C577C00C860E9 /* TransactionView.swift */,
 				DF51E4412C1E254000A0D46D /* AnalyticsView.swift */,
 			);
@@ -440,6 +443,7 @@
 				DF26EFA52CB93923007E6645 /* UserDefaults.swift in Sources */,
 				DFEEC3132BB724820075453A /* NumberFormatter.swift in Sources */,
 				DF6DB51B2CA8BB3700FA1058 /* Constants.swift in Sources */,
+				DF64284C2CD81D4E00FF5871 /* Safari.swift in Sources */,
 				DFDE60C32B6C52ED00C860E9 /* Wallet.swift in Sources */,
 				DF4DAB982B66F03900DF71EE /* WalletsView.swift in Sources */,
 				DFA1BFB22C9DCE9B007BC58C /* Task.swift in Sources */,
