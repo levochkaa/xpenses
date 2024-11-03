@@ -1,0 +1,2 @@
+xpenses is your personal expense tracker. 
+It simplifies monitoring your spending with quick transaction entries, customizable wallets, and cross-device syncing.
