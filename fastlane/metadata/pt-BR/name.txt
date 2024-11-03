@@ -1,1 +1,1 @@
-xpenses: rastreador de despesas
+xpenses: controle de despesas
