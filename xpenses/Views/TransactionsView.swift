@@ -5,7 +5,6 @@ import SwiftUI
 struct TransactionsView: View {
     @State private var showAddTransaction = false
     @State private var showCurrenciesView = false
-    @State private var showPaywallView = false
     @State private var editTransaction: WalletTransaction?
     @State private var editMode: EditMode = .inactive
     @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
@@ -117,10 +116,6 @@ struct TransactionsView: View {
             .navigationTitle("transactions")
             .navigationBarTitleDisplayMode(.large)
             .searchable(text: $query, prompt: "search transactions...")
-            .sheet(isPresented: $showPaywallView) {
-                PaywallView()
-                    .presentationCornerRadius(30)
-            }
             .sheet(item: $editTransaction) { transaction in
                 TransactionView(transaction: transaction)
                     .presentationCornerRadius(30)
@@ -210,7 +205,7 @@ struct TransactionsView: View {
             if isSubscribed {
                 editTransaction = transaction
             } else {
-                showPaywallView = true
+                Navigation.shared.present(.paywall)
             }
         } label: {
             if transaction.type == .transfer {
@@ -292,7 +287,7 @@ struct TransactionsView: View {
                 if isSubscribed {
                     editTransaction = transaction
                 } else {
-                    showPaywallView = true
+                    Navigation.shared.present(.paywall)
                 }
             }
             .tint(.orange)
@@ -323,7 +318,7 @@ struct TransactionsView: View {
                 if isSubscribed {
                     editTransaction = transaction
                 } else {
-                    showPaywallView = true
+                    Navigation.shared.present(.paywall)
                 }
             }
             Button("delete", systemImage: "trash", role: .destructive) {

@@ -5,7 +5,6 @@ import SwiftData
 
 struct WalletsView: View {
     @State private var showAddWallet = false
-    @State private var showPaywallView = false
     @State private var editWallet: Wallet?
     @State private var editMode: EditMode = .inactive
     @State private var selectedWalletsIDs = Set<Wallet.ID>()
@@ -87,10 +86,6 @@ struct WalletsView: View {
             }
             .navigationTitle("wallets")
             .searchable(text: $query, prompt: "search wallets...")
-            .sheet(isPresented: $showPaywallView) {
-                PaywallView()
-                    .presentationCornerRadius(30)
-            }
             .sheet(item: $editWallet) { wallet in
                 WalletView(wallet: wallet)
                     .presentationCornerRadius(30)
@@ -135,7 +130,7 @@ struct WalletsView: View {
                             if wallets.count < 3 || isSubscribed {
                                 showAddWallet = true
                             } else {
-                                showPaywallView = true
+                                Navigation.shared.present(.paywall)
                             }
                         }
                         .bold()

@@ -4,7 +4,6 @@ import SwiftUI
 
 struct SafeAreaInsetView: View {
     @State private var isLoading = false
-    @State private var showPaywallView = false
     
     @Environment(\.modelActor) private var modelActor
     @State private var dataStore: DataStore = .shared
@@ -30,17 +29,13 @@ struct SafeAreaInsetView: View {
                 .background(.bar)
             } else if !isSubscribed {
                 Button("subscribe to xpenses+") {
-                    showPaywallView = true
+                    Navigation.shared.present(.paywall)
                 }
                 .bold()
                 .frame(maxWidth: .infinity)
                 .padding(.vertical)
                 .background(.bar)
             }
-        }
-        .sheet(isPresented: $showPaywallView) {
-            PaywallView()
-                .presentationCornerRadius(30)
         }
     }
 }

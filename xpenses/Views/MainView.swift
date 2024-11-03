@@ -4,7 +4,6 @@ import SwiftUI
 
 struct MainView: View {
     @State private var tab: Tab = .default
-    @State private var showPaywallView = false
     
     @State private var store: Store = .shared
     private var isSubscribed: Bool { store.isSubscribed }
@@ -37,17 +36,13 @@ struct MainView: View {
         }
         .onChange(of: tab) { previousTab, newTab in
             if newTab == .analytics, !isSubscribed {
-                showPaywallView = true
+                Navigation.shared.present(.paywall)
                 tab = previousTab
             }
         }
-        .sheet(isPresented: $showPaywallView) {
-            PaywallView()
-                .presentationCornerRadius(30)
-        }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
             guard !isSubscribed else { return }
-            showPaywallView = true
+            Navigation.shared.present(.paywall)
         }
     }
 }

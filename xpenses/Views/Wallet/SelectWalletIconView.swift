@@ -7,7 +7,6 @@ struct SelectWalletIconView: View {
     @Binding var icon: DynamicWalletIcon?
     
     @State private var showAddWalletIcon = false
-    @State private var showPaywallView = false
     @State private var query = ""
     @State private var editWalletIcon: DynamicWalletIcon?
     
@@ -31,10 +30,6 @@ struct SelectWalletIconView: View {
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("select icon")
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search icons...")
-            .sheet(isPresented: $showPaywallView) {
-                PaywallView()
-                    .presentationCornerRadius(30)
-            }
             .sheet(isPresented: $showAddWalletIcon) {
                 AddWalletIconView(icon: nil)
                     .presentationCornerRadius(30)
@@ -56,7 +51,7 @@ struct SelectWalletIconView: View {
                         if isSubscribed {
                             showAddWalletIcon = true
                         } else {
-                            showPaywallView = true
+                            Navigation.shared.present(.paywall)
                         }
                     }
                     .bold()

@@ -5,7 +5,6 @@ import SwiftData
 
 struct CategoriesView: View {
     @State private var showAddCategory = false
-    @State private var showPaywallView = false
     @State private var editCategory: Category?
     @State private var editMode: EditMode = .inactive
     @State private var selectedCategoriesIDs = Set<Category.ID>()
@@ -81,10 +80,6 @@ struct CategoriesView: View {
             }
             .navigationTitle("categories")
             .searchable(text: $query, prompt: "search categories...")
-            .sheet(isPresented: $showPaywallView) {
-                PaywallView()
-                    .presentationCornerRadius(30)
-            }
             .sheet(item: $editCategory) { category in
                 CategoryView(category: category)
                     .presentationCornerRadius(30)
@@ -129,7 +124,7 @@ struct CategoriesView: View {
                             if categories.count < 5 || isSubscribed {
                                 showAddCategory = true
                             } else {
-                                showPaywallView = true
+                                Navigation.shared.present(.paywall)
                             }
                         }
                     }

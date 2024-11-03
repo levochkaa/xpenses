@@ -23,7 +23,6 @@ struct WalletView: View {
     
     @State private var showSelectIcon = false
     @State private var showSelectCurrency = false
-    @State private var showPaywallView = false
     
     @FocusState private var focused
     
@@ -53,7 +52,7 @@ struct WalletView: View {
                     if isSubscribed {
                         showSelectCurrency = true
                     } else {
-                        showPaywallView = true
+                        Navigation.shared.present(.paywall)
                     }
                 } label: {
                     HStack {
@@ -93,10 +92,6 @@ struct WalletView: View {
             .bold()
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("\(wallet == nil ? "add" : "edit") wallet")
-            .sheet(isPresented: $showPaywallView) {
-                PaywallView()
-                    .presentationCornerRadius(30)
-            }
             .sheet(isPresented: $showSelectIcon) {
                 SelectWalletIconView(icon: $icon)
                     .presentationCornerRadius(30)

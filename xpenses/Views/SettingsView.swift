@@ -4,7 +4,6 @@ import SwiftUI
 
 struct SettingsView: View {
     @State private var showMailView = false
-    @State private var showPaywallView = false
     
     @State private var store: Store = .shared
     private var isSubscribed: Bool { store.isSubscribed }
@@ -17,7 +16,7 @@ struct SettingsView: View {
                 Section {
                     if !isSubscribed {
                         Button("subscribe to xpenses+", systemImage: "star") {
-                            showPaywallView = true
+                            Navigation.shared.present(.paywall)
                         }
                     }
                     
@@ -42,10 +41,6 @@ struct SettingsView: View {
             .navigationTitle("settings")
             .sheet(isPresented: $showMailView) {
                 mailView
-            }
-            .sheet(isPresented: $showPaywallView) {
-                PaywallView()
-                    .presentationCornerRadius(30)
             }
         }
     }
