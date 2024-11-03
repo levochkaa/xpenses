@@ -9,18 +9,18 @@ enum Feature: String, Identifiable, CaseIterable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .edit:       "edit transactions"
-        case .analytics:  "analyze"
-        case .icons:      "custom icons"
-        case .currencies: "currencies"
+            case .edit:       "edit transactions"
+            case .analytics:  "analyze"
+            case .icons:      "custom icons"
+            case .currencies: "currencies"
         }
     }
     var icon: String {
         switch self {
-        case .edit: "pencil"
-        case .analytics: "chart.xyaxis.line"
-        case .icons: "star"
-        case .currencies: "dollarsign.circle"
+            case .edit: "pencil"
+            case .analytics: "chart.xyaxis.line"
+            case .icons: "star"
+            case .currencies: "dollarsign.circle"
         }
     }
 }
