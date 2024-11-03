@@ -28,8 +28,8 @@ struct SelectWalletIconView: View {
             }
             .listTopPadding()
             .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle("select icon")
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search icons...")
+            .navigationTitle("Select icon")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search icons...")
             .sheet(isPresented: $showAddWalletIcon) {
                 AddWalletIconView(icon: nil)
                     .presentationCornerRadius(30)
@@ -89,10 +89,10 @@ struct SelectWalletIconView: View {
             }
         }
         .contextMenu {
-            Button("edit", systemImage: "pencil") {
+            Button("Ddit", systemImage: "pencil") {
                 editWalletIcon = icon
             }
-            Button("delete", systemImage: "trash", role: .destructive) {
+            Button("Delete", systemImage: "trash", role: .destructive) {
                 Task.background {
                     await modelActor.delete(model: icon)
                 }

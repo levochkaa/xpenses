@@ -31,6 +31,7 @@ enum WalletIcon: String, Codable {
         name.lowercased().contains(query)
     }
     
+    // TODO: localizations
     static var tinkoff: DynamicWalletIcon { .init(name: "Tinkoff", imageName: "tinkoff") }
     static var bakai: DynamicWalletIcon { .init(name: "Bakai Bank", imageName: "bakai") }
     static var binance: DynamicWalletIcon { .init(name: "Binance", imageName: "binance") }

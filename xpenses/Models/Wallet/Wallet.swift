@@ -57,7 +57,7 @@ extension [Wallet] {
         [
             .init(
                 id: "00000000-0000-0000-0000-000000000000",
-                name: "bank account",
+                name: "Bank account",
                 currencyID: "usd",
                 balance: 5000,
                 isDefault: true,
@@ -66,7 +66,7 @@ extension [Wallet] {
             ),
             .init(
                 id: "00000000-0000-0000-0000-000000000001",
-                name: "crypto wallet",
+                name: "Crypto wallet",
                 currencyID: "usdt",
                 balance: 2000,
                 isDefault: false,

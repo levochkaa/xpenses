@@ -9,6 +9,8 @@ extension String {
 //    static let multiply = "×" // "\u{00D7}"
     
     var isOperation: Bool { self == .plus || self == .minus }
+    
+    var localized: String { NSLocalizedString(self, comment: "") }
 }
 
 extension Unicode.Scalar {

@@ -14,7 +14,7 @@ struct SafeAreaInsetView: View {
         ZStack {
             if dataStore.example {
                 wrapped {
-                    Button("remove example transactions") {
+                    Button("Remove example transactions") {
                         isLoading = true
                         Task.main(priority: .high) {
                             await modelActor.removeExampleTransactions()
@@ -27,7 +27,7 @@ struct SafeAreaInsetView: View {
                 }
             } else if !isSubscribed {
                 wrapped {
-                    Button("subscribe to xpenses+") {
+                    Button("Subscribe to xpenses+") {
                         Navigation.shared.present(.paywall)
                     }
                 }

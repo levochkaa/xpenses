@@ -70,7 +70,7 @@ struct TransactionView: View {
                     // Text(amount ?? 0, format: .number)
                     
                     makeWalletView(
-                        name: "wallet",
+                        name: "Wallet",
                         wallet: wallet,
                         showSelectWallet: $showSelectWallet
                     ) { wallet in
@@ -89,7 +89,7 @@ struct TransactionView: View {
                     
                     if type == .transfer {
                         makeWalletView(
-                            name: "transfer wallet",
+                            name: "Transfer wallet",
                             wallet: transferWallet,
                             showSelectWallet: $showSelectTransferWallet
                         ) { wallet in
@@ -130,10 +130,10 @@ struct TransactionView: View {
                                 if let category {
                                     CategoryIconView(icon: category.icon, color: category.color)
                                 }
-                                Text(category?.name ?? "category")
+                                Text((category?.name ?? "Category").localized)
                                 Spacer()
                                 if category == nil {
-                                    Text("select")
+                                    Text("Select")
                                         .foregroundStyle(Color.accentColor)
                                 }
                             }
@@ -141,9 +141,9 @@ struct TransactionView: View {
                         .foregroundStyle(.primary)
                     }
                     
-                    DatePicker("date", selection: $timestamp, displayedComponents: .date)
+                    DatePicker("Date", selection: $timestamp, displayedComponents: .date)
                     
-                    TextField("comment", text: $comment, axis: .vertical)
+                    TextField("Comment", text: $comment, axis: .vertical)
                         .multilineTextAlignment(.leading)
                         .focused($focused, equals: .comment)
                         .onSubmit {
@@ -151,14 +151,14 @@ struct TransactionView: View {
                             focused = .comment
                         }
                 } header: {
-                    Text("other")
+                    Text("Other")
                 }
             }
             .listTopPadding()
             .multilineTextAlignment(.leading)
             .bold()
             .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle("\(transaction == nil ? "add" : "edit") transaction")
+            .navigationTitle("\(transaction == nil ? "Add" : "Edit") transaction".localized)
             .sheet(isPresented: $showSelectWallet) {
                 SelectWalletView(wallet: $wallet)
                     .presentationCornerRadius(30)
@@ -269,7 +269,7 @@ struct TransactionView: View {
                 if let icon {
                     WalletIconView(icon: icon)
                 }
-                Text(wallet?.name ?? name)
+                Text((wallet?.name ?? name).localized)
                 if wallet?.isDefault == true {
                     Image(systemName: "star.fill")
                         .foregroundStyle(.yellow)
@@ -278,7 +278,7 @@ struct TransactionView: View {
                 if let wallet {
                     amount(wallet)
                 } else {
-                    Text("select")
+                    Text("Select")
                         .foregroundStyle(Color.accentColor)
                 }
             }

@@ -13,26 +13,26 @@ struct MainView: View {
             WalletsView()
                 .safeAreaInset(edge: .bottom) { SafeAreaInsetView() }
                 .tag(Tab.wallets)
-                .tabItem { Label("wallets", systemImage: "creditcard") }
+                .tabItem { Label("Wallets", systemImage: "creditcard") }
             
             CategoriesView()
                 .safeAreaInset(edge: .bottom) { SafeAreaInsetView() }
                 .tag(Tab.categories)
-                .tabItem { Label("categories", systemImage: "bookmark") }
+                .tabItem { Label("Categories", systemImage: "archivebox") }
             
             TransactionsView()
                 .tag(Tab.transactions)
-                .tabItem { Label("transactions", systemImage: "arrow.left.arrow.right") }
+                .tabItem { Label("Transactions", systemImage: "arrow.left.arrow.right") }
             
             AnalyticsView()
                 .safeAreaInset(edge: .bottom) { SafeAreaInsetView() }
                 .tag(Tab.analytics)
-                .tabItem { Label("analytics", systemImage: "chart.xyaxis.line") }
+                .tabItem { Label("Analytics", systemImage: "chart.xyaxis.line") }
             
             SettingsView()
                 .safeAreaInset(edge: .bottom) { SafeAreaInsetView() }
                 .tag(Tab.settings)
-                .tabItem { Label("settings", systemImage: "gearshape") }
+                .tabItem { Label("Settings", systemImage: "gearshape") }
         }
         .onChange(of: tab) { previousTab, newTab in
             if newTab == .analytics, !isSubscribed {

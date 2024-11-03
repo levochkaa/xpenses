@@ -31,9 +31,9 @@ struct TransactionsView: View {
                 let currency = currencies.first(where: { $0.id == wallet?.currencyID })
                 let icon = icons.first(where: { $0.id == wallet?.iconID })
                 return trx.comment.lowercased().contains(query)
-                || (wallet?.name ?? "no wallet").lowercased().contains(query)
+                || (wallet?.name ?? "No wallet").localized.lowercased().contains(query)
                 || wallet?.filtered(query: query, currency: currency, icon: icon) ?? false
-                || (category?.name ?? "no category").lowercased().contains(query)
+                || (category?.name ?? "No category").localized.lowercased().contains(query)
                 || category?.filtered(query: query) ?? false
                 || "\(trx.amount)".contains(query)
             }
@@ -49,14 +49,14 @@ struct TransactionsView: View {
             If(transactions.isEmpty) {
                 ScrollView {
                     ContentUnavailableView {
-                        Label("no transactions available", systemImage: "arrow.left.arrow.right.square")
+                        Label("No transactions available", systemImage: "arrow.left.arrow.right.square")
                     } description: {
-                        Text("create one with a plus button")
+                        Text("Create one with a plus button")
                     } actions: {
                         Button {
                             showAddTransaction = true
                         } label: {
-                            Label("add transaction", systemImage: "plus")
+                            Label("Add transaction", systemImage: "plus")
                         }
                         .buttonStyle(.borderedProminent)
                     }
@@ -72,11 +72,11 @@ struct TransactionsView: View {
                         } header: {
                             HStack {
                                 if calendar.isDateInTomorrow(date) {
-                                    Text("tomorrow")
+                                    Text("Tomorrow")
                                 } else if calendar.isDateInToday(date) {
-                                    Text("today")
+                                    Text("Today")
                                 } else if calendar.isDateInYesterday(date) {
-                                    Text("yesterday")
+                                    Text("Yesterday")
                                 } else {
                                     Text(date, style: .date)
                                 }
@@ -91,12 +91,12 @@ struct TransactionsView: View {
                 }
                 .environment(\.editMode, $editMode)
                 .contextMenu(forSelectionType: WalletTransaction.ID.self) { _ in
-                    Button("deselect", systemImage: "circle") {
+                    Button("Deselect", systemImage: "circle") {
                         withAnimation {
                             editMode = .inactive
                         }
                     }
-                    Button("delete", systemImage: "trash", role: .destructive) {
+                    Button("Delete", systemImage: "trash", role: .destructive) {
                         Task.background {
                             let transactions = await transactions
                             await modelActor.delete(
@@ -113,9 +113,9 @@ struct TransactionsView: View {
                     }
                 }
             }
-            .navigationTitle("transactions")
+            .navigationTitle("Transactions")
             .navigationBarTitleDisplayMode(.large)
-            .searchable(text: $query, prompt: "search transactions...")
+            .searchable(text: $query, prompt: "Search transactions...")
             .sheet(item: $editTransaction) { transaction in
                 TransactionView(transaction: transaction)
                     .presentationCornerRadius(30)
@@ -213,8 +213,8 @@ struct TransactionsView: View {
                     CategoryIconView(systemImage: "arrow.triangle.swap")
                     
                     VStack(alignment: .leading) {
-                        Text(transferWallet?.name ?? "no wallet")
-                        Text(wallet?.name ?? "no wallet")
+                        Text((transferWallet?.name ?? "No wallet").localized)
+                        Text((wallet?.name ?? "No wallet").localized)
                             .foregroundStyle(.gray)
                         if !transaction.comment.isEmpty {
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -250,7 +250,7 @@ struct TransactionsView: View {
                     }
                     VStack(alignment: .leading) {
                         HStack(alignment: .top) {
-                            Text(category?.name ?? "no category")
+                            Text((category?.name ?? "No category").localized)
                                 .bold()
                             Spacer()
                             Text(transaction.displayAmount(code: walletCurrency?.shortCode ?? "$"))
@@ -260,7 +260,7 @@ struct TransactionsView: View {
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 Image(systemName: "creditcard")
                                     .frame(width: 22)
-                                Text(wallet?.name ?? "no wallet")
+                                Text((wallet?.name ?? "No wallet").localized)
                                 Spacer()
                                 if let walletCurrency,
                                    walletCurrency.shortCode != "$",
@@ -301,27 +301,27 @@ struct TransactionsView: View {
         }
         .contextMenu {
             if selectedTransactionsIDs.contains(transaction.id) {
-                Button("deselect", systemImage: "circle") {
+                Button("Deselect", systemImage: "circle") {
                     withAnimation {
                         _ = selectedTransactionsIDs.remove(transaction.id)
                     }
                 }
             } else {
-                Button("select", systemImage: "checkmark.circle") {
+                Button("Select", systemImage: "checkmark.circle") {
                     withAnimation {
                         editMode = .active
                         selectedTransactionsIDs.insert(transaction.id)
                     }
                 }
             }
-            Button("edit", systemImage: "pencil") {
+            Button("Edit", systemImage: "pencil") {
                 if isSubscribed {
                     editTransaction = transaction
                 } else {
                     Navigation.shared.present(.paywall)
                 }
             }
-            Button("delete", systemImage: "trash", role: .destructive) {
+            Button("Delete", systemImage: "trash", role: .destructive) {
                 Task.background {
                     await modelActor.delete(model: transaction)
                 }

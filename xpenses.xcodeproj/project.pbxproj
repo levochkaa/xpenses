@@ -73,6 +73,7 @@
 		DFE172612C975CDE00835E35 /* Collection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFE172602C975CDC00835E35 /* Collection.swift */; };
 		DFEA82602BF79D65007193AE /* CategoryType.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFEA825F2BF79D65007193AE /* CategoryType.swift */; };
 		DFEEC3132BB724820075453A /* NumberFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFEEC3122BB724820075453A /* NumberFormatter.swift */; };
+		DFF4926E2CD7A234003C1568 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = DFF4926C2CD7A234003C1568 /* Localizable.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -122,6 +123,7 @@
 		DF6DB5202CA9802400FA1058 /* UIApplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIApplication.swift; sourceTree = "<group>"; };
 		DF72BC632BD3F67800B23124 /* CategoryIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryIcon.swift; sourceTree = "<group>"; };
 		DF72BC6C2BD538B400B23124 /* If.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = If.swift; sourceTree = "<group>"; };
+		DF7B0CFF2CD830F100A10FB0 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		DF816C9A2C97730000633A28 /* String.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = String.swift; sourceTree = "<group>"; };
 		DF99AC482B8A58FA002CB766 /* TransactionFocus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionFocus.swift; sourceTree = "<group>"; };
 		DF99AC4A2B8A7A1F002CB766 /* SelectCategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectCategoryView.swift; sourceTree = "<group>"; };
@@ -145,6 +147,7 @@
 		DFE172602C975CDC00835E35 /* Collection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Collection.swift; sourceTree = "<group>"; };
 		DFEA825F2BF79D65007193AE /* CategoryType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryType.swift; sourceTree = "<group>"; };
 		DFEEC3122BB724820075453A /* NumberFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberFormatter.swift; sourceTree = "<group>"; };
+		DFF4926D2CD7A234003C1568 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -177,6 +180,7 @@
 		DF26F7AC2B66C49300FEDA1F /* xpenses */ = {
 			isa = PBXGroup;
 			children = (
+				DFF4926B2CD7A1E0003C1568 /* Localization */,
 				DF4DAB902B66DCA400DF71EE /* Extenstions */,
 				DF4DAB8E2B66DC4F00DF71EE /* Models */,
 				DF4DAB8F2B66DC5B00DF71EE /* Views */,
@@ -329,6 +333,14 @@
 			path = Currency;
 			sourceTree = "<group>";
 		};
+		DFF4926B2CD7A1E0003C1568 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				DFF4926C2CD7A234003C1568 /* Localizable.strings */,
+			);
+			path = Localization;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -371,6 +383,7 @@
 			knownRegions = (
 				en,
 				Base,
+				ru,
 			);
 			mainGroup = DF26F7A12B66C49300FEDA1F;
 			packageReferences = (
@@ -390,6 +403,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				DF26F7B72B66C49400FEDA1F /* Preview Assets.xcassets in Resources */,
+				DFF4926E2CD7A234003C1568 /* Localizable.strings in Resources */,
 				DF6DB5192CA8A81300FA1058 /* Configuration.storekit in Resources */,
 				DF26F7B42B66C49400FEDA1F /* Assets.xcassets in Resources */,
 			);
@@ -470,12 +484,25 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXVariantGroup section */
+		DFF4926C2CD7A234003C1568 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				DFF4926D2CD7A234003C1568 /* en */,
+				DF7B0CFF2CD830F100A10FB0 /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
 /* Begin XCBuildConfiguration section */
 		DF26F7BA2B66C49400FEDA1F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -539,6 +566,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";

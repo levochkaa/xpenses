@@ -87,7 +87,7 @@ struct AnalyticsView: View {
                     .pickerStyle(.segmented)
                     .listRowSeparator(.hidden, edges: .bottom)
                 } header: {
-                    Text("filters")
+                    Text("Filters")
                 }
                 
                 Section {
@@ -97,13 +97,13 @@ struct AnalyticsView: View {
                     categoryView()
                 } header: {
                     HStack {
-                        Text("categories")
+                        Text("Categories")
                         Spacer()
                         sumText(currentTransactions)
                     }
                 }
             }
-            .navigationTitle("analytics")
+            .navigationTitle("Analytics")
         }
         .onAppear {
             if let transaction = transactions.first {
@@ -122,7 +122,7 @@ struct AnalyticsView: View {
                 } else {
                     CategoryIconView(icon: .creditcard)
                 }
-                Text(category?.name ?? "no category")
+                Text((category?.name ?? "No category").localized)
                 Spacer()
                 sumText(transactions, sum: sum)
             }

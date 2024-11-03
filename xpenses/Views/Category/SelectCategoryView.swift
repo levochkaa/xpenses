@@ -28,14 +28,14 @@ struct SelectCategoryView: View {
                 if categories.isEmpty {
                     ScrollView {
                         ContentUnavailableView {
-                            Label("no categories available", systemImage: "bookmark.slash")
+                            Label("No categories available", systemImage: "archivebox")
                         } description: {
-                            Text("create one with a plus button")
+                            Text("Create one with a plus button")
                         } actions: {
                             Button {
                                 showAddCategory = true
                             } label: {
-                                Label("add category", systemImage: "plus")
+                                Label("Add category", systemImage: "plus")
                             }
                             .buttonStyle(.borderedProminent)
                         }
@@ -49,8 +49,8 @@ struct SelectCategoryView: View {
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle("select category")
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search categories...")
+            .navigationTitle("Select category")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search categories...")
             .sheet(isPresented: $showAddCategory) {
                 CategoryView(category: nil)
                     .presentationCornerRadius(30)
@@ -84,7 +84,7 @@ struct SelectCategoryView: View {
         } label: {
             HStack {
                 CategoryIconView(icon: category.icon, color: category.color)
-                Text(category.name)
+                Text(category.name.localized)
                 Spacer()
                 if self.category == category {
                     Image(systemName: "checkmark")
@@ -106,10 +106,10 @@ struct SelectCategoryView: View {
             }
         }
         .contextMenu {
-            Button("edit", systemImage: "pencil") {
+            Button("Edit", systemImage: "pencil") {
                 editCategory = category
             }
-            Button("delete", systemImage: "trash", role: .destructive) {
+            Button("Delete", systemImage: "trash", role: .destructive) {
                 Task.background {
                     await modelActor.delete(model: category)
                 }

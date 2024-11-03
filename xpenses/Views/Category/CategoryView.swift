@@ -21,7 +21,7 @@ struct CategoryView: View {
     init(category: Category?) {
         self.category = category
         if let category {
-            self._name = State(initialValue: category.name)
+            self._name = State(initialValue: category.name.localized)
             self._icon = State(initialValue: category.icon)
             self._color = State(initialValue: category.color)
             self._type = State(initialValue: category.type)
@@ -40,8 +40,8 @@ struct CategoryView: View {
                 .pickerStyle(.segmented)
                 .listRowSeparator(.hidden)
                 
-                row(name: "name") {
-                    TextField("name", text: $name)
+                row(name: "Name") {
+                    TextField("Name", text: $name)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                         .focused($focused)
@@ -54,20 +54,20 @@ struct CategoryView: View {
                     showSelectIcon = true
                 } label: {
                     HStack {
-                        Text("icon")
+                        Text("Icon")
                         Spacer()
                         CategoryIconView(icon: icon)
                     }
                 }
                 .foregroundStyle(.primary)
                 
-                ColorPicker("color", selection: $color, supportsOpacity: true)
+                ColorPicker("Color", selection: $color, supportsOpacity: true)
             }
             .listTopPadding()
             .bold()
             .multilineTextAlignment(.trailing)
             .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle("\(category == nil ? "add" : "edit") category")
+            .navigationTitle("\(category == nil ? "Add" : "Edit") category".localized)
             .sheet(isPresented: $showSelectIcon) {
                 SelectCategoryIconView(icon: $icon)
                     .presentationCornerRadius(30)
@@ -91,7 +91,7 @@ struct CategoryView: View {
     
     func row(name: String, @ViewBuilder _ content: () -> some View) -> some View {
         HStack {
-            Text(name)
+            Text(name.localized)
             content()
         }
     }

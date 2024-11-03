@@ -32,14 +32,14 @@ struct WalletsView: View {
             If(wallets.isEmpty) {
                 ScrollView {
                     ContentUnavailableView {
-                        Label("no wallets available", systemImage: "creditcard.viewfinder")
+                        Label("No wallets available", systemImage: "creditcard.viewfinder")
                     } description: {
-                        Text("create one with a plus button")
+                        Text("Create one with a plus button")
                     } actions: {
                         Button {
                             showAddWallet = true
                         } label: {
-                            Label("add wallet", systemImage: "plus")
+                            Label("Add wallet", systemImage: "plus")
                         }
                         .buttonStyle(.borderedProminent)
                     }
@@ -62,12 +62,12 @@ struct WalletsView: View {
                 }
                 .environment(\.editMode, $editMode)
                 .contextMenu(forSelectionType: Wallet.ID.self) { _ in
-                    Button("deselect", systemImage: "circle") {
+                    Button("Deselect", systemImage: "circle") {
                         withAnimation {
                             editMode = .inactive
                         }
                     }
-                    Button("delete", systemImage: "trash", role: .destructive) {
+                    Button("Delete", systemImage: "trash", role: .destructive) {
                         Task.background {
                             let wallets = await wallets
                             await modelActor.delete(
@@ -84,8 +84,8 @@ struct WalletsView: View {
                     }
                 }
             }
-            .navigationTitle("wallets")
-            .searchable(text: $query, prompt: "search wallets...")
+            .navigationTitle("Wallets")
+            .searchable(text: $query, prompt: "Search wallets...")
             .sheet(item: $editWallet) { wallet in
                 WalletView(wallet: wallet)
                     .presentationCornerRadius(30)
@@ -150,7 +150,7 @@ struct WalletsView: View {
                 if let icon {
                     WalletIconView(icon: icon)
                 }
-                Text(wallet.name)
+                Text(wallet.name.localized)
                 if wallet.isDefault {
                     Image(systemName: "star.fill")
                         .foregroundStyle(.yellow)
@@ -175,23 +175,23 @@ struct WalletsView: View {
         }
         .contextMenu {
             if selectedWalletsIDs.contains(wallet.id) {
-                Button("deselect", systemImage: "circle") {
+                Button("Deselect", systemImage: "circle") {
                     withAnimation {
                         _ = selectedWalletsIDs.remove(wallet.id)
                     }
                 }
             } else {
-                Button("select", systemImage: "checkmark.circle") {
+                Button("Select", systemImage: "checkmark.circle") {
                     withAnimation {
                         editMode = .active
                         selectedWalletsIDs.insert(wallet.id)
                     }
                 }
             }
-            Button("edit", systemImage: "pencil") {
+            Button("Edit", systemImage: "pencil") {
                 editWallet = wallet
             }
-            Button("delete", systemImage: "trash", role: .destructive) {
+            Button("Delete", systemImage: "trash", role: .destructive) {
                 Task.background {
                     await modelActor.delete(model: wallet)
                 }

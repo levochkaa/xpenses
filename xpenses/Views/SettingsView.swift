@@ -11,45 +11,51 @@ struct SettingsView: View {
     @State private var store: Store = .shared
     private var isSubscribed: Bool { store.isSubscribed }
     
-//    @Environment(\.requestReview) private var requestReview
-    
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    if !isSubscribed {
-                        Button("subscribe to xpenses+", systemImage: "star") {
+                if !isSubscribed {
+                    Section {
+                        Button("Subscribe to xpenses+", systemImage: "star") {
                             Navigation.shared.present(.paywall)
                         }
                         
-                        Button("terms of service", systemImage: "doc.text") {
+                        Button("Terms of Service", systemImage: "doc.text") {
                             showPolicy = .terms
                         }
                         
-                        Button("privacy policy", systemImage: "hand.raised") {
+                        Button("Privacy Policy", systemImage: "hand.raised") {
                             showPolicy = .privacy
                         }
                         
-                        Button("reedem code", systemImage: "giftcard") {
+                        Button("Reedem Code", systemImage: "giftcard") {
                             showOfferCodeRedemption = true
                         }
                         
-                        Button("restore purchases", systemImage: "arrow.clockwise") {
+                        Button("Restore Purchases", systemImage: "arrow.clockwise") {
                             Task { try await AppStore.sync() }
                         }
+                    } header: {
+                        Text("Subscription")
                     }
-                    
-//                    Button("rate app", systemImage: "star") {
-//                        requestReview()
-//                    }
-                    
-                    Button("mail developer", systemImage: "envelope") {
+                }
+                
+                Section {
+                    // TODO: General Currency
+                } header: {
+                    Text("App")
+                }
+                
+                Section {
+                    Button("Mail developer", systemImage: "envelope") {
                         if MailView.canSendMail {
                             showMailView = true
                         } else {
                             mailView.sendMailByURL()
                         }
                     }
+                } header: {
+                    Text("Other")
                 }
                 
 //                Text("\(Bundle.appVersion) (\(Bundle.buildVersion))")

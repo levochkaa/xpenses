@@ -35,8 +35,8 @@ struct SelectCategoryIconView: View {
             }
             .listTopPadding()
             .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle("select icon")
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search icons...")
+            .navigationTitle("Select icon")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search icons...")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(systemImage: "xmark") {

@@ -8,6 +8,7 @@ enum CategoryIcon: String, Identifiable, CaseIterable, Codable {
     
     var id: String { rawValue }
     var image: String { rawValue.map { $0.isUppercase ? ".\($0.lowercased())" : "\($0)" }.joined() }
+    // TODO: localizations
     var name: String {
         rawValue.map { $0.isUppercase ? " \($0.lowercased())" : "\($0)" }.joined().capitalized
     }

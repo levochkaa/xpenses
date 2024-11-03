@@ -31,14 +31,14 @@ struct SelectWalletView: View {
                 if wallets.isEmpty {
                     ScrollView {
                         ContentUnavailableView {
-                            Label("no wallets available", systemImage: "creditcard.viewfinder")
+                            Label("No wallets available", systemImage: "creditcard.viewfinder")
                         } description: {
-                            Text("create one with a plus button")
+                            Text("Create one with a plus button")
                         } actions: {
                             Button {
                                 showAddWallet = true
                             } label: {
-                                Label("add wallet", systemImage: "plus")
+                                Label("Add wallet", systemImage: "plus")
                             }
                             .buttonStyle(.borderedProminent)
                         }
@@ -52,8 +52,8 @@ struct SelectWalletView: View {
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle("select wallet")
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search wallets...")
+            .navigationTitle("Select wallet")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search wallets...")
             .sheet(isPresented: $showAddWallet) {
                 WalletView(wallet: nil)
                     .presentationCornerRadius(30)
@@ -91,7 +91,7 @@ struct SelectWalletView: View {
                 if let icon {
                     WalletIconView(icon: icon)
                 }
-                Text(wallet.name)
+                Text(wallet.name.localized)
                 if wallet.isDefault {
                     Image(systemName: "star.fill")
                         .foregroundStyle(.yellow)
@@ -115,10 +115,10 @@ struct SelectWalletView: View {
             }
         }
         .contextMenu {
-            Button("edit", systemImage: "pencil") {
+            Button("Edit", systemImage: "pencil") {
                 editWallet = wallet
             }
-            Button("delete", systemImage: "trash", role: .destructive) {
+            Button("Delete", systemImage: "trash", role: .destructive) {
                 Task.background {
                     await modelActor.delete(model: wallet)
                 }

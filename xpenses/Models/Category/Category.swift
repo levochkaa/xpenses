@@ -52,7 +52,7 @@ extension [Category] {
         [
             .init(
                 id: "00000000-0000-0000-0000-000000000000",
-                name: "salary",
+                name: "Salary",
                 icon: .dollarsign,
                 color: .green,
                 type: .income,
@@ -60,7 +60,7 @@ extension [Category] {
             ),
             .init(
                 id: "00000000-0000-0000-0000-000000000001",
-                name: "transport",
+                name: "Transport",
                 icon: .carSide,
                 color: .blue,
                 type: .expense,
@@ -68,7 +68,7 @@ extension [Category] {
             ),
             .init(
                 id: "00000000-0000-0000-0000-000000000002",
-                name: "home",
+                name: "Home",
                 icon: .house,
                 color: .cyan,
                 type: .expense,
@@ -76,7 +76,7 @@ extension [Category] {
             ),
             .init(
                 id: "00000000-0000-0000-0000-000000000003",
-                name: "groceries",
+                name: "Groceries",
                 icon: .basket,
                 color: .orange,
                 type: .expense,
@@ -84,7 +84,7 @@ extension [Category] {
             ),
             .init(
                 id: "00000000-0000-0000-0000-000000000004",
-                name: "eating out",
+                name: "Eating out",
                 icon: .forkKnife,
                 color: .green,
                 type: .expense,
@@ -92,7 +92,7 @@ extension [Category] {
             ),
             .init(
                 id: "00000000-0000-0000-0000-000000000005",
-                name: "cloths",
+                name: "Cloths",
                 icon: .tshirt,
                 color: .indigo,
                 type: .expense,
@@ -100,7 +100,7 @@ extension [Category] {
             ),
             .init(
                 id: "00000000-0000-0000-0000-000000000006",
-                name: "entertainment",
+                name: "Entertainment",
                 icon: .gamecontroller,
                 color: .red,
                 type: .expense,
@@ -108,7 +108,7 @@ extension [Category] {
             ),
             .init(
                 id: "00000000-0000-0000-0000-000000000007",
-                name: "subscriptions",
+                name: "Subscriptions",
                 icon: .creditcard,
                 color: .teal,
                 type: .expense,

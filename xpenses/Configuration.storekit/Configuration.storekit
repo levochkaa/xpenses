@@ -27,7 +27,10 @@
         "name" : "Load Products"
       },
       {
-        "current" : null,
+        "current" : {
+          "index" : 1,
+          "type" : "purchase"
+        },
         "enabled" : false,
         "name" : "Purchase"
       },
@@ -91,9 +94,14 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "plus version for a month",
+              "description" : "Plus version for a month",
               "displayName" : "xpenses+ monthly",
               "locale" : "en_US"
+            },
+            {
+              "description" : "Плюс версия на месяц",
+              "displayName" : "xpenses+ на месяц",
+              "locale" : "ru"
             }
           ],
           "productID" : "com.levochkaa.xpenses.plus.month",
@@ -124,9 +132,14 @@
           },
           "localizations" : [
             {
-              "description" : "plus version for a year",
+              "description" : "Plus version for a year",
               "displayName" : "xpenses+ yearly",
               "locale" : "en_US"
+            },
+            {
+              "description" : "Плюс версия на год",
+              "displayName" : "xpenses+ на год",
+              "locale" : "ru"
             }
           ],
           "productID" : "com.levochkaa.xpenses.plus.year",

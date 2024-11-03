@@ -15,7 +15,7 @@ struct WalletView: View {
     init(wallet: Wallet?) {
         self.wallet = wallet
         if let wallet {
-            self._name = State(initialValue: wallet.name)
+            self._name = State(initialValue: wallet.name.localized)
             self._balance = State(initialValue: wallet.balance)
             self._isDefault = State(initialValue: wallet.isDefault)
         }
@@ -38,8 +38,8 @@ struct WalletView: View {
     var body: some View {
         NavigationStack {
             Form {
-                row(name: "name") {
-                    TextField("name", text: $name)
+                row(name: "Name") {
+                    TextField("Name", text: $name)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                         .focused($focused)
@@ -56,30 +56,30 @@ struct WalletView: View {
                     }
                 } label: {
                     HStack {
-                        Text("currency")
+                        Text("Currency")
                         Spacer()
                         Text("\(currency.symbol ?? "") \(currency.currencyCode)")
                     }
                 }
                 .foregroundStyle(.primary)
                 
-                row(name: "balance") {
+                row(name: "Balance") {
                     TextField("0", value: $balance, format: .number)
                         .keyboardType(.decimalPad)
                 }
                 
-                Toggle("default", isOn: $isDefault)
+                Toggle("Default", isOn: $isDefault)
                 
                 Button {
                     showSelectIcon = true
                 } label: {
                     HStack {
-                        Text("icon")
+                        Text("Icon")
                         Spacer()
                         if let icon {
                             WalletIconView(icon: icon)
                         } else {
-                            Text("select")
+                            Text("Select")
                                 .foregroundStyle(Color.accentColor)
                                 .fontWeight(.regular)
                         }
@@ -91,7 +91,7 @@ struct WalletView: View {
             .multilineTextAlignment(.trailing)
             .bold()
             .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle("\(wallet == nil ? "add" : "edit") wallet")
+            .navigationTitle("\(wallet == nil ? "Add" : "Edit") wallet".localized)
             .sheet(isPresented: $showSelectIcon) {
                 SelectWalletIconView(icon: $icon)
                     .presentationCornerRadius(30)
@@ -125,7 +125,7 @@ struct WalletView: View {
     
     func row(name: String, @ViewBuilder _ content: () -> some View) -> some View {
         HStack {
-            Text(name)
+            Text(name.localized)
             content()
         }
     }

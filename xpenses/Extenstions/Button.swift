@@ -10,7 +10,7 @@ extension Button where Label == SwiftUI.Label<Text, Image> {
         action: @escaping () -> Void
     ) {
         self.init(role: role, action: action) {
-            Label(title, systemImage: systemImage)
+            Label(title.localized, systemImage: systemImage)
         }
     }
 }

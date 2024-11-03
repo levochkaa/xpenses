@@ -25,8 +25,8 @@ struct SelectCurrencyView: View {
             }
             .listTopPadding()
             .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle("select currency")
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "search currencies...")
+            .navigationTitle("Select currency")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search currencies...")
             .sheet(isPresented: $showAddCurrency) {
                 CurrencyView(currency: nil)
                     .presentationCornerRadius(30)
@@ -59,7 +59,7 @@ struct SelectCurrencyView: View {
             dismiss()
         } label: {
             HStack {
-                Text(currency.name)
+                Text(currency.name.localized)
                 Spacer()
                 Text("\(currency.symbol ?? "") \(currency.currencyCode)")
             }
@@ -79,10 +79,10 @@ struct SelectCurrencyView: View {
             }
         }
         .contextMenu {
-            Button("edit", systemImage: "pencil") {
+            Button("Edit", systemImage: "pencil") {
                 editCurrency = currency
             }
-            Button("delete", systemImage: "trash", role: .destructive) {
+            Button("Delete", systemImage: "trash", role: .destructive) {
                 Task.background {
                     await modelActor.delete(model: currency)
                 }

@@ -45,7 +45,7 @@ struct AddWalletIconView: View {
         NavigationStack {
             VStack {
                 if let imageName = icon?.imageName {
-                    Button("reset") {
+                    Button("Reset") {
                         guard let uiImage = UIImage(named: "walletIcons/\(imageName)"), let pngData = uiImage.pngData() else { return }
                         image = Image(uiImage: uiImage)
                         data = pngData
@@ -72,7 +72,7 @@ struct AddWalletIconView: View {
                     }
                 }
                 
-                TextField("name", text: $name)
+                TextField("Name", text: $name)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                     .focused($focused)
@@ -82,9 +82,10 @@ struct AddWalletIconView: View {
                     .multilineTextAlignment(.center)
                     .font(.largeTitle)
                     .bold()
+                    .padding(.bottom)
             }
             .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle("\(icon == nil ? "add" : "edit") icon")
+            .navigationTitle("\(icon == nil ? "Add" : "Edit") icon".localized)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(systemImage: "xmark") {

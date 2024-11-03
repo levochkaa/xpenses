@@ -29,14 +29,14 @@ struct CurrenciesView: View {
             Section {
                 ForEach(Array(sums).sorted(by: { $0.0.name < $1.0.name }), id: \.0) { currency, amount in
                     HStack {
-                        Text("\(currency.name) \(currency.currencyCode)")
+                        Text("\(currency.name.localized) \(currency.currencyCode)")
                         Spacer()
                         Text(NumberFormatter.transaction.string(from: amount, code: currency.shortCode))
                     }
                 }
             } header: {
                 HStack {
-                    Text("currencies")
+                    Text("Currencies")
                     Spacer()
                     Text(NumberFormatter.transaction.string(from: sum(wallets), code: "$"))
                 }

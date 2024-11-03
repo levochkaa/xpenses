@@ -13,7 +13,7 @@ struct CurrencyView: View {
     init(currency: DynamicCurrency?) {
         self.currency = currency
         if let currency {
-            self._name = State(initialValue: currency.name)
+            self._name = State(initialValue: currency.name.localized)
             self._currencyCode = State(initialValue: currency.currencyCode)
             self._symbol = State(initialValue: currency.symbol ?? "")
             self._abbreviation = State(initialValue: currency.abbreviation ?? "")
@@ -33,8 +33,8 @@ struct CurrencyView: View {
     var body: some View {
         NavigationStack {
             Form {
-                row(name: "name") {
-                    TextField("name", text: $name)
+                row(name: "Name") {
+                    TextField("Name", text: $name)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                         .focused($focused)
@@ -43,20 +43,20 @@ struct CurrencyView: View {
                         }
                 }
                 
-                row(name: "currency code") {
-                    TextField("currency code", text: $currencyCode)
+                row(name: "Currency Code") {
+                    TextField("Currency Code", text: $currencyCode)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                 }
                 
-                row(name: "symbol") {
-                    TextField("symbol", text: $symbol)
+                row(name: "Symbol") {
+                    TextField("Symbol", text: $symbol)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                 }
                 
-                row(name: "abbreviation") {
-                    TextField("abbreviation", text: $abbreviation)
+                row(name: "Abbreviation") {
+                    TextField("Abbreviation", text: $abbreviation)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                 }
@@ -65,7 +65,7 @@ struct CurrencyView: View {
             .multilineTextAlignment(.trailing)
             .bold()
             .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle("\(currency == nil ? "add" : "edit") currency")
+            .navigationTitle("\(currency == nil ? "Add" : "Edit") currency".localized)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(systemImage: "xmark") {
@@ -85,7 +85,7 @@ struct CurrencyView: View {
     
     func row(name: String, @ViewBuilder _ content: () -> some View) -> some View {
         HStack {
-            Text(name)
+            Text(name.localized)
             content()
         }
     }

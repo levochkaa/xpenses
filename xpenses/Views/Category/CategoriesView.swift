@@ -26,14 +26,14 @@ struct CategoriesView: View {
             If(categories.isEmpty) {
                 ScrollView {
                     ContentUnavailableView {
-                        Label("no categories available", systemImage: "bookmark.slash")
+                        Label("No categories available", systemImage: "archivebox")
                     } description: {
-                        Text("create one with a plus button")
+                        Text("Create one with a plus button")
                     } actions: {
                         Button {
                             showAddCategory = true
                         } label: {
-                            Label("add category", systemImage: "plus")
+                            Label("Add category", systemImage: "plus")
                         }
                         .buttonStyle(.borderedProminent)
                     }
@@ -56,12 +56,12 @@ struct CategoriesView: View {
                 }
                 .environment(\.editMode, $editMode)
                 .contextMenu(forSelectionType: Category.ID.self) { _ in
-                    Button("deselect", systemImage: "circle") {
+                    Button("Deselect", systemImage: "circle") {
                         withAnimation {
                             editMode = .inactive
                         }
                     }
-                    Button("delete", systemImage: "trash", role: .destructive) {
+                    Button("Delete", systemImage: "trash", role: .destructive) {
                         Task.background {
                             let categories = await categories
                             await modelActor.delete(
@@ -78,8 +78,8 @@ struct CategoriesView: View {
                     }
                 }
             }
-            .navigationTitle("categories")
-            .searchable(text: $query, prompt: "search categories...")
+            .navigationTitle("Categories")
+            .searchable(text: $query, prompt: "Search categories...")
             .sheet(item: $editCategory) { category in
                 CategoryView(category: category)
                     .presentationCornerRadius(30)
@@ -139,7 +139,7 @@ struct CategoriesView: View {
         } label: {
             HStack {
                 CategoryIconView(icon: category.icon, color: category.color)
-                Text(category.name)
+                Text(category.name.localized)
                 Spacer()
             }
         }
@@ -159,23 +159,23 @@ struct CategoriesView: View {
         }
         .contextMenu {
             if selectedCategoriesIDs.contains(category.id) {
-                Button("deselect", systemImage: "circle") {
+                Button("Deselect", systemImage: "circle") {
                     withAnimation {
                         _ = selectedCategoriesIDs.remove(category.id)
                     }
                 }
             } else {
-                Button("select", systemImage: "checkmark.circle") {
+                Button("Select", systemImage: "checkmark.circle") {
                     withAnimation {
                         editMode = .active
                         selectedCategoriesIDs.insert(category.id)
                     }
                 }
             }
-            Button("edit", systemImage: "pencil") {
+            Button("Edit", systemImage: "pencil") {
                 editCategory = category
             }
-            Button("delete", systemImage: "trash", role: .destructive) {
+            Button("Delete", systemImage: "trash", role: .destructive) {
                 Task.background {
                     await modelActor.delete(model: category)
                 }

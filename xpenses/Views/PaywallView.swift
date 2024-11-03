@@ -9,10 +9,10 @@ enum Feature: String, Identifiable, CaseIterable {
     var id: String { rawValue }
     var title: String {
         switch self {
-            case .edit:       "edit transactions"
-            case .analytics:  "analyze"
-            case .icons:      "custom icons"
-            case .currencies: "currencies"
+            case .edit:       "Edit transactions"
+            case .analytics:  "Analyze"
+            case .icons:      "Custom icons"
+            case .currencies: "Currencies"
         }
     }
     var icon: String {
@@ -41,6 +41,7 @@ struct PaywallView: View {
                     .font(.largeTitle)
                     .bold()
                 
+                // TODO: Swiping features
                 LazyVGrid(columns: [
                     .init(.fixed(width), spacing: 5, alignment: .leading),
                     .init(.fixed(width), spacing: 5, alignment: .leading)
@@ -50,7 +51,7 @@ struct PaywallView: View {
                     }
                 }
                 
-                feature(icon: "lock.open", title: "no limits", width: width * 2 + 5, alignment: .center)
+                feature(icon: "lock.open", title: "No limits", width: width * 2 + 5, alignment: .center)
             }
         }
         .storeButton(.hidden, for: .redeemCode)
@@ -72,7 +73,7 @@ struct PaywallView: View {
         VStack(alignment: .leading) {
             HStack {
                 Image(systemName: icon)
-                Text(title)
+                Text(title.localized)
                     .lineLimit(1)
             }
             .font(.headline)

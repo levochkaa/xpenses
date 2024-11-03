@@ -23,14 +23,15 @@ struct FirstLaunchView: View {
             AppIconView(scale: 2)
                 .padding(.bottom)
             
-            Text("welcome to xpenses")
+            Text("Welcome to xpenses")
+                .multilineTextAlignment(.center)
                 .font(.largeTitle)
                 .bold()
             
-            Text("simple. fast. secure.")
+            Text("Simple. Fast. Secure.")
                 .font(.headline)
             
-            Button("add example transactions") {
+            Button("Add example transactions") {
                 isLoading = true
                 Task.main {
                     await modelActor.addDefaultData()
