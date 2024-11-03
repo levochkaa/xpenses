@@ -13,29 +13,37 @@ struct SafeAreaInsetView: View {
     var body: some View {
         ZStack {
             if dataStore.example {
-                Button("remove example transactions") {
-                    isLoading = true
-                    Task.main(priority: .high) {
-                        await modelActor.removeExampleTransactions()
-                        isLoading = false
-                        dataStore.example = false
+                wrapped {
+                    Button("remove example transactions") {
+                        isLoading = true
+                        Task.main(priority: .high) {
+                            await modelActor.removeExampleTransactions()
+                            isLoading = false
+                            dataStore.example = false
+                        }
+                    }
+                    .disabled(isLoading)
+                    .animation(.default, value: isLoading)
+                }
+            } else if !isSubscribed {
+                wrapped {
+                    Button("subscribe to xpenses+") {
+                        Navigation.shared.present(.paywall)
                     }
                 }
-                .disabled(isLoading)
-                .animation(.default, value: isLoading)
-                .bold()
-                .frame(maxWidth: .infinity)
-                .padding(.vertical)
-                .background(.bar)
-            } else if !isSubscribed {
-                Button("subscribe to xpenses+") {
-                    Navigation.shared.present(.paywall)
-                }
-                .bold()
-                .frame(maxWidth: .infinity)
-                .padding(.vertical)
-                .background(.bar)
             }
         }
+        .padding(.bottom, 1)
+    }
+    
+    private func wrapped(@ViewBuilder _ content: () -> some View) -> some View {
+        content()
+            .bold()
+            .frame(maxWidth: .infinity)
+            .padding(.vertical)
+            .background(.ultraThinMaterial)
+            .clipShape(.rect(cornerRadius: 30))
+            .padding(.horizontal)
+            .padding(.bottom, 5)
     }
 }

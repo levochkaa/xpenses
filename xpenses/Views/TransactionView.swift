@@ -296,9 +296,9 @@ struct TransactionView: View {
         var result = numbers.popLast() ?? 0
         for operation in operations {
             switch operation {
-            case .plus: result += numbers.popLast() ?? 0
-            case .minus: result -= numbers.popLast() ?? 0
-            default: break
+                case .plus: result += numbers.popLast() ?? 0
+                case .minus: result -= numbers.popLast() ?? 0
+                default: break
             }
         }
         return result
