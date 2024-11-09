@@ -67,7 +67,7 @@ struct SelectWalletIconView: View {
         } label: {
             HStack {
                 WalletIconView(icon: icon)
-                Text(icon.name)
+                Text(icon.name.localized)
                 Spacer()
                 if icon == self.icon {
                     Image(systemName: "checkmark")

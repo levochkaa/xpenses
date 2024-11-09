@@ -63,7 +63,7 @@ struct SettingsView: View {
 //                    .listRowBackground(Color.clear)
             }
             .foregroundStyle(.primary)
-            .navigationTitle("settings")
+            .navigationTitle("Settings")
             .sheet(isPresented: $showMailView) { mailView }
             .sheet(item: $showPolicy) { policyView($0) }
             .offerCodeRedemption(isPresented: $showOfferCodeRedemption)

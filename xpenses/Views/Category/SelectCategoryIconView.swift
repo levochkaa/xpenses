@@ -24,7 +24,7 @@ struct SelectCategoryIconView: View {
                 } label: {
                     HStack {
                         CategoryIconView(icon: icon)
-                        Text(icon.name)
+                        Text(icon.name.localized)
                         Spacer()
                         if icon == self.icon {
                             Image(systemName: "checkmark")
