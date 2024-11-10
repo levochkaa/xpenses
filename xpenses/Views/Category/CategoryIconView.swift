@@ -22,6 +22,5 @@ struct CategoryIconView: View {
             .scaledToFit()
             .foregroundStyle(color ?? .primary)
             .frame(width: 32, height: 32)
-            .bold()
     }
 }
