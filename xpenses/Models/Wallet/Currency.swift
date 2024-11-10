@@ -375,7 +375,7 @@ enum Currency: String, Codable {
     static var brl: DynamicCurrency { .init("brl", name: "Brazilian Real", currencyCode: "BRL", symbol: "R$", abbreviation: nil) }
     
     func filtered(query: String) -> Bool {
-        name.lowercased().contains(query)
+        name.localized.lowercased().contains(query)
         || currencyCode.lowercased().contains(query)
         || symbol?.lowercased().contains(query) ?? false
         || abbreviation?.lowercased().contains(query) ?? false
