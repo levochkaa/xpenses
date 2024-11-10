@@ -28,7 +28,7 @@ enum WalletIcon: String, Codable {
     }
     
     func filtered(query: String) -> Bool {
-        name.lowercased().contains(query)
+        name.localized.lowercased().contains(query)
     }
     
     static var tinkoff: DynamicWalletIcon { .init(name: "Tinkoff", imageName: "tinkoff") }

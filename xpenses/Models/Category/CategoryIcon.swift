@@ -32,6 +32,6 @@ enum CategoryIcon: String, Identifiable, CaseIterable, Codable {
     }
     
     func filtered(query: String) -> Bool {
-        name.lowercased().contains(query)
+        name.localized.lowercased().contains(query)
     }
 }

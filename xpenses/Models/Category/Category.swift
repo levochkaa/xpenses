@@ -16,9 +16,9 @@ extension Category {
     }
     
     func filtered(query: String) -> Bool {
-        name.lowercased().contains(query)
+        name.localized.lowercased().contains(query)
         || icon.filtered(query: query)
-        || type.name.lowercased().contains(query)
+        || type.name.localized.lowercased().contains(query)
     }
 }
 

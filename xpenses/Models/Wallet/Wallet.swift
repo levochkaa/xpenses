@@ -14,7 +14,7 @@ extension Wallet {
     }
     
     func filtered(query: String, currency: DynamicCurrency?, icon: DynamicWalletIcon?) -> Bool {
-        name.lowercased().contains(query)
+        name.localized.lowercased().contains(query)
         || currency?.filtered(query: query) ?? false
         || icon?.filtered(query: query) ?? false
     }
