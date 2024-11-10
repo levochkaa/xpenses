@@ -14,8 +14,9 @@ struct SelectCurrencyView: View {
     @Environment(\.modelActor) private var modelActor
     @State private var dataStore: DataStore = .shared
     private var currencies: [DynamicCurrency] {
-        guard !query.isEmpty else { return dataStore.currencies }
-        return dataStore.currencies.filter { $0.filtered(query: query.lowercased()) }
+        let currencies = dataStore.currencies.sorted(by: { $0.name.localized < $1.name.localized })
+        guard !query.isEmpty else { return currencies }
+        return currencies.filter { $0.filtered(query: query.lowercased()) }
     }
     
     var body: some View {

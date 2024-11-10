@@ -5,7 +5,7 @@ import SwiftUI
 struct CurrenciesView: View {
     @State private var dataStore: DataStore = .shared
     @State private var rates: Rates = .shared
-    private var usdRates: [String: Double] { rates.usdRates }
+    private var currentRates: [String: Double] { rates.currentRates }
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
     private var categories: [Category] { dataStore.categories.sorted(by: { $0.order < $1.order }) }
     private var currencies: [DynamicCurrency] { dataStore.currencies }
@@ -38,7 +38,7 @@ struct CurrenciesView: View {
                 HStack {
                     Text("Currencies")
                     Spacer()
-                    Text(NumberFormatter.transaction.string(from: sum(wallets), code: "$"))
+                    Text(NumberFormatter.transaction.string(from: sum(wallets), code: rates.generalCurrency.shortCode))
                 }
             }
         }
@@ -50,7 +50,7 @@ struct CurrenciesView: View {
         var sum = 0.0
         for wallet in wallets {
             let currency = currencies.first { $0.id == wallet.currencyID }
-            guard let currency, let rate = usdRates[currency.currencyCode.lowercased()] else { continue }
+            guard let currency, let rate = currentRates[currency.currencyCode.lowercased()] else { continue }
             sum += wallet.balance / rate
         }
         return sum

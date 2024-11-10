@@ -12,11 +12,8 @@ extension WalletTransaction {
     var rawAmount: Double { type == .expense ? -amount : amount }
     static func rawAmount(type: TransactionType, amount: Double) -> Double { type == .expense ? -amount : amount }
     
-    func displayAmountUSD(rate: Double) -> String {
-        "\(type == .income ? "+" : "-")\(NumberFormatter.transaction.string(from: amount / rate, code: "$"))"
-    }
-    func displayAmount(code: String) -> String {
-        "\(type == .income ? "+" : "-")\(NumberFormatter.transaction.string(from: amount, code: code))"
+    func displayAmount(code: String, rate: Double = 1) -> String {
+        "\(type == .income ? "+" : "-")\(NumberFormatter.transaction.string(from: amount / rate, code: code))"
     }
     
     func displayTransferAmount(code: String) -> String {

@@ -6,11 +6,14 @@ import Observation
 @Observable final class Rates {
     static let shared = Rates()
     
+    var initialized = false
+    var generalCurrency: DynamicCurrency = .usd
+    var generalCurrencyCode: String { generalCurrency.currencyCode.lowercased() }
     /// currencyCode: Currency Name
     var currencies = [String: String]()
-    // var rates: [String: [String: Double]] = [:]
+    var rates: [String: [String: Double]] = [:]
     /// currencyCode: rate
-    var usdRates: [String: Double] = [:] // { rates["usd"] ?? [:] }
+    var currentRates: [String: Double] { rates[generalCurrency.currencyCode.lowercased()] ?? [:] }
     
     private let session: URLSession = .shared
     private var hostURL: String { "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1" }
@@ -39,7 +42,9 @@ import Observation
             do {
                 let (data, _) = try await session.data(from: url.currency(currencyCode: currencyCode))
                 let currency = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] ?? [:]
-                usdRates = currency[currencyCode] as? [String: Double] ?? [:]
+                await MainActor.run {
+                    rates[currencyCode] = currency[currencyCode] as? [String: Double] ?? [:]
+                }
                 break
             } catch {
                 continue
@@ -47,14 +52,21 @@ import Observation
         }
     }
     
-    func initialize() {
+    @MainActor func initialize(using generalCurrency: DynamicCurrency) {
+        self.generalCurrency = generalCurrency
         fetch()
     }
     
-    func fetch() {
-        Task {
-            await fetchCurrencies()
-            await fetchCurrency(currencyCode: "usd")
+    func fetchGeneralCurrencyIfNeeded() async {
+        guard rates[generalCurrencyCode] == nil else { return }
+        await fetchCurrency(currencyCode: generalCurrencyCode)
+    }
+    
+    private func fetch() {
+        Task.main(priority: .high) {
+            await self.fetchCurrencies()
+            await self.fetchCurrency(currencyCode: self.generalCurrencyCode)
+            await main { self.initialized = true }
         }
     }
 }

@@ -7,9 +7,14 @@ struct SettingsView: View {
     @State private var showMailView = false
     @State private var showPolicy: URL?
     @State private var showOfferCodeRedemption = false
+    @State private var showSelectCurrency = false
     
+    @State private var rates: Rates = .shared
     @State private var store: Store = .shared
+    @State private var dataStore: DataStore = .shared
     private var isSubscribed: Bool { store.isSubscribed }
+    
+    @Environment(\.modelActor) private var modelActor
     
     var body: some View {
         NavigationStack {
@@ -41,7 +46,13 @@ struct SettingsView: View {
                 }
                 
                 Section {
-                    // TODO: General Currency
+                    Button("General Currency", systemImage: "dollarsign") {
+                        if isSubscribed {
+                            showSelectCurrency = true
+                        } else {
+                            Navigation.shared.present(.paywall)
+                        }
+                    }
                 } header: {
                     Text("App")
                 }
@@ -67,6 +78,17 @@ struct SettingsView: View {
             .sheet(isPresented: $showMailView) { mailView }
             .sheet(item: $showPolicy) { policyView($0) }
             .offerCodeRedemption(isPresented: $showOfferCodeRedemption)
+            .sheet(isPresented: $showSelectCurrency) {
+                SelectCurrencyView(currency: $rates.generalCurrency)
+                    .presentationCornerRadius(30)
+            }
+            .onChange(of: rates.generalCurrency) { _, newGeneralCurrency in
+                Task.background {
+                    await dataStore.currencies.forEach { $0.isGeneral = false }
+                    await modelActor.edit(model: newGeneralCurrency) { $0.isGeneral = true }
+                    await rates.fetchGeneralCurrencyIfNeeded()
+                }
+            }
         }
     }
     

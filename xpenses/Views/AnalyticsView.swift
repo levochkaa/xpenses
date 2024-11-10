@@ -12,7 +12,7 @@ struct AnalyticsView: View {
     @Environment(\.modelActor) private var modelActor
     @State private var dataStore: DataStore = .shared
     @State private var rates: Rates = .shared
-    private var usdRates: [String: Double] { rates.usdRates }
+    private var currentRates: [String: Double] { rates.currentRates }
     private var transactions: [WalletTransaction] {
         dataStore.transactions
             .sorted(by: { $0.timestamp > $1.timestamp })
@@ -131,7 +131,7 @@ struct AnalyticsView: View {
     
     @ViewBuilder func sumText(_ transactions: [WalletTransaction], sum: Double? = nil) -> some View {
         let sum = sum ?? self.sum(transactions)
-        Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: "$"))")
+        Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: rates.generalCurrency.shortCode))")
     }
     
     func sum(_ transactions: [WalletTransaction]) -> Double {
@@ -139,7 +139,7 @@ struct AnalyticsView: View {
         for transaction in transactions {
             let wallet = wallets.first { $0.id == transaction.walletID }
             let currency = currencies.first { $0.id == wallet?.currencyID }
-            guard let currency, let rate = usdRates[currency.currencyCode.lowercased()] else { continue }
+            guard let currency, let rate = currentRates[currency.currencyCode.lowercased()] else { continue }
             sum += transaction.rawAmount / rate
         }
         return sum

@@ -13,6 +13,7 @@ enum Currency: String, Codable {
     var currencyCode: String = ""
     var symbol: String? = nil
     var abbreviation: String? = nil
+    var isGeneral: Bool = false
     
     var shortCode: String {
         symbol ?? abbreviation ?? currencyCode
@@ -23,7 +24,8 @@ enum Currency: String, Codable {
         name: String,
         currencyCode: String,
         symbol: String?,
-        abbreviation: String?
+        abbreviation: String?,
+        isGeneral: Bool = false
     ) {
         self.id = id
         self.name = name
@@ -50,7 +52,7 @@ enum Currency: String, Codable {
     static var cve: DynamicCurrency { .init("cve", name: "Cape Verdean Escudo", currencyCode: "CVE", symbol: "Esc", abbreviation: nil) }
     static var mru: DynamicCurrency { .init("mru", name: "Mauritanian Ouguiya", currencyCode: "MRU", symbol: "UM", abbreviation: nil) }
     static var mro: DynamicCurrency { .init("mro", name: "Mauritanian Ouguiya", currencyCode: "MRO", symbol: "UM", abbreviation: nil) }
-    static var usd: DynamicCurrency { .init("usd", name: "US Dollar", currencyCode: "USD", symbol: "$", abbreviation: nil) }
+    static var usd: DynamicCurrency { .init("usd", name: "US Dollar", currencyCode: "USD", symbol: "$", abbreviation: nil, isGeneral: true) }
     static var djf: DynamicCurrency { .init("djf", name: "Djiboutian Franc", currencyCode: "DJF", symbol: "Fdj", abbreviation: nil) }
     static var zec: DynamicCurrency { .init("zec", name: "ZCash", currencyCode: "ZEC", symbol: "Z", abbreviation: nil) }
     static var bat: DynamicCurrency { .init("bat", name: "Basic Attention Token", currencyCode: "BAT", symbol: nil, abbreviation: nil) }

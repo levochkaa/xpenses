@@ -8,7 +8,8 @@ struct RootView: View {
     
     @State private var store: Store = .shared
     @State private var dataStore: DataStore = .shared
-    private var initialized: Bool { store.initialized && dataStore.initialized }
+    @State private var rates: Rates = .shared
+    private var initialized: Bool { store.initialized && dataStore.initialized && rates.initialized }
     private var animation: Animation { .smooth(duration: 0.35) }
     
     var body: some View {

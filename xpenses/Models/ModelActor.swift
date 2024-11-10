@@ -43,6 +43,8 @@ actor ModelActor {
             let currencies = try context.fetch(FetchDescriptor<DynamicCurrency>())
             let icons = try context.fetch(FetchDescriptor<DynamicWalletIcon>())
             
+            await Rates.shared.initialize(using: currencies.first(where: { $0.isGeneral }) ?? .usd)
+            
             await main {
                 let dataStore: DataStore = .shared
                 dataStore.wallets = wallets

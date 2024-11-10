@@ -13,7 +13,7 @@ struct TransactionsView: View {
     @Environment(\.modelActor) private var modelActor
     @State private var dataStore: DataStore = .shared
     @State private var rates: Rates = .shared
-    private var usdRates: [String: Double] { rates.usdRates }
+    private var currentRates: [String: Double] { rates.currentRates }
     @State private var store: Store = .shared
     private var isSubscribed: Bool { store.isSubscribed }
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
@@ -84,7 +84,7 @@ struct TransactionsView: View {
                                 Spacer()
                                 
                                 let sum = sum(transactions)
-                                Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: "$"))")
+                                Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: rates.generalCurrency.shortCode))")
                             }
                         }
                     }
@@ -263,9 +263,9 @@ struct TransactionsView: View {
                                 Text((wallet?.name ?? "No wallet").localized)
                                 Spacer()
                                 if let walletCurrency,
-                                   walletCurrency.shortCode != "$",
-                                   let rate = usdRates[walletCurrency.currencyCode.lowercased()] {
-                                    Text(transaction.displayAmountUSD(rate: rate))
+                                   walletCurrency.currencyCode.lowercased() != rates.generalCurrencyCode,
+                                   let rate = currentRates[walletCurrency.currencyCode.lowercased()] {
+                                    Text(transaction.displayAmount(code: rates.generalCurrency.shortCode, rate: rate))
                                 }
                             }
                             if !transaction.comment.isEmpty {
@@ -331,7 +331,7 @@ struct TransactionsView: View {
     
     @ViewBuilder func sumText(_ transactions: [WalletTransaction]) -> some View {
         let sum = sum(transactions)
-        Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: "$"))")
+        Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: rates.generalCurrency.shortCode))")
     }
     
     func sum(_ transactions: [WalletTransaction]) -> Double {
@@ -339,12 +339,12 @@ struct TransactionsView: View {
         for transaction in transactions {
             let wallet = wallets.first { $0.id == transaction.walletID }
             let currency = currencies.first { $0.id == wallet?.currencyID }
-            guard let currency, let rate = usdRates[currency.currencyCode.lowercased()] else { continue }
+            guard let currency, let rate = currentRates[currency.currencyCode.lowercased()] else { continue }
             if transaction.type == .transfer {
                 let transferWallet = wallets.first { $0.id == transaction.transferWalletID }
                 let transferWalletCurrency = currencies.first { $0.id == transferWallet?.currencyID }
                 if let transferWalletCurrency,
-                   let transferRate = usdRates[transferWalletCurrency.currencyCode.lowercased()],
+                   let transferRate = currentRates[transferWalletCurrency.currencyCode.lowercased()],
                    let transferAmount = transaction.transferAmount {
                     sum -= transaction.amount / rate
                     sum += transferAmount / transferRate
