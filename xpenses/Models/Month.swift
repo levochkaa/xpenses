@@ -6,8 +6,6 @@ enum Month: String, CaseIterable, Identifiable {
     case january, february, march, april, may, june, july, august, september, october, november, december
     
     var id: String { rawValue }
-    var shortCode: String { String(rawValue.prefix(3)) }
-    var firstLetter: String { rawValue.first?.uppercased() ?? "" }
     
     static func from(_ number: Int) -> Month {
         return switch number {

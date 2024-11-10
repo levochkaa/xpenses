@@ -70,7 +70,7 @@ struct AnalyticsView: View {
                     if months.count > 1 {
                         Picker(selection: $month) {
                             ForEach(months) { month in
-                                Text(month.shortCode)
+                                Text(calendar.shortMonthSymbols[month.number - 1])
                                     .tag(month)
                             }
                         }
