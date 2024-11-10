@@ -127,23 +127,14 @@ struct TransactionsView: View {
             .sheet(isPresented: $showCurrenciesView) {
                 CurrenciesView()
             }
-            .overlay(alignment: .bottomTrailing) {
-                Button {
-                    showAddTransaction = true
-                } label: {
-                    Circle()
-                        .frame(width: 58, height: 58)
-                        .overlay {
-                            Image(systemName: "plus")
-                                .bold()
-                                .font(.title)
-                                .foregroundStyle(.white)
-                        }
+            .safeAreaInset(edge: .bottom) {
+                HStack(spacing: 0) {
+                    SafeAreaInsetView()
+                    plusButton
+                        .padding(dataStore.example || !isSubscribed ? .trailing : .horizontal)
+                        .padding(.bottom, 10)
                 }
-                .padding(.horizontal)
-                .padding(.bottom, 10)
             }
-            .safeAreaInset(edge: .bottom) { SafeAreaInsetView() }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(systemImage: editMode == .active ? "checkmark" : "pencil") {
@@ -326,6 +317,21 @@ struct TransactionsView: View {
                     await modelActor.delete(model: transaction)
                 }
             }
+        }
+    }
+    
+    var plusButton: some View {
+        Button {
+            showAddTransaction = true
+        } label: {
+            Circle()
+                .frame(width: 58, height: 58)
+                .overlay {
+                    Image(systemName: "plus")
+                        .bold()
+                        .font(.title)
+                        .foregroundStyle(.white)
+                }
         }
     }
     

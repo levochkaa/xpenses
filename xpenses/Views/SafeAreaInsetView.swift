@@ -33,7 +33,8 @@ struct SafeAreaInsetView: View {
                 }
             }
         }
-        .padding(.bottom, 1)
+        .padding(.horizontal)
+        .padding(.bottom, 10)
     }
     
     private func wrapped(@ViewBuilder _ content: () -> some View) -> some View {
@@ -43,7 +44,5 @@ struct SafeAreaInsetView: View {
             .padding(.vertical)
             .background(.ultraThinMaterial)
             .clipShape(.rect(cornerRadius: 30))
-            .padding(.horizontal)
-            .padding(.bottom, 5)
     }
 }
