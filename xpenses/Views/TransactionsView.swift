@@ -132,7 +132,7 @@ struct TransactionsView: View {
                     SafeAreaInsetView()
                     plusButton
                         .padding(dataStore.example || !isSubscribed ? .trailing : .horizontal)
-                        .padding(.bottom, 10)
+                        .padding(.bottom, dataStore.example || !isSubscribed ? 6 : 10)
                 }
             }
             .toolbar {
