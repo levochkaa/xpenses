@@ -126,6 +126,7 @@ struct TransactionsView: View {
             .safeAreaInset(edge: .bottom) {
                 HStack(spacing: 0) {
                     SafeAreaInsetView()
+                    Spacer(minLength: 0)
                     plusButton
                         .padding(dataStore.example || !isSubscribed ? .trailing : .horizontal)
                         .padding(.bottom, dataStore.example || !isSubscribed ? 6 : 10)
