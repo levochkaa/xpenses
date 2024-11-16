@@ -114,6 +114,7 @@ struct TransactionsView: View {
             }
             .navigationTitle("Transactions")
             .navigationBarTitleDisplayMode(.large)
+            .background { SearchingTracker() }
             .searchable(text: $query, prompt: "Search transactions...")
             .sheet(item: $editTransaction) { transaction in
                 TransactionView(transaction: transaction)
@@ -348,6 +349,22 @@ struct TransactionsView: View {
             }
         }
         return sum
+    }
+}
+
+struct SearchingTracker: View {
+    @Environment(\.isSearching) private var isSearching
+    @Environment(\.dismissSearch) private var dismissSearch
+    
+    @State private var store: Store = .shared
+    private var isSubscribed: Bool { store.isSubscribed }
+    
+    var body: some View {
+        EmptyView().onChange(of: isSearching) { _, isSearching in
+            guard isSearching, !isSubscribed else { return }
+            dismissSearch()
+            Navigation.shared.present(.paywall)
+        }
     }
 }
 
