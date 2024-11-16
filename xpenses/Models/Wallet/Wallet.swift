@@ -61,7 +61,7 @@ extension [Wallet] {
                 currencyID: "usd",
                 balance: 5000,
                 isDefault: true,
-                iconID: nil,
+                iconID: "telegram",
                 order: 0
             ),
             .init(
