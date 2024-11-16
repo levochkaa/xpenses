@@ -56,6 +56,7 @@
 "Subscription" = "Langganan";
 "App" = "Aplikasi";
 "General Currency" = "Mata Wang Umum";
+"Language" = "Bahasa";
 
 // Wallets
 "No wallets available" = "Tiada dompet tersedia";

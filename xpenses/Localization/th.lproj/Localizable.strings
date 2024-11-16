@@ -57,6 +57,7 @@
 "Subscription" = "การสมัครสมาชิก";
 "App" = "แอป";
 "General Currency" = "สกุลเงินทั่วไป";
+"Language" = "ภาษา";
 
 // Wallets
 "No wallets available" = "ไม่มีกระเป๋าเงิน";

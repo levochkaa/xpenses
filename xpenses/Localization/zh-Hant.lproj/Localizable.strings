@@ -57,6 +57,7 @@
 "Subscription" = "訂閱";
 "App" = "應用程式";
 "General Currency" = "一般貨幣";
+"Language" = "語言";
 
 // Wallets
 "No wallets available" = "沒有可用的錢包";

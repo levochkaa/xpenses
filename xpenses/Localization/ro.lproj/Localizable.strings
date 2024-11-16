@@ -57,6 +57,7 @@
 "Subscription" = "Abonament";
 "App" = "Aplicație";
 "General Currency" = "Moneda generală";
+"Language" = "Limbă";
 
 // Wallets
 "No wallets available" = "Nu există portofele disponibile";

@@ -56,6 +56,7 @@
 "Subscription" = "Συνδρομή";
 "App" = "Εφαρμογή";
 "General Currency" = "Γενικό Νόμισμα";
+"Language" = "Γλώσσα";
 
 // Wallets
 "No wallets available" = "Δεν υπάρχουν διαθέσιμα πορτοφόλια";

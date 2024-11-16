@@ -57,6 +57,7 @@
 "Subscription" = "Predplatné";
 "App" = "Aplikácia";
 "General Currency" = "Hlavná mena";
+"Language" = "Jazyk";
 
 // Wallets
 "No wallets available" = "Nie sú dostupné žiadne peňaženky";

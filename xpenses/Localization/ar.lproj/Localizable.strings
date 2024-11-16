@@ -57,6 +57,7 @@
 "Subscription" = "الاشتراك";
 "App" = "التطبيق";
 "General Currency" = "العملة العامة";
+"Language" = "اللغة";
 
 // Wallets
 "No wallets available" = "لا توجد محافظ متاحة";

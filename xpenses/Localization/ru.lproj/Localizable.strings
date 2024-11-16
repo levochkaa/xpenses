@@ -58,6 +58,7 @@
 "Subscription" = "Подписка";
 "App" = "Приложение";
 "General Currency" = "Общая валюта";
+"Language" = "Язык";
 
 // Wallets
 "No wallets available" = "Кошельки недоступны";

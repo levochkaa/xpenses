@@ -58,6 +58,7 @@
 "Subscription" = "Subscription";
 "App" = "App";
 "General Currency" = "General Currency";
+"Language" = "Language";
 
 // Wallets
 "No wallets available" = "No wallets available";

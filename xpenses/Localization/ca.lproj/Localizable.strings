@@ -57,6 +57,7 @@
 "Subscription" = "Subscripció";
 "App" = "Aplicació";
 "General Currency" = "Moneda general";
+"Language" = "Idioma";
 
 // Wallets
 "No wallets available" = "No hi ha moneders disponibles";

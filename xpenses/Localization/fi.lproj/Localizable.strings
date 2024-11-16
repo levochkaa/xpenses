@@ -57,6 +57,7 @@
 "Subscription" = "Tilaus";
 "App" = "Sovellus";
 "General Currency" = "Yleinen valuutta";
+"Language" = "Kieli";
 
 // Wallets
 "No wallets available" = "Ei saatavilla olevia lompakoita";

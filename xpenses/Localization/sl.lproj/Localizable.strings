@@ -57,6 +57,7 @@
 "Subscription" = "Naročnina";
 "App" = "Aplikacija";
 "General Currency" = "Splošna valuta";
+"Language" = "Jezik";
 
 // Wallets
 "No wallets available" = "Ni razpoložljivih denarnic";

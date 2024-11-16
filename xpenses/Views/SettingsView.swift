@@ -15,6 +15,7 @@ struct SettingsView: View {
     private var isSubscribed: Bool { store.isSubscribed }
     
     @Environment(\.modelActor) private var modelActor
+    @Environment(\.openURL) private var openURL
     
     var body: some View {
         NavigationStack {
@@ -52,6 +53,9 @@ struct SettingsView: View {
                         } else {
                             Navigation.shared.present(.paywall)
                         }
+                    }
+                    Button("Language", systemImage: "globe") {
+                        openURL(.settings)
                     }
                 } header: {
                     Text("App")

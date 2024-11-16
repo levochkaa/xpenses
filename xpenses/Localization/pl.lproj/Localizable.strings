@@ -56,6 +56,7 @@
 "Subscription" = "Subskrypcja";
 "App" = "Aplikacja";
 "General Currency" = "Domyślna waluta";
+"Language" = "Język";
 
 // Wallets
 "No wallets available" = "Brak dostępnych portfeli";

@@ -57,6 +57,7 @@
 "Subscription" = "Abonelik";
 "App" = "Uygulama";
 "General Currency" = "Genel Para Birimi";
+"Language" = "Dil";
 
 // Wallets
 "No wallets available" = "Kullanılabilir cüzdan yok";

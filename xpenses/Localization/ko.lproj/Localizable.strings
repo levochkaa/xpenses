@@ -57,6 +57,7 @@
 "Subscription" = "구독";
 "App" = "앱";
 "General Currency" = "일반 통화";
+"Language" = "언어";
 
 // Wallets
 "No wallets available" = "사용 가능한 지갑이 없습니다";

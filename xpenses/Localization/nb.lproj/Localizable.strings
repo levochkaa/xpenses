@@ -56,6 +56,7 @@
 "Subscription" = "Abonnement";
 "App" = "App";
 "General Currency" = "Generell valuta";
+"Language" = "Språk";
 
 // Wallets
 "No wallets available" = "Ingen lommebøker tilgjengelig";

@@ -56,6 +56,7 @@
 "Subscription" = "Abonnement";
 "App" = "App";
 "General Currency" = "Allgemeine Währung";
+"Language" = "Sprache";
 
 // Wallets
 "No wallets available" = "Keine Wallets verfügbar";

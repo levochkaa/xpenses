@@ -57,6 +57,7 @@
 "Subscription" = "Assinatura";
 "App" = "Aplicativo";
 "General Currency" = "Moeda Geral";
+"Language" = "Idioma";
 
 // Wallets
 "No wallets available" = "Nenhuma carteira disponível";

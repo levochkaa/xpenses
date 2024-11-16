@@ -57,6 +57,7 @@
 "Subscription" = "Đăng ký";
 "App" = "Ứng dụng";
 "General Currency" = "Tiền tệ chung";
+"Language" = "Ngôn ngữ";
 
 // Wallets
 "No wallets available" = "Không có ví nào";

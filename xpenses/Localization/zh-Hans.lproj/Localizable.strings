@@ -56,6 +56,7 @@
 "Subscription" = "订阅";
 "App" = "应用";
 "General Currency" = "常用货币";
+"Language" = "语言";
 
 // Wallets
 "No wallets available" = "没有可用钱包";
