@@ -105,7 +105,6 @@
             }
           ],
           "productID" : "com.levochkaa.xpenses.plus.month",
-          "promotionalImageID" : "2F120CFE",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "xpenses+ monthly",
           "subscriptionGroupID" : "23B3B9E4",
@@ -143,7 +142,6 @@
             }
           ],
           "productID" : "com.levochkaa.xpenses.plus.year",
-          "promotionalImageID" : "2F120CFE",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "xpenses+ yearly",
           "subscriptionGroupID" : "23B3B9E4",
