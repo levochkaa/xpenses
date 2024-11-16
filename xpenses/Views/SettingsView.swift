@@ -23,7 +23,7 @@ struct SettingsView: View {
                 if !isSubscribed {
                     Section {
                         Button("Subscribe to xpenses+", systemImage: "star") {
-                            Navigation.shared.present(.paywall)
+                            Navigation.shared.present(.paywall(feature: .default))
                         }
                         
                         Button("Terms of Service", systemImage: "doc.text") {
@@ -51,7 +51,7 @@ struct SettingsView: View {
                         if isSubscribed {
                             showSelectCurrency = true
                         } else {
-                            Navigation.shared.present(.paywall)
+                            Navigation.shared.present(.paywall(feature: .generalCurrency))
                         }
                     }
                     Button("Language", systemImage: "globe") {

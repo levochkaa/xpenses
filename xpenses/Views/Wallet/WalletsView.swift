@@ -140,7 +140,7 @@ struct WalletsView: View {
                             if wallets.count < 3 || isSubscribed {
                                 showAddWallet = true
                             } else {
-                                Navigation.shared.present(.paywall)
+                                Navigation.shared.present(.paywall(feature: .limits))
                             }
                         }
                         .bold()

@@ -6,10 +6,9 @@ final class Navigation {
     static let shared = Navigation()
     
     enum Route {
-        case paywall(Bool)
+        case paywall(Bool, Feature)
         
-        static var paywall: Route { paywall(hard: false) }
-        static func paywall(hard: Bool) -> Route { .paywall(hard) }
+        static func paywall(hard: Bool = false, feature: Feature) -> Route { .paywall(hard, feature) }
         
         enum Erased {
             case paywall
@@ -37,7 +36,7 @@ final class Navigation {
     
     func view(for route: Route) -> some View {
         switch route {
-            case .paywall(let hard): PaywallView(hard: hard)
+            case .paywall(let hard, let feature): PaywallView(hard: hard, feature: feature)
         }
     }
 }

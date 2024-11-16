@@ -185,7 +185,7 @@ struct TransactionsView: View {
             if isSubscribed {
                 editTransaction = transaction
             } else {
-                Navigation.shared.present(.paywall)
+                Navigation.shared.present(.paywall(feature: .edit))
             }
         } label: {
             if transaction.type == .transfer {
@@ -267,7 +267,7 @@ struct TransactionsView: View {
                 if isSubscribed {
                     editTransaction = transaction
                 } else {
-                    Navigation.shared.present(.paywall)
+                    Navigation.shared.present(.paywall(feature: .edit))
                 }
             }
             .tint(.orange)
@@ -298,7 +298,7 @@ struct TransactionsView: View {
                 if isSubscribed {
                     editTransaction = transaction
                 } else {
-                    Navigation.shared.present(.paywall)
+                    Navigation.shared.present(.paywall(feature: .edit))
                 }
             }
             Button("Delete", systemImage: "trash", role: .destructive) {
@@ -363,7 +363,7 @@ struct SearchingTracker: View {
         EmptyView().onChange(of: isSearching) { _, isSearching in
             guard isSearching, !isSubscribed else { return }
             dismissSearch()
-            Navigation.shared.present(.paywall)
+            Navigation.shared.present(.paywall(feature: .search))
         }
     }
 }

@@ -36,10 +36,23 @@
 "Crypto wallet" = "Kriptotárca";
 
 // Paywall
-"Edit transactions" = "Tranzakciók szerkesztése";
-"Analyze" = "Elemzés";
-"Custom icons" = "Egyedi ikonok";
-"No limits" = "Nincs korlát";
+"Wallets.Description" = "Hozzon létre korlátlan számú pénztárcát, és egyszerűen utaljon közöttük pénzt.";
+"Synchronization" = "Szinkronizálás";
+"Synchronization.Description" = "Hozzáférés az adataihoz minden eszközén az iCloud szinkronizációval.";
+"Analytics.Description" = "Elemezze bevételeit és kiadásait, és hasonlítsa össze a különböző időszakokat.";
+"General Currency.Description" = "Állítson be általános valutát az automatikus átváltásokhoz.";
+"Search" = "Keresés";
+"Search.Description" = "Keresés tranzakciók között összeg, valuta, kategória, jegyzetek és egyebek alapján.";
+"No Limits" = "Nincsenek korlátok";
+"No Limits.Description" = "Élvezze a korlátlan pénztárcák és kategóriák használatát.";
+"Edit Transactions" = "Tranzakciók szerkesztése";
+"Edit Transactions.Description" = "Tranzakciók szerkesztése bármikor: frissítse a jegyzeteket, kategóriákat és részleteket.";
+"Custom Icons" = "Egyedi ikonok";
+"Custom Icons.Description" = "Hozzon létre és használjon egyedi ikonokat a jobb személyre szabhatóság érdekében.";
+"Custom Currencies" = "Egyedi valuták";
+"Custom Currencies.Description" = "Egyedi valuták hozzáadása és kezelése pénztárcákhoz.";
+"Additional Features" = "További funkciók";
+"Additional Features.Description" = "További izgalmas funkciók hamarosan!";
 
 // Onboarding
 "Welcome to xpenses" = "Üdvözlünk az xpenses alkalmazásban";

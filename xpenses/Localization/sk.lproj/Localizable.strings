@@ -37,10 +37,23 @@
 "Crypto wallet" = "Krypto peňaženka";
 
 // Paywall
-"Edit transactions" = "Upraviť transakcie";
-"Analyze" = "Analyzovať";
-"Custom icons" = "Vlastné ikony";
-"No limits" = "Bez obmedzení";
+"Wallets.Description" = "Vytvorte neobmedzený počet peňaženiek a jednoducho prenášajte prostriedky medzi nimi.";
+"Synchronization" = "Synchronizácia";
+"Synchronization.Description" = "Prístup k vašim údajom na všetkých zariadeniach pomocou synchronizácie iCloud.";
+"Analytics.Description" = "Analyzujte svoje príjmy a výdavky a porovnávajte rôzne časové obdobia.";
+"General Currency.Description" = "Nastavte všeobecnú menu pre automatické konverzie.";
+"Search" = "Hľadať";
+"Search.Description" = "Vyhľadávajte transakcie podľa sumy, meny, kategórie, poznámok a ďalších.";
+"No Limits" = "Bez obmedzení";
+"No Limits.Description" = "Využívajte neobmedzený počet peňaženiek a kategórií.";
+"Edit Transactions" = "Upraviť transakcie";
+"Edit Transactions.Description" = "Upravujte transakcie kedykoľvek: aktualizujte poznámky, kategórie a detaily.";
+"Custom Icons" = "Vlastné ikony";
+"Custom Icons.Description" = "Vytvorte a používajte vlastné ikony pre lepšiu personalizáciu.";
+"Custom Currencies" = "Vlastné meny";
+"Custom Currencies.Description" = "Pridajte a spravujte vlastné meny pre peňaženky.";
+"Additional Features" = "Ďalšie funkcie";
+"Additional Features.Description" = "Ďalšie zaujímavé funkcie prídu čoskoro!";
 
 // Onboarding
 "Welcome to xpenses" = "Vitajte v xpenses";

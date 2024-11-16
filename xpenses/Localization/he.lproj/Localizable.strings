@@ -36,10 +36,23 @@
 "Crypto wallet" = "ארנק קריפטו";
 
 // Paywall
-"Edit transactions" = "ערוך עסקאות";
-"Analyze" = "נתח";
-"Custom icons" = "אייקונים מותאמים אישית";
-"No limits" = "ללא הגבלות";
+"Wallets.Description" = "צרו ארנקים ללא הגבלה והעבירו כספים בקלות ביניהם.";
+"Synchronization" = "סנכרון";
+"Synchronization.Description" = "גישה לנתונים שלכם בכל המכשירים עם סנכרון iCloud.";
+"Analytics.Description" = "נתחו את ההכנסות וההוצאות שלכם והשוו תקופות זמן שונות.";
+"General Currency.Description" = "קבעו מטבע כללי להמרות אוטומטיות.";
+"Search" = "חיפוש";
+"Search.Description" = "חפשו עסקאות לפי סכום, מטבע, קטגוריה, הערות ועוד.";
+"No Limits" = "ללא הגבלה";
+"No Limits.Description" = "הנאה מארנקים וקטגוריות ללא הגבלה.";
+"Edit Transactions" = "עריכת עסקאות";
+"Edit Transactions.Description" = "ערכו עסקאות בכל עת: עדכנו הערות, קטגוריות ופרטים.";
+"Custom Icons" = "אייקונים מותאמים אישית";
+"Custom Icons.Description" = "צרו והשתמשו באייקונים מותאמים אישית להתאמה אישית טובה יותר.";
+"Custom Currencies" = "מטבעות מותאמים אישית";
+"Custom Currencies.Description" = "הוסיפו וניהול מטבעות מותאמים אישית לארנקים.";
+"Additional Features" = "תכונות נוספות";
+"Additional Features.Description" = "תכונות מרגשות נוספות יגיעו בקרוב!";
 
 // Onboarding
 "Welcome to xpenses" = "ברוכים הבאים ל-xpenses";

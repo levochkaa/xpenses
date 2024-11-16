@@ -36,10 +36,23 @@
 "Crypto wallet" = "Cryptowallet";
 
 // Paywall
-"Edit transactions" = "Transacties bewerken";
-"Analyze" = "Analyseren";
-"Custom icons" = "Aangepaste pictogrammen";
-"No limits" = "Geen limieten";
+"Wallets.Description" = "Maak onbeperkte portemonnees en verplaats eenvoudig geld tussen hen.";
+"Synchronization" = "Synchronisatie";
+"Synchronization.Description" = "Toegang tot je gegevens op alle apparaten met iCloud-synchronisatie.";
+"Analytics.Description" = "Analyseer je inkomsten en uitgaven en vergelijk verschillende tijdsperioden.";
+"General Currency.Description" = "Stel een algemene valuta in voor automatische conversies.";
+"Search" = "Zoeken";
+"Search.Description" = "Zoek transacties op bedrag, valuta, categorie, notities en meer.";
+"No Limits" = "Geen limieten";
+"No Limits.Description" = "Geniet van onbeperkte portemonnees en categorieën.";
+"Edit Transactions" = "Bewerk transacties";
+"Edit Transactions.Description" = "Bewerk transacties op elk moment: werk notities, categorieën en details bij.";
+"Custom Icons" = "Aangepaste iconen";
+"Custom Icons.Description" = "Maak en gebruik je eigen aangepaste iconen voor betere personalisatie.";
+"Custom Currencies" = "Aangepaste valuta";
+"Custom Currencies.Description" = "Voeg aangepaste valuta toe en beheer deze voor portemonnees.";
+"Additional Features" = "Aanvullende functies";
+"Additional Features.Description" = "Meer spannende functies komen eraan!";
 
 // Onboarding
 "Welcome to xpenses" = "Welkom bij xpenses";

@@ -37,10 +37,23 @@
 "Crypto wallet" = "Kripto cüzdan";
 
 // Paywall
-"Edit transactions" = "İşlemleri düzenle";
-"Analyze" = "Analiz et";
-"Custom icons" = "Özel ikonlar";
-"No limits" = "Sınırsız";
+"Wallets.Description" = "Sınırsız cüzdan oluşturun ve bunlar arasında kolayca para transferi yapın.";
+"Synchronization" = "Senkronizasyon";
+"Synchronization.Description" = "iCloud senkronizasyonu ile tüm cihazlarınızda verilerinize erişin.";
+"Analytics.Description" = "Gelir ve giderlerinizi analiz edin ve farklı zaman dilimlerini karşılaştırın.";
+"General Currency.Description" = "Otomatik dönüşümler için genel bir para birimi belirleyin.";
+"Search" = "Ara";
+"Search.Description" = "İşlemleri tutar, para birimi, kategori, notlar ve daha fazlasına göre arayın.";
+"No Limits" = "Sınırsız";
+"No Limits.Description" = "Sınırsız cüzdan ve kategori keyfini çıkarın.";
+"Edit Transactions" = "İşlemleri Düzenle";
+"Edit Transactions.Description" = "İstediğiniz zaman işlemleri düzenleyin: notları, kategorileri ve ayrıntıları güncelleyin.";
+"Custom Icons" = "Özel Simgeler";
+"Custom Icons.Description" = "Daha iyi kişiselleştirme için kendi özel simgelerinizi oluşturun ve kullanın.";
+"Custom Currencies" = "Özel Para Birimleri";
+"Custom Currencies.Description" = "Cüzdanlar için özel para birimleri ekleyin ve yönetin.";
+"Additional Features" = "Ek Özellikler";
+"Additional Features.Description" = "Daha fazla heyecan verici özellik yakında geliyor!";
 
 // Onboarding
 "Welcome to xpenses" = "xpenses'e hoş geldiniz";

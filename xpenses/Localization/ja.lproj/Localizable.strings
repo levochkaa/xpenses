@@ -36,10 +36,23 @@
 "Crypto wallet" = "暗号通貨ウォレット";
 
 // Paywall
-"Edit transactions" = "取引を編集";
-"Analyze" = "分析";
-"Custom icons" = "カスタムアイコン";
-"No limits" = "制限なし";
+"Wallets.Description" = "無制限のウォレットを作成し、それらの間で簡単に資金を移動できます。";
+"Synchronization" = "同期";
+"Synchronization.Description" = "iCloud 同期を使用して、すべてのデバイスでデータにアクセスできます。";
+"Analytics.Description" = "収入と支出を分析し、異なる期間を比較します。";
+"General Currency.Description" = "自動変換のための一般通貨を設定します。";
+"Search" = "検索";
+"Search.Description" = "金額、通貨、カテゴリ、メモなどで取引を検索します。";
+"No Limits" = "無制限";
+"No Limits.Description" = "無制限のウォレットとカテゴリをお楽しみください。";
+"Edit Transactions" = "取引を編集";
+"Edit Transactions.Description" = "いつでも取引を編集できます：メモ、カテゴリ、詳細を更新します。";
+"Custom Icons" = "カスタムアイコン";
+"Custom Icons.Description" = "独自のカスタムアイコンを作成して使用し、個別化を強化します。";
+"Custom Currencies" = "カスタム通貨";
+"Custom Currencies.Description" = "ウォレット用のカスタム通貨を追加および管理します。";
+"Additional Features" = "追加機能";
+"Additional Features.Description" = "さらに多くのエキサイティングな機能が近日公開予定です！";
 
 // Onboarding
 "Welcome to xpenses" = "xpensesへようこそ";

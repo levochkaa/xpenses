@@ -4,34 +4,64 @@ import SwiftUI
 import StoreKit
 
 enum Feature: String, Identifiable, CaseIterable {
-    case edit, analytics, icons, currencies
+    case wallets
+    case sync
+    case analytics
+    case generalCurrency
+    case search
+    case limits
+    case edit
+    case icons
+    case currencies
+    case etc
+    
+    static let `default`: Feature = .wallets
     
     var id: String { rawValue }
     var title: String {
         switch self {
-            case .edit:       "Edit transactions"
-            case .analytics:  "Analyze"
-            case .icons:      "Custom icons"
-            case .currencies: "Currencies"
+            case .wallets: "Wallets"
+            case .sync: "Synchronization"
+            case .analytics: "Analytics"
+            case .generalCurrency: "General Currency"
+            case .search: "Search"
+            case .limits: "No Limits"
+            case .edit: "Edit Transactions"
+            case .icons: "Custom Icons"
+            case .currencies: "Custom Currencies"
+            case .etc: "Additional Features"
         }
     }
+    var description: String { "\(title).Description" }
     var icon: String {
         switch self {
-            case .edit: "pencil"
+            case .wallets: "creditcard"
+            case .sync: "arrow.trianglehead.2.clockwise.rotate.90.icloud"
             case .analytics: "chart.xyaxis.line"
-            case .icons: "star"
+            case .generalCurrency: "dollarsign.circle"
+            case .search: "magnifyingglass"
+            case .limits: "lock.open"
+            case .edit: "pencil"
+            case .icons: "photo"
             case .currencies: "dollarsign.circle"
+            case .etc: "star"
         }
     }
 }
 
 struct PaywallView: View {
-    var hard: Bool = false
+    let hard: Bool
+    @State var feature: Feature
+    
+    init(hard: Bool = false, feature: Feature = .wallets) {
+        self.hard = hard
+        self._feature = State(initialValue: feature)
+    }
     
     @State private var store: Store = .shared
     @Environment(\.dismiss) private var dismiss
     
-    private var width: CGFloat { screenSize.width / 2 - 16 }
+    private var width: CGFloat { screenSize.width - 16 }
     
     var body: some View {
         SubscriptionStoreView(productIDs: store.ids) {
@@ -43,17 +73,13 @@ struct PaywallView: View {
                     .font(.largeTitle)
                     .bold()
                 
-                // TODO: Swiping features
-                LazyVGrid(columns: [
-                    .init(.fixed(width), spacing: 5, alignment: .leading),
-                    .init(.fixed(width), spacing: 5, alignment: .leading)
-                ]) {
+                TabView(selection: $feature) {
                     ForEach(Feature.allCases) { feature in
-                        self.feature(icon: feature.icon, title: feature.title)
+                        self.feature(feature)
+                            .tag(feature)
                     }
                 }
-                
-                feature(icon: "lock.open", title: "No limits", width: width * 2 + 5, alignment: .center)
+                .tabViewStyle(.page)
             }
         }
         .storeButton(.hidden, for: .redeemCode)
@@ -71,19 +97,24 @@ struct PaywallView: View {
         .interactiveDismissDisabled()
     }
     
-    func feature(icon: String, title: String, width: CGFloat? = nil, alignment: Alignment? = nil) -> some View {
-        VStack(alignment: .leading) {
-            HStack {
-                Image(systemName: icon)
-                Text(title.localized)
-                    .lineLimit(1)
-            }
-            .font(.headline)
+    @ViewBuilder func feature(_ feature: Feature) -> some View {
+        VStack {
+            Image(systemName: feature.icon)
+                .font(.system(.largeTitle))
+            Text(feature.title.localized)
+                .lineLimit(1)
+                .font(.title2)
+                .bold()
+            Text(feature.description.localized)
+                .lineLimit(2)
+                .font(.body)
+                .foregroundStyle(Color.secondary)
+                .multilineTextAlignment(.center)
         }
-        .padding(5)
-        .frame(width: width ?? self.width, alignment: alignment ?? .leading)
+        .padding(20)
         .background(.bar)
-        .clipShape(.rect(cornerRadius: 10))
+        .clipShape(.rect(cornerRadius: 20))
+        .padding(.horizontal)
     }
 }
 

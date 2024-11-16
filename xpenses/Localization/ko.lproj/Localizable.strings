@@ -37,10 +37,23 @@
 "Crypto wallet" = "암호화폐 지갑";
 
 // Paywall
-"Edit transactions" = "거래 편집";
-"Analyze" = "분석";
-"Custom icons" = "사용자 지정 아이콘";
-"No limits" = "제한 없음";
+"Wallets.Description" = "무제한 지갑을 만들고 쉽게 자금을 전송하세요.";
+"Synchronization" = "동기화";
+"Synchronization.Description" = "iCloud 동기화를 통해 모든 기기에서 데이터를 액세스하세요.";
+"Analytics.Description" = "수입과 지출을 분석하고 다양한 기간을 비교하세요.";
+"General Currency.Description" = "자동 변환을 위한 일반 통화를 설정하세요.";
+"Search" = "검색";
+"Search.Description" = "금액, 통화, 카테고리, 메모 등을 기준으로 거래를 검색하세요.";
+"No Limits" = "제한 없음";
+"No Limits.Description" = "무제한 지갑과 카테고리를 즐기세요.";
+"Edit Transactions" = "거래 수정";
+"Edit Transactions.Description" = "언제든지 거래를 수정하세요: 메모, 카테고리 및 세부 정보를 업데이트하세요.";
+"Custom Icons" = "맞춤 아이콘";
+"Custom Icons.Description" = "더 나은 개인화를 위해 맞춤 아이콘을 만들고 사용하세요.";
+"Custom Currencies" = "맞춤 통화";
+"Custom Currencies.Description" = "지갑용 맞춤 통화를 추가 및 관리하세요.";
+"Additional Features" = "추가 기능";
+"Additional Features.Description" = "더 많은 흥미로운 기능이 곧 제공됩니다!";
 
 // Onboarding
 "Welcome to xpenses" = "xpenses에 오신 것을 환영합니다";

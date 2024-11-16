@@ -36,10 +36,23 @@
 "Crypto wallet" = "Криптогаманець";
 
 // Paywall
-"Edit transactions" = "Редагувати транзакції";
-"Analyze" = "Аналіз";
-"Custom icons" = "Користувацькі іконки";
-"No limits" = "Без обмежень";
+"Wallets.Description" = "Створюйте необмежену кількість гаманців та легко переказуйте кошти між ними.";
+"Synchronization" = "Синхронізація";
+"Synchronization.Description" = "Доступ до ваших даних на всіх пристроях з синхронізацією через iCloud.";
+"Analytics.Description" = "Аналізуйте свої доходи та витрати та порівнюйте різні періоди.";
+"General Currency.Description" = "Встановіть основну валюту для автоматичних конверсій.";
+"Search" = "Пошук";
+"Search.Description" = "Шукайте транзакції за сумою, валютою, категорією, нотатками та іншими параметрами.";
+"No Limits" = "Без обмежень";
+"No Limits.Description" = "Насолоджуйтесь необмеженою кількістю гаманців та категорій.";
+"Edit Transactions" = "Редагувати транзакції";
+"Edit Transactions.Description" = "Редагуйте транзакції в будь-який час: оновлюйте нотатки, категорії та деталі.";
+"Custom Icons" = "Користувацькі іконки";
+"Custom Icons.Description" = "Створюйте та використовуйте власні іконки для кращої персоналізації.";
+"Custom Currencies" = "Користувацькі валюти";
+"Custom Currencies.Description" = "Додавайте та керуйте користувацькими валютами для гаманців.";
+"Additional Features" = "Додаткові функції";
+"Additional Features.Description" = "Незабаром з'являться нові захоплюючі функції!";
 
 // Onboarding
 "Welcome to xpenses" = "Ласкаво просимо до xpenses";

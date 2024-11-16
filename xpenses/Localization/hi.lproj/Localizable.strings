@@ -36,10 +36,23 @@
 "Crypto wallet" = "क्रिप्टो वॉलेट";
 
 // Paywall
-"Edit transactions" = "लेन-देन संपादित करें";
-"Analyze" = "विश्लेषण करें";
-"Custom icons" = "कस्टम आइकन";
-"No limits" = "कोई सीमा नहीं";
+"Wallets.Description" = "असीमित वॉलेट बनाएं और उनके बीच आसानी से धन ट्रांसफर करें।";
+"Synchronization" = "सिंक";
+"Synchronization.Description" = "iCloud सिंक के साथ अपने डेटा तक सभी डिवाइस पर पहुंचें।";
+"Analytics.Description" = "अपनी आय और खर्चों का विश्लेषण करें और विभिन्न समयावधियों की तुलना करें।";
+"General Currency.Description" = "स्वचालित रूपांतरणों के लिए एक सामान्य मुद्रा सेट करें।";
+"Search" = "खोज";
+"Search.Description" = "राशि, मुद्रा, श्रेणी, नोट्स और अन्य के आधार पर लेनदेन खोजें।";
+"No Limits" = "कोई सीमा नहीं";
+"No Limits.Description" = "असीमित वॉलेट और श्रेणियों का आनंद लें।";
+"Edit Transactions" = "लेनदेन संपादित करें";
+"Edit Transactions.Description" = "किसी भी समय लेनदेन संपादित करें: नोट्स, श्रेणियां और विवरण अपडेट करें।";
+"Custom Icons" = "कस्टम आइकन";
+"Custom Icons.Description" = "बेहतर निजीकरण के लिए अपने स्वयं के कस्टम आइकन बनाएं और उपयोग करें।";
+"Custom Currencies" = "कस्टम मुद्राएं";
+"Custom Currencies.Description" = "वॉलेट के लिए कस्टम मुद्राएं जोड़ें और प्रबंधित करें।";
+"Additional Features" = "अतिरिक्त सुविधाएं";
+"Additional Features.Description" = "अधिक रोमांचक सुविधाएं जल्द आ रही हैं!";
 
 // Onboarding
 "Welcome to xpenses" = "xpenses में आपका स्वागत है";

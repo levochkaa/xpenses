@@ -36,10 +36,23 @@
 "Crypto wallet" = "Dompet kripto";
 
 // Paywall
-"Edit transactions" = "Edit transaksi";
-"Analyze" = "Analisis";
-"Custom icons" = "Ikon tersuai";
-"No limits" = "Tiada had";
+"Wallets.Description" = "Cipta dompet tanpa had dan pindahkan dana dengan mudah antara mereka.";
+"Synchronization" = "Penyelarasan";
+"Synchronization.Description" = "Akses data anda di semua peranti dengan penyelarasan iCloud.";
+"Analytics.Description" = "Analisis pendapatan dan perbelanjaan anda dan bandingkan tempoh masa yang berbeza.";
+"General Currency.Description" = "Tetapkan mata wang umum untuk penukaran automatik.";
+"Search" = "Cari";
+"Search.Description" = "Cari transaksi berdasarkan jumlah, mata wang, kategori, nota, dan banyak lagi.";
+"No Limits" = "Tiada Had";
+"No Limits.Description" = "Nikmati dompet dan kategori tanpa had.";
+"Edit Transactions" = "Edit Transaksi";
+"Edit Transactions.Description" = "Edit transaksi pada bila-bila masa: kemas kini nota, kategori, dan butiran.";
+"Custom Icons" = "Ikon Tersuai";
+"Custom Icons.Description" = "Cipta dan gunakan ikon tersuai anda sendiri untuk personalisasi yang lebih baik.";
+"Custom Currencies" = "Mata Wang Tersuai";
+"Custom Currencies.Description" = "Tambah dan urus mata wang tersuai untuk dompet.";
+"Additional Features" = "Ciri Tambahan";
+"Additional Features.Description" = "Lebih banyak ciri menarik akan datang!";
 
 // Onboarding
 "Welcome to xpenses" = "Selamat datang ke xpenses";

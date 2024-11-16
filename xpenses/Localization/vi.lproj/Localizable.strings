@@ -37,10 +37,23 @@
 "Crypto wallet" = "Ví tiền mã hóa";
 
 // Paywall
-"Edit transactions" = "Chỉnh sửa giao dịch";
-"Analyze" = "Phân tích";
-"Custom icons" = "Biểu tượng tùy chỉnh";
-"No limits" = "Không giới hạn";
+"Wallets.Description" = "Tạo ví không giới hạn và dễ dàng chuyển tiền giữa các ví.";
+"Synchronization" = "Đồng bộ hóa";
+"Synchronization.Description" = "Truy cập dữ liệu của bạn trên tất cả các thiết bị với đồng bộ hóa iCloud.";
+"Analytics.Description" = "Phân tích thu nhập và chi tiêu của bạn và so sánh các khoảng thời gian khác nhau.";
+"General Currency.Description" = "Đặt một loại tiền tệ chung để tự động chuyển đổi.";
+"Search" = "Tìm kiếm";
+"Search.Description" = "Tìm giao dịch theo số tiền, tiền tệ, danh mục, ghi chú và hơn thế nữa.";
+"No Limits" = "Không giới hạn";
+"No Limits.Description" = "Thưởng thức ví và danh mục không giới hạn.";
+"Edit Transactions" = "Chỉnh sửa giao dịch";
+"Edit Transactions.Description" = "Chỉnh sửa giao dịch bất cứ lúc nào: cập nhật ghi chú, danh mục và chi tiết.";
+"Custom Icons" = "Biểu tượng tùy chỉnh";
+"Custom Icons.Description" = "Tạo và sử dụng biểu tượng tùy chỉnh của riêng bạn để cá nhân hóa tốt hơn.";
+"Custom Currencies" = "Tiền tệ tùy chỉnh";
+"Custom Currencies.Description" = "Thêm và quản lý tiền tệ tùy chỉnh cho các ví.";
+"Additional Features" = "Tính năng bổ sung";
+"Additional Features.Description" = "Nhiều tính năng thú vị hơn sẽ sớm ra mắt!";
 
 // Onboarding
 "Welcome to xpenses" = "Chào mừng đến với xpenses";

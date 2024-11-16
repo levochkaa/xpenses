@@ -36,10 +36,23 @@
 "Crypto wallet" = "Kryptoplånbok";
 
 // Paywall
-"Edit transactions" = "Redigera transaktioner";
-"Analyze" = "Analysera";
-"Custom icons" = "Anpassade ikoner";
-"No limits" = "Inga begränsningar";
+"Wallets.Description" = "Skapa obegränsade plånböcker och överför enkelt medel mellan dem.";
+"Synchronization" = "Synkronisering";
+"Synchronization.Description" = "Kom åt dina data på alla enheter med iCloud-synkronisering.";
+"Analytics.Description" = "Analysera dina inkomster och utgifter och jämför olika tidsperioder.";
+"General Currency.Description" = "Ställ in en generell valuta för automatiska omvandlingar.";
+"Search" = "Sök";
+"Search.Description" = "Sök transaktioner efter belopp, valuta, kategori, anteckningar och mer.";
+"No Limits" = "Inga begränsningar";
+"No Limits.Description" = "Njut av obegränsade plånböcker och kategorier.";
+"Edit Transactions" = "Redigera transaktioner";
+"Edit Transactions.Description" = "Redigera transaktioner när som helst: uppdatera anteckningar, kategorier och detaljer.";
+"Custom Icons" = "Anpassade ikoner";
+"Custom Icons.Description" = "Skapa och använd egna anpassade ikoner för bättre personalisering.";
+"Custom Currencies" = "Anpassade valutor";
+"Custom Currencies.Description" = "Lägg till och hantera anpassade valutor för plånböcker.";
+"Additional Features" = "Ytterligare funktioner";
+"Additional Features.Description" = "Fler spännande funktioner kommer snart!";
 
 // Onboarding
 "Welcome to xpenses" = "Välkommen till xpenses";

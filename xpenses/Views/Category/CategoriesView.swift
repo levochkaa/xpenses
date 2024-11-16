@@ -124,7 +124,7 @@ struct CategoriesView: View {
                             if categories.count < 5 || isSubscribed {
                                 showAddCategory = true
                             } else {
-                                Navigation.shared.present(.paywall)
+                                Navigation.shared.present(.paywall(feature: .limits))
                             }
                         }
                     }

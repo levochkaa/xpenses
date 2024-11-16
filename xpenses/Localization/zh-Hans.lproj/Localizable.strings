@@ -36,10 +36,23 @@
 "Crypto wallet" = "加密钱包";
 
 // Paywall
-"Edit transactions" = "编辑交易";
-"Analyze" = "分析";
-"Custom icons" = "自定义图标";
-"No limits" = "无限制";
+"Wallets.Description" = "创建无限钱包并轻松转移资金。";
+"Synchronization" = "同步";
+"Synchronization.Description" = "通过 iCloud 同步在所有设备上访问您的数据。";
+"Analytics.Description" = "分析您的收入和支出，并比较不同的时间段。";
+"General Currency.Description" = "设置通用货币以自动进行货币转换。";
+"Search" = "搜索";
+"Search.Description" = "按金额、货币、类别、备注等搜索交易。";
+"No Limits" = "无限制";
+"No Limits.Description" = "享受无限的钱包和类别。";
+"Edit Transactions" = "编辑交易";
+"Edit Transactions.Description" = "随时编辑交易：更新备注、类别和详情。";
+"Custom Icons" = "自定义图标";
+"Custom Icons.Description" = "创建并使用您自己的自定义图标以更好地个性化。";
+"Custom Currencies" = "自定义货币";
+"Custom Currencies.Description" = "为钱包添加和管理自定义货币。";
+"Additional Features" = "额外功能";
+"Additional Features.Description" = "更多精彩功能即将推出！";
 
 // Onboarding
 "Welcome to xpenses" = "欢迎使用 xpenses";

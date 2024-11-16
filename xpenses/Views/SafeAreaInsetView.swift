@@ -28,7 +28,7 @@ struct SafeAreaInsetView: View {
             } else if !isSubscribed {
                 wrapped {
                     Button("Subscribe to xpenses+") {
-                        Navigation.shared.present(.paywall)
+                        Navigation.shared.present(.paywall(feature: .default))
                     }
                 }
             }

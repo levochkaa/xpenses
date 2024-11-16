@@ -51,7 +51,7 @@ struct SelectWalletIconView: View {
                         if isSubscribed {
                             showAddWalletIcon = true
                         } else {
-                            Navigation.shared.present(.paywall)
+                            Navigation.shared.present(.paywall(feature: .icons))
                         }
                     }
                     .bold()

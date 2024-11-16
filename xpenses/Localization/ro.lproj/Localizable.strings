@@ -37,10 +37,23 @@
 "Crypto wallet" = "Portofel crypto";
 
 // Paywall
-"Edit transactions" = "Editează tranzacții";
-"Analyze" = "Analizează";
-"Custom icons" = "Pictograme personalizate";
-"No limits" = "Fără limite";
+"Wallets.Description" = "Creează portofele nelimitate și transferă fonduri cu ușurință între ele.";
+"Synchronization" = "Sincronizare";
+"Synchronization.Description" = "Accesează-ți datele pe toate dispozitivele cu sincronizarea iCloud.";
+"Analytics.Description" = "Analizează veniturile și cheltuielile și compară diferite perioade de timp.";
+"General Currency.Description" = "Setează o monedă generală pentru conversii automate.";
+"Search" = "Caută";
+"Search.Description" = "Caută tranzacții după sumă, monedă, categorie, note și altele.";
+"No Limits" = "Fără limite";
+"No Limits.Description" = "Bucură-te de portofele și categorii nelimitate.";
+"Edit Transactions" = "Editează tranzacții";
+"Edit Transactions.Description" = "Editează tranzacțiile oricând: actualizează notițele, categoriile și detaliile.";
+"Custom Icons" = "Pictograme personalizate";
+"Custom Icons.Description" = "Creează și folosește pictograme personalizate pentru o personalizare mai bună.";
+"Custom Currencies" = "Monede personalizate";
+"Custom Currencies.Description" = "Adaugă și gestionează monede personalizate pentru portofele.";
+"Additional Features" = "Funcționalități suplimentare";
+"Additional Features.Description" = "Mai multe funcționalități interesante vor fi disponibile în curând!";
 
 // Onboarding
 "Welcome to xpenses" = "Bun venit la xpenses";

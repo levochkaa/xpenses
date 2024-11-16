@@ -36,10 +36,23 @@
 "Crypto wallet" = "Portafoglio crypto";
 
 // Paywall
-"Edit transactions" = "Modifica transazioni";
-"Analyze" = "Analizza";
-"Custom icons" = "Icone personalizzate";
-"No limits" = "Nessun limite";
+"Wallets.Description" = "Crea portafogli illimitati e trasferisci fondi facilmente tra di essi.";
+"Synchronization" = "Sincronizzazione";
+"Synchronization.Description" = "Accedi ai tuoi dati su tutti i dispositivi con la sincronizzazione iCloud.";
+"Analytics.Description" = "Analizza le tue entrate e spese e confronta diversi periodi di tempo.";
+"General Currency.Description" = "Imposta una valuta generale per conversioni automatiche.";
+"Search" = "Cerca";
+"Search.Description" = "Cerca transazioni per importo, valuta, categoria, note e altro.";
+"No Limits" = "Nessun limite";
+"No Limits.Description" = "Goditi portafogli e categorie illimitati.";
+"Edit Transactions" = "Modifica transazioni";
+"Edit Transactions.Description" = "Modifica le transazioni in qualsiasi momento: aggiorna note, categorie e dettagli.";
+"Custom Icons" = "Icone personalizzate";
+"Custom Icons.Description" = "Crea e usa le tue icone personalizzate per una maggiore personalizzazione.";
+"Custom Currencies" = "Valute personalizzate";
+"Custom Currencies.Description" = "Aggiungi e gestisci valute personalizzate per i portafogli.";
+"Additional Features" = "Funzionalità aggiuntive";
+"Additional Features.Description" = "Altre funzionalità interessanti in arrivo!";
 
 // Onboarding
 "Welcome to xpenses" = "Benvenuto su xpenses";

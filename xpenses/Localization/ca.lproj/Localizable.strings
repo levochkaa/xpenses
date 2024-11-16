@@ -37,10 +37,23 @@
 "Crypto wallet" = "Moneder criptogràfic";
 
 // Paywall
-"Edit transactions" = "Editar transaccions";
-"Analyze" = "Analitzar";
-"Custom icons" = "Icones personalitzades";
-"No limits" = "Sense límits";
+"Wallets.Description" = "Crea carteres il·limitades i transfereix fons fàcilment entre elles.";
+"Synchronization" = "Sincronització";
+"Synchronization.Description" = "Accedeix a les teves dades en tots els dispositius amb la sincronització d'iCloud.";
+"Analytics.Description" = "Analitza els teus ingressos i despeses i compara diferents períodes de temps.";
+"General Currency.Description" = "Estableix una moneda general per a conversions automàtiques.";
+"Search" = "Cerca";
+"Search.Description" = "Cerca transaccions per import, moneda, categoria, notes i més.";
+"No Limits" = "Sense límits";
+"No Limits.Description" = "Gaudeix de carteres i categories il·limitades.";
+"Edit Transactions" = "Edita transaccions";
+"Edit Transactions.Description" = "Edita les transaccions en qualsevol moment: actualitza notes, categories i detalls.";
+"Custom Icons" = "Icones personalitzades";
+"Custom Icons.Description" = "Crea i utilitza icones personalitzades per a una millor personalització.";
+"Custom Currencies" = "Monedes personalitzades";
+"Custom Currencies.Description" = "Afegeix i gestiona monedes personalitzades per a les carteres.";
+"Additional Features" = "Funcions addicionals";
+"Additional Features.Description" = "Més funcions emocionants aviat!";
 
 // Onboarding
 "Welcome to xpenses" = "Benvingut a xpenses";

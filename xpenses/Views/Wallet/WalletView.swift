@@ -52,7 +52,7 @@ struct WalletView: View {
                     if isSubscribed {
                         showSelectCurrency = true
                     } else {
-                        Navigation.shared.present(.paywall)
+                        Navigation.shared.present(.paywall(feature: .currencies))
                     }
                 } label: {
                     HStack {

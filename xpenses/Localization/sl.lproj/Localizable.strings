@@ -37,10 +37,23 @@
 "Crypto wallet" = "Kripto denarnica";
 
 // Paywall
-"Edit transactions" = "Uredi transakcije";
-"Analyze" = "Analiziraj";
-"Custom icons" = "Prilagojene ikone";
-"No limits" = "Brez omejitev";
+"Wallets.Description" = "Ustvarite neomejeno število denarnic in enostavno prenašajte sredstva med njimi.";
+"Synchronization" = "Sinhronizacija";
+"Synchronization.Description" = "Dostopajte do svojih podatkov na vseh napravah s sinhronizacijo iCloud.";
+"Analytics.Description" = "Analizirajte svoje prihodke in izdatke ter primerjajte različna časovna obdobja.";
+"General Currency.Description" = "Nastavite splošno valuto za samodejne pretvorbe.";
+"Search" = "Iskanje";
+"Search.Description" = "Iščite transakcije po znesku, valuti, kategoriji, opombah in več.";
+"No Limits" = "Brez omejitev";
+"No Limits.Description" = "Uživajte v neomejenem številu denarnic in kategorij.";
+"Edit Transactions" = "Uredi transakcije";
+"Edit Transactions.Description" = "Kadarkoli uredite transakcije: posodobite opombe, kategorije in podrobnosti.";
+"Custom Icons" = "Prilagojene ikone";
+"Custom Icons.Description" = "Ustvarite in uporabljajte svoje prilagojene ikone za boljšo personalizacijo.";
+"Custom Currencies" = "Prilagojene valute";
+"Custom Currencies.Description" = "Dodajte in upravljajte prilagojene valute za denarnice.";
+"Additional Features" = "Dodatne funkcije";
+"Additional Features.Description" = "Več zanimivih funkcij prihaja kmalu!";
 
 // Onboarding
 "Welcome to xpenses" = "Dobrodošli v xpenses";
