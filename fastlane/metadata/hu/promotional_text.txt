@@ -1,2 +1,2 @@
-xpenses az Ön személyes kiadáskövetője.
-Egyszerűsíti kiadásai nyomon követését gyors tranzakció-bejegyzésekkel, testreszabható pénztárcákkal és eszközök közötti szinkronizációval.
+xpenses a személyes kiadáskövetőd. 
+Könnyen nyomon követheted kiadásaid gyors bejegyzésekkel, testreszabható pénztárcákkal és eszközszinkronizálással.

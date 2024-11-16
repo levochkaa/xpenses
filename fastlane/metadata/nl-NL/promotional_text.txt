@@ -1,2 +1,2 @@
-xpenses is jouw persoonlijke uitgaventracker.
-Het vereenvoudigt het bijhouden van je uitgaven met snelle transactieregistraties, aanpasbare portemonnees en apparaatoverschrijdende synchronisatie.
+xpenses is jouw uitgaventracker. 
+Houd je uitgaven eenvoudig bij met snelle invoer, aanpasbare portemonnees en synchronisatie tussen apparaten.

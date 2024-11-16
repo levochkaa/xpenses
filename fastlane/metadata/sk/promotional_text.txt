@@ -1,2 +1,2 @@
-xpenses je váš osobný sledovač výdavkov.
-Zjednodušuje sledovanie vašich výdavkov pomocou rýchlych záznamov transakcií, prispôsobiteľných peňaženiek a synchronizácie medzi zariadeniami.
+xpenses je váš sledovač výdavkov. 
+Sledujte výdavky jednoducho: rýchle záznamy, prispôsobiteľné peňaženky, synchronizácia zariadení.

@@ -1,10 +1,8 @@
-update_fastlane
 default_platform(:ios)
 
 platform :ios do
-  ltbn = latest_testflight_build_number(api_key_path: "fastlane/api_key.json")
-
   lane :beta do
+    ltbn = latest_testflight_build_number(api_key_path: "fastlane/api_key.json")
     increment_build_number(build_number: ltbn + 1, xcodeproj: "xpenses.xcodeproj")
     get_certificates
     get_provisioning_profile
@@ -21,6 +19,7 @@ platform :ios do
   end
 
   lane :release do
+    ltbn = latest_testflight_build_number(api_key_path: "fastlane/api_key.json")
     increment_build_number(build_number: ltbn + 1, xcodeproj: "xpenses.xcodeproj")
     get_certificates
     get_provisioning_profile
@@ -32,10 +31,32 @@ platform :ios do
       api_key_path: "fastlane/api_key.json",
       skip_metadata: true,
       skip_screenshots: true,
-      # skip_binary_upload: true,
-      # force: true,
+      skip_binary_upload: false,
+      force: true,
       precheck_include_in_app_purchases: false,
     )
     increment_build_number(build_number: 1, xcodeproj: "xpenses.xcodeproj")
+  end
+
+  lane :meta do
+    upload_to_app_store(
+      api_key_path: "fastlane/api_key.json",
+      skip_metadata: false,
+      skip_screenshots: true,
+      skip_binary_upload: true,
+      force: true,
+      precheck_include_in_app_purchases: false,
+    )
+  end
+
+  lane :screenshots do
+    upload_to_app_store(
+      api_key_path: "fastlane/api_key.json",
+      skip_metadata: true,
+      skip_screenshots: false,
+      skip_binary_upload: true,
+      force: true,
+      precheck_include_in_app_purchases: false,
+    )
   end
 end

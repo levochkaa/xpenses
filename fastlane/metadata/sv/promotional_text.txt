@@ -1,2 +1,2 @@
-xpenses är din personliga utgiftsspårare.
-Det förenklar övervakningen av dina utgifter med snabba transaktionsregistreringar, anpassningsbara plånböcker och synkronisering mellan enheter.
+xpenses är din utgiftsspårare. 
+Följ dina utgifter med snabb registrering, anpassningsbara plånböcker och synkronisering mellan enheter.

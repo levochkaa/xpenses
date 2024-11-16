@@ -1,2 +1,2 @@
-xpenses è il tuo tracker personale delle spese.
-Semplifica il monitoraggio delle tue spese con inserimenti rapidi delle transazioni, portafogli personalizzabili e sincronizzazione tra dispositivi.
+xpenses è il tuo tracker spese. 
+Ti aiuta a monitorare i tuoi costi con inserimenti rapidi, portafogli personalizzabili e sincronizzazione tra dispositivi.

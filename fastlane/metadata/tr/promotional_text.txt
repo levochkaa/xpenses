@@ -1,2 +1,2 @@
-xpenses, kişisel harcama takipçinizdir.
-Hızlı işlem girişleri, özelleştirilebilir cüzdanlar ve cihazlar arası senkronizasyon ile harcamalarınızı takip etmeyi kolaylaştırır.
+xpenses, kişisel harcama takipçinizdir. 
+Hızlı işlem girişleri, özelleştirilebilir cüzdanlar ve cihazlar arası senkronizasyon ile harcamalarınızı kolayca yönetin.

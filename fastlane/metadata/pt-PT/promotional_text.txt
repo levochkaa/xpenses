@@ -1,2 +1,2 @@
-xpenses é o seu gestor pessoal de despesas.
-Simplifica o acompanhamento dos seus gastos com registos rápidos de transações, carteiras personalizáveis e sincronização entre dispositivos.
+xpenses é o seu gestor de despesas. 
+Acompanhe facilmente com registos rápidos, carteiras personalizáveis e sincronização entre dispositivos.
