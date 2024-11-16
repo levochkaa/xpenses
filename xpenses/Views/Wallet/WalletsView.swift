@@ -5,6 +5,7 @@ import SwiftData
 
 struct WalletsView: View {
     @State private var showAddWallet = false
+    @State private var showCurrenciesView = false
     @State private var editWallet: Wallet?
     @State private var editMode: EditMode = .inactive
     @State private var selectedWalletsIDs = Set<Wallet.ID>()
@@ -94,6 +95,9 @@ struct WalletsView: View {
                 WalletView(wallet: nil)
                     .presentationCornerRadius(30)
             }
+            .sheet(isPresented: $showCurrenciesView) {
+                CurrenciesView()
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(systemImage: editMode == .active ? "checkmark" : "pencil") {
@@ -105,7 +109,7 @@ struct WalletsView: View {
                     .disabled(wallets.isEmpty)
                 }
                 
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     if editMode == .active {
                         Button(systemImage: "trash", role: .destructive) {
                             Task.background {
@@ -126,6 +130,12 @@ struct WalletsView: View {
                         .tint(.red)
                         .disabled(selectedWalletsIDs.isEmpty)
                     } else {
+                        if !wallets.isEmpty {
+                            Button(systemImage: "chart.pie") {
+                                showCurrenciesView = true
+                            }
+                            .bold()
+                        }
                         Button(systemImage: "plus") {
                             if wallets.count < 3 || isSubscribed {
                                 showAddWallet = true

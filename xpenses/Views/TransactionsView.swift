@@ -4,7 +4,6 @@ import SwiftUI
 
 struct TransactionsView: View {
     @State private var showAddTransaction = false
-    @State private var showCurrenciesView = false
     @State private var editTransaction: WalletTransaction?
     @State private var editMode: EditMode = .inactive
     @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
@@ -124,9 +123,6 @@ struct TransactionsView: View {
                 TransactionView(transaction: nil)
                     .presentationCornerRadius(30)
             }
-            .sheet(isPresented: $showCurrenciesView) {
-                CurrenciesView()
-            }
             .safeAreaInset(edge: .bottom) {
                 HStack(spacing: 0) {
                     SafeAreaInsetView()
@@ -144,15 +140,6 @@ struct TransactionsView: View {
                     }
                     .bold()
                     .disabled(transactions.isEmpty)
-                    
-//                    if editMode != .active {
-//                        if !wallets.isEmpty {
-//                            Button(systemImage: "dollarsign") {
-//                                showCurrenciesView = true
-//                            }
-//                            .bold()
-//                        }
-//                    }
                 }
                 
                 ToolbarItemGroup(placement: .topBarTrailing) {
