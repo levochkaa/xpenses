@@ -1,0 +1,15 @@
+xpenses là ứng dụng được thiết kế để giúp bạn theo dõi chi tiêu của mình.
+
+Tính năng:
+- Nhập Giao Dịch Nhanh và Đơn Giản: Dễ dàng và nhanh chóng ghi lại các hoạt động chi tiêu của bạn.
+- Ví và Danh Mục Tùy Chỉnh: Cá nhân hóa ví và danh mục của bạn bằng cách chọn biểu tượng và màu sắc yêu thích.
+- Đồng Bộ Hóa Trên Nhiều Thiết Bị: Giữ dữ liệu của bạn nhất quán trên tất cả các thiết bị.
+- Máy Tính và Bộ Chuyển Đổi Tiền Tệ Tích Hợp: Sử dụng công cụ tích hợp để tính toán và chuyển đổi tiền tệ.
+- Sao Lưu Dữ Liệu Tự Động: Đảm bảo thông tin của bạn được sao lưu an toàn mà không cần can thiệp thủ công.
+- Nhiều Loại Tiền Tệ: hơn 300 loại tiền tệ và tỷ giá hối đoái, bao gồm cả tiền điện tử.
+- Tạo Tiền Tệ Tùy Chỉnh: Thêm tiền tệ mới nếu loại tiền bạn cần chưa có sẵn.
+- Thiết Kế Gọn Gàng và Thân Thiện với Người Dùng: Thưởng thức giao diện người dùng đơn giản, trực quan và được thiết kế cẩn thận.
+- Chức Năng Tìm Kiếm: Dễ dàng tìm kiếm các giao dịch hoặc danh mục cụ thể bằng tính năng tìm kiếm.
+
+Điều Khoản: https://project10868033.tilda.ws/xpenses/terms  
+Quyền Riêng Tư: https://project10868033.tilda.ws/xpenses/privacy

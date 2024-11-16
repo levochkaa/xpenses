@@ -1,0 +1,15 @@
+xpenses je aplikacija osmišljena kako bi vam pomogla pratiti vaše troškove.
+
+Značajke:
+- Brz i jednostavan unos transakcija: Jednostavno i brzo zabilježite svoje financijske aktivnosti.
+- Prilagodljivi novčanici i kategorije: Prilagodite svoje novčanike i kategorije odabirom omiljenih ikona i boja.
+- Sinkronizacija između uređaja: Održavajte dosljednost podataka na svim svojim uređajima.
+- Ugrađeni kalkulator i konverter valuta: Koristite ugrađene alate za izračune i konverziju valuta.
+- Automatsko sigurnosno kopiranje podataka: Osigurajte sigurnosnu kopiju svojih podataka bez ručne intervencije.
+- Više valuta: preko 300 valuta i tečajeva, uključujući kriptovalute.
+- Izrada prilagođenih valuta: Dodajte nove valute ako potrebna valuta nije dostupna.
+- Čist i user-friendly dizajn: Uživajte u jednostavnom, intuitivnom i pažljivo izrađenom korisničkom sučelju.
+- Funkcija pretraživanja: Lako pronađite određene transakcije ili kategorije pomoću funkcije pretraživanja.
+
+Uvjeti: https://project10868033.tilda.ws/xpenses/terms
+Privatnost: https://project10868033.tilda.ws/xpenses/privacy

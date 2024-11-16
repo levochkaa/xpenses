@@ -1,0 +1,15 @@
+xpenses é um aplicativo projetado para ajudar você a monitorar seus gastos.
+
+Recursos:
+- Entrada de Transação Rápida e Simples: Registre suas atividades de gastos de forma fácil e rápida.
+- Carteiras e Categorias Personalizáveis: Personalize suas carteiras e categorias escolhendo seus ícones e cores preferidos.
+- Sincronização Entre Dispositivos: Mantenha seus dados consistentes em todos os seus dispositivos.
+- Calculadora e Conversor de Moedas Integrados: Utilize ferramentas integradas para cálculos e conversão de moedas.
+- Backup Automático de Dados: Garanta que suas informações estejam salvas com segurança sem intervenção manual.
+- Várias Moedas: mais de 300 moedas e taxas de câmbio, incluindo criptomoedas.
+- Criação de Moeda Personalizada: Adicione novas moedas caso a que você precise não esteja disponível.
+- Design Limpo e Intuitivo: Aproveite uma interface de usuário simples, intuitiva e cuidadosamente projetada.
+- Funcionalidade de Busca: Encontre facilmente transações ou categorias específicas utilizando a busca.
+
+Termos: https://project10868033.tilda.ws/xpenses/terms  
+Privacidade: https://project10868033.tilda.ws/xpenses/privacy

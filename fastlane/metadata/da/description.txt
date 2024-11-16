@@ -1,0 +1,15 @@
+xpenses er en applikation designet til at hjælpe dig med at overvåge dine udgifter.
+
+Funktioner:
+- Hurtig og Enkel Registrering af Transaktioner: Registrer nemt og hurtigt dine udgifter.
+- Tilpasselige Tegnebøger og Kategorier: Tilpas dine tegnebøger og kategorier ved at vælge dine foretrukne ikoner og farver.
+- Enhedssynkronisering: Hold dine data synkroniseret på tværs af alle dine enheder.
+- Indbygget Lommeregner og Valutakonverter: Brug de indbyggede værktøjer til beregninger og valutakonvertering.
+- Automatisk Databackup: Sikr, at dine oplysninger sikkerhedskopieres uden manuel indsats.
+- Flere valutaer: over 300 valutaer og vekselkurser, inklusive krypto.
+- Oprettelse af Egne Valutaer: Tilføj nye valutaer, hvis den, du har brug for, ikke allerede er tilgængelig.
+- Rent og Brugervenligt Design: Nyd en enkel, intuitiv og omhyggeligt udformet brugergrænseflade.
+- Søgefunktion: Find nemt specifikke transaktioner eller kategorier ved hjælp af søgefunktionen.
+
+Vilkår: https://project10868033.tilda.ws/xpenses/terms  
+Privatliv: https://project10868033.tilda.ws/xpenses/privacy

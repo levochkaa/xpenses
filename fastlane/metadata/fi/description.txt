@@ -1,0 +1,15 @@
+xpenses on sovellus, joka on suunniteltu auttamaan sinua seuraamaan menojasi.
+
+Ominaisuudet:
+- Nopea ja Yksinkertainen Tapahtumien Kirjaus: Kirjaa kulutustapahtumasi helposti ja nopeasti.
+- Muokattavat Lompakot ja Kategoriat: Henkilökohtaista lompakkosi ja kategoriat valitsemalla haluamasi kuvakkeet ja värit.
+- Laitteiden Välinen Synkronointi: Pidä tietosi yhdenmukaisina kaikilla laitteillasi.
+- Sisäänrakennettu Laskin ja Valuuttamuunnin: Hyödynnä sisäänrakennettuja työkaluja laskutoimituksiin ja valuuttamuunnoksiin.
+- Automaattinen Tietojen Varmuuskopiointi: Varmista tietojesi turvallinen tallennus ilman manuaalista väliintuloa.
+- Useita Valuuttoja: yli 300 valuuttaa ja vaihtokurssit, mukaan lukien kryptovaluutat.
+- Mukautettujen Valuuttojen Luonti: Lisää uusia valuuttoja, jos tarvitsemaasi ei ole jo saatavilla.
+- Selkeä ja Käyttäjäystävällinen Suunnittelu: Nauti suoraviivaisesta, intuitiivisesta ja huolella suunnitellusta käyttöliittymästä.
+- Hakutoiminto: Löydä helposti tiettyjä tapahtumia tai kategorioita hakutoiminnon avulla.
+
+Ehdot: https://project10868033.tilda.ws/xpenses/terms  
+Tietosuoja: https://project10868033.tilda.ws/xpenses/privacy

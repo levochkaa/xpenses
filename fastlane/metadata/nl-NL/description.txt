@@ -1,0 +1,15 @@
+xpenses is een applicatie ontworpen om je uitgaven te monitoren.
+
+Functies:
+- Snelle en Eenvoudige Transactie-Invoer: Registreer je uitgavenactiviteiten eenvoudig en snel.
+- Aanpasbare Portemonnees en Categorieën: Personaliseer je portemonnees en categorieën door je favoriete iconen en kleuren te selecteren.
+- Apparaatoverkoepelende Synchronisatie: Houd je gegevens consistent op al je apparaten.
+- Geïntegreerde Rekenmachine en Valutaconverter: Gebruik ingebouwde tools voor berekeningen en het omrekenen van valuta.
+- Automatische Back-up van Gegevens: Zorg ervoor dat je informatie veilig wordt geback-upt zonder handmatige interventie.
+- Meerdere valuta’s: meer dan 300 valuta’s en wisselkoersen, inclusief cryptovaluta.
+- Aangepaste Valuta’s Maken: Voeg nieuwe valuta’s toe als de gewenste valuta niet beschikbaar is.
+- Schoon en Gebruiksvriendelijk Ontwerp: Geniet van een eenvoudige, intuïtieve en zorgvuldig ontworpen gebruikersinterface.
+- Zoekfunctionaliteit: Vind eenvoudig specifieke transacties of categorieën met behulp van de zoekfunctie.
+
+Voorwaarden: https://project10868033.tilda.ws/xpenses/terms  
+Privacy: https://project10868033.tilda.ws/xpenses/privacy

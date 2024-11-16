@@ -1,0 +1,15 @@
+Az xpenses egy olyan alkalmazás, amely segít nyomon követni a kiadásait.
+
+Funkciók:
+- Gyors és egyszerű tranzakcióbevitel: Könnyedén és gyorsan rögzítheti kiadásait.
+- Testreszabható pénztárcák és kategóriák: Személyre szabhatja pénztárcáit és kategóriáit kedvenc ikonok és színek kiválasztásával.
+- Eszközök közötti szinkronizáció: Tartsa adatait egységesen minden eszközén.
+- Beépített számológép és valutaváltó: Használjon beépített eszközöket számításokhoz és valutaváltáshoz.
+- Automatikus adatmentés: Gondoskodjon róla, hogy adatai biztonságosan mentésre kerüljenek manuális beavatkozás nélkül.
+- Több valuta: több mint 300 valuta és árfolyam, beleértve a kriptovalutákat is.
+- Egyéni valuta létrehozása: Adjon hozzá új valutákat, ha a kívánt valuta nem érhető el.
+- Tiszta és felhasználóbarát design: Élvezze az egyszerű, intuitív és gondosan kidolgozott felhasználói felületet.
+- Keresési funkció: Könnyedén találja meg a kívánt tranzakciókat vagy kategóriákat a keresési funkcióval.
+
+Feltételek: https://project10868033.tilda.ws/xpenses/terms
+Adatvédelem: https://project10868033.tilda.ws/xpenses/privacy

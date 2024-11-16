@@ -1,0 +1,15 @@
+xpenses adalah aplikasi yang direka untuk membantu anda memantau perbelanjaan anda.
+
+Ciri-ciri:
+- Kemudahan dan Kepantasan Masukkan Transaksi: Catat aktiviti perbelanjaan anda dengan mudah dan pantas.
+- Dompet dan Kategori Boleh Diubahsuai: Peribadikan dompet dan kategori anda dengan memilih ikon dan warna kegemaran.
+- Penyelarasan Merentas Peranti: Kekalkan data anda seragam di semua peranti anda.
+- Kalkulator dan Penukar Mata Wang Terbina Dalam: Gunakan alat terbina dalam untuk pengiraan dan penukaran mata wang.
+- Sandaran Data Automatik: Pastikan maklumat anda disandarkan dengan selamat tanpa campur tangan manual.
+- Mata Wang Pelbagai: lebih 300 mata wang dan kadar pertukaran termasuk mata wang kripto.
+- Penciptaan Mata Wang Tersuai: Tambahkan mata wang baru jika yang anda perlukan tidak tersedia.
+- Reka Bentuk Bersih dan Mesra Pengguna: Nikmati antara muka pengguna yang mudah, intuitif, dan direka dengan teliti.
+- Fungsi Carian: Cari transaksi atau kategori tertentu dengan mudah menggunakan ciri carian.
+
+Terma: https://project10868033.tilda.ws/xpenses/terms  
+Privasi: https://project10868033.tilda.ws/xpenses/privacy

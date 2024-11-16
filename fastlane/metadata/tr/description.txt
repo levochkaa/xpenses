@@ -1,0 +1,15 @@
+xpenses, harcamalarınızı takip etmenize yardımcı olmak için tasarlanmış bir uygulamadır.
+
+Özellikler:
+- Hızlı ve Kolay İşlem Girişi: Harcama faaliyetlerinizi kolayca ve hızlı bir şekilde kaydedin.
+- Özelleştirilebilir Cüzdanlar ve Kategoriler: Sevdiğiniz simgeleri ve renkleri seçerek cüzdanlarınızı ve kategorilerinizi kişiselleştirin.
+- Cihazlar Arası Senkronizasyon: Verilerinizi tüm cihazlarınızda tutarlı tutun.
+- Entegre Hesap Makinesi ve Döviz Çevirici: Hesaplama ve döviz dönüştürme için yerleşik araçları kullanın.
+- Otomatik Veri Yedekleme: Verilerinizin güvenli bir şekilde yedeklenmesini manuel müdahale olmadan sağlayın.
+- Çoklu Para Birimi: Kripto paralar dahil 300'den fazla para birimi ve döviz kuru.
+- Özel Para Birimi Oluşturma: İhtiyacınız olan para birimi mevcut değilse yeni para birimi ekleyin.
+- Temiz ve Kullanıcı Dostu Tasarım: Basit, sezgisel ve özenle tasarlanmış bir kullanıcı arayüzünün keyfini çıkarın.
+- Arama Fonksiyonu: Arama özelliği ile belirli işlemleri veya kategorileri kolayca bulun.
+
+Şartlar: https://project10868033.tilda.ws/xpenses/terms  
+Gizlilik: https://project10868033.tilda.ws/xpenses/privacy

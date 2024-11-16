@@ -1,0 +1,15 @@
+xpenses ist eine Anwendung, die entwickelt wurde, um Ihnen bei der Überwachung Ihrer Ausgaben zu helfen.
+
+Funktionen:
+- Schnelle und Einfache Erfassung von Transaktionen: Erfassen Sie Ihre Ausgabenaktivitäten schnell und einfach.
+- Anpassbare Geldbörsen und Kategorien: Passen Sie Ihre Geldbörsen und Kategorien an, indem Sie bevorzugte Symbole und Farben auswählen.
+- Geräteübergreifende Synchronisierung: Halten Sie Ihre Daten auf all Ihren Geräten konsistent.
+- Integrierter Rechner und Währungsumrechner: Nutzen Sie integrierte Tools für Berechnungen und Währungsumrechnungen.
+- Automatische Datensicherung: Stellen Sie sicher, dass Ihre Informationen sicher gesichert werden, ohne dass ein manueller Eingriff erforderlich ist.
+- Mehrere Währungen: Über 300 Währungen und Wechselkurse, einschließlich Kryptowährungen.
+- Benutzerdefinierte Währungserstellung: Fügen Sie neue Währungen hinzu, falls die benötigte nicht verfügbar ist.
+- Sauberes und Benutzerfreundliches Design: Genießen Sie eine klare, intuitive und sorgfältig gestaltete Benutzeroberfläche.
+- Suchfunktion: Finden Sie einfach bestimmte Transaktionen oder Kategorien über die Suchfunktion.
+
+Nutzungsbedingungen: https://project10868033.tilda.ws/xpenses/terms  
+Datenschutz: https://project10868033.tilda.ws/xpenses/privacy

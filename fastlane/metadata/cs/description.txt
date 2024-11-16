@@ -1,0 +1,15 @@
+xpenses je aplikace navržená tak, aby vám pomohla sledovat vaše výdaje.
+
+Funkce:
+- Rychlý a Jednoduchý Záznam Transakcí: Snadno a rychle zaznamenejte své výdaje.
+- Přizpůsobitelné Peněženky a Kategorie: Přizpůsobte si peněženky a kategorie výběrem oblíbených ikon a barev.
+- Synchronizace mezi Zařízeními: Udržujte svá data konzistentní na všech svých zařízeních.
+- Integrovaná Kalkulačka a Převodník Měn: Využívejte vestavěné nástroje pro výpočty a převody měn.
+- Automatické Zálohování Dat: Zajistěte bezpečné zálohování informací bez nutnosti ručního zásahu.
+- Více měn: přes 300 měn a směnných kurzů, včetně kryptoměn.
+- Vytváření Vlastních Měn: Přidejte nové měny, pokud ta, kterou potřebujete, není k dispozici.
+- Čistý a Uživatelsky Přívětivý Design: Užijte si jednoduché, intuitivní a pečlivě navržené uživatelské rozhraní.
+- Funkce Vyhledávání: Snadno najděte konkrétní transakce nebo kategorie pomocí funkce vyhledávání.
+
+Podmínky: https://project10868033.tilda.ws/xpenses/terms  
+Ochrana osobních údajů: https://project10868033.tilda.ws/xpenses/privacy

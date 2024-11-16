@@ -1,0 +1,15 @@
+xpenses és una aplicació dissenyada per ajudar-te a controlar les teves despeses.
+
+Funcions:
+- Entrada Ràpida i Senzilla de Transaccions: Registra fàcilment i ràpidament les teves activitats de despesa.
+- Carteres i Categories Personalitzables: Personalitza les teves carteres i categories seleccionant les icones i colors que prefereixis.
+- Sincronització entre Dispositius: Mantén les teves dades consistents a tots els teus dispositius.
+- Calculadora i Convertidor de Moneda Integrats: Utilitza eines integrades per fer càlculs i convertir monedes.
+- Còpia de Seguretat Automàtica de Dades: Garanteix que la teva informació estigui segura sense intervenció manual.
+- Múltiples monedes: més de 300 monedes i tipus de canvi, incloent-hi criptomonedes.
+- Creació de Monedes Personalitzades: Afegeix noves monedes si la que necessites no està disponible.
+- Disseny Nete i Intuïtiu: Gaudeix d'una interfície fàcil d’utilitzar, intuïtiva i acuradament dissenyada.
+- Funció de Cerca: Troba fàcilment transaccions o categories específiques mitjançant la cerca.
+
+Condicions: https://project10868033.tilda.ws/xpenses/terms  
+Privacitat: https://project10868033.tilda.ws/xpenses/privacy
