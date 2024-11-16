@@ -1,0 +1,2 @@
+xpenses és el teu rastrejador personal de despeses.
+Simplifica el seguiment de les teves despeses amb entrades ràpides de transaccions, carteres personalitzables i sincronització entre dispositius.

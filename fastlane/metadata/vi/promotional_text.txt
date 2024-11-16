@@ -1,0 +1,2 @@
+xpenses là trình theo dõi chi tiêu cá nhân của bạn.
+Nó giúp việc theo dõi chi tiêu của bạn trở nên đơn giản hơn với các mục nhập giao dịch nhanh, ví có thể tùy chỉnh và đồng bộ hóa giữa các thiết bị.

@@ -1,0 +1,2 @@
+xpenses adalah pelacak pengeluaran pribadi Anda.
+Ini mempermudah pemantauan pengeluaran Anda dengan entri transaksi cepat, dompet yang dapat disesuaikan, dan sinkronisasi antar perangkat.

@@ -1,0 +1,2 @@
+xpenses est votre traqueur personnel de dépenses.
+Il simplifie le suivi de vos dépenses grâce à des saisies rapides de transactions, des portefeuilles personnalisables et une synchronisation entre appareils.

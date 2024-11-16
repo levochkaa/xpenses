@@ -1,0 +1,2 @@
+xpenses es tu rastreador personal de gastos.
+Simplifica el seguimiento de tus gastos con entradas rápidas de transacciones, carteras personalizables y sincronización entre dispositivos.

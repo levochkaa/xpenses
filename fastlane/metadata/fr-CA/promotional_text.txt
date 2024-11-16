@@ -1,0 +1,2 @@
+xpenses est votre outil personnel de suivi des dépenses.
+Il simplifie le suivi de vos dépenses avec des entrées rapides de transactions, des portefeuilles personnalisables et une synchronisation entre appareils.

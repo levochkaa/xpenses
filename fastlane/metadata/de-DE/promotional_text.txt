@@ -1,0 +1,2 @@
+xpenses ist Ihr persönlicher Ausgaben-Tracker.
+Es vereinfacht das Verfolgen Ihrer Ausgaben mit schnellen Transaktionseingaben, anpassbaren Geldbörsen und geräteübergreifender Synchronisierung.
