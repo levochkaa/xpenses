@@ -141,6 +141,11 @@
 		DF6CDD6C2CE7AE69008A916F /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/Localizable.strings; sourceTree = "<group>"; };
 		DF6CDD6D2CE7AF71008A916F /* sk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sk; path = sk.lproj/Localizable.strings; sourceTree = "<group>"; };
 		DF6CDD6E2CE7B060008A916F /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sl; path = sl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		DF6CDD6F2CE8D248008A916F /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		DF6CDD702CE8D32A008A916F /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/Localizable.strings; sourceTree = "<group>"; };
+		DF6CDD712CE8D3C9008A916F /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/Localizable.strings; sourceTree = "<group>"; };
+		DF6CDD722CE8D461008A916F /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		DF6CDD732CE8D4F3008A916F /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		DF6DB5122CA894E100FA1058 /* Month.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Month.swift; sourceTree = "<group>"; };
 		DF6DB5142CA89F1F00FA1058 /* CurrenciesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrenciesView.swift; sourceTree = "<group>"; };
 		DF6DB5162CA8A60100FA1058 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
@@ -439,6 +444,11 @@
 				ro,
 				sk,
 				sl,
+				es,
+				sv,
+				th,
+				tr,
+				vi,
 			);
 			mainGroup = DF26F7A12B66C49300FEDA1F;
 			packageReferences = (
@@ -573,6 +583,11 @@
 				DF6CDD6C2CE7AE69008A916F /* ro */,
 				DF6CDD6D2CE7AF71008A916F /* sk */,
 				DF6CDD6E2CE7B060008A916F /* sl */,
+				DF6CDD6F2CE8D248008A916F /* es */,
+				DF6CDD702CE8D32A008A916F /* sv */,
+				DF6CDD712CE8D3C9008A916F /* th */,
+				DF6CDD722CE8D461008A916F /* tr */,
+				DF6CDD732CE8D4F3008A916F /* vi */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
