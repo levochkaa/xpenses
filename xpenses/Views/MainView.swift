@@ -34,6 +34,10 @@ struct MainView: View {
                 .tag(Tab.settings)
                 .tabItem { Label("Settings", systemImage: "gearshape") }
         }
+        .onAppear {
+            guard !isSubscribed, !DataStore.shared.example else { return }
+            Navigation.shared.present(.paywall(hard: true))
+        }
         .onChange(of: tab) { previousTab, newTab in
             if newTab == .analytics, !isSubscribed {
                 Navigation.shared.present(.paywall)

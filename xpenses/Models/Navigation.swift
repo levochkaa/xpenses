@@ -6,14 +6,28 @@ final class Navigation {
     static let shared = Navigation()
     
     enum Route {
-        case paywall
+        case paywall(Bool)
+        
+        static var paywall: Route { paywall(hard: false) }
+        static func paywall(hard: Bool) -> Route { .paywall(hard) }
+        
+        enum Erased {
+            case paywall
+        }
+        
+        var erased: Erased {
+            switch self {
+            case .paywall: .paywall
+            }
+        }
     }
     
     func present(_ route: Route) {
         guard let topViewController = UIApplication.topViewController else {
             return
         }
-        if let routeHostingController = topViewController as? RouteHostingController, routeHostingController.route == route {
+        if let routeHostingController = topViewController as? RouteHostingController,
+           routeHostingController.route.erased == route.erased {
             return
         }
         let viewController = RouteHostingController(route: route, rootView: view(for: route))
@@ -23,7 +37,7 @@ final class Navigation {
     
     func view(for route: Route) -> some View {
         switch route {
-            case .paywall: PaywallView()
+            case .paywall(let hard): PaywallView(hard: hard)
         }
     }
 }

@@ -26,6 +26,8 @@ enum Feature: String, Identifiable, CaseIterable {
 }
 
 struct PaywallView: View {
+    var hard: Bool = false
+    
     @State private var store: Store = .shared
     @Environment(\.dismiss) private var dismiss
     
@@ -56,7 +58,7 @@ struct PaywallView: View {
         }
         .storeButton(.hidden, for: .redeemCode)
         .storeButton(.hidden, for: .restorePurchases)
-        .storeButton(.visible, for: .cancellation)
+        .storeButton(hard ? .hidden : .visible, for: .cancellation)
         .subscriptionStoreControlStyle(.prominentPicker)
         .subscriptionStoreButtonLabel(.action)
 //        .subscriptionStorePolicyDestination(for: .termsOfService) { policy(.terms) }
