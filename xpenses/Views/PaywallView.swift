@@ -50,11 +50,9 @@ enum Feature: String, Identifiable, CaseIterable {
 }
 
 struct PaywallView: View {
-    let hard: Bool
     @State var feature: Feature
     
-    init(hard: Bool = false, feature: Feature = .wallets) {
-        self.hard = hard
+    init(feature: Feature = .wallets) {
         self._feature = State(initialValue: feature)
     }
     
@@ -84,7 +82,7 @@ struct PaywallView: View {
         }
         .storeButton(.hidden, for: .redeemCode)
         .storeButton(.hidden, for: .restorePurchases)
-        .storeButton(hard ? .hidden : .visible, for: .cancellation)
+        .storeButton(.visible, for: .cancellation)
         .subscriptionStoreControlStyle(.prominentPicker)
         .subscriptionStoreButtonLabel(.action)
 //        .subscriptionStorePolicyDestination(for: .termsOfService) { policy(.terms) }

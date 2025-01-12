@@ -34,19 +34,11 @@ struct MainView: View {
                 .tag(Tab.settings)
                 .tabItem { Label("Settings", systemImage: "gearshape") }
         }
-        .onAppear {
-            guard !isSubscribed, !DataStore.shared.example else { return }
-            Navigation.shared.present(.paywall(hard: true, feature: .default))
-        }
         .onChange(of: tab) { previousTab, newTab in
             if newTab == .analytics, !isSubscribed {
                 Navigation.shared.present(.paywall(feature: .analytics))
                 tab = previousTab
             }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
-            guard !isSubscribed else { return }
-            Navigation.shared.present(.paywall(feature: .default))
         }
     }
 }
