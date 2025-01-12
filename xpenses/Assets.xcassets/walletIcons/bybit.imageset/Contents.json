@@ -1,6 +1,7 @@
 {
-  "colors" : [
+  "images" : [
     {
+      "filename" : "bybit.png",
       "idiom" : "universal"
     }
   ],
