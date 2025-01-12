@@ -59,7 +59,7 @@ struct AnalyticsView: View {
                     if years.count > 1 {
                         Picker(selection: $year) {
                             ForEach(years, id: \.self) { year in
-                                Text(year, format: .number)
+                                Text(String(year))
                                     .tag(year)
                             }
                         }
