@@ -21,7 +21,6 @@ struct xpensesApp: App {
     
     init() {
         Store.shared.initialize()
-        Task.main(priority: .high) { await ModelActor.shared.initialize() }
     }
 
     var body: some Scene {

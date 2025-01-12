@@ -29,6 +29,7 @@ struct RootView: View {
         }
         .animation(animation, value: firstLaunchViewShown)
         .animation(animation, value: initialized)
+        .task(priority: .high) { await ModelActor.shared.initialize() }
     }
 }
 

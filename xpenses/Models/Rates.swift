@@ -7,7 +7,7 @@ import Observation
     static let shared = Rates()
     
     var initialized = false
-    var generalCurrency: DynamicCurrency = .usd
+    var generalCurrency: DynamicCurrency!
     var generalCurrencyCode: String { generalCurrency.currencyCode.lowercased() }
     /// currencyCode: Currency Name
     var currencies = [String: String]()
