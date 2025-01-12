@@ -1,7 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "launchScreenIcon.png",
+      "filename" : "xpenses-light-launch.png",
+      "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "xpenses-dark-launch.jpg",
       "idiom" : "universal"
     }
   ],
