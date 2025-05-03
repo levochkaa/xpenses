@@ -7,7 +7,11 @@ struct If<TrueView: View, FalseView: View>: View {
     let trueView: () -> TrueView
     let falseView: () -> FalseView
     
-    init(_ condition: Bool, @ViewBuilder _ trueView: @escaping () -> TrueView, @ViewBuilder else falseView: @escaping () -> FalseView) {
+    init(
+        _ condition: Bool,
+        @ViewBuilder _ trueView: @escaping () -> TrueView,
+        @ViewBuilder else falseView: @escaping () -> FalseView
+    ) {
         self.condition = condition
         self.trueView = trueView
         self.falseView = falseView

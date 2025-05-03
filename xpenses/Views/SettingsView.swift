@@ -20,30 +20,30 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                if !isSubscribed {
-                    Section {
+                Section {
+                    if !isSubscribed {
                         Button("Subscribe to xpenses+", systemImage: "star") {
                             Navigation.shared.present(.paywall(feature: .default))
                         }
-                        
-                        Button("Terms of Service", systemImage: "doc.text") {
-                            showPolicy = .terms
-                        }
-                        
-                        Button("Privacy Policy", systemImage: "hand.raised") {
-                            showPolicy = .privacy
-                        }
-                        
-                        Button("Reedem Code", systemImage: "giftcard") {
-                            showOfferCodeRedemption = true
-                        }
-                        
-                        Button("Restore Purchases", systemImage: "arrow.clockwise") {
-                            Task { try await AppStore.sync() }
-                        }
-                    } header: {
-                        Text("Subscription")
                     }
+                    
+                    Button("Terms of Service", systemImage: "doc.text") {
+                        showPolicy = .terms
+                    }
+                    
+                    Button("Privacy Policy", systemImage: "hand.raised") {
+                        showPolicy = .privacy
+                    }
+                    
+                    Button("Reedem Code", systemImage: "giftcard") {
+                        showOfferCodeRedemption = true
+                    }
+                    
+                    Button("Restore Purchases", systemImage: "arrow.clockwise") {
+                        Task { try await AppStore.sync() }
+                    }
+                } header: {
+                    Text("Subscription")
                 }
                 
                 Section {
