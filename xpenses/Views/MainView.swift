@@ -7,37 +7,39 @@ struct MainView: View {
     
     @State private var store: Store = .shared
     private var isSubscribed: Bool { store.isSubscribed }
+    @Environment(\.safeAreaInsets) private var safeAreaInsets
     
     var body: some View {
         TabView(selection: $tab) {
             WalletsView()
-                .safeAreaInset(edge: .bottom) { SafeAreaInsetView() }
                 .tag(Tab.wallets)
                 .tabItem { Label("Wallets", systemImage: "creditcard") }
-            
-            CategoriesView()
-                .safeAreaInset(edge: .bottom) { SafeAreaInsetView() }
-                .tag(Tab.categories)
-                .tabItem { Label("Categories", systemImage: "archivebox") }
             
             TransactionsView()
                 .tag(Tab.transactions)
                 .tabItem { Label("Transactions", systemImage: "arrow.left.arrow.right") }
             
+            TransactionView(transaction: nil)
+                .tag(Tab.transaction)
+            
             AnalyticsView()
-                .safeAreaInset(edge: .bottom) { SafeAreaInsetView() }
                 .tag(Tab.analytics)
                 .tabItem { Label("Analytics", systemImage: "chart.xyaxis.line") }
             
             SettingsView()
-                .safeAreaInset(edge: .bottom) { SafeAreaInsetView() }
                 .tag(Tab.settings)
                 .tabItem { Label("Settings", systemImage: "gearshape") }
         }
-        .onChange(of: tab) { previousTab, newTab in
-            if newTab == .analytics, !isSubscribed {
-                Navigation.shared.present(.paywall(feature: .analytics))
-                tab = previousTab
+        .overlay(alignment: .bottom) {
+            Button {
+                Navigation.shared.present(.transaction(transaction: nil))
+            } label: {
+                Image(systemName: "plus.circle.fill")
+                    .resizable()
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(Color.white, Color.accentColor)
+                    .frame(width: 40, height: 40)
+                    .padding(.bottom, 5)
             }
         }
     }

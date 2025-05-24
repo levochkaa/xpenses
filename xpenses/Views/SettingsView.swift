@@ -8,6 +8,7 @@ struct SettingsView: View {
     @State private var showPolicy: URL?
     @State private var showOfferCodeRedemption = false
     @State private var showSelectCurrency = false
+    @State private var showCategories = false
     
     @State private var rates: Rates = .shared
     @State private var store: Store = .shared
@@ -16,10 +17,48 @@ struct SettingsView: View {
     
     @Environment(\.modelActor) private var modelActor
     @Environment(\.openURL) private var openURL
+    @Environment(\.colorScheme) private var colorScheme
+    
+    @AppStorage("colorScheme") private var myColorScheme: MyColorScheme = .automatic
     
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Button("Categories", systemImage: "archivebox") {
+                        showCategories = true
+                    }
+                    Button("General Currency", systemImage: "dollarsign") {
+                        if isSubscribed {
+                            showSelectCurrency = true
+                        } else {
+                            Navigation.shared.present(.paywall(feature: .generalCurrency))
+                        }
+                    }
+                    let fallback = self.colorScheme == .dark ? (MyColorScheme.dark.image ?? "") : (MyColorScheme.light.image ?? "")
+                    Picker("Theme", selection: $myColorScheme) {
+                        ForEach(MyColorScheme.allCases) { colorScheme in
+                            Label(
+                                colorScheme.title,
+                                systemImage: colorScheme.image ?? fallback
+                            )
+                            .tag(colorScheme)
+                        }
+                    }
+                    Button("Language", systemImage: "globe") {
+                        openURL(.settings)
+                    }
+                    Button("Mail developer", systemImage: "envelope") {
+                        if MailView.canSendMail {
+                            showMailView = true
+                        } else {
+                            mailView.sendMailByURL()
+                        }
+                    }
+                } header: {
+                    Text("App")
+                }
+                
                 Section {
                     if !isSubscribed {
                         Button("Subscribe to xpenses+", systemImage: "star") {
@@ -46,37 +85,11 @@ struct SettingsView: View {
                     Text("Subscription")
                 }
                 
-                Section {
-                    Button("General Currency", systemImage: "dollarsign") {
-                        if isSubscribed {
-                            showSelectCurrency = true
-                        } else {
-                            Navigation.shared.present(.paywall(feature: .generalCurrency))
-                        }
-                    }
-                    Button("Language", systemImage: "globe") {
-                        openURL(.settings)
-                    }
-                } header: {
-                    Text("App")
-                }
-                
-                Section {
-                    Button("Mail developer", systemImage: "envelope") {
-                        if MailView.canSendMail {
-                            showMailView = true
-                        } else {
-                            mailView.sendMailByURL()
-                        }
-                    }
-                } header: {
-                    Text("Other")
-                }
-                
 //                Text("\(Bundle.appVersion) (\(Bundle.buildVersion))")
 //                    .frame(maxWidth: .infinity)
 //                    .listRowBackground(Color.clear)
             }
+            .preferredColorScheme(myColorScheme.colorScheme)
             .foregroundStyle(.primary)
             .navigationTitle("Settings")
             .sheet(isPresented: $showMailView) { mailView }
@@ -85,6 +98,9 @@ struct SettingsView: View {
             .sheet(isPresented: $showSelectCurrency) {
                 SelectCurrencyView(currency: $rates.generalCurrency)
                     .presentationCornerRadius(30)
+            }
+            .navigationDestination(isPresented: $showCategories) {
+                CategoriesView()
             }
             .onChange(of: rates.generalCurrency) { _, newGeneralCurrency in
                 Task.background {
@@ -108,5 +124,35 @@ struct SettingsView: View {
             toRecipients: ["levochkaaa@icloud.com"],
             body: ""
         )
+    }
+}
+
+enum MyColorScheme: String, CaseIterable, Identifiable {
+    case automatic, light, dark
+    
+    var id: String { rawValue }
+    
+    var title: String {
+        switch self {
+            case .automatic: "Automatic"
+            case .light: "Light"
+            case .dark: "Dark"
+        }
+    }
+    
+    var image: String? {
+        switch self {
+            case .automatic: nil
+            case .light: "sun.max"
+            case .dark: "moon"
+        }
+    }
+    
+    var colorScheme: ColorScheme? {
+        switch self {
+            case .automatic: nil
+            case .light: .light
+            case .dark: .dark
+        }
     }
 }

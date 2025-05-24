@@ -7,14 +7,16 @@ final class Navigation {
     
     enum Route {
         case paywall(feature: Feature)
+        case transaction(transaction: WalletTransaction?)
         
         enum Erased {
-            case paywall
+            case paywall, transaction
         }
         
         var erased: Erased {
             switch self {
             case .paywall: .paywall
+            case .transaction: .transaction
             }
         }
     }
@@ -32,9 +34,10 @@ final class Navigation {
         topViewController.present(viewController, animated: true)
     }
     
-    func view(for route: Route) -> some View {
+    @ViewBuilder func view(for route: Route) -> some View {
         switch route {
             case .paywall(let feature): PaywallView(feature: feature)
+            case .transaction(let transaction): TransactionView(transaction: transaction)
         }
     }
 }

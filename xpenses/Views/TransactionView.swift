@@ -52,20 +52,6 @@ struct TransactionView: View {
         NavigationStack {
             Form {
                 Section {
-                    if transaction == nil {
-                        Picker(selection: $type) {
-                            ForEach(TransactionType.allCases) { type in
-                                Text(type.name)
-                                    .tag(type)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                        .listRowSeparator(.hidden, edges: .bottom)
-                        .onChange(of: type) {
-                            withAnimation { category = nil }
-                        }
-                    }
-                    
                     makeAmountView(value: $amountString, focus: .amount, wallet: wallet)
                     // Text(amount ?? 0, format: .number)
                     
@@ -197,6 +183,10 @@ struct TransactionView: View {
                     .bold()
                 }
                 
+                ToolbarItem(placement: .principal) {
+                    transactionTypeView
+                }
+                
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(systemImage: "checkmark", action: save)
                         .bold()
@@ -225,6 +215,20 @@ struct TransactionView: View {
                     self.transferWallet = wallets.first { $0.id == transaction.transferWalletID }
                 }
             }
+        }
+    }
+    
+    var transactionTypeView: some View {
+        Picker(selection: $type) {
+            ForEach(TransactionType.allCases) { type in
+                Text(type.name)
+                    .tag(type)
+            }
+        }
+        .pickerStyle(.segmented)
+        .listRowSeparator(.hidden, edges: .bottom)
+        .onChange(of: type) {
+            withAnimation { category = nil }
         }
     }
     

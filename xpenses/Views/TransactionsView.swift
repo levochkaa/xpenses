@@ -124,15 +124,6 @@ struct TransactionsView: View {
                 TransactionView(transaction: nil)
                     .presentationCornerRadius(30)
             }
-            .safeAreaInset(edge: .bottom) {
-                HStack(spacing: 0) {
-                    SafeAreaInsetView()
-                    Spacer(minLength: 0)
-                    plusButton
-                        .padding(dataStore.example || !isSubscribed ? .trailing : .horizontal)
-                        .padding(.bottom, dataStore.example || !isSubscribed ? 6 : 10)
-                }
-            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(systemImage: editMode == .active ? "checkmark" : "pencil") {
@@ -306,21 +297,6 @@ struct TransactionsView: View {
                     await modelActor.delete(model: transaction)
                 }
             }
-        }
-    }
-    
-    var plusButton: some View {
-        Button {
-            showAddTransaction = true
-        } label: {
-            Circle()
-                .frame(width: 58, height: 58)
-                .overlay {
-                    Image(systemName: "plus")
-                        .bold()
-                        .font(.title)
-                        .foregroundStyle(.white)
-                }
         }
     }
     

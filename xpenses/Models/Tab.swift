@@ -4,8 +4,8 @@ import SwiftUI
 
 enum Tab {
     case wallets
-    case categories
     case transactions
+    case transaction
     case analytics
     case settings
     
