@@ -5,7 +5,7 @@ import Observation
 
 @Observable final class Rates {
     static let shared = Rates()
-    
+
     var initialized = false
     var generalCurrency: DynamicCurrency!
     var generalCurrencyCode: String { generalCurrency.currencyCode.lowercased() }
@@ -14,7 +14,7 @@ import Observation
     var rates: [String: [String: Double]] = [:]
     /// currencyCode: rate
     var currentRates: [String: Double] { rates[generalCurrency.currencyCode.lowercased()] ?? [:] }
-    
+
     private let session: URLSession = .shared
     private var hostURL: String { "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1" }
     private var fallbackHostURL: String { "https://latest.currency-api.pages.dev/v1" }
@@ -24,7 +24,7 @@ import Observation
         .init(host: hostURL, min: false),
         .init(host: fallbackHostURL, min: false),
     ] }
-    
+
     private func fetchCurrencies() async {
         for url in urls {
             do {
@@ -36,7 +36,7 @@ import Observation
             }
         }
     }
-    
+
     private func fetchCurrency(currencyCode: String) async {
         for url in urls {
             do {
@@ -51,17 +51,17 @@ import Observation
             }
         }
     }
-    
+
     @MainActor func initialize(using generalCurrency: DynamicCurrency) {
         self.generalCurrency = generalCurrency
         fetch()
     }
-    
+
     func fetchGeneralCurrencyIfNeeded() async {
         guard rates[generalCurrencyCode] == nil else { return }
         await fetchCurrency(currencyCode: generalCurrencyCode)
     }
-    
+
     private func fetch() {
         Task.main(priority: .high) {
             await self.fetchCurrencies()
@@ -74,7 +74,7 @@ import Observation
 struct HostURL {
     let host: String
     let min: Bool
-    
+
     var currencies: URL { URL(string: "\(host)/currencies\(min ? ".min" : "").json")! }
     func currency(currencyCode: String) -> URL {
         URL(string: "\(host)/currencies/\(currencyCode)\(min ? ".min" : "").json")!

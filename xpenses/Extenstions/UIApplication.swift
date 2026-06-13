@@ -11,11 +11,11 @@ extension UIApplication {
             .flatMap(\.windows)
             .last { $0.isKeyWindow }
     }
-    
+
     static var rootViewController: UIViewController? {
         keyWindow?.rootViewController
     }
-    
+
     static var topViewController: UIViewController? {
         var topViewController = rootViewController
         while let presentedViewController = topViewController?.presentedViewController {

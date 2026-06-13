@@ -17,7 +17,7 @@ extension Task where Failure == Error {
             }
         }
     }
-    
+
     @discardableResult static func background(
         delay: Double? = nil,
         priority: TaskPriority? = nil,
@@ -53,7 +53,7 @@ extension Task where Failure == Never {
             }
         }
     }
-    
+
     @discardableResult static func background(
         delay: Double? = nil,
         priority: TaskPriority? = nil,

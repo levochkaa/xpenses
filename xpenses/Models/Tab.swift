@@ -8,6 +8,6 @@ enum Tab {
     case transaction
     case analytics
     case settings
-    
+
     static let `default`: Tab = .transactions
 }

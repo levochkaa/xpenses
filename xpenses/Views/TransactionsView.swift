@@ -1,4 +1,4 @@
-// MainView.swift
+// TransactionsView.swift
 
 import SwiftUI
 
@@ -8,7 +8,7 @@ struct TransactionsView: View {
     @State private var editMode: EditMode = .inactive
     @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
     @State private var query = ""
-    
+
     @Environment(\.modelActor) private var modelActor
     @State private var dataStore: DataStore = .shared
     @State private var rates: Rates = .shared
@@ -30,19 +30,20 @@ struct TransactionsView: View {
                 let currency = currencies.first(where: { $0.id == wallet?.currencyID })
                 let icon = icons.first(where: { $0.id == wallet?.iconID })
                 return trx.comment.lowercased().contains(query)
-                || (wallet?.name ?? "No wallet").localized.lowercased().contains(query)
-                || wallet?.filtered(query: query, currency: currency, icon: icon) ?? false
-                || (category?.name ?? "No category").localized.lowercased().contains(query)
-                || category?.filtered(query: query) ?? false
-                || "\(trx.amount)".contains(query)
+                    || (wallet?.name ?? "No wallet").localized.lowercased().contains(query)
+                    || wallet?.filtered(query: query, currency: currency, icon: icon) ?? false
+                    || (category?.name ?? "No category").localized.lowercased().contains(query)
+                    || category?.filtered(query: query) ?? false
+                    || "\(trx.amount)".contains(query)
             }
     }
+
     private var dates: [(date: Date, transactions: [WalletTransaction])] {
         Dictionary(grouping: transactions, by: { $0.rawDate })
             .sorted(by: { $0.key > $1.key })
             .map { (date: $0, transactions: $1) }
     }
-    
+
     var body: some View {
         NavigationStack {
             If(transactions.isEmpty) {
@@ -79,9 +80,9 @@ struct TransactionsView: View {
                                 } else {
                                     Text(date, style: .date)
                                 }
-                                
+
                                 Spacer()
-                                
+
                                 let sum = sum(transactions)
                                 Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: rates.generalCurrency.shortCode))")
                             }
@@ -124,6 +125,9 @@ struct TransactionsView: View {
                 TransactionView(transaction: nil)
                     .presentationCornerRadius(30)
             }
+            .safeAreaInset(edge: .bottom) {
+                SafeAreaInsetView()
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(systemImage: editMode == .active ? "checkmark" : "pencil") {
@@ -134,7 +138,7 @@ struct TransactionsView: View {
                     .bold()
                     .disabled(transactions.isEmpty)
                 }
-                
+
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if editMode == .active {
                         Button(systemImage: "trash", role: .destructive) {
@@ -165,7 +169,7 @@ struct TransactionsView: View {
             }
         }
     }
-    
+
     @ViewBuilder func item(_ transaction: WalletTransaction) -> some View {
         let category = categories.first { $0.id == transaction.categoryID }
         let wallet = wallets.first { $0.id == transaction.walletID }
@@ -182,7 +186,7 @@ struct TransactionsView: View {
             if transaction.type == .transfer {
                 HStack(alignment: .top) {
                     CategoryIconView(systemImage: "arrow.triangle.swap")
-                    
+
                     VStack(alignment: .leading) {
                         Text((transferWallet?.name ?? "No wallet").localized)
                         Text((wallet?.name ?? "No wallet").localized)
@@ -196,9 +200,9 @@ struct TransactionsView: View {
                             .foregroundStyle(.gray)
                         }
                     }
-                    
+
                     Spacer()
-                    
+
                     VStack(alignment: .trailing) {
                         if transaction.transferAmount == transaction.amount {
                             Text(NumberFormatter.transaction.string(
@@ -235,7 +239,8 @@ struct TransactionsView: View {
                                 Spacer()
                                 if let walletCurrency,
                                    walletCurrency.currencyCode.lowercased() != rates.generalCurrencyCode,
-                                   let rate = currentRates[walletCurrency.currencyCode.lowercased()] {
+                                   let rate = currentRates[walletCurrency.currencyCode.lowercased()]
+                                {
                                     Text(transaction.displayAmount(code: rates.generalCurrency.shortCode, rate: rate))
                                 }
                             }
@@ -299,12 +304,12 @@ struct TransactionsView: View {
             }
         }
     }
-    
+
     @ViewBuilder func sumText(_ transactions: [WalletTransaction]) -> some View {
         let sum = sum(transactions)
         Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: rates.generalCurrency.shortCode))")
     }
-    
+
     func sum(_ transactions: [WalletTransaction]) -> Double {
         var sum = 0.0
         for transaction in transactions {
@@ -316,7 +321,8 @@ struct TransactionsView: View {
                 let transferWalletCurrency = currencies.first { $0.id == transferWallet?.currencyID }
                 if let transferWalletCurrency,
                    let transferRate = currentRates[transferWalletCurrency.currencyCode.lowercased()],
-                   let transferAmount = transaction.transferAmount {
+                   let transferAmount = transaction.transferAmount
+                {
                     sum -= transaction.amount / rate
                     sum += transferAmount / transferRate
                 }
@@ -331,10 +337,10 @@ struct TransactionsView: View {
 struct SearchingTracker: View {
     @Environment(\.isSearching) private var isSearching
     @Environment(\.dismissSearch) private var dismissSearch
-    
+
     @State private var store: Store = .shared
     private var isSubscribed: Bool { store.isSubscribed }
-    
+
     var body: some View {
         EmptyView().onChange(of: isSearching) { _, isSearching in
             guard isSearching, !isSubscribed else { return }

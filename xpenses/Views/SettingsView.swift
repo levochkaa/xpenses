@@ -1,7 +1,7 @@
 // SettingsView.swift
 
-import SwiftUI
 import StoreKit
+import SwiftUI
 
 struct SettingsView: View {
     @State private var showMailView = false
@@ -9,18 +9,18 @@ struct SettingsView: View {
     @State private var showOfferCodeRedemption = false
     @State private var showSelectCurrency = false
     @State private var showCategories = false
-    
+
     @State private var rates: Rates = .shared
     @State private var store: Store = .shared
     @State private var dataStore: DataStore = .shared
     private var isSubscribed: Bool { store.isSubscribed }
-    
+
     @Environment(\.modelActor) private var modelActor
     @Environment(\.openURL) private var openURL
     @Environment(\.colorScheme) private var colorScheme
-    
-    @AppStorage("colorScheme") private var myColorScheme: MyColorScheme = .automatic
-    
+
+    @AppStorage("colorScheme", store: .shared) private var myColorScheme: MyColorScheme = .automatic
+
     var body: some View {
         NavigationStack {
             Form {
@@ -58,33 +58,33 @@ struct SettingsView: View {
                 } header: {
                     Text("App")
                 }
-                
+
                 Section {
                     if !isSubscribed {
                         Button("Subscribe to xpenses+", systemImage: "star") {
                             Navigation.shared.present(.paywall(feature: .default))
                         }
                     }
-                    
+
                     Button("Terms of Service", systemImage: "doc.text") {
                         showPolicy = .terms
                     }
-                    
+
                     Button("Privacy Policy", systemImage: "hand.raised") {
                         showPolicy = .privacy
                     }
-                    
+
                     Button("Reedem Code", systemImage: "giftcard") {
                         showOfferCodeRedemption = true
                     }
-                    
+
                     Button("Restore Purchases", systemImage: "arrow.clockwise") {
                         Task { try await AppStore.sync() }
                     }
                 } header: {
                     Text("Subscription")
                 }
-                
+
 //                Text("\(Bundle.appVersion) (\(Bundle.buildVersion))")
 //                    .frame(maxWidth: .infinity)
 //                    .listRowBackground(Color.clear)
@@ -111,13 +111,13 @@ struct SettingsView: View {
             }
         }
     }
-    
+
     func policyView(_ url: URL) -> some View {
         Safari(url: url)
             .frame(width: screenSize.width)
             .ignoresSafeArea()
     }
-    
+
     var mailView: MailView {
         MailView(
             subject: "xpenses: suggestion/issue",
@@ -129,30 +129,30 @@ struct SettingsView: View {
 
 enum MyColorScheme: String, CaseIterable, Identifiable {
     case automatic, light, dark
-    
+
     var id: String { rawValue }
-    
+
     var title: String {
         switch self {
-            case .automatic: "Automatic"
-            case .light: "Light"
-            case .dark: "Dark"
+        case .automatic: "Automatic"
+        case .light: "Light"
+        case .dark: "Dark"
         }
     }
-    
+
     var image: String? {
         switch self {
-            case .automatic: nil
-            case .light: "sun.max"
-            case .dark: "moon"
+        case .automatic: nil
+        case .light: "sun.max"
+        case .dark: "moon"
         }
     }
-    
+
     var colorScheme: ColorScheme? {
         switch self {
-            case .automatic: nil
-            case .light: .light
-            case .dark: .dark
+        case .automatic: nil
+        case .light: .light
+        case .dark: .dark
         }
     }
 }

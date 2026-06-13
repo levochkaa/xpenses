@@ -1,13 +1,13 @@
 // AnalyticsView.swift
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct AnalyticsView: View {
     @State private var month: Month = .from(calendar.component(.month, from: .now))
     @State private var year: Int = calendar.component(.year, from: .now)
     @State private var transactionType: TransactionType = .expense
-    
+
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelActor) private var modelActor
     @State private var dataStore: DataStore = .shared
@@ -18,6 +18,7 @@ struct AnalyticsView: View {
             .sorted(by: { $0.timestamp > $1.timestamp })
             .filter { $0.type != .transfer }
     }
+
     private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
     private var categories: [(Category, Double)] {
         dataStore.categories.map { category in
@@ -26,14 +27,15 @@ struct AnalyticsView: View {
             return (category, sum)
         }.sorted(by: { $0.1 < $1.1 })
     }
+
     private var currencies: [DynamicCurrency] { dataStore.currencies }
     private var icons: [DynamicWalletIcon] { dataStore.icons }
-    
+
     private var currentTransactions: [WalletTransaction] {
         transactions
             .filter { $0.month == month.number && $0.type == transactionType && $0.year == year }
     }
-    
+
     private var months: [Month] {
         var months = Set<Int>()
         for transaction in transactions {
@@ -43,7 +45,7 @@ struct AnalyticsView: View {
         }
         return Array(months).sorted().map { .from($0) }
     }
-    
+
     private var years: [Int] {
         var years = Set<Int>()
         for transaction in transactions {
@@ -51,7 +53,7 @@ struct AnalyticsView: View {
         }
         return Array(years).sorted()
     }
-    
+
     var body: some View {
         NavigationStack {
             Form {
@@ -66,7 +68,7 @@ struct AnalyticsView: View {
                         .pickerStyle(.segmented)
                         .listRowSeparator(.hidden, edges: .bottom)
                     }
-                    
+
                     if months.count > 1 {
                         Picker(selection: $month) {
                             ForEach(months) { month in
@@ -77,7 +79,7 @@ struct AnalyticsView: View {
                         .pickerStyle(.segmented)
                         .listRowSeparator(.hidden, edges: .bottom)
                     }
-                    
+
                     Picker(selection: $transactionType) {
                         ForEach(TransactionType.allCases.filter { $0 != .transfer }) { type in
                             Text(type.name)
@@ -89,7 +91,7 @@ struct AnalyticsView: View {
                 } header: {
                     Text("Filters")
                 }
-                
+
                 Section {
                     ForEach(categories, id: \.0) { category, sum in
                         categoryView(category, sum: sum)
@@ -112,7 +114,7 @@ struct AnalyticsView: View {
             }
         }
     }
-    
+
     @ViewBuilder func categoryView(_ category: Category? = nil, sum: Double? = nil) -> some View {
         let transactions = currentTransactions.filter { $0.categoryID == category?.id }
         if !transactions.isEmpty {
@@ -128,12 +130,12 @@ struct AnalyticsView: View {
             }
         }
     }
-    
+
     @ViewBuilder func sumText(_ transactions: [WalletTransaction], sum: Double? = nil) -> some View {
         let sum = sum ?? self.sum(transactions)
         Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: rates.generalCurrency.shortCode))")
     }
-    
+
     func sum(_ transactions: [WalletTransaction]) -> Double {
         var sum = 0.0
         for transaction in transactions {

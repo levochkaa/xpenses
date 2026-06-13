@@ -1,17 +1,17 @@
 // RootView.swift
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct RootView: View {
     @AppStorage("firstLaunchViewShown", store: .shared) private var firstLaunchViewShown = false
-    
+
     @State private var store: Store = .shared
     @State private var dataStore: DataStore = .shared
     @State private var rates: Rates = .shared
     private var initialized: Bool { store.initialized && dataStore.initialized && rates.initialized }
     private var animation: Animation { .smooth(duration: 0.35) }
-    
+
     var body: some View {
         ZStack {
             Group {
@@ -30,6 +30,7 @@ struct RootView: View {
         .animation(animation, value: firstLaunchViewShown)
         .animation(animation, value: initialized)
         .task(priority: .high) { await ModelActor.shared.initialize() }
+        .onAppear { firstLaunchViewShown = false }
     }
 }
 

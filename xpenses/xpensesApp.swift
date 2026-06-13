@@ -1,8 +1,8 @@
 // xpensesApp.swift
 
-import SwiftUI
-import SwiftData
 import Observation
+import SwiftData
+import SwiftUI
 
 var screenSize: CGSize { UIScreen.main.bounds.size }
 let isPreview = ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
@@ -12,13 +12,13 @@ let models: [any PersistentModel.Type] = [
     Category.self,
     WalletTransaction.self,
     DynamicCurrency.self,
-    DynamicWalletIcon.self
+    DynamicWalletIcon.self,
 ]
 
 @main
 struct xpensesApp: App {
     @State private var dataStore: DataStore = .shared
-    
+
     init() {
         Store.shared.initialize()
     }

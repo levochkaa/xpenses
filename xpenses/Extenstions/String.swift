@@ -7,9 +7,9 @@ extension String {
     static let minus = "-" // "\u{002D}"
 //    static let divide = "÷" // "\u{00F7}"
 //    static let multiply = "×" // "\u{00D7}"
-    
+
     var isOperation: Bool { self == .plus || self == .minus }
-    
+
     var localized: String { NSLocalizedString(self, comment: "") }
 }
 

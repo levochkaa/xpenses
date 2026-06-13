@@ -8,11 +8,11 @@ extension View {
     func listTopPadding() -> some View {
         padding(.top, topPaddingListConstant)
     }
-    
+
     @inlinable func frame(size: CGSize, alignment: Alignment = .center) -> some View {
         frame(width: size.width, height: size.height, alignment: alignment)
     }
-    
+
     @ViewBuilder func modify(@ViewBuilder _ transform: (Self) -> (some View)?) -> some View {
         if let view = transform(self), !(view is EmptyView) {
             view
@@ -20,7 +20,7 @@ extension View {
             self
         }
     }
-    
+
     @ViewBuilder func `if`<TrueContent: View, FalseContent: View>(
         _ condition: Bool,
         _ transform: (Self) -> TrueContent,
@@ -36,7 +36,7 @@ extension View {
             }
         }
     }
-    
+
     @ViewBuilder func `if`<Content: View>(
         _ condition: Bool,
         _ transform: (Self) -> Content
@@ -47,7 +47,7 @@ extension View {
             self
         }
     }
-    
+
     func readSize(_ onChange: @escaping (CGSize) -> Void) -> some View {
         background {
             GeometryReader { geometryProxy in
@@ -62,5 +62,5 @@ extension View {
 struct SizePreferenceKey: PreferenceKey {
     typealias Value = CGSize
     static var defaultValue: Value = .zero
-    static func reduce(value: inout Value, nextValue: () -> Value) {}
+    static func reduce(value _: inout Value, nextValue _: () -> Value) {}
 }
