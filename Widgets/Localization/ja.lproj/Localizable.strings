@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "残り%@";
+"%@ left for today" = "今日の残り%@";
+"%@ over" = "%@オーバー";
+"%lld transactions today" = "今日の取引：%lld件";
+"Add Expense" = "支出を追加";
+"Expense" = "支出";
+"Income" = "収入";
+"Last: %@" = "最新：%@";
+"Month %@" = "今月 %@";
+"New Expense" = "新規支出";
+"Opens xpenses on a new expense." = "xpensesを開いて新しい支出を入力します。";
+"Spending" = "支出";
+"Spent today" = "今日の支出";
+"This month %@" = "今月 %@";
+"Today" = "今日";
+"Today %@" = "今日 %@";
+"Today's and this month's spending, your budget and a quick + button." = "今日と今月の支出、予算、すばやく追加できる＋ボタン。";
+"Today's spending on the Lock Screen. Tap to add an expense." = "今日の支出をロック画面に。タップで支出を追加。";
+"Transaction type" = "取引の種類";
+"Transfer" = "送金";
+"Type" = "種類";

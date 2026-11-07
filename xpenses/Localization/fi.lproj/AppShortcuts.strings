@@ -1,0 +1,18 @@
+// Siri and Spotlight phrases from xpenses/Intents/XpensesShortcuts.swift.
+// Every phrase must contain ${applicationName}; keep ${category} and ${period}.
+
+"Add ${category} expense in ${applicationName}" = "Lisää kulu ${category} sovellukseen ${applicationName}";
+"Add ${category} income in ${applicationName}" = "Lisää tulo ${category} sovellukseen ${applicationName}";
+"Add an expense to ${applicationName}" = "Lisää uusi kulu sovellukseen ${applicationName}";
+"Add expense in ${applicationName}" = "Lisää kulu sovellukseen ${applicationName}";
+"Add income in ${applicationName}" = "Lisää tulo sovellukseen ${applicationName}";
+"How much did I spend in ${applicationName}" = "Paljonko olen käyttänyt sovelluksessa ${applicationName}";
+"Log an expense in ${applicationName}" = "Kirjaa kulu sovellukseen ${applicationName}";
+"Log spending in ${applicationName}" = "Kirjaa menot sovellukseen ${applicationName}";
+"My ${applicationName} spending ${period}" = "Kuluni sovelluksessa ${applicationName} ${period}";
+"New expense in ${applicationName}" = "Uusi kulu sovelluksessa ${applicationName}";
+"Open new expense in ${applicationName}" = "Avaa uusi kulu sovelluksessa ${applicationName}";
+"Record a purchase in ${applicationName}" = "Kirjaa ostos sovellukseen ${applicationName}";
+"Show my spending in ${applicationName}" = "Näytä kuluni sovelluksessa ${applicationName}";
+"Spent on ${category} in ${applicationName}" = "Käytetty kategoriaan ${category} sovelluksessa ${applicationName}";
+"Track spending in ${applicationName}" = "Seuraa kuluja sovelluksessa ${applicationName}";

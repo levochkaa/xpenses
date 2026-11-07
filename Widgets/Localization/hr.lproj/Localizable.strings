@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "Preostalo %@";
+"%@ left for today" = "Za danas preostalo %@";
+"%@ over" = "Prekoračeno za %@";
+"%lld transactions today" = "Transakcije danas: %lld";
+"Add Expense" = "Dodaj trošak";
+"Expense" = "Trošak";
+"Income" = "Prihod";
+"Last: %@" = "Zadnja: %@";
+"Month %@" = "Mjesec %@";
+"New Expense" = "Novi trošak";
+"Opens xpenses on a new expense." = "Otvara xpenses na novom trošku.";
+"Spending" = "Potrošnja";
+"Spent today" = "Danas potrošeno";
+"This month %@" = "Ovaj mjesec: %@";
+"Today" = "Danas";
+"Today %@" = "Danas: %@";
+"Today's and this month's spending, your budget and a quick + button." = "Današnja i mjesečna potrošnja, budžet i brzi gumb +.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "Današnja potrošnja na zaključanom zaslonu. Dodirnite za dodavanje troška.";
+"Transaction type" = "Vrsta transakcije";
+"Transfer" = "Prijenos";
+"Type" = "Vrsta";

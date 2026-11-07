@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "%@ jäljellä";
+"%@ left for today" = "%@ jäljellä tänään";
+"%@ over" = "%@ yli";
+"%lld transactions today" = "Tapahtumia tänään: %lld";
+"Add Expense" = "Lisää kulu";
+"Expense" = "Kulu";
+"Income" = "Tulo";
+"Last: %@" = "Viimeisin: %@";
+"Month %@" = "Kuukausi %@";
+"New Expense" = "Uusi kulu";
+"Opens xpenses on a new expense." = "Avaa xpensesin uudella kululla.";
+"Spending" = "Kulut";
+"Spent today" = "Käytetty tänään";
+"This month %@" = "Tässä kuussa %@";
+"Today" = "Tänään";
+"Today %@" = "Tänään %@";
+"Today's and this month's spending, your budget and a quick + button." = "Päivän ja kuukauden kulut, budjettisi ja nopea +-painike.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "Päivän kulut lukitusnäytöllä. Lisää kulu napauttamalla.";
+"Transaction type" = "Tapahtuman tyyppi";
+"Transfer" = "Siirto";
+"Type" = "Tyyppi";

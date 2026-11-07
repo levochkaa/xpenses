@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "Nog %@";
+"%@ left for today" = "Nog %@ voor vandaag";
+"%@ over" = "%@ te veel";
+"%lld transactions today" = "%lld transacties vandaag";
+"Add Expense" = "Voeg uitgave toe";
+"Expense" = "Uitgave";
+"Income" = "Inkomen";
+"Last: %@" = "Laatste: %@";
+"Month %@" = "Maand %@";
+"New Expense" = "Nieuwe uitgave";
+"Opens xpenses on a new expense." = "Opent xpenses met een nieuwe uitgave.";
+"Spending" = "Uitgaven";
+"Spent today" = "Vandaag uitgegeven";
+"This month %@" = "Deze maand %@";
+"Today" = "Vandaag";
+"Today %@" = "Vandaag %@";
+"Today's and this month's spending, your budget and a quick + button." = "Uitgaven van vandaag en deze maand, je budget en een snelle +-knop.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "De uitgaven van vandaag op het toegangsscherm. Tik om een uitgave toe te voegen.";
+"Transaction type" = "Transactietype";
+"Transfer" = "Overboeking";
+"Type" = "Type";

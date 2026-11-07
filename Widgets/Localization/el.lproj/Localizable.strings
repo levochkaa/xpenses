@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "Απομένουν %@";
+"%@ left for today" = "Απομένουν %@ για σήμερα";
+"%@ over" = "Υπέρβαση κατά %@";
+"%lld transactions today" = "Συναλλαγές σήμερα: %lld";
+"Add Expense" = "Προσθήκη εξόδου";
+"Expense" = "Έξοδο";
+"Income" = "Έσοδο";
+"Last: %@" = "Τελευταία: %@";
+"Month %@" = "Μήνας %@";
+"New Expense" = "Νέο έξοδο";
+"Opens xpenses on a new expense." = "Ανοίγει το xpenses σε νέο έξοδο.";
+"Spending" = "Έξοδα";
+"Spent today" = "Ξοδεύτηκαν σήμερα";
+"This month %@" = "Αυτόν τον μήνα %@";
+"Today" = "Σήμερα";
+"Today %@" = "Σήμερα %@";
+"Today's and this month's spending, your budget and a quick + button." = "Τα έξοδα σήμερα και αυτόν τον μήνα, ο προϋπολογισμός σου και γρήγορο κουμπί +.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "Τα σημερινά έξοδα στην οθόνη κλειδώματος. Άγγιξε για να προσθέσεις έξοδο.";
+"Transaction type" = "Τύπος συναλλαγής";
+"Transfer" = "Μεταφορά";
+"Type" = "Τύπος";

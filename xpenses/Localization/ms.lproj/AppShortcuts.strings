@@ -1,0 +1,18 @@
+// Siri and Spotlight phrases from xpenses/Intents/XpensesShortcuts.swift.
+// Every phrase must contain ${applicationName}; keep ${category} and ${period}.
+
+"Add ${category} expense in ${applicationName}" = "Tambah perbelanjaan ${category} dalam ${applicationName}";
+"Add ${category} income in ${applicationName}" = "Tambah pendapatan ${category} dalam ${applicationName}";
+"Add an expense to ${applicationName}" = "Tambah satu perbelanjaan ke ${applicationName}";
+"Add expense in ${applicationName}" = "Tambah perbelanjaan dalam ${applicationName}";
+"Add income in ${applicationName}" = "Tambah pendapatan dalam ${applicationName}";
+"How much did I spend in ${applicationName}" = "Berapa saya belanja dalam ${applicationName}";
+"Log an expense in ${applicationName}" = "Catat satu perbelanjaan dalam ${applicationName}";
+"Log spending in ${applicationName}" = "Catat perbelanjaan dalam ${applicationName}";
+"My ${applicationName} spending ${period}" = "Perbelanjaan ${applicationName} saya ${period}";
+"New expense in ${applicationName}" = "Perbelanjaan baharu dalam ${applicationName}";
+"Open new expense in ${applicationName}" = "Buka perbelanjaan baharu dalam ${applicationName}";
+"Record a purchase in ${applicationName}" = "Rekod pembelian dalam ${applicationName}";
+"Show my spending in ${applicationName}" = "Tunjukkan perbelanjaan saya dalam ${applicationName}";
+"Spent on ${category} in ${applicationName}" = "Belanja untuk ${category} dalam ${applicationName}";
+"Track spending in ${applicationName}" = "Jejak perbelanjaan dalam ${applicationName}";

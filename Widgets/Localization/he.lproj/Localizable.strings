@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "נותרו %@";
+"%@ left for today" = "נותרו %@ להיום";
+"%@ over" = "חריגה של %@";
+"%lld transactions today" = "עסקאות היום: %lld";
+"Add Expense" = "הוסף הוצאה";
+"Expense" = "הוצאה";
+"Income" = "הכנסה";
+"Last: %@" = "אחרונה: %@";
+"Month %@" = "החודש %@";
+"New Expense" = "הוצאה חדשה";
+"Opens xpenses on a new expense." = "פותח את xpenses בהוצאה חדשה.";
+"Spending" = "הוצאות";
+"Spent today" = "הוצא היום";
+"This month %@" = "החודש %@";
+"Today" = "היום";
+"Today %@" = "היום %@";
+"Today's and this month's spending, your budget and a quick + button." = "ההוצאות של היום והחודש, התקציב שלך וכפתור + מהיר.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "ההוצאות של היום במסך הנעילה. הקש כדי להוסיף הוצאה.";
+"Transaction type" = "סוג עסקה";
+"Transfer" = "העברה";
+"Type" = "סוג";

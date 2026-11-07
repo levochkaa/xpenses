@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "%@ kaldı";
+"%@ left for today" = "Bugün için %@ kaldı";
+"%@ over" = "%@ aşıldı";
+"%lld transactions today" = "Bugünkü işlemler: %lld";
+"Add Expense" = "Gider Ekle";
+"Expense" = "Gider";
+"Income" = "Gelir";
+"Last: %@" = "Son: %@";
+"Month %@" = "Ay %@";
+"New Expense" = "Yeni Gider";
+"Opens xpenses on a new expense." = "xpenses'ı yeni bir giderle açar.";
+"Spending" = "Harcama";
+"Spent today" = "Bugün harcanan";
+"This month %@" = "Bu ay %@";
+"Today" = "Bugün";
+"Today %@" = "Bugün %@";
+"Today's and this month's spending, your budget and a quick + button." = "Bugünkü ve bu ayki harcamalar, bütçeniz ve hızlı bir + düğmesi.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "Bugünkü harcamalar Kilitli Ekran'da. Gider eklemek için dokunun.";
+"Transaction type" = "İşlem türü";
+"Transfer" = "Transfer";
+"Type" = "Tür";

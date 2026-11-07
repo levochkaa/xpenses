@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "%@ 남음";
+"%@ left for today" = "오늘 %@ 남음";
+"%@ over" = "%@ 초과";
+"%lld transactions today" = "오늘 거래: %lld건";
+"Add Expense" = "지출 추가";
+"Expense" = "지출";
+"Income" = "수입";
+"Last: %@" = "최근: %@";
+"Month %@" = "이번 달 %@";
+"New Expense" = "새로운 지출";
+"Opens xpenses on a new expense." = "xpenses를 열어 새로운 지출을 입력합니다.";
+"Spending" = "지출";
+"Spent today" = "오늘 지출";
+"This month %@" = "이번 달 %@";
+"Today" = "오늘";
+"Today %@" = "오늘 %@";
+"Today's and this month's spending, your budget and a quick + button." = "오늘과 이번 달 지출, 예산, 빠른 + 버튼.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "잠금 화면에 오늘의 지출 표시. 탭하여 지출을 추가하세요.";
+"Transaction type" = "거래 유형";
+"Transfer" = "이체";
+"Type" = "유형";

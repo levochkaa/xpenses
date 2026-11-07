@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "Rămas: %@";
+"%@ left for today" = "Rămas pentru azi: %@";
+"%@ over" = "Depășit cu %@";
+"%lld transactions today" = "Tranzacții azi: %lld";
+"Add Expense" = "Adaugă cheltuială";
+"Expense" = "Cheltuială";
+"Income" = "Venit";
+"Last: %@" = "Ultima: %@";
+"Month %@" = "Luna %@";
+"New Expense" = "Cheltuială nouă";
+"Opens xpenses on a new expense." = "Deschide xpenses la o cheltuială nouă.";
+"Spending" = "Cheltuieli";
+"Spent today" = "Cheltuit azi";
+"This month %@" = "Luna aceasta: %@";
+"Today" = "Astăzi";
+"Today %@" = "Azi: %@";
+"Today's and this month's spending, your budget and a quick + button." = "Cheltuielile de azi și din luna aceasta, bugetul tău și un buton + rapid.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "Cheltuielile de azi pe ecranul de blocare. Atinge ca să adaugi o cheltuială.";
+"Transaction type" = "Tip de tranzacție";
+"Transfer" = "Transfer";
+"Type" = "Tip";

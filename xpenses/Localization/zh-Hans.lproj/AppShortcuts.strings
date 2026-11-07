@@ -1,0 +1,18 @@
+// Siri and Spotlight phrases from xpenses/Intents/XpensesShortcuts.swift.
+// Every phrase must contain ${applicationName}; keep ${category} and ${period}.
+
+"Add ${category} expense in ${applicationName}" = "在${applicationName}中添加${category}支出";
+"Add ${category} income in ${applicationName}" = "在${applicationName}中添加${category}收入";
+"Add an expense to ${applicationName}" = "向${applicationName}添加一笔支出";
+"Add expense in ${applicationName}" = "在${applicationName}中添加支出";
+"Add income in ${applicationName}" = "在${applicationName}中添加收入";
+"How much did I spend in ${applicationName}" = "我在${applicationName}里花了多少钱";
+"Log an expense in ${applicationName}" = "在${applicationName}中记一笔支出";
+"Log spending in ${applicationName}" = "用${applicationName}记账";
+"My ${applicationName} spending ${period}" = "我${period}的${applicationName}支出";
+"New expense in ${applicationName}" = "在${applicationName}中新建支出";
+"Open new expense in ${applicationName}" = "在${applicationName}中打开新支出";
+"Record a purchase in ${applicationName}" = "在${applicationName}中记录一笔消费";
+"Show my spending in ${applicationName}" = "在${applicationName}中显示我的支出";
+"Spent on ${category} in ${applicationName}" = "在${applicationName}中记录${category}花费";
+"Track spending in ${applicationName}" = "用${applicationName}记录开销";

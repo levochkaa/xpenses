@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "%@ maradt";
+"%@ left for today" = "Mára maradt: %@";
+"%@ over" = "Túllépés: %@";
+"%lld transactions today" = "Mai tranzakciók: %lld";
+"Add Expense" = "Kiadás hozzáadása";
+"Expense" = "Kiadás";
+"Income" = "Bevétel";
+"Last: %@" = "Utolsó: %@";
+"Month %@" = "Hónap: %@";
+"New Expense" = "Új kiadás";
+"Opens xpenses on a new expense." = "Megnyitja az xpenses appot egy új kiadással.";
+"Spending" = "Költés";
+"Spent today" = "Ma elköltve";
+"This month %@" = "Ebben a hónapban: %@";
+"Today" = "Ma";
+"Today %@" = "Ma: %@";
+"Today's and this month's spending, your budget and a quick + button." = "A mai és a havi költés, a kereted és egy gyors + gomb.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "A mai költés a zárolási képernyőn. Koppints egy kiadás hozzáadásához.";
+"Transaction type" = "Tranzakció típusa";
+"Transfer" = "Átutalás";
+"Type" = "Típus";

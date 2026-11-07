@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "Zbývá %@";
+"%@ left for today" = "Na dnes zbývá %@";
+"%@ over" = "Překročeno o %@";
+"%lld transactions today" = "Transakce dnes: %lld";
+"Add Expense" = "Přidat výdaj";
+"Expense" = "Výdaj";
+"Income" = "Příjem";
+"Last: %@" = "Poslední: %@";
+"Month %@" = "Měsíc %@";
+"New Expense" = "Nový výdaj";
+"Opens xpenses on a new expense." = "Otevře xpenses na novém výdaji.";
+"Spending" = "Útrata";
+"Spent today" = "Dnes utraceno";
+"This month %@" = "Tento měsíc: %@";
+"Today" = "Dnes";
+"Today %@" = "Dnes: %@";
+"Today's and this month's spending, your budget and a quick + button." = "Dnešní a měsíční útrata, rozpočet a rychlé tlačítko +.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "Dnešní útrata na zamčené obrazovce. Klepnutím přidáte výdaj.";
+"Transaction type" = "Typ transakce";
+"Transfer" = "Převod";
+"Type" = "Typ";

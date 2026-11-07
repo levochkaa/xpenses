@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "Sisa %@";
+"%@ left for today" = "Sisa %@ untuk hari ini";
+"%@ over" = "Lebih %@";
+"%lld transactions today" = "Transaksi hari ini: %lld";
+"Add Expense" = "Tambah Pengeluaran";
+"Expense" = "Pengeluaran";
+"Income" = "Pemasukan";
+"Last: %@" = "Terakhir: %@";
+"Month %@" = "Bulan %@";
+"New Expense" = "Pengeluaran Baru";
+"Opens xpenses on a new expense." = "Membuka xpenses pada pengeluaran baru.";
+"Spending" = "Pengeluaran";
+"Spent today" = "Dibelanjakan hari ini";
+"This month %@" = "Bulan ini %@";
+"Today" = "Hari ini";
+"Today %@" = "Hari ini %@";
+"Today's and this month's spending, your budget and a quick + button." = "Pengeluaran hari ini dan bulan ini, anggaran Anda, dan tombol + cepat.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "Pengeluaran hari ini di Layar Terkunci. Ketuk untuk menambah pengeluaran.";
+"Transaction type" = "Jenis transaksi";
+"Transfer" = "Transfer";
+"Type" = "Jenis";

@@ -1,0 +1,18 @@
+// Siri and Spotlight phrases from xpenses/Intents/XpensesShortcuts.swift.
+// Every phrase must contain ${applicationName}; keep ${category} and ${period}.
+
+"Add ${category} expense in ${applicationName}" = "Pridaj výdavok ${category} v ${applicationName}";
+"Add ${category} income in ${applicationName}" = "Pridaj príjem ${category} v ${applicationName}";
+"Add an expense to ${applicationName}" = "Pridaj nový výdavok do ${applicationName}";
+"Add expense in ${applicationName}" = "Pridaj výdavok v ${applicationName}";
+"Add income in ${applicationName}" = "Pridaj príjem v ${applicationName}";
+"How much did I spend in ${applicationName}" = "Koľko som minul v ${applicationName}";
+"Log an expense in ${applicationName}" = "Zapíš výdavok v ${applicationName}";
+"Log spending in ${applicationName}" = "Zapíš útratu v ${applicationName}";
+"My ${applicationName} spending ${period}" = "Moja útrata v ${applicationName} za ${period}";
+"New expense in ${applicationName}" = "Nový výdavok v ${applicationName}";
+"Open new expense in ${applicationName}" = "Otvor nový výdavok v ${applicationName}";
+"Record a purchase in ${applicationName}" = "Zapíš nákup v ${applicationName}";
+"Show my spending in ${applicationName}" = "Ukáž moje útraty v ${applicationName}";
+"Spent on ${category} in ${applicationName}" = "Útrata za ${category} v ${applicationName}";
+"Track spending in ${applicationName}" = "Sleduj útraty v ${applicationName}";

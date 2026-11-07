@@ -1,0 +1,18 @@
+// Siri and Spotlight phrases from xpenses/Intents/XpensesShortcuts.swift.
+// Every phrase must contain ${applicationName}; keep ${category} and ${period}.
+
+"Add ${category} expense in ${applicationName}" = "${applicationName}で${category}の支出を追加";
+"Add ${category} income in ${applicationName}" = "${applicationName}で${category}の収入を追加";
+"Add an expense to ${applicationName}" = "${applicationName}に支出を追加";
+"Add expense in ${applicationName}" = "${applicationName}で支出を追加";
+"Add income in ${applicationName}" = "${applicationName}で収入を追加";
+"How much did I spend in ${applicationName}" = "${applicationName}でいくら使った";
+"Log an expense in ${applicationName}" = "${applicationName}に支出を記録";
+"Log spending in ${applicationName}" = "${applicationName}で支出を記録";
+"My ${applicationName} spending ${period}" = "${period}の${applicationName}の支出";
+"New expense in ${applicationName}" = "${applicationName}で新しい支出";
+"Open new expense in ${applicationName}" = "${applicationName}で新しい支出を開く";
+"Record a purchase in ${applicationName}" = "${applicationName}で買い物を記録";
+"Show my spending in ${applicationName}" = "${applicationName}で支出を表示";
+"Spent on ${category} in ${applicationName}" = "${applicationName}で${category}に使った";
+"Track spending in ${applicationName}" = "${applicationName}で出費を記録";

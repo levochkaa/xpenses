@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "Còn %@";
+"%@ left for today" = "Hôm nay còn %@";
+"%@ over" = "Vượt %@";
+"%lld transactions today" = "Giao dịch hôm nay: %lld";
+"Add Expense" = "Thêm chi tiêu";
+"Expense" = "Chi tiêu";
+"Income" = "Thu nhập";
+"Last: %@" = "Gần nhất: %@";
+"Month %@" = "Tháng %@";
+"New Expense" = "Khoản chi mới";
+"Opens xpenses on a new expense." = "Mở xpenses với một khoản chi mới.";
+"Spending" = "Chi tiêu";
+"Spent today" = "Đã chi hôm nay";
+"This month %@" = "Tháng này %@";
+"Today" = "Hôm nay";
+"Today %@" = "Hôm nay %@";
+"Today's and this month's spending, your budget and a quick + button." = "Chi tiêu hôm nay và tháng này, ngân sách của bạn và nút + thêm nhanh.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "Chi tiêu hôm nay trên Màn hình khóa. Chạm để thêm khoản chi.";
+"Transaction type" = "Loại giao dịch";
+"Transfer" = "Chuyển khoản";
+"Type" = "Loại";

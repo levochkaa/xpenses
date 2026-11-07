@@ -1,0 +1,18 @@
+// Siri and Spotlight phrases from xpenses/Intents/XpensesShortcuts.swift.
+// Every phrase must contain ${applicationName}; keep ${category} and ${period}.
+
+"Add ${category} expense in ${applicationName}" = "Adj hozzá ${category} kiadást az ${applicationName} appban";
+"Add ${category} income in ${applicationName}" = "Adj hozzá ${category} bevételt az ${applicationName} appban";
+"Add an expense to ${applicationName}" = "Adj egy új kiadást az ${applicationName} apphoz";
+"Add expense in ${applicationName}" = "Adj hozzá kiadást az ${applicationName} appban";
+"Add income in ${applicationName}" = "Adj hozzá bevételt az ${applicationName} appban";
+"How much did I spend in ${applicationName}" = "Mennyit költöttem az ${applicationName} appban";
+"Log an expense in ${applicationName}" = "Rögzíts egy kiadást az ${applicationName} appban";
+"Log spending in ${applicationName}" = "Rögzíts költést az ${applicationName} appban";
+"My ${applicationName} spending ${period}" = "Mennyit költöttem ${period} az ${applicationName} appban";
+"New expense in ${applicationName}" = "Új kiadás az ${applicationName} appban";
+"Open new expense in ${applicationName}" = "Nyiss új kiadást az ${applicationName} appban";
+"Record a purchase in ${applicationName}" = "Rögzíts egy vásárlást az ${applicationName} appban";
+"Show my spending in ${applicationName}" = "Mutasd a költéseimet az ${applicationName} appban";
+"Spent on ${category} in ${applicationName}" = "${category} költés az ${applicationName} appban";
+"Track spending in ${applicationName}" = "Kövesd a költéseimet az ${applicationName} appban";

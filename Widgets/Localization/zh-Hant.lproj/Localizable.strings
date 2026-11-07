@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "剩餘 %@";
+"%@ left for today" = "今天還剩 %@";
+"%@ over" = "超出 %@";
+"%lld transactions today" = "今日交易：%lld 筆";
+"Add Expense" = "新增支出";
+"Expense" = "支出";
+"Income" = "收入";
+"Last: %@" = "最近：%@";
+"Month %@" = "本月 %@";
+"New Expense" = "新支出";
+"Opens xpenses on a new expense." = "打開 xpenses 並新增一筆支出。";
+"Spending" = "支出";
+"Spent today" = "今日支出";
+"This month %@" = "本月 %@";
+"Today" = "今天";
+"Today %@" = "今天 %@";
+"Today's and this month's spending, your budget and a quick + button." = "今日和本月支出、你的預算，以及快速新增的 + 按鈕。";
+"Today's spending on the Lock Screen. Tap to add an expense." = "在鎖定畫面顯示今日支出。點一下即可新增支出。";
+"Transaction type" = "交易類型";
+"Transfer" = "轉帳";
+"Type" = "類型";

@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "%@ बाकी";
+"%@ left for today" = "आज के लिए %@ बाकी";
+"%@ over" = "%@ ज़्यादा";
+"%lld transactions today" = "आज के लेन-देन: %lld";
+"Add Expense" = "खर्च जोड़ें";
+"Expense" = "व्यय";
+"Income" = "आय";
+"Last: %@" = "पिछला: %@";
+"Month %@" = "महीना %@";
+"New Expense" = "नया खर्च";
+"Opens xpenses on a new expense." = "xpenses को नए खर्च पर खोलता है।";
+"Spending" = "खर्च";
+"Spent today" = "आज खर्च किया";
+"This month %@" = "इस महीने %@";
+"Today" = "आज";
+"Today %@" = "आज %@";
+"Today's and this month's spending, your budget and a quick + button." = "आज और इस महीने का खर्च, आपका बजट और झटपट + बटन।";
+"Today's spending on the Lock Screen. Tap to add an expense." = "आज का खर्च लॉक स्क्रीन पर। खर्च जोड़ने के लिए टैप करें।";
+"Transaction type" = "लेन-देन का प्रकार";
+"Transfer" = "स्थानांतरण";
+"Type" = "प्रकार";

@@ -1,0 +1,24 @@
+// Widgets, Live Activity and controls of the xpenses widget extension.
+// Keep in sync with xpenses/Localization; script/missing_strings.py lists gaps.
+
+"%@ left" = "%@ rimanenti";
+"%@ left for today" = "%@ rimanenti oggi";
+"%@ over" = "%@ in più";
+"%lld transactions today" = "Transazioni oggi: %lld";
+"Add Expense" = "Aggiungi spesa";
+"Expense" = "Spesa";
+"Income" = "Entrata";
+"Last: %@" = "Ultima: %@";
+"Month %@" = "Mese %@";
+"New Expense" = "Nuova spesa";
+"Opens xpenses on a new expense." = "Apre xpenses su una nuova spesa.";
+"Spending" = "Spese";
+"Spent today" = "Speso oggi";
+"This month %@" = "Questo mese %@";
+"Today" = "Oggi";
+"Today %@" = "Oggi %@";
+"Today's and this month's spending, your budget and a quick + button." = "Spese di oggi e del mese, il tuo budget e un pulsante + rapido.";
+"Today's spending on the Lock Screen. Tap to add an expense." = "Le spese di oggi sulla schermata di blocco. Tocca per aggiungere una spesa.";
+"Transaction type" = "Tipo di transazione";
+"Transfer" = "Trasferimento";
+"Type" = "Tipo";
