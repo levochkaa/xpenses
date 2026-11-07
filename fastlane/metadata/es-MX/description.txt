@@ -1,15 +1,29 @@
-xpenses es una aplicación diseñada para ayudarte a controlar tus gastos.
+xpenses es un control de gastos rápido y privado. Registra una compra en un segundo, ve en qué se va tu dinero y ten todas tus cuentas, tarjetas y cripto en un solo lugar.
 
-Características:
-- Entrada Rápida y Sencilla de Transacciones: Registra fácilmente y rápidamente tus actividades de gasto.
-- Carteras y Categorías Personalizables: Personaliza tus carteras y categorías seleccionando tus iconos y colores preferidos.
-- Sincronización entre Dispositivos: Mantén tus datos consistentes en todos tus dispositivos.
-- Calculadora y Convertidor de Moneda Integrados: Usa herramientas integradas para cálculos y conversión de monedas.
-- Respaldo Automático de Datos: Asegura que tu información se respalde de forma segura sin intervención manual.
-- Múltiples monedas: más de 300 monedas y tipos de cambio, incluyendo criptomonedas.
-- Creación de Monedas Personalizadas: Agrega nuevas monedas si la que necesitas no está disponible.
-- Diseño Limpio e Intuitivo: Disfruta de una interfaz de usuario sencilla, intuitiva y cuidadosamente diseñada.
-- Función de Búsqueda: Encuentra fácilmente transacciones o categorías específicas con la función de búsqueda.
+REGISTRA GASTOS SIN ABRIR LA APP
+• Dile a Siri «Registrar gasto en xpenses» y luego «café 45»
+• «Añadir gasto» en el botón de acción, el Centro de control o la pantalla bloqueada
+• Escribe «taxi 120» y xpenses completa el monto, la categoría y la nota
+• Widgets para la pantalla de inicio y la pantalla bloqueada con el gasto de hoy y del mes
+• Una Actividad en vivo muestra el total de hoy en la pantalla bloqueada y en la Dynamic Island
 
-Términos: https://project10868033.tilda.ws/xpenses/terms  
+VE EN QUÉ SE VA TU DINERO
+• Gastos por categoría con una gráfica clara de cualquier mes
+• Gasto por día, promedios y tus gastos más grandes
+• Un presupuesto mensual con lo que te queda para hoy
+
+TODAS TUS CUENTAS Y MONEDAS
+• Tarjetas, efectivo, ahorros y billeteras cripto
+• Más de 300 monedas, incluidas USDT, BTC y TON, con tipo de cambio actual
+• Transferencias entre cuentas en distintas monedas
+• Un total en tu moneda principal
+
+PRIVADO
+• Sin anuncios, sin cuenta, sin rastreo
+• Sincronización con iCloud
+• Exporta todo a CSV
+
+xpenses+ desbloquea cuentas ilimitadas, la Actividad en vivo, exportación a CSV, íconos propios para cuentas y monedas personalizadas.
+
+Términos: https://project10868033.tilda.ws/xpenses/terms
 Privacidad: https://project10868033.tilda.ws/xpenses/privacy

@@ -1,0 +1,8 @@
+xpenses 2.0 ist eine neue App für iOS 26.
+
+• Neues Design mit Liquid Glass und kräftigen Farben
+• Ausgaben per Siri, Aktionstaste, Kontrollzentrum oder Widget erfassen
+• Tippe „Kaffee 3,50“ und xpenses füllt den Rest aus
+• Heutige Ausgaben als Live-Aktivität
+• Monatsbudget, neue Diagramme und CSV-Export
+• Suche und Bearbeiten sind jetzt kostenlos

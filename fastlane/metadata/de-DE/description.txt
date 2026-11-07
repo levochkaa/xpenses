@@ -1,15 +1,29 @@
-xpenses ist eine Anwendung, die entwickelt wurde, um Ihnen bei der Überwachung Ihrer Ausgaben zu helfen.
+xpenses ist ein schnelles, privates Haushaltsbuch. Erfasse Ausgaben in einer Sekunde, sieh, wohin dein Geld geht, und behalte alle Konten, Karten und Krypto an einem Ort.
 
-Funktionen:
-- Schnelle und Einfache Erfassung von Transaktionen: Erfassen Sie Ihre Ausgabenaktivitäten schnell und einfach.
-- Anpassbare Geldbörsen und Kategorien: Passen Sie Ihre Geldbörsen und Kategorien an, indem Sie bevorzugte Symbole und Farben auswählen.
-- Geräteübergreifende Synchronisierung: Halten Sie Ihre Daten auf all Ihren Geräten konsistent.
-- Integrierter Rechner und Währungsumrechner: Nutzen Sie integrierte Tools für Berechnungen und Währungsumrechnungen.
-- Automatische Datensicherung: Stellen Sie sicher, dass Ihre Informationen sicher gesichert werden, ohne dass ein manueller Eingriff erforderlich ist.
-- Mehrere Währungen: Über 300 Währungen und Wechselkurse, einschließlich Kryptowährungen.
-- Benutzerdefinierte Währungserstellung: Fügen Sie neue Währungen hinzu, falls die benötigte nicht verfügbar ist.
-- Sauberes und Benutzerfreundliches Design: Genießen Sie eine klare, intuitive und sorgfältig gestaltete Benutzeroberfläche.
-- Suchfunktion: Finden Sie einfach bestimmte Transaktionen oder Kategorien über die Suchfunktion.
+AUSGABEN ERFASSEN, OHNE DIE APP ZU ÖFFNEN
+• Sag zu Siri „Ausgabe in xpenses erfassen“ und dann „Kaffee 3,50“
+• „Ausgabe hinzufügen“ auf der Aktionstaste, im Kontrollzentrum oder auf dem Sperrbildschirm
+• Tippe „Taxi 12“ und xpenses füllt Betrag, Kategorie und Notiz aus
+• Widgets für Home- und Sperrbildschirm mit den Ausgaben von heute und diesem Monat
+• Eine Live-Aktivität zeigt die heutige Summe auf dem Sperrbildschirm und in der Dynamic Island
 
-Nutzungsbedingungen: https://project10868033.tilda.ws/xpenses/terms  
+SIEH, WOHIN DEIN GELD GEHT
+• Ausgaben nach Kategorien mit klarer Grafik für jeden Monat
+• Ausgaben pro Tag, Durchschnitt und größte Ausgaben
+• Ein Monatsbudget mit dem, was heute noch übrig ist
+
+JEDES KONTO, JEDE WÄHRUNG
+• Karten, Bargeld, Ersparnisse und Krypto-Wallets
+• Über 300 Währungen inklusive USDT, BTC und TON mit aktuellen Kursen
+• Überweisungen zwischen Konten in verschiedenen Währungen
+• Eine Gesamtsumme in deiner Hauptwährung
+
+PRIVAT
+• Keine Werbung, kein Konto, kein Tracking
+• Synchronisierung über iCloud
+• Export aller Buchungen als CSV
+
+xpenses+ schaltet unbegrenzte Konten, die Live-Aktivität, CSV-Export, eigene Konto-Symbole und eigene Währungen frei.
+
+Nutzungsbedingungen: https://project10868033.tilda.ws/xpenses/terms
 Datenschutz: https://project10868033.tilda.ws/xpenses/privacy
