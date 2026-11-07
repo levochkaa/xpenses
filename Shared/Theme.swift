@@ -63,7 +63,7 @@ enum Money {
     ) -> String {
         let upper = code.uppercased()
         let whole = abs(amount.rounded() - amount) < 0.005
-        let digits = compact || whole ? 0 : 2
+        let digits = compact || whole || abs(amount) >= 10000 ? 0 : 2
         var text: String
         if isoCodes.contains(upper) {
             text = amount.formatted(

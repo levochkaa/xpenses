@@ -11,6 +11,23 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
+            #if DEBUG
+            if let scene = MarketingScene.requested {
+                MarketingScene(kind: scene)
+            } else {
+                content
+            }
+            #else
+            content
+            #endif
+        }
+        .animation(.smooth(duration: 0.4), value: onboarded)
+        .preferredColorScheme(scheme.colorScheme)
+        .tint(.brand)
+    }
+
+    private var content: some View {
+        ZStack {
             if onboarded || Persistence.isDemo {
                 MainView()
                     .transition(.opacity)
@@ -19,9 +36,6 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
-        .animation(.smooth(duration: 0.4), value: onboarded)
-        .preferredColorScheme(scheme.colorScheme)
-        .tint(.brand)
     }
 }
 

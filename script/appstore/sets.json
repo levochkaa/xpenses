@@ -1,0 +1,74 @@
+[
+  {
+    "name": "A-speed",
+    "style": "vivid",
+    "locales": {
+      "en": [
+        {"raw": "3-lock", "title": "Log expenses without opening the app", "highlight": "without opening"},
+        {"raw": "2-siri", "title": "Just tell Siri: “coffee 4.50”", "highlight": "Siri"},
+        {"raw": "4-home", "title": "Widgets for Home and Lock Screen", "highlight": "Widgets"},
+        {"raw": "1-editor", "title": "Add a transaction in a second", "highlight": "in a second"},
+        {"raw": "6-analytics", "title": "See where your money goes", "highlight": "money"},
+        {"raw": "5-overview", "title": "Bank, cash and crypto in one place", "highlight": "crypto"},
+        {"raw": "7-transactions", "title": "No ads. No account. iCloud sync.", "highlight": "iCloud"}
+      ],
+      "ru": [
+        {"raw": "3-lock", "title": "Траты без открытия приложения", "highlight": "без открытия"},
+        {"raw": "2-siri", "title": "Скажите Siri: «кофе 250»", "highlight": "Siri"},
+        {"raw": "4-home", "title": "Виджеты на экране «Домой»", "highlight": "Виджеты"},
+        {"raw": "1-editor", "title": "Запись траты за секунду", "highlight": "за секунду"},
+        {"raw": "6-analytics", "title": "Видно, куда уходят деньги", "highlight": "деньги"},
+        {"raw": "5-overview", "title": "Банк, наличные и крипта вместе", "highlight": "крипта"},
+        {"raw": "7-transactions", "title": "Без рекламы и регистрации. iCloud", "highlight": "iCloud"}
+      ]
+    }
+  },
+  {
+    "name": "B-clarity",
+    "style": "light",
+    "locales": {
+      "en": [
+        {"raw": "6-analytics", "title": "Every dollar, clearly sorted", "highlight": "clearly sorted"},
+        {"raw": "5-overview", "title": "Your month and budget at a glance", "highlight": "budget"},
+        {"raw": "7-transactions", "title": "Find any transaction in seconds", "highlight": "in seconds"},
+        {"raw": "1-editor", "title": "Expense, income or transfer in a tap", "highlight": "in a tap"},
+        {"raw": "2-siri", "title": "Add with Siri, no app needed", "highlight": "Siri"},
+        {"raw": "4-home", "title": "Today’s spending on your Home Screen", "highlight": "Home Screen"},
+        {"raw": "3-lock", "title": "Live Activity keeps the day in sight", "highlight": "Live Activity"}
+      ],
+      "ru": [
+        {"raw": "6-analytics", "title": "Все траты по полочкам", "highlight": "по полочкам"},
+        {"raw": "5-overview", "title": "Месяц и бюджет на одном экране", "highlight": "бюджет"},
+        {"raw": "7-transactions", "title": "Любая операция за секунды", "highlight": "за секунды"},
+        {"raw": "1-editor", "title": "Расход, доход или перевод в одно касание", "highlight": "в одно касание"},
+        {"raw": "2-siri", "title": "Записывайте траты голосом через Siri", "highlight": "Siri"},
+        {"raw": "4-home", "title": "Траты за день на экране «Домой»", "highlight": "за день"},
+        {"raw": "3-lock", "title": "Live Activity: день всегда на виду", "highlight": "Live Activity"}
+      ]
+    }
+  },
+  {
+    "name": "C-currencies",
+    "style": "dark",
+    "locales": {
+      "en": [
+        {"raw": "5-overview", "title": "Every currency. Even crypto.", "highlight": "Even crypto."},
+        {"raw": "7-transactions", "title": "Transfers between any wallets", "highlight": "any wallets"},
+        {"raw": "6-analytics", "title": "All your money in one total", "highlight": "one total"},
+        {"raw": "1-editor", "title": "300+ currencies with live rates", "highlight": "live rates"},
+        {"raw": "2-siri", "title": "Log spending with Siri", "highlight": "Siri"},
+        {"raw": "3-lock", "title": "Today’s total on the Lock Screen", "highlight": "Lock Screen"},
+        {"raw": "4-home", "title": "Widgets and Control Center", "highlight": "Control Center"}
+      ],
+      "ru": [
+        {"raw": "5-overview", "title": "Любая валюта. Даже крипта.", "highlight": "Даже крипта."},
+        {"raw": "7-transactions", "title": "Переводы между кошельками", "highlight": "кошельками"},
+        {"raw": "6-analytics", "title": "Все деньги в одной сумме", "highlight": "одной сумме"},
+        {"raw": "1-editor", "title": "300+ валют по живому курсу", "highlight": "живому курсу"},
+        {"raw": "2-siri", "title": "Траты голосом через Siri", "highlight": "Siri"},
+        {"raw": "3-lock", "title": "Итог дня на экране блокировки", "highlight": "экране блокировки"},
+        {"raw": "4-home", "title": "Виджеты и Пункт управления", "highlight": "Пункт управления"}
+      ]
+    }
+  }
+]

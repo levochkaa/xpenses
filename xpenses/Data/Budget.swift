@@ -27,7 +27,7 @@ import Observation
 
     private init() {
         if Persistence.isDemo {
-            self.monthly = 2500
+            self.monthly = 2500 * (DemoData.scale[DemoData.general.id] ?? 1)
             return
         }
         cloud.synchronize()

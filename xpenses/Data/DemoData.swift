@@ -15,7 +15,7 @@ import SwiftUI
         "idr": 15800, "myr": 4.5, "huf": 360, "ron": 4.5, "sar": 3.75, "aed": 3.67,
     ]
 
-    private static var general: DynamicCurrency {
+    static var general: DynamicCurrency {
         let code = (ProcessInfo.processInfo.argumentValue("-demoCurrency") ?? Locale.current.currency?
             .identifier ?? "USD").lowercased()
         return [DynamicCurrency].default.first(where: { $0.id == code }) ?? .usd

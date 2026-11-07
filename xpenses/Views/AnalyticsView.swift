@@ -178,7 +178,7 @@ struct AnalyticsView: View {
                         .foregroundStyle(selected.color)
                 }
             }
-            .frame(maxWidth: 170)
+            .frame(maxWidth: 150)
         }
         .frame(height: 280)
         .padding(.vertical, 8)

@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "xpenses-light.png",
+      "filename" : "icon.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "xpenses.png",
+      "filename" : "icon-dark.png",
       "idiom" : "universal"
     }
   ],

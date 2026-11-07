@@ -73,6 +73,9 @@ struct MainView: View {
         .onOpenURL { url in
             if let link = DeepLink(url: url) { router.open(link) }
         }
+        #if DEBUG
+        .task { await openForScreenshots() }
+        #endif
         .task(id: library.general.code) {
             await rates.refresh(base: library.general.code)
         }
@@ -100,3 +103,24 @@ private extension View {
         toolbarVisibility(.hidden, for: .tabBar)
     }
 }
+
+#if DEBUG
+fileprivate extension MainView {
+    /// `-tab analytics`, `-openEditor "coffee 4.5"` and `-openWallets` for App Store screenshots.
+    func openForScreenshots() async {
+        let info = ProcessInfo.processInfo
+        switch info.argumentValue("-tab") {
+        case "transactions": router.tab = .transactions
+        case "analytics": router.tab = .analytics
+        case "settings": router.tab = .settings
+        default: break
+        }
+        if let phrase = info.argumentValue("-openEditor") {
+            try? await Task.sleep(for: .milliseconds(600))
+            if let result = await QuickEntryParser.parse(phrase, library: Library.fetch(), useModel: false) {
+                router.add(draft: result.draft)
+            }
+        }
+    }
+}
+#endif
