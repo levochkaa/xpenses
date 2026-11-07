@@ -22,3 +22,22 @@
 "Transaction type" = "Transaktionstyp";
 "Transfer" = "Överföring";
 "Type" = "Typ";
+
+// Voice entry
+"Add Expense by Voice" = "Lägg till utgift med rösten";
+"Add in xpenses" = "Lägg till i xpenses";
+"Cancel" = "Avbryt";
+"Cancel Voice Entry" = "Avbryt röstinmatning";
+"Done" = "Klar";
+"Expense by Voice" = "Utgift med rösten";
+"Listening…" = "Lyssnar…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Lyssnar efter något som ”kaffe 4,50” och registrerar det. Kör den igen för att sluta.";
+"Not saved" = "Inte sparad";
+"Saved" = "Sparad";
+"Saving…" = "Sparar…";
+"Say something like “coffee 4.50”" = "Säg något som ”kaffe 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Säg vad du har spenderat, till exempel ”kaffe 4,50”.";
+"Stop Listening" = "Sluta lyssna";
+"Transaction" = "Transaktion";
+"Undo" = "Ångra";
+"Undo Voice Entry" = "Ångra röstinmatning";

@@ -22,3 +22,22 @@
 "Transaction type" = "Тип транзакції";
 "Transfer" = "Переказ";
 "Type" = "Тип";
+
+// Voice entry
+"Add Expense by Voice" = "Додати витрату голосом";
+"Add in xpenses" = "Додати в xpenses";
+"Cancel" = "Скасувати";
+"Cancel Voice Entry" = "Скасувати голосовий запис";
+"Done" = "Готово";
+"Expense by Voice" = "Витрата голосом";
+"Listening…" = "Слухаю…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Слухає фразу на кшталт «кава 4,50» і записує її. Запустіть ще раз, щоб зупинити.";
+"Not saved" = "Не збережено";
+"Saved" = "Збережено";
+"Saving…" = "Збереження…";
+"Say something like “coffee 4.50”" = "Скажіть, наприклад, «кава 4,50»";
+"Say what you spent, like “coffee 4.50”." = "Скажіть, на що витратили, наприклад «кава 4,50».";
+"Stop Listening" = "Зупинити прослуховування";
+"Transaction" = "Транзакція";
+"Undo" = "Відмінити";
+"Undo Voice Entry" = "Скасувати голосовий запис транзакції";

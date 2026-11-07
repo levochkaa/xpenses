@@ -22,3 +22,22 @@
 "Transaction type" = "Tipus de transacció";
 "Transfer" = "Transferència";
 "Type" = "Tipus";
+
+// Voice entry
+"Add Expense by Voice" = "Afegir despesa per veu";
+"Add in xpenses" = "Afegir a xpenses";
+"Cancel" = "Cancel·lar";
+"Cancel Voice Entry" = "Cancel·lar l’entrada per veu";
+"Done" = "Fet";
+"Expense by Voice" = "Despesa per veu";
+"Listening…" = "Escoltant…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Escolta alguna cosa com «cafè 4,50» i la registra. Torna’l a executar per aturar-lo.";
+"Not saved" = "No desada";
+"Saved" = "Desada";
+"Saving…" = "Desant…";
+"Say something like “coffee 4.50”" = "Digues alguna cosa com «cafè 4,50»";
+"Say what you spent, like “coffee 4.50”." = "Digues què has gastat, per exemple «cafè 4,50».";
+"Stop Listening" = "Deixar d’escoltar";
+"Transaction" = "Transacció";
+"Undo" = "Desfer";
+"Undo Voice Entry" = "Desfer l’entrada per veu";

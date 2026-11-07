@@ -695,3 +695,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "„Registrer forbrug i xpenses“";
 "“%@ %@”" = "„%@ %@“";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Tilføj udgift med stemmen";
+"Allow" = "Tillad";
+"Cancel Voice Entry" = "Annuller stemmeindtastning";
+"Didn’t catch that. Try again." = "Det fangede jeg ikke. Prøv igen.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Jeg hørte ingenting. Prøv igen, og sig noget som „kaffe 4,50“.";
+"Expense by Voice" = "Udgift med stemmen";
+"Expense by voice" = "Udgift med stemmen";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Lytter efter noget som „kaffe 4,50“ og registrerer det. Kør den igen for at stoppe.";
+"Live Activities are off." = "Live-aktiviteter er slået fra.";
+"Looking for your data in iCloud…" = "Leder efter dine data på iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "Intet beløb i „%@“. Prøv „kaffe 4,50“.";
+"Open xpenses once and allow the microphone and speech recognition." = "Åbn xpenses én gang, og tillad mikrofon og talegenkendelse.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Læg „Udgift med stemmen“ på Handlingsknappen (Indstillinger → Handlingsknap → Genvej → xpenses), tryk på den, og sig „kaffe 4,50“. Siri kender også „Registrer forbrug i xpenses“.";
+"Speech recognition isn’t available right now." = "Talegenkendelse er ikke tilgængelig lige nu.";
+"Stop Listening" = "Stop med at lytte";
+"Transaction" = "Transaktion";
+"Try it" = "Prøv det";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Slå Live-aktiviteter til for xpenses: iOS skal bruge en for at lytte i baggrunden. %@";
+"Undo Voice Entry" = "Fortryd stemmeindtastning";
+"Voice language" = "Stemmesprog";
+"Add in xpenses" = "Tilføj i xpenses";
+"Cancel" = "Annuller";
+"Listening…" = "Lytter…";
+"Not saved" = "Ikke gemt";
+"Saved" = "Gemt";
+"Saving…" = "Gemmer…";
+"Say something like “coffee 4.50”" = "Sig noget som „kaffe 4,50“";
+"Say what you spent, like “coffee 4.50”." = "Sig, hvad du har brugt, f.eks. „kaffe 4,50“.";
+"Undo" = "Fortryd";

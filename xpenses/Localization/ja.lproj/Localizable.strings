@@ -683,3 +683,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "「xpensesで支出を記録」";
 "“%@ %@”" = "「%@ %@」";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "音声で支出を追加";
+"Allow" = "許可";
+"Cancel Voice Entry" = "音声入力をキャンセル";
+"Didn’t catch that. Try again." = "聞き取れませんでした。もう一度お試しください。";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "何も聞こえませんでした。もう一度、「コーヒー 450」のように話してください。";
+"Expense by Voice" = "音声で支出";
+"Expense by voice" = "音声で支出";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "「コーヒー 450」のような言葉を聞き取って記録します。もう一度実行すると停止します。";
+"Live Activities are off." = "ライブアクティビティがオフになっています。";
+"Looking for your data in iCloud…" = "iCloudでデータを探しています…";
+"No amount in “%@”. Try “coffee 4.50”." = "「%@」に金額がありません。「コーヒー 450」のように話してください。";
+"Open xpenses once and allow the microphone and speech recognition." = "xpensesを一度開いて、マイクと音声認識を許可してください。";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "「音声で支出」をアクションボタンに設定し（設定 → アクションボタン → ショートカット → xpenses）、ボタンを押して「コーヒー 450」と話します。Siriは「xpensesで支出を記録」にも対応しています。";
+"Speech recognition isn’t available right now." = "現在、音声認識を利用できません。";
+"Stop Listening" = "聞き取りを停止";
+"Transaction" = "取引";
+"Try it" = "試す";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "xpensesのライブアクティビティをオンにしてください。バックグラウンドで聞き取るために必要です。%@";
+"Undo Voice Entry" = "音声入力を取り消す";
+"Voice language" = "音声の言語";
+"Add in xpenses" = "xpensesで追加";
+"Cancel" = "キャンセル";
+"Listening…" = "聞き取り中…";
+"Not saved" = "保存されませんでした";
+"Saved" = "保存しました";
+"Saving…" = "保存中…";
+"Say something like “coffee 4.50”" = "「コーヒー 450」のように話してください";
+"Say what you spent, like “coffee 4.50”." = "使ったものと金額を話してください。例：「コーヒー 450」。";
+"Undo" = "取り消す";

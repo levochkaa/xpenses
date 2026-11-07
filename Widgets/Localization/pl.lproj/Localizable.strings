@@ -22,3 +22,22 @@
 "Transaction type" = "Typ transakcji";
 "Transfer" = "Przelew";
 "Type" = "Typ";
+
+// Voice entry
+"Add Expense by Voice" = "Dodaj wydatek głosem";
+"Add in xpenses" = "Dodaj w xpenses";
+"Cancel" = "Anuluj";
+"Cancel Voice Entry" = "Anuluj wpis głosowy";
+"Done" = "Gotowe";
+"Expense by Voice" = "Wydatek głosem";
+"Listening…" = "Słucham…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Słucha frazy, np. „kawa 4,50”, i zapisuje ją. Uruchom ponownie, aby zatrzymać.";
+"Not saved" = "Nie zapisano";
+"Saved" = "Zapisano";
+"Saving…" = "Zapisywanie…";
+"Say something like “coffee 4.50”" = "Powiedz np. „kawa 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Powiedz, ile wydano, np. „kawa 4,50”.";
+"Stop Listening" = "Zatrzymaj słuchanie";
+"Transaction" = "Transakcja";
+"Undo" = "Cofnij";
+"Undo Voice Entry" = "Cofnij wpis głosowy";

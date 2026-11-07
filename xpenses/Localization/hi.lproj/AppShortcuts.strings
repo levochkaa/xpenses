@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "${applicationName} में मेरा खर्च दिखाएँ";
 "Spent on ${category} in ${applicationName}" = "${applicationName} में ${category} पर खर्च किया";
 "Track spending in ${applicationName}" = "${applicationName} में खर्च ट्रैक करें";
+"Add expense by voice in ${applicationName}" = "${applicationName} में आवाज़ से खर्च जोड़ें";
+"Dictate an expense in ${applicationName}" = "${applicationName} में खर्च बोलकर लिखवाएँ";

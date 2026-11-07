@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "${applicationName}에서 내 지출 보기";
 "Spent on ${category} in ${applicationName}" = "${applicationName}에서 ${category}에 쓴 돈";
 "Track spending in ${applicationName}" = "${applicationName}에서 지출 추적";
+"Add expense by voice in ${applicationName}" = "${applicationName}에서 음성으로 지출 추가";
+"Dictate an expense in ${applicationName}" = "${applicationName}에 지출 받아쓰기";

@@ -695,3 +695,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "「用xpenses記帳」";
 "“%@ %@”" = "「%@ %@」";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "以語音新增支出";
+"Allow" = "允許";
+"Cancel Voice Entry" = "取消語音記帳";
+"Didn’t catch that. Try again." = "沒聽清楚，請再試一次。";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "什麼也沒聽到。請再試一次，說出像「咖啡 60」這樣的內容。";
+"Expense by Voice" = "語音記支出";
+"Expense by voice" = "語音記支出";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "聆聽像「咖啡 60」這樣的內容並記錄下來。再次執行即可停止。";
+"Live Activities are off." = "即時動態已關閉。";
+"Looking for your data in iCloud…" = "正在iCloud中尋找你的資料…";
+"No amount in “%@”. Try “coffee 4.50”." = "「%@」中沒有金額。試試「咖啡 60」。";
+"Open xpenses once and allow the microphone and speech recognition." = "請開啟xpenses一次，並允許使用麥克風和語音辨識。";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "將「語音記支出」設定到動作按鈕（設定 → 動作按鈕 → 捷徑 → xpenses），按下按鈕並說「咖啡 60」。Siri 也聽得懂「用xpenses記帳」。";
+"Speech recognition isn’t available right now." = "語音辨識目前無法使用。";
+"Stop Listening" = "停止聆聽";
+"Transaction" = "交易";
+"Try it" = "試試看";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "請為xpenses開啟即時動態：iOS需要它才能在背景聆聽。%@";
+"Undo Voice Entry" = "還原語音記帳";
+"Voice language" = "語音語言";
+"Add in xpenses" = "在xpenses中新增";
+"Cancel" = "取消";
+"Listening…" = "正在聆聽…";
+"Not saved" = "未儲存";
+"Saved" = "已儲存";
+"Saving…" = "正在儲存…";
+"Say something like “coffee 4.50”" = "說出像「咖啡 60」這樣的內容";
+"Say what you spent, like “coffee 4.50”." = "說出花在哪裡、花了多少，例如「咖啡 60」。";
+"Undo" = "還原";

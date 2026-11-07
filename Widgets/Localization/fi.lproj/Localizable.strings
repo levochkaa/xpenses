@@ -22,3 +22,22 @@
 "Transaction type" = "Tapahtuman tyyppi";
 "Transfer" = "Siirto";
 "Type" = "Tyyppi";
+
+// Voice entry
+"Add Expense by Voice" = "Lisää kulu puheella";
+"Add in xpenses" = "Lisää xpensesissä";
+"Cancel" = "Kumoa";
+"Cancel Voice Entry" = "Peru puhesyöte";
+"Done" = "Valmis";
+"Expense by Voice" = "Kulu puheella";
+"Listening…" = "Kuunnellaan…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Kuuntelee esimerkiksi lauseen ”kahvi 4,50” ja kirjaa sen. Lopeta suorittamalla uudelleen.";
+"Not saved" = "Ei tallennettu";
+"Saved" = "Tallennettu";
+"Saving…" = "Tallennetaan…";
+"Say something like “coffee 4.50”" = "Sano esimerkiksi ”kahvi 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Sano, mihin kulutit, esimerkiksi ”kahvi 4,50”.";
+"Stop Listening" = "Lopeta kuuntelu";
+"Transaction" = "Tapahtuma";
+"Undo" = "Kumoa";
+"Undo Voice Entry" = "Kumoa puhesyöte";

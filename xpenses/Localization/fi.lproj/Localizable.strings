@@ -695,3 +695,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "”Kirjaa menot sovellukseen xpenses”";
 "“%@ %@”" = "”%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Lisää kulu puheella";
+"Allow" = "Salli";
+"Cancel Voice Entry" = "Peru puhesyöte";
+"Didn’t catch that. Try again." = "En saanut selvää. Yritä uudelleen.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "En kuullut mitään. Yritä uudelleen ja sano esimerkiksi ”kahvi 4,50”.";
+"Expense by Voice" = "Kulu puheella";
+"Expense by voice" = "Kulu puheella";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Kuuntelee esimerkiksi lauseen ”kahvi 4,50” ja kirjaa sen. Lopeta suorittamalla uudelleen.";
+"Live Activities are off." = "Live-toiminnot ovat pois päältä.";
+"Looking for your data in iCloud…" = "Etsitään tietojasi iCloudista…";
+"No amount in “%@”. Try “coffee 4.50”." = "Ei summaa lauseessa ”%@”. Kokeile ”kahvi 4,50”.";
+"Open xpenses once and allow the microphone and speech recognition." = "Avaa xpenses kerran ja salli mikrofoni ja puheentunnistus.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Aseta ”Kulu puheella” toimintopainikkeelle (Asetukset → Toimintopainike → Pikakomento → xpenses), paina sitä ja sano ”kahvi 4,50”. Siri tuntee myös lauseen ”Kirjaa menot sovellukseen xpenses”.";
+"Speech recognition isn’t available right now." = "Puheentunnistus ei ole nyt käytettävissä.";
+"Stop Listening" = "Lopeta kuuntelu";
+"Transaction" = "Tapahtuma";
+"Try it" = "Kokeile";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Laita Live-toiminnot päälle xpensesille: iOS tarvitsee sellaisen kuunnellakseen taustalla. %@";
+"Undo Voice Entry" = "Kumoa puhesyöte";
+"Voice language" = "Puheen kieli";
+"Add in xpenses" = "Lisää xpensesissä";
+"Cancel" = "Kumoa";
+"Listening…" = "Kuunnellaan…";
+"Not saved" = "Ei tallennettu";
+"Saved" = "Tallennettu";
+"Saving…" = "Tallennetaan…";
+"Say something like “coffee 4.50”" = "Sano esimerkiksi ”kahvi 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Sano, mihin kulutit, esimerkiksi ”kahvi 4,50”.";
+"Undo" = "Kumoa";

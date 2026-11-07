@@ -22,3 +22,22 @@
 "Transaction type" = "Тип транзакции";
 "Transfer" = "Перевод";
 "Type" = "Тип";
+
+// Voice entry
+"Add Expense by Voice" = "Добавить расход голосом";
+"Add in xpenses" = "Добавить в xpenses";
+"Cancel" = "Отменить";
+"Cancel Voice Entry" = "Отменить голосовой ввод";
+"Done" = "Готово";
+"Expense by Voice" = "Расход голосом";
+"Listening…" = "Слушаю…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Слушает фразу вроде «кофе 250» и записывает её. Запустите ещё раз, чтобы остановить.";
+"Not saved" = "Не сохранено";
+"Saved" = "Сохранено";
+"Saving…" = "Сохраняю…";
+"Say something like “coffee 4.50”" = "Скажите, например, «кофе 250»";
+"Say what you spent, like “coffee 4.50”." = "Скажите, на что потратили, например «кофе 250».";
+"Stop Listening" = "Остановить запись";
+"Transaction" = "Транзакция";
+"Undo" = "Отменить";
+"Undo Voice Entry" = "Удалить голосовую запись";

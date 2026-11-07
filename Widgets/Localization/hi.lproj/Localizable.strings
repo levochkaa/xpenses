@@ -22,3 +22,22 @@
 "Transaction type" = "लेन-देन का प्रकार";
 "Transfer" = "स्थानांतरण";
 "Type" = "प्रकार";
+
+// Voice entry
+"Add Expense by Voice" = "आवाज़ से खर्च जोड़ें";
+"Add in xpenses" = "xpenses में जोड़ें";
+"Cancel" = "रद्द करें";
+"Cancel Voice Entry" = "आवाज़ एंट्री रद्द करें";
+"Done" = "हो गया";
+"Expense by Voice" = "आवाज़ से खर्च";
+"Listening…" = "सुन रहा है…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "“कॉफ़ी 4.50” जैसा वाक्यांश सुनता है और उसे दर्ज करता है। रोकने के लिए फिर से चलाएँ।";
+"Not saved" = "सहेजा नहीं गया";
+"Saved" = "सहेजा गया";
+"Saving…" = "सहेजा जा रहा है…";
+"Say something like “coffee 4.50”" = "“कॉफ़ी 4.50” जैसा कुछ बोलें";
+"Say what you spent, like “coffee 4.50”." = "बताएँ कि क्या खर्च किया, जैसे “कॉफ़ी 4.50”।";
+"Stop Listening" = "सुनना बंद करें";
+"Transaction" = "लेन-देन";
+"Undo" = "पूर्ववत करें";
+"Undo Voice Entry" = "आवाज़ एंट्री पूर्ववत करें";

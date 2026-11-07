@@ -22,3 +22,22 @@
 "Transaction type" = "交易类型";
 "Transfer" = "转账";
 "Type" = "类型";
+
+// Voice entry
+"Add Expense by Voice" = "语音添加支出";
+"Add in xpenses" = "在xpenses中添加";
+"Cancel" = "取消";
+"Cancel Voice Entry" = "取消语音记账";
+"Done" = "完成";
+"Expense by Voice" = "语音记支出";
+"Listening…" = "正在聆听…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "聆听类似“咖啡 25”的内容并记录下来。再次运行即可停止。";
+"Not saved" = "未保存";
+"Saved" = "已保存";
+"Saving…" = "正在保存…";
+"Say something like “coffee 4.50”" = "说出类似“咖啡 25”的内容";
+"Say what you spent, like “coffee 4.50”." = "说出花在哪里、花了多少，例如“咖啡 25”。";
+"Stop Listening" = "停止聆听";
+"Transaction" = "交易";
+"Undo" = "撤销";
+"Undo Voice Entry" = "撤销语音记账";

@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "Visa mina utgifter i ${applicationName}";
 "Spent on ${category} in ${applicationName}" = "Spenderat på ${category} i ${applicationName}";
 "Track spending in ${applicationName}" = "Följ utgifter i ${applicationName}";
+"Add expense by voice in ${applicationName}" = "Lägg till utgift med rösten i ${applicationName}";
+"Dictate an expense in ${applicationName}" = "Diktera en utgift i ${applicationName}";

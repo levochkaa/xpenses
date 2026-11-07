@@ -690,3 +690,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "«Κατέγραψε έξοδο στο xpenses»";
 "“%@ %@”" = "«%@ %@»";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Προσθήκη εξόδου με φωνή";
+"Allow" = "Να επιτρέπεται";
+"Cancel Voice Entry" = "Ακύρωση φωνητικής καταχώρισης";
+"Didn’t catch that. Try again." = "Δεν το κατάλαβα. Δοκίμασε ξανά.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Δεν άκουσα τίποτα. Δοκίμασε ξανά και πες κάτι σαν «καφές 4,50».";
+"Expense by Voice" = "Έξοδο με φωνή";
+"Expense by voice" = "Έξοδο με φωνή";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Ακούει μια φράση όπως «καφές 4,50» και την καταγράφει. Εκτέλεσέ το ξανά για διακοπή.";
+"Live Activities are off." = "Οι Ζωντανές δραστηριότητες είναι απενεργοποιημένες.";
+"Looking for your data in iCloud…" = "Αναζήτηση των δεδομένων σου στο iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "Δεν υπάρχει ποσό στο «%@». Δοκίμασε «καφές 4,50».";
+"Open xpenses once and allow the microphone and speech recognition." = "Άνοιξε το xpenses μία φορά και επίτρεψε το μικρόφωνο και την αναγνώριση ομιλίας.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Βάλε το «Έξοδο με φωνή» στο Κουμπί ενεργειών (Ρυθμίσεις → Κουμπί ενεργειών → Συντόμευση → xpenses), πάτησέ το και πες «καφές 4,50». Η Siri ξέρει επίσης το «Κατέγραψε έξοδο στο xpenses».";
+"Speech recognition isn’t available right now." = "Η αναγνώριση ομιλίας δεν είναι διαθέσιμη αυτήν τη στιγμή.";
+"Stop Listening" = "Διακοπή ακρόασης";
+"Transaction" = "Συναλλαγή";
+"Try it" = "Δοκίμασέ το";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Ενεργοποίησε τις Ζωντανές δραστηριότητες για το xpenses: το iOS χρειάζεται μία για να ακούει στο παρασκήνιο. %@";
+"Undo Voice Entry" = "Αναίρεση φωνητικής καταχώρισης";
+"Voice language" = "Γλώσσα φωνής";
+"Add in xpenses" = "Προσθήκη στο xpenses";
+"Cancel" = "Ακύρωση";
+"Listening…" = "Ακούω…";
+"Not saved" = "Δεν αποθηκεύτηκε";
+"Saved" = "Αποθηκεύτηκε";
+"Saving…" = "Αποθήκευση…";
+"Say something like “coffee 4.50”" = "Πες κάτι σαν «καφές 4,50»";
+"Say what you spent, like “coffee 4.50”." = "Πες τι ξόδεψες, π.χ. «καφές 4,50».";
+"Undo" = "Αναίρεση";

@@ -697,3 +697,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "“Log spending in xpenses”";
 "“%@ %@”" = "“%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Add Expense by Voice";
+"Allow" = "Allow";
+"Cancel Voice Entry" = "Cancel Voice Entry";
+"Didn’t catch that. Try again." = "Didn’t catch that. Try again.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Didn’t hear anything. Try again and say something like “coffee 4.50”.";
+"Expense by Voice" = "Expense by Voice";
+"Expense by voice" = "Expense by voice";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Listens for something like “coffee 4.50”, then records it. Run it again to stop.";
+"Live Activities are off." = "Live Activities are off.";
+"Looking for your data in iCloud…" = "Looking for your data in iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "No amount in “%@”. Try “coffee 4.50”.";
+"Open xpenses once and allow the microphone and speech recognition." = "Open xpenses once and allow the microphone and speech recognition.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”.";
+"Speech recognition isn’t available right now." = "Speech recognition isn’t available right now.";
+"Stop Listening" = "Stop Listening";
+"Transaction" = "Transaction";
+"Try it" = "Try it";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@";
+"Undo Voice Entry" = "Undo Voice Entry";
+"Voice language" = "Voice language";
+"Add in xpenses" = "Add in xpenses";
+"Cancel" = "Cancel";
+"Listening…" = "Listening…";
+"Not saved" = "Not saved";
+"Saved" = "Saved";
+"Saving…" = "Saving…";
+"Say something like “coffee 4.50”" = "Say something like “coffee 4.50”";
+"Say what you spent, like “coffee 4.50”." = "Say what you spent, like “coffee 4.50”.";
+"Undo" = "Undo";

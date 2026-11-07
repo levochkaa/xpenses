@@ -690,3 +690,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "“xpenses में खर्च लिखें”";
 "“%@ %@”" = "“%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "आवाज़ से खर्च जोड़ें";
+"Allow" = "अनुमति दें";
+"Cancel Voice Entry" = "आवाज़ एंट्री रद्द करें";
+"Didn’t catch that. Try again." = "समझ नहीं आया। फिर से कोशिश करें।";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "कुछ सुनाई नहीं दिया। फिर से कोशिश करें और “कॉफ़ी 4.50” जैसा कुछ बोलें।";
+"Expense by Voice" = "आवाज़ से खर्च";
+"Expense by voice" = "आवाज़ से खर्च";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "“कॉफ़ी 4.50” जैसा वाक्यांश सुनता है और उसे दर्ज करता है। रोकने के लिए फिर से चलाएँ।";
+"Live Activities are off." = "लाइव ऐक्टिविटीज़ बंद हैं।";
+"Looking for your data in iCloud…" = "iCloud में आपका डेटा खोजा जा रहा है…";
+"No amount in “%@”. Try “coffee 4.50”." = "“%@” में कोई राशि नहीं है। “कॉफ़ी 4.50” आज़माएँ।";
+"Open xpenses once and allow the microphone and speech recognition." = "xpenses एक बार खोलें और माइक्रोफ़ोन और स्पीच रिकग्निशन की अनुमति दें।";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "“आवाज़ से खर्च” को ऐक्शन बटन पर लगाएँ (सेटिंग्ज़ → ऐक्शन बटन → शॉर्टकट → xpenses), उसे दबाएँ और “कॉफ़ी 4.50” बोलें। Siri “xpenses में खर्च लिखें” भी समझती है।";
+"Speech recognition isn’t available right now." = "स्पीच रिकग्निशन अभी उपलब्ध नहीं है।";
+"Stop Listening" = "सुनना बंद करें";
+"Transaction" = "लेन-देन";
+"Try it" = "आज़माएँ";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "xpenses के लिए लाइव ऐक्टिविटीज़ चालू करें: बैकग्राउंड में सुनने के लिए iOS को एक की ज़रूरत होती है। %@";
+"Undo Voice Entry" = "आवाज़ एंट्री पूर्ववत करें";
+"Voice language" = "आवाज़ की भाषा";
+"Add in xpenses" = "xpenses में जोड़ें";
+"Cancel" = "रद्द करें";
+"Listening…" = "सुन रहा है…";
+"Not saved" = "सहेजा नहीं गया";
+"Saved" = "सहेजा गया";
+"Saving…" = "सहेजा जा रहा है…";
+"Say something like “coffee 4.50”" = "“कॉफ़ी 4.50” जैसा कुछ बोलें";
+"Say what you spent, like “coffee 4.50”." = "बताएँ कि क्या खर्च किया, जैसे “कॉफ़ी 4.50”।";
+"Undo" = "पूर्ववत करें";

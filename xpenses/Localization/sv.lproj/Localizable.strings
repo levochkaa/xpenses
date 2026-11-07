@@ -687,3 +687,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "”Logga utgifter i xpenses”";
 "“%@ %@”" = "”%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Lägg till utgift med rösten";
+"Allow" = "Tillåt";
+"Cancel Voice Entry" = "Avbryt röstinmatning";
+"Didn’t catch that. Try again." = "Det uppfattade jag inte. Försök igen.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Jag hörde ingenting. Försök igen och säg något som ”kaffe 4,50”.";
+"Expense by Voice" = "Utgift med rösten";
+"Expense by voice" = "Utgift med rösten";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Lyssnar efter något som ”kaffe 4,50” och registrerar det. Kör den igen för att sluta.";
+"Live Activities are off." = "Live-aktiviteter är avstängda.";
+"Looking for your data in iCloud…" = "Letar efter dina data i iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "Inget belopp i ”%@”. Prova ”kaffe 4,50”.";
+"Open xpenses once and allow the microphone and speech recognition." = "Öppna xpenses en gång och tillåt mikrofonen och taligenkänning.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Lägg ”Utgift med rösten” på åtgärdsknappen (Inställningar → Åtgärdsknapp → Genväg → xpenses), tryck på den och säg ”kaffe 4,50”. Siri känner också till ”Logga utgifter i xpenses”.";
+"Speech recognition isn’t available right now." = "Taligenkänning är inte tillgänglig just nu.";
+"Stop Listening" = "Sluta lyssna";
+"Transaction" = "Transaktion";
+"Try it" = "Testa";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Slå på Live-aktiviteter för xpenses: iOS behöver en för att lyssna i bakgrunden. %@";
+"Undo Voice Entry" = "Ångra röstinmatning";
+"Voice language" = "Röstspråk";
+"Add in xpenses" = "Lägg till i xpenses";
+"Cancel" = "Avbryt";
+"Listening…" = "Lyssnar…";
+"Not saved" = "Inte sparad";
+"Saved" = "Sparad";
+"Saving…" = "Sparar…";
+"Say something like “coffee 4.50”" = "Säg något som ”kaffe 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Säg vad du har spenderat, till exempel ”kaffe 4,50”.";
+"Undo" = "Ångra";

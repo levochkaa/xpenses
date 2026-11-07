@@ -1,0 +1,4 @@
+// Info.plist usage descriptions (project.yml).
+
+"NSMicrophoneUsageDescription" = "xpenses слушает, когда вы добавляете расход голосом. Запись остаётся на iPhone.";
+"NSSpeechRecognitionUsageDescription" = "xpenses превращает сказанное в транзакцию прямо на iPhone, никуда не отправляя.";

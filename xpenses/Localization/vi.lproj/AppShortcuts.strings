@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "Hiển thị chi tiêu của tôi trong ${applicationName}";
 "Spent on ${category} in ${applicationName}" = "Đã chi cho ${category} trong ${applicationName}";
 "Track spending in ${applicationName}" = "Theo dõi chi tiêu trong ${applicationName}";
+"Add expense by voice in ${applicationName}" = "Thêm chi tiêu bằng giọng nói trong ${applicationName}";
+"Dictate an expense in ${applicationName}" = "Đọc một khoản chi trong ${applicationName}";

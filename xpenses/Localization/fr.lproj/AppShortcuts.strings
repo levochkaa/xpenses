@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "Montre mes dépenses dans ${applicationName}";
 "Spent on ${category} in ${applicationName}" = "Dépense ${category} dans ${applicationName}";
 "Track spending in ${applicationName}" = "Suis mes dépenses dans ${applicationName}";
+"Add expense by voice in ${applicationName}" = "Ajoute une dépense à la voix dans ${applicationName}";
+"Dictate an expense in ${applicationName}" = "Dicte une dépense dans ${applicationName}";

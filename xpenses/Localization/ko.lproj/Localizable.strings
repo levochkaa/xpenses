@@ -695,3 +695,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "“xpenses에 지출 기록”";
 "“%@ %@”" = "“%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "음성으로 지출 추가";
+"Allow" = "허용";
+"Cancel Voice Entry" = "음성 입력 취소";
+"Didn’t catch that. Try again." = "잘 듣지 못했습니다. 다시 시도하세요.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "아무것도 들리지 않았습니다. 다시 시도하고 “커피 4500”처럼 말해 보세요.";
+"Expense by Voice" = "음성 지출";
+"Expense by voice" = "음성 지출";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "“커피 4500” 같은 말을 듣고 기록합니다. 다시 실행하면 중단됩니다.";
+"Live Activities are off." = "실시간 현황이 꺼져 있습니다.";
+"Looking for your data in iCloud…" = "iCloud에서 데이터를 찾는 중…";
+"No amount in “%@”. Try “coffee 4.50”." = "“%@”에 금액이 없습니다. “커피 4500”처럼 말해 보세요.";
+"Open xpenses once and allow the microphone and speech recognition." = "xpenses를 한 번 열고 마이크와 음성 인식을 허용하세요.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "‘음성 지출’을 동작 버튼에 지정하고(설정 → 동작 버튼 → 단축어 → xpenses), 버튼을 누른 다음 “커피 4500”이라고 말하세요. Siri는 “xpenses에 지출 기록”도 알아듣습니다.";
+"Speech recognition isn’t available right now." = "지금은 음성 인식을 사용할 수 없습니다.";
+"Stop Listening" = "듣기 중단";
+"Transaction" = "거래";
+"Try it" = "사용해 보기";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "xpenses의 실시간 현황을 켜세요. iOS가 백그라운드에서 들으려면 필요합니다. %@";
+"Undo Voice Entry" = "음성 입력 실행 취소";
+"Voice language" = "음성 언어";
+"Add in xpenses" = "xpenses에서 추가";
+"Cancel" = "취소";
+"Listening…" = "듣는 중…";
+"Not saved" = "저장되지 않음";
+"Saved" = "저장됨";
+"Saving…" = "저장 중…";
+"Say something like “coffee 4.50”" = "“커피 4500”처럼 말해 보세요";
+"Say what you spent, like “coffee 4.50”." = "“커피 4500”처럼 쓴 내용과 금액을 말하세요.";
+"Undo" = "실행 취소";

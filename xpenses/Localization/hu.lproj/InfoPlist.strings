@@ -1,0 +1,4 @@
+// Info.plist usage descriptions (project.yml).
+
+"NSMicrophoneUsageDescription" = "Az xpenses figyel, amikor hanggal adsz hozzá kiadást. A hang az iPhone-odon marad.";
+"NSSpeechRecognitionUsageDescription" = "Az xpenses az iPhone-odon alakítja tranzakcióvá, amit mondasz, és sehova nem küldi el.";

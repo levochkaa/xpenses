@@ -685,3 +685,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "“Catat perbelanjaan dalam xpenses”";
 "“%@ %@”" = "“%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Tambah Perbelanjaan dengan Suara";
+"Allow" = "Benarkan";
+"Cancel Voice Entry" = "Batalkan Input Suara";
+"Didn’t catch that. Try again." = "Tidak dapat ditangkap. Cuba lagi.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Tiada apa-apa didengar. Cuba lagi dan sebut sesuatu seperti “kopi 4.50”.";
+"Expense by Voice" = "Perbelanjaan dengan Suara";
+"Expense by voice" = "Perbelanjaan dengan suara";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Mendengar sebutan seperti “kopi 4.50”, kemudian merekodkannya. Jalankan sekali lagi untuk berhenti.";
+"Live Activities are off." = "Aktiviti Langsung dimatikan.";
+"Looking for your data in iCloud…" = "Mencari data anda dalam iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "Tiada jumlah dalam “%@”. Cuba “kopi 4.50”.";
+"Open xpenses once and allow the microphone and speech recognition." = "Buka xpenses sekali dan benarkan mikrofon serta pengecaman pertuturan.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Letakkan “Perbelanjaan dengan Suara” pada Butang Tindakan (Tetapan → Butang Tindakan → Pintasan → xpenses), tekan butang itu dan sebut “kopi 4.50”. Siri juga faham “Catat perbelanjaan dalam xpenses”.";
+"Speech recognition isn’t available right now." = "Pengecaman pertuturan tidak tersedia sekarang.";
+"Stop Listening" = "Berhenti Mendengar";
+"Transaction" = "Transaksi";
+"Try it" = "Cuba";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Hidupkan Aktiviti Langsung untuk xpenses: iOS memerlukannya untuk mendengar di latar belakang. %@";
+"Undo Voice Entry" = "Buat Asal Input Suara";
+"Voice language" = "Bahasa suara";
+"Add in xpenses" = "Tambah dalam xpenses";
+"Cancel" = "Batal";
+"Listening…" = "Mendengar…";
+"Not saved" = "Tidak disimpan";
+"Saved" = "Disimpan";
+"Saving…" = "Menyimpan…";
+"Say something like “coffee 4.50”" = "Sebut sesuatu seperti “kopi 4.50”";
+"Say what you spent, like “coffee 4.50”." = "Sebut perbelanjaan anda, contohnya “kopi 4.50”.";
+"Undo" = "Buat Asal";

@@ -688,3 +688,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "« Enregistre une dépense dans xpenses »";
 "“%@ %@”" = "« %@ %@ »";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Ajouter une dépense à la voix";
+"Allow" = "Autoriser";
+"Cancel Voice Entry" = "Annuler la saisie vocale";
+"Didn’t catch that. Try again." = "Je n’ai pas compris. Réessayez.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Je n’ai rien entendu. Réessayez en disant par exemple « café 4,50 ».";
+"Expense by Voice" = "Dépense à la voix";
+"Expense by voice" = "Dépense à la voix";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Écoute une phrase comme « café 4,50 », puis l’enregistre. Relancez pour arrêter.";
+"Live Activities are off." = "Les Activités en direct sont désactivées.";
+"Looking for your data in iCloud…" = "Recherche de vos données dans iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "Aucun montant dans « %@ ». Essayez « café 4,50 ».";
+"Open xpenses once and allow the microphone and speech recognition." = "Ouvrez xpenses une fois et autorisez le micro et la reconnaissance vocale.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Placez « Dépense à la voix » sur le bouton Action (Réglages → Bouton Action → Raccourci → xpenses), appuyez dessus et dites « café 4,50 ». Siri connaît aussi « Enregistre une dépense dans xpenses ».";
+"Speech recognition isn’t available right now." = "La reconnaissance vocale n’est pas disponible pour le moment.";
+"Stop Listening" = "Arrêter l’écoute";
+"Transaction" = "Transaction";
+"Try it" = "Essayer";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Activez les Activités en direct pour xpenses : iOS en a besoin pour écouter en arrière-plan. %@";
+"Undo Voice Entry" = "Annuler la dépense vocale";
+"Voice language" = "Langue de la voix";
+"Add in xpenses" = "Ajouter dans xpenses";
+"Cancel" = "Annuler";
+"Listening…" = "Écoute…";
+"Not saved" = "Non enregistrée";
+"Saved" = "Enregistrée";
+"Saving…" = "Enregistrement…";
+"Say something like “coffee 4.50”" = "Dites par exemple « café 4,50 »";
+"Say what you spent, like “coffee 4.50”." = "Dites ce que vous avez dépensé, par exemple « café 4,50 ».";
+"Undo" = "Annuler";

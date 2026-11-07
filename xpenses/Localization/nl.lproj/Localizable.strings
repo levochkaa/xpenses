@@ -871,3 +871,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "“Noteer uitgaven in xpenses”";
 "“%@ %@”" = "“%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Voeg uitgave toe met stem";
+"Allow" = "Sta toe";
+"Cancel Voice Entry" = "Annuleer spraakinvoer";
+"Didn’t catch that. Try again." = "Dat verstond ik niet. Probeer het opnieuw.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Ik hoorde niets. Probeer het opnieuw en zeg iets als “koffie 4,50”.";
+"Expense by Voice" = "Uitgave met stem";
+"Expense by voice" = "Uitgave met stem";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Luistert naar iets als “koffie 4,50” en registreert het. Voer het opnieuw uit om te stoppen.";
+"Live Activities are off." = "Live Activities staan uit.";
+"Looking for your data in iCloud…" = "Je gegevens in iCloud zoeken…";
+"No amount in “%@”. Try “coffee 4.50”." = "Geen bedrag in “%@”. Probeer “koffie 4,50”.";
+"Open xpenses once and allow the microphone and speech recognition." = "Open xpenses één keer en sta de microfoon en spraakherkenning toe.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Zet “Uitgave met stem” op de Actieknop (Instellingen → Actieknop → Opdracht → xpenses), druk erop en zeg “koffie 4,50”. Siri kent ook “Noteer uitgaven in xpenses”.";
+"Speech recognition isn’t available right now." = "Spraakherkenning is nu niet beschikbaar.";
+"Stop Listening" = "Stop met luisteren";
+"Transaction" = "Transactie";
+"Try it" = "Probeer";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Zet Live Activities aan voor xpenses: iOS heeft er een nodig om op de achtergrond te luisteren. %@";
+"Undo Voice Entry" = "Maak spraakinvoer ongedaan";
+"Voice language" = "Spraaktaal";
+"Add in xpenses" = "Voeg toe in xpenses";
+"Cancel" = "Annuleer";
+"Listening…" = "Luisteren…";
+"Not saved" = "Niet bewaard";
+"Saved" = "Bewaard";
+"Saving…" = "Bewaren…";
+"Say something like “coffee 4.50”" = "Zeg iets als “koffie 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Zeg wat je hebt uitgegeven, zoals “koffie 4,50”.";
+"Undo" = "Herstel";

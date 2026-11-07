@@ -688,3 +688,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "„Zapisz wydatek w xpenses”";
 "“%@ %@”" = "„%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Dodaj wydatek głosem";
+"Allow" = "Zezwól";
+"Cancel Voice Entry" = "Anuluj wpis głosowy";
+"Didn’t catch that. Try again." = "Nie zrozumiano. Spróbuj ponownie.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Nic nie usłyszano. Spróbuj ponownie i powiedz np. „kawa 4,50”.";
+"Expense by Voice" = "Wydatek głosem";
+"Expense by voice" = "Wydatek głosem";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Słucha frazy, np. „kawa 4,50”, i zapisuje ją. Uruchom ponownie, aby zatrzymać.";
+"Live Activities are off." = "Aktywności na żywo są wyłączone.";
+"Looking for your data in iCloud…" = "Szukanie Twoich danych w iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "Brak kwoty w „%@”. Spróbuj „kawa 4,50”.";
+"Open xpenses once and allow the microphone and speech recognition." = "Otwórz raz xpenses i zezwól na dostęp do mikrofonu i rozpoznawania mowy.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Przypisz „Wydatek głosem” do Przycisku czynności (Ustawienia → Przycisk czynności → Skrót → xpenses), naciśnij go i powiedz „kawa 4,50”. Siri zna też „Zapisz wydatek w xpenses”.";
+"Speech recognition isn’t available right now." = "Rozpoznawanie mowy jest teraz niedostępne.";
+"Stop Listening" = "Zatrzymaj słuchanie";
+"Transaction" = "Transakcja";
+"Try it" = "Wypróbuj";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Włącz Aktywności na żywo dla xpenses: iOS potrzebuje jednej, aby słuchać w tle. %@";
+"Undo Voice Entry" = "Cofnij wpis głosowy";
+"Voice language" = "Język głosu";
+"Add in xpenses" = "Dodaj w xpenses";
+"Cancel" = "Anuluj";
+"Listening…" = "Słucham…";
+"Not saved" = "Nie zapisano";
+"Saved" = "Zapisano";
+"Saving…" = "Zapisywanie…";
+"Say something like “coffee 4.50”" = "Powiedz np. „kawa 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Powiedz, ile wydano, np. „kawa 4,50”.";
+"Undo" = "Cofnij";

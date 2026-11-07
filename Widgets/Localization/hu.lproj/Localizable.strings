@@ -22,3 +22,22 @@
 "Transaction type" = "Tranzakció típusa";
 "Transfer" = "Átutalás";
 "Type" = "Típus";
+
+// Voice entry
+"Add Expense by Voice" = "Kiadás hozzáadása hanggal";
+"Add in xpenses" = "Hozzáadás az xpensesben";
+"Cancel" = "Mégsem";
+"Cancel Voice Entry" = "Hangalapú rögzítés megszakítása";
+"Done" = "Kész";
+"Expense by Voice" = "Kiadás hanggal";
+"Listening…" = "Hallgatom…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Meghallgat egy kifejezést, például: „kávé 4,50”, majd rögzíti. A leállításhoz futtasd újra.";
+"Not saved" = "Nincs mentve";
+"Saved" = "Mentve";
+"Saving…" = "Mentés…";
+"Say something like “coffee 4.50”" = "Mondj például ilyet: „kávé 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Mondd, mire költöttél, például: „kávé 4,50”.";
+"Stop Listening" = "Hallgatás leállítása";
+"Transaction" = "Tranzakció";
+"Undo" = "Visszavonás";
+"Undo Voice Entry" = "Hangalapú rögzítés visszavonása";

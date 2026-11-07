@@ -1,0 +1,4 @@
+// Info.plist usage descriptions (project.yml).
+
+"NSMicrophoneUsageDescription" = "xpenses מאזין כשאתה מוסיף הוצאה בקול. ההקלטה נשארת ב־iPhone שלך.";
+"NSSpeechRecognitionUsageDescription" = "xpenses הופך את מה שאתה אומר לעסקה ב־iPhone שלך, בלי לשלוח אותו לשום מקום.";

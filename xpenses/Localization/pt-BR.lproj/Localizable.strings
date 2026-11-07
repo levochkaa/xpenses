@@ -688,3 +688,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "“Registre um gasto no xpenses”";
 "“%@ %@”" = "“%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Adicionar Despesa por Voz";
+"Allow" = "Permitir";
+"Cancel Voice Entry" = "Cancelar Entrada por Voz";
+"Didn’t catch that. Try again." = "Não entendi. Tente de novo.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Não ouvi nada. Tente de novo e diga algo como “café 4,50”.";
+"Expense by Voice" = "Despesa por Voz";
+"Expense by voice" = "Despesa por voz";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Ouve algo como “café 4,50” e registra. Execute de novo para parar.";
+"Live Activities are off." = "As Atividades ao Vivo estão desativadas.";
+"Looking for your data in iCloud…" = "Procurando seus dados no iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "Nenhum valor em “%@”. Tente “café 4,50”.";
+"Open xpenses once and allow the microphone and speech recognition." = "Abra o xpenses uma vez e permita o microfone e o reconhecimento de fala.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Coloque “Despesa por Voz” no Botão de Ação (Ajustes → Botão de Ação → Atalho → xpenses), pressione e diga “café 4,50”. A Siri também entende “Registre um gasto no xpenses”.";
+"Speech recognition isn’t available right now." = "O reconhecimento de fala não está disponível agora.";
+"Stop Listening" = "Parar de Ouvir";
+"Transaction" = "Transação";
+"Try it" = "Testar";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Ative as Atividades ao Vivo para o xpenses: o iOS precisa de uma para ouvir em segundo plano. %@";
+"Undo Voice Entry" = "Desfazer Entrada por Voz";
+"Voice language" = "Idioma da voz";
+"Add in xpenses" = "Adicionar no xpenses";
+"Cancel" = "Cancelar";
+"Listening…" = "Ouvindo…";
+"Not saved" = "Não salvo";
+"Saved" = "Salvo";
+"Saving…" = "Salvando…";
+"Say something like “coffee 4.50”" = "Diga algo como “café 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Diga quanto gastou, por exemplo “café 4,50”.";
+"Undo" = "Desfazer";

@@ -690,3 +690,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "“Apunta un gasto en xpenses”";
 "“%@ %@”" = "“%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Añadir gasto por voz";
+"Allow" = "Permitir";
+"Cancel Voice Entry" = "Cancelar entrada por voz";
+"Didn’t catch that. Try again." = "No te he entendido. Inténtalo de nuevo.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "No he oído nada. Inténtalo de nuevo y di algo como “café 4,50”.";
+"Expense by Voice" = "Gasto por voz";
+"Expense by voice" = "Gasto por voz";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Escucha algo como “café 4,50” y lo registra. Ejecútalo otra vez para parar.";
+"Live Activities are off." = "Las Actividades en vivo están desactivadas.";
+"Looking for your data in iCloud…" = "Buscando tus datos en iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "No hay importe en “%@”. Prueba “café 4,50”.";
+"Open xpenses once and allow the microphone and speech recognition." = "Abre xpenses una vez y permite el micrófono y el reconocimiento de voz.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Pon “Gasto por voz” en el botón de acción (Ajustes → Botón de acción → Atajo → xpenses), púlsalo y di “café 4,50”. Siri también entiende “Apunta un gasto en xpenses”.";
+"Speech recognition isn’t available right now." = "El reconocimiento de voz no está disponible ahora mismo.";
+"Stop Listening" = "Dejar de escuchar";
+"Transaction" = "Transacción";
+"Try it" = "Probar";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Activa las Actividades en vivo para xpenses: iOS necesita una para escuchar en segundo plano. %@";
+"Undo Voice Entry" = "Deshacer entrada por voz";
+"Voice language" = "Idioma de voz";
+"Add in xpenses" = "Añadir en xpenses";
+"Cancel" = "Cancelar";
+"Listening…" = "Escuchando…";
+"Not saved" = "No guardado";
+"Saved" = "Guardado";
+"Saving…" = "Guardando…";
+"Say something like “coffee 4.50”" = "Di algo como “café 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Di lo que has gastado, por ejemplo “café 4,50”.";
+"Undo" = "Deshacer";

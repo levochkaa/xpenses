@@ -22,3 +22,22 @@
 "Transaction type" = "Transactietype";
 "Transfer" = "Overboeking";
 "Type" = "Type";
+
+// Voice entry
+"Add Expense by Voice" = "Voeg uitgave toe met stem";
+"Add in xpenses" = "Voeg toe in xpenses";
+"Cancel" = "Annuleer";
+"Cancel Voice Entry" = "Annuleer spraakinvoer";
+"Done" = "Gereed";
+"Expense by Voice" = "Uitgave met stem";
+"Listening…" = "Luisteren…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Luistert naar iets als “koffie 4,50” en registreert het. Voer het opnieuw uit om te stoppen.";
+"Not saved" = "Niet bewaard";
+"Saved" = "Bewaard";
+"Saving…" = "Bewaren…";
+"Say something like “coffee 4.50”" = "Zeg iets als “koffie 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Zeg wat je hebt uitgegeven, zoals “koffie 4,50”.";
+"Stop Listening" = "Stop met luisteren";
+"Transaction" = "Transactie";
+"Undo" = "Herstel";
+"Undo Voice Entry" = "Maak spraakinvoer ongedaan";

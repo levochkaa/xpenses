@@ -688,3 +688,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "“xpenses ile harcama kaydet”";
 "“%@ %@”" = "“%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Sesle Gider Ekle";
+"Allow" = "İzin Ver";
+"Cancel Voice Entry" = "Sesli Girişi İptal Et";
+"Didn’t catch that. Try again." = "Anlaşılamadı. Yeniden deneyin.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Hiçbir şey duyulmadı. Yeniden deneyin ve “kahve 4,50” gibi bir şey söyleyin.";
+"Expense by Voice" = "Sesle Gider";
+"Expense by voice" = "Sesle gider";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "“kahve 4,50” gibi bir ifadeyi dinler ve kaydeder. Durdurmak için yeniden çalıştırın.";
+"Live Activities are off." = "Canlı Etkinlikler kapalı.";
+"Looking for your data in iCloud…" = "Verileriniz iCloud’da aranıyor…";
+"No amount in “%@”. Try “coffee 4.50”." = "“%@” içinde tutar yok. “kahve 4,50” gibi deneyin.";
+"Open xpenses once and allow the microphone and speech recognition." = "xpenses’i bir kez açın ve mikrofona ve konuşma tanımaya izin verin.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "“Sesle Gider”i Eylem Düğmesi’ne atayın (Ayarlar → Eylem Düğmesi → Kestirme → xpenses), düğmeye basın ve “kahve 4,50” deyin. Siri “xpenses ile harcama kaydet” komutunu da bilir.";
+"Speech recognition isn’t available right now." = "Konuşma tanıma şu anda kullanılamıyor.";
+"Stop Listening" = "Dinlemeyi Durdur";
+"Transaction" = "İşlem";
+"Try it" = "Dene";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "xpenses için Canlı Etkinlikler’i açın: iOS arka planda dinlemek için bir tanesine ihtiyaç duyar. %@";
+"Undo Voice Entry" = "Sesli Girişi Geri Al";
+"Voice language" = "Ses dili";
+"Add in xpenses" = "xpenses’e ekle";
+"Cancel" = "Vazgeç";
+"Listening…" = "Dinleniyor…";
+"Not saved" = "Kaydedilmedi";
+"Saved" = "Kaydedildi";
+"Saving…" = "Kaydediliyor…";
+"Say something like “coffee 4.50”" = "“kahve 4,50” gibi bir şey söyleyin";
+"Say what you spent, like “coffee 4.50”." = "Ne harcadığınızı söyleyin, örneğin “kahve 4,50”.";
+"Undo" = "Geri Al";

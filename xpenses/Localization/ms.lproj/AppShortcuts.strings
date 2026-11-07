@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "Tunjukkan perbelanjaan saya dalam ${applicationName}";
 "Spent on ${category} in ${applicationName}" = "Belanja untuk ${category} dalam ${applicationName}";
 "Track spending in ${applicationName}" = "Jejak perbelanjaan dalam ${applicationName}";
+"Add expense by voice in ${applicationName}" = "Tambah perbelanjaan dengan suara dalam ${applicationName}";
+"Dictate an expense in ${applicationName}" = "Imlakkan perbelanjaan dalam ${applicationName}";

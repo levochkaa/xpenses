@@ -22,3 +22,22 @@
 "Transaction type" = "Τύπος συναλλαγής";
 "Transfer" = "Μεταφορά";
 "Type" = "Τύπος";
+
+// Voice entry
+"Add Expense by Voice" = "Προσθήκη εξόδου με φωνή";
+"Add in xpenses" = "Προσθήκη στο xpenses";
+"Cancel" = "Ακύρωση";
+"Cancel Voice Entry" = "Ακύρωση φωνητικής καταχώρισης";
+"Done" = "Τέλος";
+"Expense by Voice" = "Έξοδο με φωνή";
+"Listening…" = "Ακούω…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Ακούει μια φράση όπως «καφές 4,50» και την καταγράφει. Εκτέλεσέ το ξανά για διακοπή.";
+"Not saved" = "Δεν αποθηκεύτηκε";
+"Saved" = "Αποθηκεύτηκε";
+"Saving…" = "Αποθήκευση…";
+"Say something like “coffee 4.50”" = "Πες κάτι σαν «καφές 4,50»";
+"Say what you spent, like “coffee 4.50”." = "Πες τι ξόδεψες, π.χ. «καφές 4,50».";
+"Stop Listening" = "Διακοπή ακρόασης";
+"Transaction" = "Συναλλαγή";
+"Undo" = "Αναίρεση";
+"Undo Voice Entry" = "Αναίρεση φωνητικής καταχώρισης";

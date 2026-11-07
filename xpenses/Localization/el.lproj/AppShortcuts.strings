@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "Δείξε μου τα έξοδά μου στο ${applicationName}";
 "Spent on ${category} in ${applicationName}" = "Ξόδεψα για ${category} στο ${applicationName}";
 "Track spending in ${applicationName}" = "Παρακολούθησε έξοδα στο ${applicationName}";
+"Add expense by voice in ${applicationName}" = "Πρόσθεσε έξοδο με φωνή στο ${applicationName}";
+"Dictate an expense in ${applicationName}" = "Υπαγόρευσε έξοδο στο ${applicationName}";

@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "Toon mijn uitgaven in ${applicationName}";
 "Spent on ${category} in ${applicationName}" = "Uitgegeven aan ${category} in ${applicationName}";
 "Track spending in ${applicationName}" = "Houd uitgaven bij in ${applicationName}";
+"Add expense by voice in ${applicationName}" = "Voeg uitgave toe met stem in ${applicationName}";
+"Dictate an expense in ${applicationName}" = "Dicteer een uitgave in ${applicationName}";

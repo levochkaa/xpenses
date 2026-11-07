@@ -22,3 +22,22 @@
 "Transaction type" = "סוג עסקה";
 "Transfer" = "העברה";
 "Type" = "סוג";
+
+// Voice entry
+"Add Expense by Voice" = "הוסף הוצאה בקול";
+"Add in xpenses" = "הוסף ב־xpenses";
+"Cancel" = "ביטול";
+"Cancel Voice Entry" = "בטל הזנה קולית";
+"Done" = "סיום";
+"Expense by Voice" = "הוצאה בקול";
+"Listening…" = "מאזין…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "מאזין לביטוי כמו “קפה 4.50” ורושם אותו. הפעל שוב כדי לעצור.";
+"Not saved" = "לא נשמר";
+"Saved" = "נשמר";
+"Saving…" = "שומר…";
+"Say something like “coffee 4.50”" = "אמור משהו כמו “קפה 4.50”";
+"Say what you spent, like “coffee 4.50”." = "אמור על מה הוצאת, למשל “קפה 4.50”.";
+"Stop Listening" = "הפסק להאזין";
+"Transaction" = "עסקה";
+"Undo" = "בטל פעולה";
+"Undo Voice Entry" = "בטל את ההזנה הקולית האחרונה";

@@ -1,0 +1,4 @@
+// Info.plist usage descriptions (project.yml).
+
+"NSMicrophoneUsageDescription" = "जब आप आवाज़ से खर्च जोड़ते हैं, तब xpenses सुनता है। ऑडियो आपके iPhone पर ही रहता है।";
+"NSSpeechRecognitionUsageDescription" = "xpenses आपकी कही बात को आपके iPhone पर ही लेन-देन में बदलता है, कहीं भेजे बिना।";

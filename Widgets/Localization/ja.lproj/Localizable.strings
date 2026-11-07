@@ -22,3 +22,22 @@
 "Transaction type" = "取引の種類";
 "Transfer" = "送金";
 "Type" = "種類";
+
+// Voice entry
+"Add Expense by Voice" = "音声で支出を追加";
+"Add in xpenses" = "xpensesで追加";
+"Cancel" = "キャンセル";
+"Cancel Voice Entry" = "音声入力をキャンセル";
+"Done" = "完了";
+"Expense by Voice" = "音声で支出";
+"Listening…" = "聞き取り中…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "「コーヒー 450」のような言葉を聞き取って記録します。もう一度実行すると停止します。";
+"Not saved" = "保存されませんでした";
+"Saved" = "保存しました";
+"Saving…" = "保存中…";
+"Say something like “coffee 4.50”" = "「コーヒー 450」のように話してください";
+"Say what you spent, like “coffee 4.50”." = "使ったものと金額を話してください。例：「コーヒー 450」。";
+"Stop Listening" = "聞き取りを停止";
+"Transaction" = "取引";
+"Undo" = "取り消す";
+"Undo Voice Entry" = "音声入力を取り消す";

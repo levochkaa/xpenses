@@ -681,3 +681,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "«Запиши витрату в xpenses»";
 "“%@ %@”" = "«%@ %@»";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Додати витрату голосом";
+"Allow" = "Дозволити";
+"Cancel Voice Entry" = "Скасувати голосовий запис";
+"Didn’t catch that. Try again." = "Не вдалося розібрати. Спробуйте ще раз.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Нічого не чути. Спробуйте ще раз і скажіть, наприклад, «кава 4,50».";
+"Expense by Voice" = "Витрата голосом";
+"Expense by voice" = "Витрата голосом";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Слухає фразу на кшталт «кава 4,50» і записує її. Запустіть ще раз, щоб зупинити.";
+"Live Activities are off." = "Live Activities вимкнено.";
+"Looking for your data in iCloud…" = "Шукаємо ваші дані в iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "У «%@» немає суми. Спробуйте «кава 4,50».";
+"Open xpenses once and allow the microphone and speech recognition." = "Відкрийте xpenses один раз і дозвольте доступ до мікрофона й розпізнавання мовлення.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Призначте «Витрата голосом» кнопці дії (Параметри → Кнопка дії → Команда → xpenses), натисніть її і скажіть «кава 4,50». Siri також знає «Запиши витрату в xpenses».";
+"Speech recognition isn’t available right now." = "Розпізнавання мовлення зараз недоступне.";
+"Stop Listening" = "Зупинити прослуховування";
+"Transaction" = "Транзакція";
+"Try it" = "Спробувати";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Увімкніть Live Activities для xpenses: iOS потрібна одна, щоб слухати у фоновому режимі. %@";
+"Undo Voice Entry" = "Скасувати голосовий запис транзакції";
+"Voice language" = "Мова голосу";
+"Add in xpenses" = "Додати в xpenses";
+"Cancel" = "Скасувати";
+"Listening…" = "Слухаю…";
+"Not saved" = "Не збережено";
+"Saved" = "Збережено";
+"Saving…" = "Збереження…";
+"Say something like “coffee 4.50”" = "Скажіть, наприклад, «кава 4,50»";
+"Say what you spent, like “coffee 4.50”." = "Скажіть, на що витратили, наприклад «кава 4,50».";
+"Undo" = "Відмінити";

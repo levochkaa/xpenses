@@ -565,7 +565,7 @@
 "Export to CSV" = "Export do CSV";
 "Farmers market" = "Farmársky trh";
 "Filter" = "Filter";
-"Free plan: up to %lld wallets." = "Zadarmo: peňaženky – max. %lld.";
+"Free plan: up to %lld wallets." = "Zadarmo, počet peňaženiek: max. %lld.";
 "Freelance" = "Zákazka";
 "From" = "Z peňaženky";
 "Fuel" = "Palivo";
@@ -693,3 +693,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "„Zapíš útratu v xpenses“";
 "“%@ %@”" = "„%@ %@“";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Pridať výdavok hlasom";
+"Allow" = "Povoliť";
+"Cancel Voice Entry" = "Zrušiť hlasový záznam";
+"Didn’t catch that. Try again." = "Nerozumel som. Skúste to znova.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Nič som nepočul. Skúste to znova a povedzte napríklad „káva 4,50“.";
+"Expense by Voice" = "Výdavok hlasom";
+"Expense by voice" = "Výdavok hlasom";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Počúva frázu ako „káva 4,50“ a zapíše ju. Ďalším spustením počúvanie ukončíte.";
+"Live Activities are off." = "Živé aktivity sú vypnuté.";
+"Looking for your data in iCloud…" = "Hľadajú sa vaše dáta v iCloude…";
+"No amount in “%@”. Try “coffee 4.50”." = "V „%@“ chýba suma. Skúste „káva 4,50“.";
+"Open xpenses once and allow the microphone and speech recognition." = "Raz otvorte xpenses a povoľte mikrofón a rozpoznávanie reči.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Priraďte „Výdavok hlasom“ akčnému tlačidlu (Nastavenia → Akčné tlačidlo → Skratka → xpenses), stlačte ho a povedzte „káva 4,50“. Siri pozná aj „Zapíš útratu v xpenses“.";
+"Speech recognition isn’t available right now." = "Rozpoznávanie reči teraz nie je k dispozícii.";
+"Stop Listening" = "Ukončiť počúvanie";
+"Transaction" = "Transakcia";
+"Try it" = "Vyskúšať";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Zapnite živé aktivity pre xpenses: iOS ich potrebuje na počúvanie na pozadí. %@";
+"Undo Voice Entry" = "Vrátiť hlasový záznam";
+"Voice language" = "Jazyk hlasu";
+"Add in xpenses" = "Pridať v xpenses";
+"Cancel" = "Zrušiť";
+"Listening…" = "Počúvam…";
+"Not saved" = "Neuložené";
+"Saved" = "Uložené";
+"Saving…" = "Ukladá sa…";
+"Say something like “coffee 4.50”" = "Povedzte napríklad „káva 4,50“";
+"Say what you spent, like “coffee 4.50”." = "Povedzte, čo ste minuli, napríklad „káva 4,50“.";
+"Undo" = "Vrátiť";

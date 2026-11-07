@@ -22,3 +22,22 @@
 "Transaction type" = "Jenis transaksi";
 "Transfer" = "Pemindahan";
 "Type" = "Jenis";
+
+// Voice entry
+"Add Expense by Voice" = "Tambah Perbelanjaan dengan Suara";
+"Add in xpenses" = "Tambah dalam xpenses";
+"Cancel" = "Batal";
+"Cancel Voice Entry" = "Batalkan Input Suara";
+"Done" = "Selesai";
+"Expense by Voice" = "Perbelanjaan dengan Suara";
+"Listening…" = "Mendengar…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Mendengar sebutan seperti “kopi 4.50”, kemudian merekodkannya. Jalankan sekali lagi untuk berhenti.";
+"Not saved" = "Tidak disimpan";
+"Saved" = "Disimpan";
+"Saving…" = "Menyimpan…";
+"Say something like “coffee 4.50”" = "Sebut sesuatu seperti “kopi 4.50”";
+"Say what you spent, like “coffee 4.50”." = "Sebut perbelanjaan anda, contohnya “kopi 4.50”.";
+"Stop Listening" = "Berhenti Mendengar";
+"Transaction" = "Transaksi";
+"Undo" = "Buat Asal";
+"Undo Voice Entry" = "Buat Asal Input Suara";

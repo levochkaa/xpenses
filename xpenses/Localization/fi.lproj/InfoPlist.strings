@@ -1,0 +1,4 @@
+// Info.plist usage descriptions (project.yml).
+
+"NSMicrophoneUsageDescription" = "xpenses kuuntelee, kun lisäät kulun puheella. Ääni pysyy iPhonessasi.";
+"NSSpeechRecognitionUsageDescription" = "xpenses muuttaa puheesi tapahtumaksi iPhonessasi lähettämättä sitä minnekään.";

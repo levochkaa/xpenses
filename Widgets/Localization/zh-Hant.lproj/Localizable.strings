@@ -22,3 +22,22 @@
 "Transaction type" = "交易類型";
 "Transfer" = "轉帳";
 "Type" = "類型";
+
+// Voice entry
+"Add Expense by Voice" = "以語音新增支出";
+"Add in xpenses" = "在xpenses中新增";
+"Cancel" = "取消";
+"Cancel Voice Entry" = "取消語音記帳";
+"Done" = "完成";
+"Expense by Voice" = "語音記支出";
+"Listening…" = "正在聆聽…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "聆聽像「咖啡 60」這樣的內容並記錄下來。再次執行即可停止。";
+"Not saved" = "未儲存";
+"Saved" = "已儲存";
+"Saving…" = "正在儲存…";
+"Say something like “coffee 4.50”" = "說出像「咖啡 60」這樣的內容";
+"Say what you spent, like “coffee 4.50”." = "說出花在哪裡、花了多少，例如「咖啡 60」。";
+"Stop Listening" = "停止聆聽";
+"Transaction" = "交易";
+"Undo" = "還原";
+"Undo Voice Entry" = "還原語音記帳";

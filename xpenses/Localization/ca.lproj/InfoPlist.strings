@@ -1,0 +1,4 @@
+// Info.plist usage descriptions (project.yml).
+
+"NSMicrophoneUsageDescription" = "xpenses t’escolta quan afegeixes una despesa per veu. L’àudio es queda al teu iPhone.";
+"NSSpeechRecognitionUsageDescription" = "xpenses converteix el que dius en una transacció al teu iPhone, sense enviar-ho enlloc.";

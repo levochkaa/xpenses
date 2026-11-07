@@ -565,7 +565,7 @@
 "Export to CSV" = "Izvoz u CSV";
 "Farmers market" = "Tržnica";
 "Filter" = "Filtar";
-"Free plan: up to %lld wallets." = "Besplatno: novčanici – najviše %lld.";
+"Free plan: up to %lld wallets." = "Besplatno, broj novčanika: najviše %lld.";
 "Freelance" = "Honorarni posao";
 "From" = "Iz novčanika";
 "Fuel" = "Gorivo";
@@ -693,3 +693,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "„Zabilježi potrošnju u aplikaciji xpenses“";
 "“%@ %@”" = "„%@ %@“";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Dodaj trošak glasom";
+"Allow" = "Dopusti";
+"Cancel Voice Entry" = "Poništi glasovni unos";
+"Didn’t catch that. Try again." = "Nisam razumio. Pokušajte ponovno.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Ništa nisam čuo. Pokušajte ponovno i recite npr. „kava 4,50“.";
+"Expense by Voice" = "Trošak glasom";
+"Expense by voice" = "Trošak glasom";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Sluša frazu poput „kava 4,50“ i bilježi je. Ponovno pokretanje zaustavlja slušanje.";
+"Live Activities are off." = "Aktivnosti uživo su isključene.";
+"Looking for your data in iCloud…" = "Traženje vaših podataka na iCloudu…";
+"No amount in “%@”. Try “coffee 4.50”." = "U „%@“ nema iznosa. Pokušajte „kava 4,50“.";
+"Open xpenses once and allow the microphone and speech recognition." = "Jednom otvorite xpenses i dopustite mikrofon i prepoznavanje govora.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Dodijelite „Trošak glasom“ akcijskoj tipki (Postavke → Akcijska tipka → Prečac → xpenses), pritisnite je i recite „kava 4,50“. Siri zna i „Zabilježi potrošnju u aplikaciji xpenses“.";
+"Speech recognition isn’t available right now." = "Prepoznavanje govora trenutačno nije dostupno.";
+"Stop Listening" = "Zaustavi slušanje";
+"Transaction" = "Transakcija";
+"Try it" = "Isprobaj";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Uključite aktivnosti uživo za xpenses: iOS ih treba za slušanje u pozadini. %@";
+"Undo Voice Entry" = "Poništi zadnji glasovni unos";
+"Voice language" = "Jezik glasa";
+"Add in xpenses" = "Dodaj u xpenses";
+"Cancel" = "Odustani";
+"Listening…" = "Slušam…";
+"Not saved" = "Nije spremljeno";
+"Saved" = "Spremljeno";
+"Saving…" = "Spremanje…";
+"Say something like “coffee 4.50”" = "Recite npr. „kava 4,50“";
+"Say what you spent, like “coffee 4.50”." = "Recite što ste potrošili, npr. „kava 4,50“.";
+"Undo" = "Poništi";

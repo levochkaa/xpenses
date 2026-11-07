@@ -22,3 +22,22 @@
 "Transaction type" = "Typ transakcie";
 "Transfer" = "Prevod";
 "Type" = "Typ";
+
+// Voice entry
+"Add Expense by Voice" = "Pridať výdavok hlasom";
+"Add in xpenses" = "Pridať v xpenses";
+"Cancel" = "Zrušiť";
+"Cancel Voice Entry" = "Zrušiť hlasový záznam";
+"Done" = "Hotovo";
+"Expense by Voice" = "Výdavok hlasom";
+"Listening…" = "Počúvam…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Počúva frázu ako „káva 4,50“ a zapíše ju. Ďalším spustením počúvanie ukončíte.";
+"Not saved" = "Neuložené";
+"Saved" = "Uložené";
+"Saving…" = "Ukladá sa…";
+"Say something like “coffee 4.50”" = "Povedzte napríklad „káva 4,50“";
+"Say what you spent, like “coffee 4.50”." = "Povedzte, čo ste minuli, napríklad „káva 4,50“.";
+"Stop Listening" = "Ukončiť počúvanie";
+"Transaction" = "Transakcia";
+"Undo" = "Vrátiť";
+"Undo Voice Entry" = "Vrátiť hlasový záznam";

@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "在${applicationName}顯示我的支出";
 "Spent on ${category} in ${applicationName}" = "在${applicationName}記錄${category}花費";
 "Track spending in ${applicationName}" = "用${applicationName}記錄開銷";
+"Add expense by voice in ${applicationName}" = "用${applicationName}以語音記一筆支出";
+"Dictate an expense in ${applicationName}" = "在${applicationName}中口述一筆支出";

@@ -697,3 +697,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "«Запиши трату в xpenses»";
 "“%@ %@”" = "«%@ %@»";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Добавить расход голосом";
+"Allow" = "Разрешить";
+"Cancel Voice Entry" = "Отменить голосовой ввод";
+"Didn’t catch that. Try again." = "Не удалось разобрать. Попробуйте ещё раз.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Ничего не слышно. Попробуйте ещё раз и скажите, например, «кофе 250».";
+"Expense by Voice" = "Расход голосом";
+"Expense by voice" = "Расход голосом";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Слушает фразу вроде «кофе 250» и записывает её. Запустите ещё раз, чтобы остановить.";
+"Live Activities are off." = "Live Activities выключены.";
+"Looking for your data in iCloud…" = "Ищу ваши данные в iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "В «%@» нет суммы. Попробуйте «кофе 250».";
+"Open xpenses once and allow the microphone and speech recognition." = "Откройте xpenses и разрешите доступ к микрофону и распознаванию речи.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Поставьте «Расход голосом» на кнопку действия (Настройки → Кнопка действия → Быстрая команда → xpenses), нажмите её и скажите «кофе 250». Siri также понимает «Запиши трату в xpenses».";
+"Speech recognition isn’t available right now." = "Распознавание речи сейчас недоступно.";
+"Stop Listening" = "Остановить запись";
+"Transaction" = "Транзакция";
+"Try it" = "Попробовать";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Включите Live Activities для xpenses: без них iOS не даёт слушать в фоне. %@";
+"Undo Voice Entry" = "Удалить голосовую запись";
+"Voice language" = "Язык голоса";
+"Add in xpenses" = "Добавить в xpenses";
+"Cancel" = "Отменить";
+"Listening…" = "Слушаю…";
+"Not saved" = "Не сохранено";
+"Saved" = "Сохранено";
+"Saving…" = "Сохраняю…";
+"Say something like “coffee 4.50”" = "Скажите, например, «кофе 250»";
+"Say what you spent, like “coffee 4.50”." = "Скажите, на что потратили, например «кофе 250».";
+"Undo" = "Отменить";

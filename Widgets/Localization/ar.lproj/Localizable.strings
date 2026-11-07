@@ -22,3 +22,22 @@
 "Transaction type" = "نوع المعاملة";
 "Transfer" = "تحويل";
 "Type" = "النوع";
+
+// Voice entry
+"Add Expense by Voice" = "إضافة مصروف بالصوت";
+"Add in xpenses" = "إضافة في xpenses";
+"Cancel" = "إلغاء";
+"Cancel Voice Entry" = "إلغاء الإدخال الصوتي";
+"Done" = "تم";
+"Expense by Voice" = "مصروف بالصوت";
+"Listening…" = "جارٍ الاستماع…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "يستمع إلى عبارة مثل «قهوة 4.50» ثم يسجلها. شغّله مرة أخرى للإيقاف.";
+"Not saved" = "لم يُحفظ";
+"Saved" = "تم الحفظ";
+"Saving…" = "جارٍ الحفظ…";
+"Say something like “coffee 4.50”" = "قل شيئًا مثل «قهوة 4.50»";
+"Say what you spent, like “coffee 4.50”." = "قل ما أنفقته، مثل «قهوة 4.50».";
+"Stop Listening" = "إيقاف الاستماع";
+"Transaction" = "المعاملة";
+"Undo" = "تراجع";
+"Undo Voice Entry" = "التراجع عن الإدخال الصوتي";

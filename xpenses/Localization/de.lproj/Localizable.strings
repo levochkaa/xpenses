@@ -684,3 +684,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "„Ausgabe in xpenses erfassen“";
 "“%@ %@”" = "„%@ %@“";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Ausgabe per Sprache hinzufügen";
+"Allow" = "Erlauben";
+"Cancel Voice Entry" = "Spracheingabe abbrechen";
+"Didn’t catch that. Try again." = "Das habe ich nicht verstanden. Versuchen Sie es noch einmal.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Ich habe nichts gehört. Versuchen Sie es noch einmal und sagen Sie etwa „Kaffee 4,50“.";
+"Expense by Voice" = "Ausgabe per Sprache";
+"Expense by voice" = "Ausgabe per Sprache";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Hört auf etwas wie „Kaffee 4,50“ und erfasst es. Zum Beenden erneut ausführen.";
+"Live Activities are off." = "Live-Aktivitäten sind deaktiviert.";
+"Looking for your data in iCloud…" = "Ihre Daten werden in iCloud gesucht …";
+"No amount in “%@”. Try “coffee 4.50”." = "Kein Betrag in „%@“. Versuchen Sie „Kaffee 4,50“.";
+"Open xpenses once and allow the microphone and speech recognition." = "Öffnen Sie xpenses einmal und erlauben Sie Mikrofon und Spracherkennung.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Legen Sie „Ausgabe per Sprache“ auf die Aktionstaste (Einstellungen → Aktionstaste → Kurzbefehl → xpenses), drücken Sie sie und sagen Sie „Kaffee 4,50“. Siri kennt auch „Ausgabe in xpenses erfassen“.";
+"Speech recognition isn’t available right now." = "Die Spracherkennung ist gerade nicht verfügbar.";
+"Stop Listening" = "Zuhören beenden";
+"Transaction" = "Transaktion";
+"Try it" = "Ausprobieren";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Aktivieren Sie Live-Aktivitäten für xpenses: iOS braucht eine, um im Hintergrund zuzuhören. %@";
+"Undo Voice Entry" = "Spracheingabe widerrufen";
+"Voice language" = "Sprache für Spracheingabe";
+"Add in xpenses" = "In xpenses hinzufügen";
+"Cancel" = "Abbrechen";
+"Listening…" = "Hört zu …";
+"Not saved" = "Nicht gesichert";
+"Saved" = "Gesichert";
+"Saving…" = "Wird gesichert …";
+"Say something like “coffee 4.50”" = "Sagen Sie etwa „Kaffee 4,50“";
+"Say what you spent, like “coffee 4.50”." = "Sagen Sie, was Sie ausgegeben haben, etwa „Kaffee 4,50“.";
+"Undo" = "Widerrufen";

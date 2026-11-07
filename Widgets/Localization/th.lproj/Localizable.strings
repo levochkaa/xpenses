@@ -22,3 +22,22 @@
 "Transaction type" = "ประเภทธุรกรรม";
 "Transfer" = "โอน";
 "Type" = "ประเภท";
+
+// Voice entry
+"Add Expense by Voice" = "เพิ่มค่าใช้จ่ายด้วยเสียง";
+"Add in xpenses" = "เพิ่มใน xpenses";
+"Cancel" = "ยกเลิก";
+"Cancel Voice Entry" = "ยกเลิกการป้อนด้วยเสียง";
+"Done" = "เสร็จสิ้น";
+"Expense by Voice" = "ค่าใช้จ่ายด้วยเสียง";
+"Listening…" = "กำลังฟัง…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "ฟังคำพูดอย่าง “กาแฟ 60” แล้วบันทึกไว้ เรียกใช้อีกครั้งเพื่อหยุด";
+"Not saved" = "ไม่ได้บันทึก";
+"Saved" = "บันทึกแล้ว";
+"Saving…" = "กำลังบันทึก…";
+"Say something like “coffee 4.50”" = "พูดอย่างเช่น “กาแฟ 60”";
+"Say what you spent, like “coffee 4.50”." = "พูดว่าใช้จ่ายอะไรและเท่าไร เช่น “กาแฟ 60”";
+"Stop Listening" = "หยุดฟัง";
+"Transaction" = "ธุรกรรม";
+"Undo" = "เลิกทำ";
+"Undo Voice Entry" = "เลิกทำการป้อนด้วยเสียง";

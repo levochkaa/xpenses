@@ -22,3 +22,22 @@
 "Transaction type" = "Transaksjonstype";
 "Transfer" = "Overføring";
 "Type" = "Type";
+
+// Voice entry
+"Add Expense by Voice" = "Legg til utgift med stemmen";
+"Add in xpenses" = "Legg til i xpenses";
+"Cancel" = "Avbryt";
+"Cancel Voice Entry" = "Avbryt stemmeregistrering";
+"Done" = "Ferdig";
+"Expense by Voice" = "Utgift med stemmen";
+"Listening…" = "Lytter…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Lytter etter noe som «kaffe 4,50» og registrerer det. Kjør den igjen for å stoppe.";
+"Not saved" = "Ikke lagret";
+"Saved" = "Lagret";
+"Saving…" = "Lagrer…";
+"Say something like “coffee 4.50”" = "Si noe som «kaffe 4,50»";
+"Say what you spent, like “coffee 4.50”." = "Si hva du brukte, for eksempel «kaffe 4,50».";
+"Stop Listening" = "Slutt å lytte";
+"Transaction" = "Transaksjon";
+"Undo" = "Angre";
+"Undo Voice Entry" = "Angre stemmeregistrering";

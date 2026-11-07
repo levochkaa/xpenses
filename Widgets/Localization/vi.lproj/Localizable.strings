@@ -22,3 +22,22 @@
 "Transaction type" = "Loại giao dịch";
 "Transfer" = "Chuyển khoản";
 "Type" = "Loại";
+
+// Voice entry
+"Add Expense by Voice" = "Thêm chi tiêu bằng giọng nói";
+"Add in xpenses" = "Thêm trong xpenses";
+"Cancel" = "Hủy";
+"Cancel Voice Entry" = "Hủy nhập bằng giọng nói";
+"Done" = "Xong";
+"Expense by Voice" = "Chi tiêu bằng giọng nói";
+"Listening…" = "Đang nghe…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Nghe một câu như “cà phê 30000” rồi ghi lại. Chạy lại để dừng.";
+"Not saved" = "Chưa lưu";
+"Saved" = "Đã lưu";
+"Saving…" = "Đang lưu…";
+"Say something like “coffee 4.50”" = "Hãy nói kiểu như “cà phê 30000”";
+"Say what you spent, like “coffee 4.50”." = "Hãy nói bạn đã chi gì, ví dụ “cà phê 30000”.";
+"Stop Listening" = "Dừng nghe";
+"Transaction" = "Giao dịch";
+"Undo" = "Hoàn tác";
+"Undo Voice Entry" = "Hoàn tác nhập bằng giọng nói";

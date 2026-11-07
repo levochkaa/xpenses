@@ -22,3 +22,22 @@
 "Transaction type" = "İşlem türü";
 "Transfer" = "Transfer";
 "Type" = "Tür";
+
+// Voice entry
+"Add Expense by Voice" = "Sesle Gider Ekle";
+"Add in xpenses" = "xpenses’e ekle";
+"Cancel" = "Vazgeç";
+"Cancel Voice Entry" = "Sesli Girişi İptal Et";
+"Done" = "Bitti";
+"Expense by Voice" = "Sesle Gider";
+"Listening…" = "Dinleniyor…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "“kahve 4,50” gibi bir ifadeyi dinler ve kaydeder. Durdurmak için yeniden çalıştırın.";
+"Not saved" = "Kaydedilmedi";
+"Saved" = "Kaydedildi";
+"Saving…" = "Kaydediliyor…";
+"Say something like “coffee 4.50”" = "“kahve 4,50” gibi bir şey söyleyin";
+"Say what you spent, like “coffee 4.50”." = "Ne harcadığınızı söyleyin, örneğin “kahve 4,50”.";
+"Stop Listening" = "Dinlemeyi Durdur";
+"Transaction" = "İşlem";
+"Undo" = "Geri Al";
+"Undo Voice Entry" = "Sesli Girişi Geri Al";

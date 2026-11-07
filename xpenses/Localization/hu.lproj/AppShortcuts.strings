@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "Mutasd a költéseimet az ${applicationName} appban";
 "Spent on ${category} in ${applicationName}" = "${category} költés az ${applicationName} appban";
 "Track spending in ${applicationName}" = "Kövesd a költéseimet az ${applicationName} appban";
+"Add expense by voice in ${applicationName}" = "Adj hozzá kiadást hanggal az ${applicationName} appban";
+"Dictate an expense in ${applicationName}" = "Diktálj kiadást az ${applicationName} appba";

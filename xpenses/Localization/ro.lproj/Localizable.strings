@@ -565,7 +565,7 @@
 "Export to CSV" = "Export în CSV";
 "Farmers market" = "Piață";
 "Filter" = "Filtrează";
-"Free plan: up to %lld wallets." = "Plan gratuit: portofele – maximum %lld.";
+"Free plan: up to %lld wallets." = "Plan gratuit, număr de portofele: maximum %lld.";
 "Freelance" = "Freelance";
 "From" = "Din";
 "Fuel" = "Carburant";
@@ -693,3 +693,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "„Notează cheltuieli în xpenses”";
 "“%@ %@”" = "„%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "Adaugă cheltuială prin voce";
+"Allow" = "Permite";
+"Cancel Voice Entry" = "Anulează intrarea vocală";
+"Didn’t catch that. Try again." = "Nu am înțeles. Încearcă din nou.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "Nu am auzit nimic. Încearcă din nou și spune, de exemplu, „cafea 4,50”.";
+"Expense by Voice" = "Cheltuială prin voce";
+"Expense by voice" = "Cheltuială prin voce";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Ascultă o frază ca „cafea 4,50” și o înregistrează. Rulează din nou pentru a opri.";
+"Live Activities are off." = "Activitățile live sunt dezactivate.";
+"Looking for your data in iCloud…" = "Se caută datele tale în iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "Nicio sumă în „%@”. Încearcă „cafea 4,50”.";
+"Open xpenses once and allow the microphone and speech recognition." = "Deschide xpenses o dată și permite microfonul și recunoașterea vorbirii.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Pune „Cheltuială prin voce” pe butonul de acțiune (Configurări → Butonul de acțiune → Scurtătură → xpenses), apasă-l și spune „cafea 4,50”. Siri știe și „Notează cheltuieli în xpenses”.";
+"Speech recognition isn’t available right now." = "Recunoașterea vorbirii nu este disponibilă acum.";
+"Stop Listening" = "Oprește ascultarea";
+"Transaction" = "Tranzacție";
+"Try it" = "Încearcă";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "Activează Activitățile live pentru xpenses: iOS are nevoie de una ca să asculte în fundal. %@";
+"Undo Voice Entry" = "Anulează ultima intrare vocală";
+"Voice language" = "Limba vocii";
+"Add in xpenses" = "Adaugă în xpenses";
+"Cancel" = "Anulează";
+"Listening…" = "Ascult…";
+"Not saved" = "Nesalvat";
+"Saved" = "Salvat";
+"Saving…" = "Se salvează…";
+"Say something like “coffee 4.50”" = "Spune, de exemplu, „cafea 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Spune ce ai cheltuit, de exemplu „cafea 4,50”.";
+"Undo" = "Anulează acțiunea";

@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "Arată-mi cheltuielile în ${applicationName}";
 "Spent on ${category} in ${applicationName}" = "Cheltuit pe ${category} în ${applicationName}";
 "Track spending in ${applicationName}" = "Urmărește cheltuielile în ${applicationName}";
+"Add expense by voice in ${applicationName}" = "Adaugă o cheltuială prin voce în ${applicationName}";
+"Dictate an expense in ${applicationName}" = "Dictează o cheltuială în ${applicationName}";

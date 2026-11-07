@@ -690,3 +690,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "“רשום הוצאה ב־xpenses”";
 "“%@ %@”" = "“%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "הוסף הוצאה בקול";
+"Allow" = "אפשר";
+"Cancel Voice Entry" = "בטל הזנה קולית";
+"Didn’t catch that. Try again." = "לא הבנתי. נסה שוב.";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "לא שמעתי כלום. נסה שוב ואמור משהו כמו “קפה 4.50”.";
+"Expense by Voice" = "הוצאה בקול";
+"Expense by voice" = "הוצאה בקול";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "מאזין לביטוי כמו “קפה 4.50” ורושם אותו. הפעל שוב כדי לעצור.";
+"Live Activities are off." = "פעילויות בזמן אמת כבויות.";
+"Looking for your data in iCloud…" = "מחפש את הנתונים שלך ב־iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "אין סכום ב“%@”. נסה “קפה 4.50”.";
+"Open xpenses once and allow the microphone and speech recognition." = "פתח את xpenses פעם אחת ואפשר גישה למיקרופון ולזיהוי דיבור.";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "הקצה את “הוצאה בקול” לכפתור הפעולה (הגדרות → כפתור הפעולה → קיצור → xpenses), לחץ עליו ואמור “קפה 4.50”. Siri מכירה גם את “רשום הוצאה ב־xpenses”.";
+"Speech recognition isn’t available right now." = "זיהוי דיבור אינו זמין כרגע.";
+"Stop Listening" = "הפסק להאזין";
+"Transaction" = "עסקה";
+"Try it" = "נסה";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "הפעל פעילויות בזמן אמת עבור xpenses: iOS צריך פעילות אחת כדי להאזין ברקע. %@";
+"Undo Voice Entry" = "בטל את ההזנה הקולית האחרונה";
+"Voice language" = "שפת הקול";
+"Add in xpenses" = "הוסף ב־xpenses";
+"Cancel" = "ביטול";
+"Listening…" = "מאזין…";
+"Not saved" = "לא נשמר";
+"Saved" = "נשמר";
+"Saving…" = "שומר…";
+"Say something like “coffee 4.50”" = "אמור משהו כמו “קפה 4.50”";
+"Say what you spent, like “coffee 4.50”." = "אמור על מה הוצאת, למשל “קפה 4.50”.";
+"Undo" = "בטל פעולה";

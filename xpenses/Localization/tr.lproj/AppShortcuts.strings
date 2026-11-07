@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "${applicationName} harcamalarımı göster";
 "Spent on ${category} in ${applicationName}" = "${applicationName} ile ${category} için harcadım";
 "Track spending in ${applicationName}" = "${applicationName} ile harcamaları takip et";
+"Add expense by voice in ${applicationName}" = "${applicationName} ile sesle gider ekle";
+"Dictate an expense in ${applicationName}" = "${applicationName} ile gider dikte et";

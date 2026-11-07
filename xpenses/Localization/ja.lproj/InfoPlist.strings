@@ -1,0 +1,4 @@
+// Info.plist usage descriptions (project.yml).
+
+"NSMicrophoneUsageDescription" = "xpensesは音声で支出を追加するときに聞き取ります。音声はiPhoneの外に送信されません。";
+"NSSpeechRecognitionUsageDescription" = "xpensesは話した内容をiPhone上で取引に変換し、どこにも送信しません。";

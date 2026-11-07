@@ -688,3 +688,34 @@
 // Marketing screenshots (DEBUG only, not in the Xcode export)
 "“Log spending in xpenses”" = "“บันทึกการใช้จ่ายใน xpenses”";
 "“%@ %@”" = "“%@ %@”";
+
+// 2.0: voice entry
+"Add Expense by Voice" = "เพิ่มค่าใช้จ่ายด้วยเสียง";
+"Allow" = "อนุญาต";
+"Cancel Voice Entry" = "ยกเลิกการป้อนด้วยเสียง";
+"Didn’t catch that. Try again." = "ฟังไม่ชัด ลองอีกครั้ง";
+"Didn’t hear anything. Try again and say something like “coffee 4.50”." = "ไม่ได้ยินอะไรเลย ลองอีกครั้งแล้วพูดอย่างเช่น “กาแฟ 60”";
+"Expense by Voice" = "ค่าใช้จ่ายด้วยเสียง";
+"Expense by voice" = "ค่าใช้จ่ายด้วยเสียง";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "ฟังคำพูดอย่าง “กาแฟ 60” แล้วบันทึกไว้ เรียกใช้อีกครั้งเพื่อหยุด";
+"Live Activities are off." = "กิจกรรมสดปิดอยู่";
+"Looking for your data in iCloud…" = "กำลังค้นหาข้อมูลของคุณใน iCloud…";
+"No amount in “%@”. Try “coffee 4.50”." = "ไม่มีจำนวนเงินใน “%@” ลองพูดว่า “กาแฟ 60”";
+"Open xpenses once and allow the microphone and speech recognition." = "เปิด xpenses หนึ่งครั้งแล้วอนุญาตไมโครโฟนและการรู้จำคำพูด";
+"Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "ตั้ง “ค่าใช้จ่ายด้วยเสียง” ให้กับปุ่มการทำงาน (การตั้งค่า → ปุ่มการทำงาน → คำสั่งลัด → xpenses) กดปุ่มแล้วพูดว่า “กาแฟ 60” Siri ก็เข้าใจ “บันทึกการใช้จ่ายใน xpenses” เช่นกัน";
+"Speech recognition isn’t available right now." = "การรู้จำคำพูดไม่พร้อมใช้งานในขณะนี้";
+"Stop Listening" = "หยุดฟัง";
+"Transaction" = "ธุรกรรม";
+"Try it" = "ลองเลย";
+"Turn on Live Activities for xpenses: iOS needs one to listen in the background. %@" = "เปิดกิจกรรมสดสำหรับ xpenses: iOS ต้องใช้เพื่อฟังในพื้นหลัง %@";
+"Undo Voice Entry" = "เลิกทำการป้อนด้วยเสียง";
+"Voice language" = "ภาษาของเสียง";
+"Add in xpenses" = "เพิ่มใน xpenses";
+"Cancel" = "ยกเลิก";
+"Listening…" = "กำลังฟัง…";
+"Not saved" = "ไม่ได้บันทึก";
+"Saved" = "บันทึกแล้ว";
+"Saving…" = "กำลังบันทึก…";
+"Say something like “coffee 4.50”" = "พูดอย่างเช่น “กาแฟ 60”";
+"Say what you spent, like “coffee 4.50”." = "พูดว่าใช้จ่ายอะไรและเท่าไร เช่น “กาแฟ 60”";
+"Undo" = "เลิกทำ";

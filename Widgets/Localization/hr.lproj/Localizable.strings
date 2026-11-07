@@ -22,3 +22,22 @@
 "Transaction type" = "Vrsta transakcije";
 "Transfer" = "Prijenos";
 "Type" = "Vrsta";
+
+// Voice entry
+"Add Expense by Voice" = "Dodaj trošak glasom";
+"Add in xpenses" = "Dodaj u xpenses";
+"Cancel" = "Odustani";
+"Cancel Voice Entry" = "Poništi glasovni unos";
+"Done" = "Gotovo";
+"Expense by Voice" = "Trošak glasom";
+"Listening…" = "Slušam…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Sluša frazu poput „kava 4,50“ i bilježi je. Ponovno pokretanje zaustavlja slušanje.";
+"Not saved" = "Nije spremljeno";
+"Saved" = "Spremljeno";
+"Saving…" = "Spremanje…";
+"Say something like “coffee 4.50”" = "Recite npr. „kava 4,50“";
+"Say what you spent, like “coffee 4.50”." = "Recite što ste potrošili, npr. „kava 4,50“.";
+"Stop Listening" = "Zaustavi slušanje";
+"Transaction" = "Transakcija";
+"Undo" = "Poništi";
+"Undo Voice Entry" = "Poništi zadnji glasovni unos";

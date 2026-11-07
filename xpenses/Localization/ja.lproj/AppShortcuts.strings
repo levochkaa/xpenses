@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "${applicationName}で支出を表示";
 "Spent on ${category} in ${applicationName}" = "${applicationName}で${category}に使った";
 "Track spending in ${applicationName}" = "${applicationName}で出費を記録";
+"Add expense by voice in ${applicationName}" = "${applicationName}で音声で支出を追加";
+"Dictate an expense in ${applicationName}" = "${applicationName}で支出を音声入力";

@@ -22,3 +22,22 @@
 "Transaction type" = "Tip de tranzacție";
 "Transfer" = "Transfer";
 "Type" = "Tip";
+
+// Voice entry
+"Add Expense by Voice" = "Adaugă cheltuială prin voce";
+"Add in xpenses" = "Adaugă în xpenses";
+"Cancel" = "Anulează";
+"Cancel Voice Entry" = "Anulează intrarea vocală";
+"Done" = "Gata";
+"Expense by Voice" = "Cheltuială prin voce";
+"Listening…" = "Ascult…";
+"Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Ascultă o frază ca „cafea 4,50” și o înregistrează. Rulează din nou pentru a opri.";
+"Not saved" = "Nesalvat";
+"Saved" = "Salvat";
+"Saving…" = "Se salvează…";
+"Say something like “coffee 4.50”" = "Spune, de exemplu, „cafea 4,50”";
+"Say what you spent, like “coffee 4.50”." = "Spune ce ai cheltuit, de exemplu „cafea 4,50”.";
+"Stop Listening" = "Oprește ascultarea";
+"Transaction" = "Tranzacție";
+"Undo" = "Anulează acțiunea";
+"Undo Voice Entry" = "Anulează ultima intrare vocală";

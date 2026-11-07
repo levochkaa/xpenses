@@ -16,3 +16,5 @@
 "Show my spending in ${applicationName}" = "Ukaž moje útraty v ${applicationName}";
 "Spent on ${category} in ${applicationName}" = "Útrata za ${category} v ${applicationName}";
 "Track spending in ${applicationName}" = "Sleduj útraty v ${applicationName}";
+"Add expense by voice in ${applicationName}" = "Přidej výdaj hlasem v ${applicationName}";
+"Dictate an expense in ${applicationName}" = "Nadiktuj výdaj v ${applicationName}";
