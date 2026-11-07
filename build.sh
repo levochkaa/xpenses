@@ -154,7 +154,7 @@ run_app() {
   if [[ $USE_DEVICE -eq 1 ]]; then
     pick_device
     xcrun devicectl device install app --device "$DEVICE_ID" "$app"
-    xcrun devicectl device process launch --terminate-existing --device "$DEVICE_ID" "$BUNDLE_ID" ${LAUNCH_ARGUMENTS[@]+"${LAUNCH_ARGUMENTS[@]}"}
+    xcrun devicectl device process launch --terminate-existing --device "$DEVICE_ID" -- "$BUNDLE_ID" ${LAUNCH_ARGUMENTS[@]+"${LAUNCH_ARGUMENTS[@]}"}
   else
     pick_simulator
     xcrun simctl boot "$SIMULATOR_ID" >/dev/null 2>&1 || true

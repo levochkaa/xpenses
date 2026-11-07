@@ -75,6 +75,7 @@ struct MainView: View {
         }
         .task {
             if !Persistence.isDemo { Dedupe.run() }
+            await VoiceEntryController.shared.endStaleActivities()
         }
         #if DEBUG
         .task { await openForScreenshots() }

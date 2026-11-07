@@ -12,6 +12,8 @@ import WidgetKit
         LockScreenWidget()
         AddExpenseControl()
         TodayLiveActivity()
+        VoiceEntryLiveActivity()
+        VoiceEntryControl()
     }
 }
 
@@ -92,4 +94,18 @@ struct AddExpenseControl: ControlWidget {
     SpendingWidget()
 } timeline: {
     SnapshotEntry(date: .now, snapshot: .placeholder)
+}
+
+// MARK: - VoiceEntryControl
+
+struct VoiceEntryControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "com.levochkaa.xpenses.voiceEntry") {
+            ControlWidgetButton(action: VoiceEntryIntent()) {
+                Label("Expense by Voice", systemImage: "mic.fill")
+            }
+        }
+        .displayName("Expense by Voice")
+        .description("Say what you spent, like “coffee 4.50”.")
+    }
 }

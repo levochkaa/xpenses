@@ -62,7 +62,7 @@ struct SpendingWidgetView: View {
                     .font(.subheadline.weight(.semibold))
                     .opacity(0.8)
                 Spacer()
-                AddButton()
+                MicButton()
             }
             Spacer(minLength: 4)
             Text(snapshot.money(today))
@@ -75,9 +75,10 @@ struct SpendingWidgetView: View {
                 .font(.caption.weight(.semibold))
                 .opacity(0.8)
                 .lineLimit(1)
-            if let progress = snapshot.budgetProgress {
-                BudgetBar(progress: progress)
-                    .padding(.top, 8)
+            Spacer(minLength: 6)
+            HStack(spacing: 6) {
+                QuickButton(title: "Expense", symbol: "minus", kind: .expense, iconOnly: true)
+                QuickButton(title: "Income", symbol: "plus", kind: .income, iconOnly: true)
             }
         }
         .foregroundStyle(.white)
@@ -113,6 +114,7 @@ struct SpendingWidgetView: View {
                 HStack(spacing: 8) {
                     QuickButton(title: "Expense", symbol: "minus", kind: .expense)
                     QuickButton(title: "Income", symbol: "plus", kind: .income)
+                    MicButton()
                 }
             }
         }
@@ -146,12 +148,13 @@ struct SpendingWidgetView: View {
     }
 }
 
-// MARK: - AddButton
+// MARK: - MicButton
 
-private struct AddButton: View {
+/// Starts a voice entry without opening the app.
+private struct MicButton: View {
     var body: some View {
-        Button(intent: OpenNewTransactionIntent(kind: .expense)) {
-            Image(systemName: "plus")
+        Button(intent: VoiceEntryIntent()) {
+            Image(systemName: "mic.fill")
                 .font(.system(size: 15, weight: .bold))
                 .frame(width: 30, height: 30)
                 .background(.white.opacity(0.25), in: .circle)
@@ -167,12 +170,13 @@ private struct QuickButton: View {
     let title: LocalizedStringResource
     let symbol: String
     let kind: TransactionKindEntity
+    var iconOnly = false
 
     var body: some View {
         Button(intent: OpenNewTransactionIntent(kind: kind)) {
             Label(title, systemImage: symbol)
-                .font(.caption.weight(.bold))
-                .labelStyle(.titleAndIcon)
+                .font(iconOnly ? .body.weight(.bold) : .caption.weight(.bold))
+                .labelStyle(iconOnly ? AnyLabelStyle(.iconOnly) : AnyLabelStyle(.titleAndIcon))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
                 .frame(maxWidth: .infinity)
@@ -373,4 +377,16 @@ struct ActivityBudgetLine: View {
                 .foregroundStyle(.white.opacity(0.7))
         }
     }
+}
+
+// MARK: - AnyLabelStyle
+
+private struct AnyLabelStyle: LabelStyle {
+    private let make: (Configuration) -> AnyView
+
+    init(_ style: some LabelStyle) {
+        self.make = { AnyView(style.makeBody(configuration: $0)) }
+    }
+
+    func makeBody(configuration: Configuration) -> some View { make(configuration) }
 }

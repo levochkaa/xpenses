@@ -56,7 +56,6 @@ import SwiftUI
 /// Features behind xpenses+.
 enum Feature: String, Identifiable, CaseIterable {
     case wallets
-    case liveActivity
     case export
     case icons
     case currencies
@@ -70,7 +69,6 @@ enum Feature: String, Identifiable, CaseIterable {
     var title: LocalizedStringResource {
         switch self {
         case .wallets: "Unlimited wallets"
-        case .liveActivity: "Live Activity"
         case .export: "Export to CSV"
         case .icons: "Custom icons"
         case .currencies: "Custom currencies"
@@ -81,7 +79,6 @@ enum Feature: String, Identifiable, CaseIterable {
     var subtitle: LocalizedStringResource {
         switch self {
         case .wallets: "Cards, cash, savings and crypto: as many as you need."
-        case .liveActivity: "Today's spending on the Lock Screen and in the Dynamic Island."
         case .export: "Take your transactions to Numbers or Excel."
         case .icons: "Use your bank's logo for any wallet."
         case .currencies: "Add any coin or token you hold."
@@ -92,7 +89,6 @@ enum Feature: String, Identifiable, CaseIterable {
     var symbol: String {
         switch self {
         case .wallets: "creditcard.fill"
-        case .liveActivity: "platter.filled.top.iphone"
         case .export: "square.and.arrow.up.fill"
         case .icons: "photo.fill"
         case .currencies: "bitcoinsign.circle.fill"
@@ -103,7 +99,6 @@ enum Feature: String, Identifiable, CaseIterable {
     var color: Color {
         switch self {
         case .wallets: .brand
-        case .liveActivity: .brandPink
         case .export: .income
         case .icons: .brandOrange
         case .currencies: .brandPurple

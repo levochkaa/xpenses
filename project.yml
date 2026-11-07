@@ -43,8 +43,10 @@ targets:
           UIImageName: launchScreenIcon
           UIImageRespectsSafeAreaInsets: false
         UISupportedInterfaceOrientations:
-          [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
-        UIBackgroundModes: [remote-notification]
+          [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIBackgroundModes: [remote-notification, audio]
+        NSMicrophoneUsageDescription: xpenses listens when you add an expense by voice. The audio stays on your iPhone.
+        NSSpeechRecognitionUsageDescription: xpenses turns what you say into a transaction on your iPhone, without sending it anywhere.
         NSSupportsLiveActivities: true
         CFBundleURLTypes:
           - CFBundleURLName: com.levochkaa.xpenses

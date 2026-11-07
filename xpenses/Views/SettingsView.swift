@@ -1,6 +1,7 @@
 // SettingsView.swift
 
 import AppIntents
+import Speech
 import StoreKit
 import SwiftData
 import SwiftUI
@@ -10,6 +11,7 @@ import SwiftUI
 struct SettingsView: View {
     @AppStorage("colorScheme", store: .shared) private var scheme = AppColorScheme.automatic
     @AppStorage("example", store: .shared) private var hasExamples = false
+    @AppStorage("voice.locale", store: .shared) private var voiceLocale = ""
     @Environment(\.library) private var library
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
@@ -18,6 +20,7 @@ struct SettingsView: View {
     @State private var budget = Budget.shared
     @State private var router = Router.shared
     @State private var liveActivity = AppSync.liveActivityEnabled
+    @State private var voiceAllowed = VoiceEntryController.hasPermissions
     @State private var showPolicy: URL?
     @State private var redeem = false
     @State private var budgetText = ""
@@ -76,16 +79,34 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Button {
+                        Task {
+                            if await VoiceEntryController.requestPermissions() {
+                                voiceAllowed = true
+                                try? await VoiceEntryController.shared.toggle()
+                            }
+                        }
+                    } label: {
+                        row("Expense by voice", symbol: "mic.fill", color: .expense) {
+                            Text(voiceAllowed ? "Try it" : "Allow")
+                                .foregroundStyle(Color.brand)
+                        }
+                    }
+                    Picker(selection: $voiceLocale) {
+                        Text("Automatic").tag("")
+                        ForEach(VoiceLanguages.options, id: \.self) { identifier in
+                            Text(Locale.current.localizedString(forIdentifier: identifier) ?? identifier)
+                                .tag(identifier)
+                        }
+                    } label: {
+                        row("Voice language", symbol: "character.bubble.fill", color: .brandPurple) { EmptyView() }
+                    }
                     Toggle(isOn: $liveActivity) {
                         row("Today on Lock Screen", symbol: "platter.filled.top.iphone", color: .brandPink) {
                             EmptyView()
                         }
                     }
                     .onChange(of: liveActivity) { _, enabled in
-                        if enabled, !router.require(.liveActivity) {
-                            liveActivity = false
-                            return
-                        }
                         AppSync.liveActivityEnabled = enabled
                     }
                     ShortcutsLink()
@@ -96,7 +117,7 @@ struct SettingsView: View {
                     Text("Quick add")
                 } footer: {
                     Text(
-                        "Say “Add expense in xpenses” or “Log spending in xpenses” to Siri. Put “Add expense” on the Action Button, in Control Center or on the Lock Screen from their settings.",
+                        "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”.",
                     )
                 }
 
@@ -273,4 +294,23 @@ struct CSVExport: Transferable {
         }
         return lines.joined(separator: "\n")
     }
+}
+
+// MARK: - VoiceLanguages
+
+/// Languages offered for voice entry: the user's own languages the recognizer supports on device.
+enum VoiceLanguages {
+    static let options: [String] = {
+        let supported = Set(SFSpeechRecognizer.supportedLocales().map(\.identifier))
+        var seen = Set<String>()
+        return (Locale.preferredLanguages + ["en-US", "ru-RU"])
+            .map { $0.replacing("_", with: "-") }
+            .compactMap { language in
+                if supported.contains(language) || supported
+                    .contains(language.replacing("-", with: "_")) { return language }
+                return supported.first { $0.hasPrefix(String(language.prefix(2))) }
+            }
+            .map { $0.replacing("_", with: "-") }
+            .filter { seen.insert($0).inserted }
+    }()
 }

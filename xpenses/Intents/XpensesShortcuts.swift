@@ -19,6 +19,15 @@ struct XpensesShortcuts: AppShortcutsProvider {
             systemImageName: "sparkles",
         )
         AppShortcut(
+            intent: VoiceEntryIntent(),
+            phrases: [
+                "Add expense by voice in \(.applicationName)",
+                "Dictate an expense in \(.applicationName)",
+            ],
+            shortTitle: "Expense by Voice",
+            systemImageName: "mic.fill",
+        )
+        AppShortcut(
             intent: AddExpenseIntent(),
             phrases: [
                 "Add expense in \(.applicationName)",
