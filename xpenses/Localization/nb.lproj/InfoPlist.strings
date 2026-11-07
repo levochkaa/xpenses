@@ -1,4 +1,4 @@
 // Info.plist usage descriptions (project.yml).
 
 "NSMicrophoneUsageDescription" = "xpenses lytter når du legger til en utgift med stemmen. Lyden blir på iPhonen din.";
-"NSSpeechRecognitionUsageDescription" = "xpenses gjør det du sier om til en transaksjon på iPhonen din, uten å sende det noe sted.";
+"NSSpeechRecognitionUsageDescription" = "Bare for språk iPhone ikke kan gjenkjenne selv: Da gjør Apples servere om det du sier, til tekst.";

@@ -1,4 +1,4 @@
 // Info.plist usage descriptions (project.yml).
 
 "NSMicrophoneUsageDescription" = "xpenses posluša, ko dodajate strošek z glasom. Zvok ostane v vašem iPhonu.";
-"NSSpeechRecognitionUsageDescription" = "xpenses pretvori vaše besede v transakcijo v vašem iPhonu, ne da bi jih kamor koli pošiljal.";
+"NSSpeechRecognitionUsageDescription" = "Samo za jezike, ki jih iPhone ne prepozna sam: takrat Applovi strežniki pretvorijo vaš govor v besedilo.";

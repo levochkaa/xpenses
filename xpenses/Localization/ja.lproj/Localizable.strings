@@ -714,3 +714,4 @@
 "Say something like “coffee 4.50”" = "「コーヒー 450」のように話してください";
 "Say what you spent, like “coffee 4.50”." = "使ったものと金額を話してください。例：「コーヒー 450」。";
 "Undo" = "取り消す";
+"Open xpenses once and allow the microphone." = "xpensesを一度開いて、マイクを許可してください。";

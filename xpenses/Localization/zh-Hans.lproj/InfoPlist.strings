@@ -1,4 +1,4 @@
 // Info.plist usage descriptions (project.yml).
 
 "NSMicrophoneUsageDescription" = "使用语音添加支出时，xpenses会聆听你的声音。音频只保留在你的iPhone上。";
-"NSSpeechRecognitionUsageDescription" = "xpenses在你的iPhone上将你说的话转换为交易，不会发送到任何地方。";
+"NSSpeechRecognitionUsageDescription" = "仅用于 iPhone 无法自行识别的语言：此时由 Apple 服务器将你说的话转换为文字。";

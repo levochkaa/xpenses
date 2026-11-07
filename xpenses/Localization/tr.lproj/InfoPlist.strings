@@ -1,4 +1,4 @@
 // Info.plist usage descriptions (project.yml).
 
 "NSMicrophoneUsageDescription" = "xpenses, sesle gider eklediğinizde dinler. Ses iPhone’unuzda kalır.";
-"NSSpeechRecognitionUsageDescription" = "xpenses, söylediklerinizi iPhone’unuzda bir işleme dönüştürür ve hiçbir yere göndermez.";
+"NSSpeechRecognitionUsageDescription" = "Yalnızca iPhone’un kendi başına tanıyamadığı diller için: bu durumda söylediklerinizi Apple’ın sunucuları metne çevirir.";

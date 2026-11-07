@@ -1,4 +1,4 @@
 // Info.plist usage descriptions (project.yml).
 
 "NSMicrophoneUsageDescription" = "xpenses hört zu, wenn Sie eine Ausgabe per Sprache hinzufügen. Die Aufnahme bleibt auf Ihrem iPhone.";
-"NSSpeechRecognitionUsageDescription" = "xpenses macht aus dem Gesagten eine Transaktion auf Ihrem iPhone, ohne es irgendwohin zu senden.";
+"NSSpeechRecognitionUsageDescription" = "Nur für Sprachen, die Ihr iPhone nicht selbst erkennt: Dann wandeln die Server von Apple das Gesagte in Text um.";

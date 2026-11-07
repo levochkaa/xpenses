@@ -1,4 +1,4 @@
 // Info.plist usage descriptions (project.yml).
 
 "NSMicrophoneUsageDescription" = "Το xpenses ακούει όταν προσθέτεις έξοδο με φωνή. Ο ήχος μένει στο iPhone σου.";
-"NSSpeechRecognitionUsageDescription" = "Το xpenses μετατρέπει όσα λες σε συναλλαγή στο iPhone σου, χωρίς να τα στέλνει πουθενά.";
+"NSSpeechRecognitionUsageDescription" = "Μόνο για γλώσσες που το iPhone δεν αναγνωρίζει μόνο του: τότε οι διακομιστές της Apple μετατρέπουν ό,τι λες σε κείμενο.";

@@ -1,4 +1,4 @@
 // Info.plist usage descriptions (project.yml).
 
 "NSMicrophoneUsageDescription" = "يستمع xpenses عندما تضيف مصروفًا بالصوت. يبقى الصوت على iPhone الخاص بك.";
-"NSSpeechRecognitionUsageDescription" = "يحوّل xpenses ما تقوله إلى معاملة على iPhone الخاص بك دون إرساله إلى أي مكان.";
+"NSSpeechRecognitionUsageDescription" = "فقط للغات التي لا يستطيع iPhone التعرّف عليها بنفسه: عندها تحوّل خوادم Apple ما تقوله إلى نص.";
