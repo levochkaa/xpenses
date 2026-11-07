@@ -20,14 +20,15 @@ Who: one person logging their own spending several times a day, often away from 
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `ink` | `#3B2FE0` | `#7B70FF` | brand: selection, primary actions, balance card fill |
+| `ink` | `#3B2FE0` | `#8A80FF` | brand tint: selection, primary actions, links |
+| `inkFill` | `#3B2FE0` | `#3B2FE0` | large filled surfaces with white text: balance card, paywall, onboarding, widgets |
 | `highlight` | `#C6F23E` | `#C6F23E` | capture only: + button, today |
-| `income` | `#0E9F5F` | `#2ED18A` | income amounts |
+| `income` | `#0A7F4B` | `#2ED18A` | income amounts |
 | `expense` | system red | system red | over budget, delete, recording mic |
 | neutrals | system grouped backgrounds, labels | same | everything else |
 
 - Category colors are data, not palette: each category keeps the user's color so it can be told apart in lists and charts. Too dark category colors draw as gray in charts.
-- Contrast: white on `ink` is 7.6:1; ink on `highlight` is 6.9:1. Secondary text uses system secondary label colors, never custom grays.
+- Contrast (antislop contrast-check): white on `inkFill` 7.87:1; ink `#1B1464` on lime 12.15:1; lime on `inkFill` 6.06:1; `ink` dark on `#1C1C1E` 5.36:1; `income` light on white 5.06:1. Secondary text uses system secondary label colors, never custom grays.
 
 ## Type
 

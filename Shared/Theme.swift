@@ -14,17 +14,17 @@ extension Color {
     }
 
     /// Ink: the brand color (DESIGN.md). Lighter in dark mode to keep contrast on near-black.
-    static let brand = Color(light: 0x3B2FE0, dark: 0x7B70FF)
+    static let brand = Color(light: 0x3B2FE0, dark: 0x8A80FF)
     /// Highlighter: the one accent, only where money is being written down now.
     static let highlight = Color(hex: 0xC6F23E)
-    /// Ink for large filled surfaces with white text, the same in both themes (white on it: 7.6:1).
+    /// Ink for large filled surfaces with white text, the same in both themes (white on it: 7.87:1).
     static let brandFill = Color(hex: 0x3B2FE0)
     /// Ink on highlighter and on light surfaces in both themes.
     static let ink = Color(hex: 0x1B1464)
     static let brandPurple = Color(hex: 0x8B5CF6)
     static let brandPink = Color(hex: 0xEC4899)
     static let brandOrange = Color(hex: 0xF59E0B)
-    static let income = Color(light: 0x0E9F5F, dark: 0x2ED18A)
+    static let income = Color(light: 0x0A7F4B, dark: 0x2ED18A)
     static let expense = Color(.systemRed)
 
     init(light: Int, dark: Int) {

@@ -144,16 +144,6 @@ struct MarketingScene: View {
                 .padding(.horizontal, 14)
                 .padding(.bottom, 54)
             }
-            RoundedRectangle(cornerRadius: 56, style: .continuous)
-                .strokeBorder(
-                    AngularGradient(
-                        colors: [.brandOrange, .brandPink, .brandPurple, Color(hex: 0x3B82F6), .brandOrange],
-                        center: .center,
-                    ),
-                    lineWidth: 10,
-                )
-                .blur(radius: 6)
-                .ignoresSafeArea()
         }
     }
 

@@ -85,6 +85,29 @@ struct IconD: View { // coin with arrow, mesh
     }
 }
 
+struct IconInk: View { // DESIGN.md: ink, paper cards, lime capture button. No gradients.
+    var dark = false
+    var body: some View {
+        ZStack {
+            Color(hex: dark ? 0x0B0820 : 0x3B2FE0)
+            RoundedRectangle(cornerRadius: 86, style: .continuous)
+                .fill(dark ? Color(hex: 0x2A2296) : Color.white.opacity(0.28))
+                .frame(width: 620, height: 400).rotationEffect(.degrees(-10)).offset(x: -40, y: -100)
+            RoundedRectangle(cornerRadius: 86, style: .continuous)
+                .fill(dark ? Color(hex: 0x3B2FE0) : Color.white)
+                .frame(width: 640, height: 410).offset(x: 0, y: 50)
+            Capsule().fill(dark ? Color.white.opacity(0.9) : Color(hex: 0x3B2FE0)).frame(width: 250, height: 44).offset(x: -150, y: 10)
+            Capsule().fill(dark ? Color.white.opacity(0.45) : Color(hex: 0x3B2FE0).opacity(0.35)).frame(width: 160, height: 44).offset(x: -195, y: 88)
+            // Currency stamp motif.
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(dark ? Color.white.opacity(0.9) : Color(hex: 0x3B2FE0), lineWidth: 12)
+                .frame(width: 128, height: 72).offset(x: 170, y: -60)
+            Circle().fill(Color(hex: 0xC6F23E)).frame(width: 270, height: 270).offset(x: 225, y: 215)
+            Image(systemName: "plus").font(.system(size: 160, weight: .black)).foregroundStyle(Color(hex: 0x1B1464)).offset(x: 225, y: 215)
+        }
+    }
+}
+
 @MainActor func save<V: View>(_ view: V, _ name: String) {
     let renderer = ImageRenderer(content: view.frame(width: 1024, height: 1024))
     renderer.scale = 1
@@ -99,5 +122,6 @@ struct IconD: View { // coin with arrow, mesh
     save(IconB(), "B.png"); save(IconB(dark: true), "B-dark.png")
     save(IconC(), "C.png"); save(IconC(dark: true), "C-dark.png")
     save(IconD(), "D.png"); save(IconD(dark: true), "D-dark.png")
+    save(IconInk(), "Ink.png"); save(IconInk(dark: true), "Ink-dark.png")
 }
 MainActor.assumeIsolated { run() }

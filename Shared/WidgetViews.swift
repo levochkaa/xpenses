@@ -108,8 +108,8 @@ struct SpendingWidgetView: View {
             VStack(spacing: 8) {
                 WeekBars(values: snapshot.week)
                 HStack(spacing: 8) {
-                    QuickButton(title: "Expense", symbol: "minus", kind: .expense)
-                    QuickButton(title: "Income", symbol: "plus", kind: .income)
+                    QuickButton(title: "Expense", symbol: "minus", kind: .expense, iconOnly: true)
+                    QuickButton(title: "Income", symbol: "plus", kind: .income, iconOnly: true)
                     MicButton()
                 }
             }

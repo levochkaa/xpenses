@@ -10,26 +10,15 @@ extension Color {
     init(hex: Int) { self.init(.sRGB, red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255) }
 }
 
-let brandGradient = LinearGradient(colors: [Color(hex: 0x5B4BFF), Color(hex: 0xA445FF), Color(hex: 0xFF4F9A)], startPoint: .leading, endPoint: .trailing)
 
+/// Solid backgrounds from DESIGN.md: ink, paper, near-black. No gradients.
 struct Background: View {
     let style: String
     var body: some View {
         switch style {
-        case "light":
-            LinearGradient(colors: [Color(hex: 0xF3F1FF), Color(hex: 0xFCE9F3)], startPoint: .top, endPoint: .bottom)
-        case "dark":
-            ZStack {
-                Color(hex: 0x0E0B24)
-                RadialGradient(colors: [Color(hex: 0x5B4BFF).opacity(0.55), .clear], center: .init(x: 0.2, y: 0.1), startRadius: 0, endRadius: 1400)
-                RadialGradient(colors: [Color(hex: 0xFF4F9A).opacity(0.35), .clear], center: .init(x: 0.95, y: 0.6), startRadius: 0, endRadius: 1200)
-            }
-        default:
-            MeshGradient(width: 3, height: 3,
-                points: [[0, 0], [0.5, 0], [1, 0], [0, 0.5], [0.55, 0.5], [1, 0.5], [0, 1], [0.5, 1], [1, 1]],
-                colors: [Color(hex: 0x3D2BFF), Color(hex: 0x5B4BFF), Color(hex: 0x8A3DFF),
-                         Color(hex: 0x4F46E5), Color(hex: 0x9B4DFF), Color(hex: 0xE0479E),
-                         Color(hex: 0x7C3AED), Color(hex: 0xD946EF), Color(hex: 0xFF7A59)])
+        case "light": Color(hex: 0xF4F2EC)
+        case "dark": Color(hex: 0x0B0820)
+        default: Color(hex: 0x3B2FE0)
         }
     }
 }
@@ -45,12 +34,8 @@ struct Frame: View {
         var text = AttributedString(shot.title)
         text.foregroundColor = textColor
         if let highlight = shot.highlight, let range = text.range(of: highlight) {
-            if style == "vivid" {
-                text[range].foregroundColor = Color(hex: 0xFFE14D)
-            } else {
-                text[range].foregroundColor = Color(hex: 0x6A4BFF)
-                if style == "dark" { text[range].foregroundColor = Color(hex: 0xFF7AB8) }
-            }
+            // The one accent: lime on ink and on near-black, ink on paper.
+            text[range].foregroundColor = style == "light" ? Color(hex: 0x3B2FE0) : Color(hex: 0xC6F23E)
         }
         return text
     }
