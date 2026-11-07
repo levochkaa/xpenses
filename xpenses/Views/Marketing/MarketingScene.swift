@@ -19,10 +19,21 @@ struct MarketingScene: View {
     let kind: Kind
 
     private var snapshot: SpendingSnapshot { AppSync.makeSnapshot(Library.fetch()) }
-    /// A coffee in the demo currency: 4.50 dollars, 405 rubles.
+    /// A coffee at local prices, matching the screenshot captions ("coffee 4.50", «кофе 250»).
     private var coffee: Double {
-        let scale = DemoData.scale[snapshot.currencyCode.lowercased()] ?? 1
-        return scale >= 10 ? (4.5 * scale).rounded() : 4.5 * scale
+        let prices: [String: Double] = [
+            "usd": 4.5,
+            "eur": 3.5,
+            "gbp": 3.2,
+            "rub": 250,
+            "uah": 70,
+            "kzt": 900,
+            "try": 90,
+        ]
+        let code = snapshot.currencyCode.lowercased()
+        if let price = prices[code] { return price }
+        let scaled = 4.5 * (DemoData.scale[code] ?? 1)
+        return scaled >= 10 ? (scaled / 10).rounded() * 10 : scaled
     }
 
     private var entry: SnapshotEntry { SnapshotEntry(date: .now, snapshot: snapshot) }
@@ -130,7 +141,9 @@ struct MarketingScene: View {
                 Text("“Log spending in xpenses”")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.75))
-                Text("“\(String(localized: "Coffee").lowercased()) \(TransactionEditor.plain(coffee))”")
+                Text(
+                    "“\(String(localized: "Coffee").lowercased()) \(coffee.formatted(.number.precision(.fractionLength(coffee.rounded() == coffee ? 0 : 2))))”",
+                )
                     .font(.system(size: 30, weight: .bold, design: .rounded))
                     .foregroundStyle(.white)
                 TransactionSnippet(

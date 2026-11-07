@@ -19,3 +19,4 @@ Preview.html
 
 .build/
 xpenses.xcodeproj/
+fastlane/screenshot-sets/
