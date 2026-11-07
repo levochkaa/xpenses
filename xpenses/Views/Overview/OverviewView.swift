@@ -131,9 +131,9 @@ struct OverviewView: View {
             }
             if library.transactions.isEmpty {
                 VStack(spacing: 12) {
-                    Image(systemName: "sparkles")
+                    Image(systemName: "square.and.pencil")
                         .font(.largeTitle)
-                        .foregroundStyle(Brand.gradient)
+                        .foregroundStyle(Color.brand)
                     Text("Add your first expense")
                         .font(.headline)
                     Text("Tap + or just tell Siri: “Add expense in xpenses”.")
@@ -173,6 +173,20 @@ private struct BalanceCard: View {
     let spent: Double
     let earned: Double
 
+    /// Balances summed per currency, largest first.
+    private var holdings: [(code: String, amount: Double)] {
+        var sums = [String: Double]()
+        for wallet in library.wallets {
+            sums[library.code(of: wallet).uppercased(), default: 0] += wallet.balance
+        }
+        return sums
+            .filter { $0.value != 0 }
+            .sorted {
+                (library.toGeneral($0.value, code: $0.key) ?? 0) > (library.toGeneral($1.value, code: $1.key) ?? 0)
+            }
+            .map { (code: $0.key, amount: $0.value) }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack {
@@ -195,6 +209,23 @@ private struct BalanceCard: View {
                 .contentTransition(.numericText())
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
+
+            if holdings.count > 1 {
+                ScrollView(.horizontal) {
+                    HStack(spacing: 12) {
+                        ForEach(holdings, id: \.code) { holding in
+                            HStack(spacing: 5) {
+                                CurrencyTag(code: holding.code, onFill: true)
+                                Text(hidden ? "•••" : Money.format(holding.amount, code: holding.code, compact: true))
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(.white.opacity(0.9))
+                                    .monospacedDigit()
+                            }
+                        }
+                    }
+                }
+                .scrollIndicators(.hidden)
+            }
 
             HStack(spacing: 10) {
                 pill(symbol: "arrow.down.right", title: "Spent", value: spent, color: Color(hex: 0xFFD1DC))
@@ -221,17 +252,8 @@ private struct BalanceCard: View {
             }
         }
         .padding(22)
-        .background {
-            Brand.mesh
-                .overlay(alignment: .topTrailing) {
-                    Circle()
-                        .fill(.white.opacity(0.12))
-                        .frame(width: 180)
-                        .offset(x: 60, y: -80)
-                }
-        }
+        .background(Color.brandFill)
         .clipShape(.rect(cornerRadius: 30, style: .continuous))
-        .shadow(color: Color.brand.opacity(0.35), radius: 24, y: 12)
     }
 
     private func pill(symbol: String, title: LocalizedStringResource, value: Double, color: Color) -> some View {
@@ -275,6 +297,9 @@ struct WalletCard: View {
                     Image(systemName: "star.fill")
                         .font(.caption)
                         .foregroundStyle(.yellow)
+                }
+                if library.code(of: wallet).lowercased() != library.general.code.lowercased() {
+                    CurrencyTag(code: library.code(of: wallet))
                 }
             }
             Spacer(minLength: 12)
@@ -321,7 +346,10 @@ private struct WeekChart: View {
                     Spacer()
                     Text("Today \(library.money(days.last?.1 ?? 0))")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.brand)
+                        .foregroundStyle(Color.ink)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Color.highlight, in: .capsule)
                 }
                 Chart(days, id: \.0) { day, amount in
                     BarMark(
@@ -331,7 +359,7 @@ private struct WeekChart: View {
                     )
                     .clipShape(.rect(cornerRadius: 6))
                     .foregroundStyle(calendar.isDateInToday(day)
-                        ? AnyShapeStyle(Brand.gradient)
+                        ? AnyShapeStyle(Color.highlight)
                         : AnyShapeStyle(Color.brand.opacity(0.25)))
                 }
                 .chartXAxis {

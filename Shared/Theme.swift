@@ -13,38 +13,31 @@ extension Color {
         )
     }
 
-    /// Vivid indigo, the app's accent.
-    static let brand = Color(hex: 0x5B4BFF)
-    static let brandPurple = Color(hex: 0xA445FF)
-    static let brandPink = Color(hex: 0xFF4F9A)
-    static let brandOrange = Color(hex: 0xFF9F2E)
-    static let income = Color(hex: 0x14C27A)
-    static let expense = Color(hex: 0xFF5B6B)
-}
+    /// Ink: the brand color (DESIGN.md). Lighter in dark mode to keep contrast on near-black.
+    static let brand = Color(light: 0x3B2FE0, dark: 0x7B70FF)
+    /// Highlighter: the one accent, only where money is being written down now.
+    static let highlight = Color(hex: 0xC6F23E)
+    /// Ink for large filled surfaces with white text, the same in both themes (white on it: 7.6:1).
+    static let brandFill = Color(hex: 0x3B2FE0)
+    /// Ink on highlighter and on light surfaces in both themes.
+    static let ink = Color(hex: 0x1B1464)
+    static let brandPurple = Color(hex: 0x8B5CF6)
+    static let brandPink = Color(hex: 0xEC4899)
+    static let brandOrange = Color(hex: 0xF59E0B)
+    static let income = Color(light: 0x0E9F5F, dark: 0x2ED18A)
+    static let expense = Color(.systemRed)
 
-// MARK: - Brand
-
-enum Brand {
-    static let gradient = LinearGradient(
-        colors: [.brand, .brandPurple, .brandPink],
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing,
-    )
-
-    static let mesh = MeshGradient(
-        width: 3,
-        height: 3,
-        points: [
-            [0, 0], [0.5, 0], [1, 0],
-            [0, 0.5], [0.6, 0.45], [1, 0.5],
-            [0, 1], [0.5, 1], [1, 1],
-        ],
-        colors: [
-            Color(hex: 0x3D2BFF), Color(hex: 0x5B4BFF), Color(hex: 0x8A3DFF),
-            Color(hex: 0x4F46E5), Color(hex: 0x9B4DFF), Color(hex: 0xE0479E),
-            Color(hex: 0x7C3AED), Color(hex: 0xD946EF), Color(hex: 0xFF7A59),
-        ],
-    )
+    init(light: Int, dark: Int) {
+        self.init(UIColor { traits in
+            let hex = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(
+                red: CGFloat((hex >> 16) & 0xFF) / 255,
+                green: CGFloat((hex >> 8) & 0xFF) / 255,
+                blue: CGFloat(hex & 0xFF) / 255,
+                alpha: 1,
+            )
+        })
+    }
 }
 
 // MARK: - Money

@@ -54,7 +54,7 @@ struct WalletsView: View {
                 }
                 .padding(18)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Brand.mesh, in: .rect(cornerRadius: 26, style: .continuous))
+                .background(Color.brandFill, in: .rect(cornerRadius: 26, style: .continuous))
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
             }

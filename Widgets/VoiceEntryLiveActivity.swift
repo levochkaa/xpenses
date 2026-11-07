@@ -97,7 +97,7 @@ private struct VoicePhaseIcon: View {
         case .listening:
             Image(systemName: "mic.fill").foregroundStyle(Color.expense)
         case .saving:
-            Image(systemName: "sparkles").foregroundStyle(Brand.gradient)
+            Image(systemName: "waveform").foregroundStyle(Color.highlight)
         case .saved:
             Image(systemName: state.symbol ?? "checkmark")
                 .foregroundStyle(.white)

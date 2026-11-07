@@ -28,7 +28,7 @@ struct OnboardingView: View {
             chips: [("basket.fill", "Groceries"), ("fork.knife", "Eating out"), ("car.side.fill", "Transport")],
         ),
         Page(
-            symbol: "bolt.fill",
+            symbol: "mic.fill",
             title: "Add in a second",
             text: "Type “coffee 4.5”, tap + or ask Siri. Widgets, Control Center and the Action Button work too.",
             chips: [
@@ -47,7 +47,7 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            Brand.mesh.ignoresSafeArea()
+            Color.brandFill.ignoresSafeArea()
             VStack(spacing: 0) {
                 TabView(selection: $page) {
                     ForEach(pages.indices, id: \.self) { index in
@@ -115,7 +115,7 @@ struct OnboardingView: View {
                 .font(.system(size: 72, weight: .heavy, design: .rounded))
                 .foregroundStyle(.white)
                 .frame(width: 170, height: 170)
-                .glassEffect(.regular, in: .circle)
+                .background(.white.opacity(0.16), in: .circle)
                 .minimumScaleFactor(0.4)
             VStack(spacing: 12) {
                 Text("Your main currency")
@@ -137,8 +137,9 @@ struct OnboardingView: View {
                 .foregroundStyle(.white)
                 .padding(.horizontal, 18)
                 .padding(.vertical, 12)
+                .background(.white.opacity(0.16), in: .capsule)
             }
-            .buttonStyle(.glass)
+            .buttonStyle(.plain)
             Spacer()
         }
     }
@@ -168,7 +169,7 @@ struct OnboardingView: View {
                     .foregroundStyle(.white)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
-                    .glassEffect(.regular, in: .capsule)
+                    .background(.white.opacity(0.16), in: .capsule)
                 }
             }
             VStack(spacing: 12) {

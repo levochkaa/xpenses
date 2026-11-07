@@ -1,0 +1,63 @@
+# xpenses design direction
+
+Data for UI work, read before `antislop` (the filter). Every rule below has its reason; a change keeps a reason too.
+
+## Read
+
+Reading this as: an iPhone pocket ledger for people who live in several currencies, in a native iOS 26 language with one ink color and one highlight, dial ENERGY 2 / RHYTHM 2 / MOTION 1.
+
+Who: one person logging their own spending several times a day, often away from home, often in two or three currencies (lari, dollars, rubles, USDT). They open the app for seconds. The product is the moment of writing a purchase down, and seeing where the money went is the reward.
+
+## Identity
+
+- **Pocket ledger.** A paper expense book, made fast. Amounts are the content; everything else stays quiet so the numbers read first.
+- **Ink.** One brand color, indigo ink `#3B2FE0`, the color of a ballpoint in a ledger. It marks what the app owns: selected tabs, primary buttons, the balance card, the screenshot backgrounds.
+- **Highlighter.** One accent, lime `#C6F23E`, used only where money is being written down right now: the + capture button, today's bar and today's total. Nowhere else. Text on lime is ink, never white.
+- **Currency stamp (the motif).** A currency code set as a small stamped tag: bold, rounded, 5 pt radius, ink outline or ink fill (`CurrencyTag`). It appears wherever money is not in the main currency: wallet cards, transaction rows, the editor amount, the balance card's per-currency line. It is what makes the screens xpenses and nothing else.
+- **No gradients, no glow, no mesh.** Solid ink on paper. Depth comes from the system's grouped backgrounds and Liquid Glass on controls.
+
+## Color
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `ink` | `#3B2FE0` | `#7B70FF` | brand: selection, primary actions, balance card fill |
+| `highlight` | `#C6F23E` | `#C6F23E` | capture only: + button, today |
+| `income` | `#0E9F5F` | `#2ED18A` | income amounts |
+| `expense` | system red | system red | over budget, delete, recording mic |
+| neutrals | system grouped backgrounds, labels | same | everything else |
+
+- Category colors are data, not palette: each category keeps the user's color so it can be told apart in lists and charts. Too dark category colors draw as gray in charts.
+- Contrast: white on `ink` is 7.6:1; ink on `highlight` is 6.9:1. Secondary text uses system secondary label colors, never custom grays.
+
+## Type
+
+- SF Pro for text, SF Pro Rounded bold with monospaced digits for amounts. Reason: native Dynamic Type for reading, rounded digits stay friendly and legible at 40+ pt and don't jump while they change.
+- Sentence case everywhere. No uppercase labels with tracking.
+
+## Shape and depth
+
+- Radii: 26 content cards, 18 keys and tiles, 5 currency stamps, circles for round controls. Three radii, each for one kind of thing.
+- Shadows: none on content. The system draws glass shadows on controls.
+- Liquid Glass only on the controls layer, as iOS 26 intends: tab bar, + button, toolbar buttons, the editor's type picker. Content (cards, chips, keypad, onboarding) stays solid.
+
+## Layout
+
+- One focal point per screen: Overview = the balance card, Transactions = today, Analytics = the month's total in the chart, Editor = the amount.
+- RHYTHM 2: screens share the grouped-card system, with one break each (the ink balance card, the full-width chart).
+- Tab bar: four tabs in a glass capsule and a separate lime + the user can move left, centre or right.
+
+## Motion
+
+MOTION 1: system transitions, numeric text transitions on amounts, haptics on save and on category pick. No loops, no entrance animations. Reduce Motion is respected by the system transitions.
+
+## Icons
+
+SF Symbols, filled, chosen for the thing they name (basket for groceries, mic for voice). No sparkles, stars or bolts as decoration.
+
+## Copy
+
+Plain, short, specific: "Log expenses without opening the app", never "seamless" or "powerful". No em dashes. No invented numbers, ratings or users anywhere, including screenshots.
+
+## App Store screenshots
+
+Backgrounds: ink, paper, or near-black, all solid. Caption in SF Pro Rounded heavy; the one key phrase in lime on ink and on near-black, in ink on paper. Real app screens from `-demo`.

@@ -57,15 +57,8 @@ struct MarketingScene: View {
     }
 
     private var wallpaper: some View {
-        MeshGradient(
-            width: 3, height: 3,
-            points: [[0, 0], [0.5, 0], [1, 0], [0, 0.45], [0.5, 0.55], [1, 0.4], [0, 1], [0.5, 1], [1, 1]],
-            colors: [
-                Color(hex: 0x1B1250), Color(hex: 0x2E1F8F), Color(hex: 0x4B2BB8),
-                Color(hex: 0x3A1E9E), Color(hex: 0x7B2FD0), Color(hex: 0xC2399A),
-                Color(hex: 0x241466), Color(hex: 0x9A2E8E), Color(hex: 0xF06A5B),
-            ],
-        )
+        // Stands in for an iOS wallpaper so the scene reads as the Lock Screen: ink fading to night.
+        LinearGradient(colors: [Color.brandFill, Color(hex: 0x0B0820)], startPoint: .top, endPoint: .bottom)
     }
 
     // MARK: Lock Screen

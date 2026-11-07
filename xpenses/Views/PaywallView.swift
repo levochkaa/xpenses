@@ -55,7 +55,7 @@ struct PaywallView: View {
             .padding(.top, 56)
             .padding(.bottom, 12)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .background(Brand.mesh.ignoresSafeArea())
+            .background(Color.brandFill.ignoresSafeArea())
         }
         .subscriptionStoreControlStyle(.compactPicker)
         .subscriptionStoreButtonLabel(.multiline)

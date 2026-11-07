@@ -16,7 +16,7 @@ struct XpensesShortcuts: AppShortcutsProvider {
                 "Record a purchase in \(.applicationName)",
             ],
             shortTitle: "Log Spending",
-            systemImageName: "sparkles",
+            systemImageName: "text.bubble.fill",
         )
         AppShortcut(
             intent: VoiceEntryIntent(),

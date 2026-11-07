@@ -62,7 +62,7 @@ struct TodayLiveActivity: Widget {
                 }
             } compactLeading: {
                 Image(systemName: "creditcard.fill")
-                    .foregroundStyle(Brand.gradient)
+                    .foregroundStyle(Color.highlight)
             } compactTrailing: {
                 Text(Money.format(
                     state.spent,
@@ -77,7 +77,7 @@ struct TodayLiveActivity: Widget {
                 .frame(maxWidth: 64)
             } minimal: {
                 Image(systemName: "creditcard.fill")
-                    .foregroundStyle(Brand.gradient)
+                    .foregroundStyle(Color.highlight)
             }
             .widgetURL(DeepLink.overview.url)
             .keylineTint(.brand)

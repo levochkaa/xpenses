@@ -112,10 +112,10 @@ struct FloatingTabBar: View {
         let size: CGFloat = inline ? 54 : height
         return Image(systemName: "plus")
             .font(.system(size: inline ? 22 : 24, weight: .bold))
-            .foregroundStyle(.white)
+            .foregroundStyle(Color.ink)
             .frame(width: size, height: size)
             .contentShape(.circle)
-            .glassEffect(.regular.tint(.brand).interactive(), in: .circle)
+            .glassEffect(.regular.tint(.highlight).interactive(), in: .circle)
             .glassEffectID("add", in: glass)
             .scaleEffect(dragging ? 1.12 : 1)
             .offset(x: dragging ? dragOffset : 0)

@@ -20,11 +20,7 @@ struct WidgetBackground: View {
 
     var body: some View {
         if mode == .fullColor {
-            MeshGradient(
-                width: 2, height: 2,
-                points: [[0, 0], [1, 0], [0, 1], [1, 1]],
-                colors: [Color(hex: 0x4F3BFF), Color(hex: 0x9B4DFF), Color(hex: 0x7C3AED), Color(hex: 0xE0479E)],
-            )
+            Color.brandFill
         } else {
             Color.clear
         }
@@ -365,7 +361,7 @@ struct ActivityBudgetLine: View {
                         Capsule()
                             .fill(state.monthSpent > budget
                                 ? AnyShapeStyle(Color.expense)
-                                : AnyShapeStyle(Brand.gradient))
+                                : AnyShapeStyle(Color.highlight))
                                 .frame(width: max(6, proxy.size.width * min(state.monthSpent / budget, 1)))
                     }
                 }

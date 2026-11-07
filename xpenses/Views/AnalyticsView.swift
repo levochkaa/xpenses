@@ -92,7 +92,7 @@ struct AnalyticsView: View {
         .font(.headline)
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
-        .glassEffect(.regular.interactive(), in: .capsule)
+        .background(Color(.secondarySystemGroupedBackground), in: .capsule)
     }
 
     // MARK: Daily
@@ -118,7 +118,7 @@ struct AnalyticsView: View {
                     BarMark(x: .value("Day", date, unit: .day), y: .value("Amount", amount))
                         .clipShape(.rect(cornerRadius: 3))
                         .foregroundStyle(kind == .expense
-                            ? AnyShapeStyle(Brand.gradient)
+                            ? AnyShapeStyle(Color.brand)
                             : AnyShapeStyle(Color.income.gradient))
                 }
                 if average > 0 {
@@ -210,7 +210,7 @@ struct AnalyticsView: View {
             stat("Per day", value: library.money(total / Double(max(days, 1))), symbol: "calendar", color: .brand)
             stat(
                 "Biggest",
-                value: biggest.map { library.amountText($0) } ?? "—",
+                value: biggest.map { library.amountText($0) } ?? "",
                 symbol: "arrow.up.forward",
                 color: .brandPink,
             )

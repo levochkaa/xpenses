@@ -1,0 +1,27 @@
+# xpenses agent instructions
+
+`CLAUDE.md` is a symlink to this file.
+
+## Build and test
+
+- `./build.sh build` (default), `./build.sh run [--ios 26|27 | --simulator-id UDID | --device] [-- app args]`, `./build.sh test`, `./build.sh archive --archive-path PATH`. It runs XcodeGen; `xpenses.xcodeproj` is generated and not in git. Edit `project.yml`, never the project.
+- Simulators "xpenses 27" (iPhone 18 Pro Max, iOS 27.2) and "xpenses 26" (iPhone 17 Pro Max, iOS 26.5). Check on 27 first, then 26. Never open Simulator.app.
+- A build with warnings is not done. `./build.sh` prints the count; the full log is in `.build/logs/xcodebuild`.
+- Run SwiftFormat on every Swift file you touch: `swiftformat --config .swiftformat --cache ignore <files>`.
+- Launch arguments (Debug): `-demo` (made-up data in memory, the real store untouched), `-demoCurrency RUB`, `-tab analytics|transactions|settings`, `-openEditor "coffee 4.5"`, `-marketing lockscreen|homescreen|siri`, `-plus` (unlocks xpenses+).
+- App Store screenshots: `swift script/appstore/compose.swift script/appstore/sets.json <raw dir> <out dir>` frames 1320×2868 raw shots.
+- Localization: classic `.strings`, keys are English. After adding UI text run `python3 script/missing_strings.py` and fill every language.
+
+## Data rules
+
+- The SwiftData models and `ModelConfiguration` must stay as in 1.x: changing them moves the store or the CloudKit schema and loses users' data. New settings go to iCloud key-value storage (`Budget`) or the App Group defaults.
+- All balance changes go through `Ledger`. Widgets and Live Activities read `SpendingSnapshot` from the App Group, written by `AppSync`.
+- Everything runs on the device: CloudKit for sync, Foundation Models and on-device speech recognition. Only exchange rates come from the network.
+
+## UI work
+
+Read `DESIGN.md` for direction, then the `antislop` skills as the filter, and finish with the antislop Delivery Gate.
+
+## Git
+
+Work on a branch; commit each verified stage as `<type>(<scope>): <summary>` (`feature`, `fix`, `tech`, `docs`) with a `Co-authored-by:` trailer naming the model. Never push without Lev's word.

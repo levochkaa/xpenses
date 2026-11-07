@@ -145,6 +145,13 @@ struct TransactionRow: View {
     let transaction: WalletTransaction
     var showsDate = false
 
+    /// The wallet's currency code when it is not the main currency.
+    private var foreignCode: String? {
+        guard transaction.type != .transfer else { return nil }
+        let code = library.code(of: library.wallet(transaction.walletID))
+        return code.lowercased() == library.general.code.lowercased() ? nil : code
+    }
+
     private var primary: String {
         transaction.comment.isEmpty ? library.title(transaction) : transaction.comment
     }
@@ -177,10 +184,15 @@ struct TransactionRow: View {
                 Text(primary)
                     .font(.body.weight(.semibold))
                     .lineLimit(1)
-                Text(secondary)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                HStack(spacing: 6) {
+                    Text(secondary)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                    if let foreignCode {
+                        CurrencyTag(code: foreignCode)
+                    }
+                }
             }
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 2) {
@@ -217,5 +229,28 @@ struct ProgressBar: View {
             }
         }
         .frame(height: height)
+    }
+}
+
+// MARK: - CurrencyTag
+
+/// The currency stamp, the app's motif (DESIGN.md): a code in a small stamped tag wherever money is
+/// not in the main currency.
+struct CurrencyTag: View {
+    let code: String
+    /// White stamp for ink-filled surfaces.
+    var onFill = false
+
+    var body: some View {
+        Text(verbatim: code.uppercased())
+            .font(.system(size: 11, weight: .heavy, design: .rounded))
+            .padding(.horizontal, 5)
+            .padding(.vertical, 2)
+            .foregroundStyle(onFill ? Color.white : Color.brand)
+            .overlay {
+                RoundedRectangle(cornerRadius: 5, style: .continuous)
+                    .strokeBorder(onFill ? Color.white.opacity(0.75) : Color.brand, lineWidth: 1.2)
+            }
+            .accessibilityLabel(Text(verbatim: code))
     }
 }

@@ -325,6 +325,17 @@ struct TransactionEditor: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
             }
+            if let code = currency?.currencyCode, code.lowercased() != library.general.code.lowercased(), value > 0 {
+                HStack(spacing: 6) {
+                    CurrencyTag(code: code)
+                    if let converted = library.toGeneral(value, code: code) {
+                        Text("≈ \(library.money(converted))")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                    }
+                }
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 4)
@@ -545,10 +556,24 @@ private struct Keypad: View {
             .frame(height: keyHeight)
             .contentShape(.rect)
         }
-        .buttonStyle(.glass)
-        .buttonBorderShape(.roundedRectangle(radius: 18))
+        .buttonStyle(KeyStyle())
         .simultaneousGesture(LongPressGesture(minimumDuration: 0.5).onEnded { _ in
             if key == "⌫" { onClear() }
         })
+    }
+}
+
+// MARK: - KeyStyle
+
+/// Opaque keys, like the system keyboard's: the keypad is content, not the glass controls layer.
+private struct KeyStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(
+                configuration.isPressed ? Color(.systemGray4) : Color(.secondarySystemGroupedBackground),
+                in: .rect(cornerRadius: 18, style: .continuous),
+            )
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.snappy(duration: 0.12), value: configuration.isPressed)
     }
 }

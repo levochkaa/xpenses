@@ -229,7 +229,7 @@ struct SettingsView: View {
 private struct PlusBanner: View {
     var body: some View {
         HStack(spacing: 14) {
-            Image(systemName: "sparkles")
+            Image(systemName: "plus")
                 .font(.title2.weight(.bold))
                 .foregroundStyle(.white)
                 .frame(width: 48, height: 48)
@@ -247,7 +247,7 @@ private struct PlusBanner: View {
                 .foregroundStyle(.white.opacity(0.7))
         }
         .padding(16)
-        .background(Brand.mesh, in: .rect(cornerRadius: 24, style: .continuous))
+        .background(Color.brandFill, in: .rect(cornerRadius: 26, style: .continuous))
     }
 }
 

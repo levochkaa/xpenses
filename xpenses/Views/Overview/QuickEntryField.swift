@@ -11,9 +11,9 @@ struct QuickEntryField: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "sparkles")
+            Image(systemName: "square.and.pencil")
                 .font(.body.weight(.semibold))
-                .foregroundStyle(Brand.gradient)
+                .foregroundStyle(Color.brand)
             TextField("Type “coffee 4.5” or “taxi 12”", text: $text)
                 .focused($focused)
                 .submitLabel(.done)
@@ -31,7 +31,7 @@ struct QuickEntryField: View {
         }
         .padding(.horizontal, 16)
         .frame(height: 52)
-        .glassEffect(.regular.interactive(), in: .capsule)
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 18, style: .continuous))
         .animation(.snappy, value: text.isEmpty)
     }
 
