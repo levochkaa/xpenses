@@ -89,12 +89,24 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.levochkaa.xpenses.widgets
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) WIDGET_EXTENSION
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  xpensesTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: xpenses
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.levochkaa.xpenses.tests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   xpenses:
     build:
       targets:
         xpenses: all
         xpensesWidgets: all
+    test:
+      targets: [xpensesTests]
     run:
       config: Debug
       storeKitConfiguration: xpenses/Configuration.storekit

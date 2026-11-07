@@ -131,7 +131,8 @@ struct TransactionDraft: Equatable {
                 print("save: \(error)")
             }
         }
-        AppSync.refresh()
+        // Tests pass their own in-memory context; only the app's store feeds widgets.
+        if context === Persistence.context { AppSync.refresh() }
     }
 
     /// Applies (`direction` 1) or reverts (-1) a transaction's effect on its wallets.

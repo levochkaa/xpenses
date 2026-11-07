@@ -1,5 +1,6 @@
 // MainView.swift
 
+import StoreKit
 import SwiftData
 import SwiftUI
 
@@ -7,7 +8,9 @@ import SwiftUI
 
 struct MainView: View {
     @AppStorage("onboardingPaywallShown", store: .shared) private var onboardingPaywallShown = false
+    @AppStorage("reviewAskedAt", store: .shared) private var reviewAskedAt = 0
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @Query(sort: \Wallet.order) private var wallets: [Wallet]
     @Query(sort: \Category.order) private var categories: [Category]
     @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
@@ -74,6 +77,16 @@ struct MainView: View {
             await rates.refresh(base: library.general.code)
         }
         .onChange(of: fingerprint) { AppSync.refresh() }
+        .onChange(of: transactions.count(where: { !$0.example })) { _, count in
+            // Asks for a rating after the 5th, 25th and 100th real transaction, never on first launch.
+            guard !Persistence.isDemo, let milestone = [5, 25, 100].last(where: { count >= $0 }),
+                  milestone > reviewAskedAt else { return }
+            reviewAskedAt = milestone
+            Task {
+                try? await Task.sleep(for: .seconds(1.5))
+                requestReview()
+            }
+        }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             AppSync.refresh()
