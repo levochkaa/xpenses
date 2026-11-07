@@ -114,7 +114,7 @@ run_xcodebuild() {
   local status=${PIPESTATUS[0]}
   set -e
   local warnings
-  warnings="$(grep -E '(^|: )warning: ' "$log" | grep -v 'appintentsmetadataprocessor' | sort -u | wc -l | tr -d ' ')"
+  warnings="$({ grep -E '(^|: )warning: ' "$log" || true; } | { grep -v 'appintentsmetadataprocessor' || true; } | sort -u | wc -l | tr -d ' ')"
   echo "[build.sh] warnings: $warnings"
   return "$status"
 }
