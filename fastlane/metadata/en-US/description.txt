@@ -1,0 +1,29 @@
+xpenses is a fast, private expense tracker. Log a purchase in a second, see where your money goes, and keep every wallet, card and crypto balance in one place.
+
+ADD EXPENSES WITHOUT OPENING THE APP
+• Tell Siri “Log spending in xpenses” and say “coffee 4.50”
+• Add Expense on the Action Button, in Control Center or on the Lock Screen
+• Type “taxi 12” and xpenses fills in the amount, category and note
+• Home Screen and Lock Screen widgets with today’s and this month’s spending
+• A Live Activity keeps today’s total on the Lock Screen and in the Dynamic Island
+
+SEE WHERE YOUR MONEY GOES
+• Spending by category with a clear chart for any month
+• Daily spending, averages and your biggest expenses
+• A monthly budget with what’s left for today
+
+EVERY WALLET, EVERY CURRENCY
+• Cards, cash, savings and crypto wallets
+• 300+ currencies including USDT, BTC and TON, with live exchange rates
+• Transfers between wallets in different currencies
+• One total in your main currency
+
+PRIVATE BY DESIGN
+• No ads, no account, no tracking
+• Synced across your devices with iCloud
+• Export everything to CSV
+
+xpenses+ unlocks unlimited wallets, the Live Activity, CSV export, custom wallet icons and custom currencies.
+
+Terms: https://project10868033.tilda.ws/xpenses/terms
+Privacy: https://project10868033.tilda.ws/xpenses/privacy

@@ -1,2 +1,1 @@
-xpenses ist Ihr Ausgaben-Tracker. 
-Verfolgen Sie Ihre Ausgaben einfach mit schnellen Eingaben, anpassbaren Geldbörsen und geräteübergreifender Synchronisierung.
+Neu in 2.0: Ausgaben eintragen, ohne die App zu öffnen – per Siri, Aktionstaste oder Widget. Bank, Bargeld und Krypto in über 300 Währungen. Keine Werbung, kein Konto.

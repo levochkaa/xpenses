@@ -1,15 +1,29 @@
-xpenses is an application designed to help you monitor your expenses.
+xpenses is a fast, private expense tracker. Log a purchase in a second, see where your money goes, and keep every wallet, card and crypto balance in one place.
 
-Features:
-- Fast and Simple Transaction Entry: Easily and quickly record your spending activities.
-- Customizable Wallets and Categories: Personalize your wallets and categories by selecting your preferred icons and colors.
-- Cross-Device Syncing: Keep your data consistent across all your devices.
-- Integrated Calculator and Currency Converter: Utilize built-in tools for calculations and converting currencies.
-- Automatic Data Backup: Ensure your information is safely backed up without manual intervention.
-- Multiple currencies: over 300 currencies and exchange rates, including crypto.
-- Custom Currency Creation: Add new currencies if the one you need isn’t already available.
-- Clean and User-Friendly Design: Enjoy a straightforward, intuitive, and meticulously crafted user interface.
-- Search Functionality: Easily find specific transactions or categories using the search feature.
+ADD EXPENSES WITHOUT OPENING THE APP
+• Tell Siri “Log spending in xpenses” and say “coffee 4.50”
+• Add Expense on the Action Button, in Control Center or on the Lock Screen
+• Type “taxi 12” and xpenses fills in the amount, category and note
+• Home Screen and Lock Screen widgets with today’s and this month’s spending
+• A Live Activity keeps today’s total on the Lock Screen and in the Dynamic Island
+
+SEE WHERE YOUR MONEY GOES
+• Spending by category with a clear chart for any month
+• Daily spending, averages and your biggest expenses
+• A monthly budget with what’s left for today
+
+EVERY WALLET, EVERY CURRENCY
+• Cards, cash, savings and crypto wallets
+• 300+ currencies including USDT, BTC and TON, with live exchange rates
+• Transfers between wallets in different currencies
+• One total in your main currency
+
+PRIVATE BY DESIGN
+• No ads, no account, no tracking
+• Synced across your devices with iCloud
+• Export everything to CSV
+
+xpenses+ unlocks unlimited wallets, the Live Activity, CSV export, custom wallet icons and custom currencies.
 
 Terms: https://project10868033.tilda.ws/xpenses/terms
 Privacy: https://project10868033.tilda.ws/xpenses/privacy

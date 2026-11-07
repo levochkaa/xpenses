@@ -1,1 +1,1 @@
-xpenses: controle de despesas
+xpenses: controle de gastos

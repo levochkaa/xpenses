@@ -1,2 +1,1 @@
-xpenses is your personal expense tracker. 
-It simplifies monitoring your spending with quick transaction entries, customizable wallets, and cross-device syncing.
+New in 2.0: add expenses without opening the app, with Siri, the Action Button or a widget. Bank, cash and crypto wallets in 300+ currencies. No ads, no account.
