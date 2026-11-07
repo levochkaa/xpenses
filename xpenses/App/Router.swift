@@ -41,8 +41,25 @@ struct EditorRequest: Identifiable {
 
     func open(_ link: DeepLink) {
         switch link {
-        case .add(let kind):
-            add(TransactionType(rawValue: kind.rawValue) ?? .expense)
+        case .add(let kind, let prefill):
+            let type = TransactionType(rawValue: kind.rawValue) ?? .expense
+            let library = Library.fetch()
+            var draft = TransactionDraft(type: type)
+            if let amount = prefill.amount, amount > 0 { draft.amount = amount }
+            if let note = prefill.note { draft.comment = note }
+            if let name = prefill.category?.lowercased() {
+                draft.categoryID = library.categories
+                    .first {
+                        $0.type.rawValue == type
+                            .rawValue && ($0.name.lowercased() == name || $0.name.localized.lowercased() == name)
+                    }?.id
+            }
+            if let name = prefill.wallet?.lowercased() {
+                draft.walletID = library.wallets
+                    .first { $0.name.lowercased() == name || $0.name.localized.lowercased() == name }?
+                    .id
+            }
+            add(type, draft: draft)
         case .overview:
             editor = nil
             tab = .overview
