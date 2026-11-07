@@ -79,6 +79,7 @@ struct MainView: View {
         }
         #if DEBUG
         .task { await openForScreenshots() }
+        .task { await SpeechBench.runIfRequested() }
         #endif
         .task(id: library.general.code) {
             await rates.refresh(base: library.general.code)
