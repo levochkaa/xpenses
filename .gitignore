@@ -16,3 +16,6 @@ xpenses.app.dSYM.zip
 api_key.json
 report.xml
 Preview.html
+
+.build/
+xpenses.xcodeproj/

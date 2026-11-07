@@ -1,158 +1,276 @@
 // SettingsView.swift
 
+import AppIntents
 import StoreKit
+import SwiftData
 import SwiftUI
 
+// MARK: - SettingsView
+
 struct SettingsView: View {
-    @State private var showMailView = false
-    @State private var showPolicy: URL?
-    @State private var showOfferCodeRedemption = false
-    @State private var showSelectCurrency = false
-    @State private var showCategories = false
-
-    @State private var rates: Rates = .shared
-    @State private var store: Store = .shared
-    @State private var dataStore: DataStore = .shared
-    private var isSubscribed: Bool { store.isSubscribed }
-
-    @Environment(\.modelActor) private var modelActor
+    @AppStorage("colorScheme", store: .shared) private var scheme = AppColorScheme.automatic
+    @AppStorage("example", store: .shared) private var hasExamples = false
+    @Environment(\.library) private var library
     @Environment(\.openURL) private var openURL
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.requestReview) private var requestReview
+    @FocusState private var budgetFocused
+    @State private var store = Store.shared
+    @State private var budget = Budget.shared
+    @State private var router = Router.shared
+    @State private var liveActivity = AppSync.liveActivityEnabled
+    @State private var showPolicy: URL?
+    @State private var redeem = false
+    @State private var budgetText = ""
+    @State private var selectGeneral = false
 
-    @AppStorage("colorScheme", store: .shared) private var myColorScheme: MyColorScheme = .automatic
+    private var generalBinding: Binding<DynamicCurrency?> {
+        Binding(
+            get: { library.currencies.first(where: \.isGeneral) },
+            set: { currency in
+                guard let currency else { return }
+                for item in library.currencies {
+                    item.isGeneral = item.id == currency.id
+                }
+                Persistence.save()
+                Task { await Rates.shared.refresh(base: currency.currencyCode) }
+            },
+        )
+    }
 
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Button("Categories", systemImage: "archivebox") {
-                        showCategories = true
+                if !store.isSubscribed {
+                    Section {
+                        Button { router.paywall = .wallets } label: { PlusBanner() }
+                            .buttonStyle(.plain)
+                            .listRowInsets(EdgeInsets())
+                            .listRowBackground(Color.clear)
                     }
-                    Button("General Currency", systemImage: "dollarsign") {
-                        if isSubscribed {
-                            showSelectCurrency = true
-                        } else {
-                            Navigation.shared.present(.paywall(feature: .generalCurrency))
+                }
+
+                Section("Money") {
+                    Button { selectGeneral = true } label: {
+                        row("Main currency", symbol: "dollarsign", color: .income) {
+                            Text("\(library.general.code)")
+                                .foregroundStyle(.secondary)
                         }
                     }
-                    let fallback = self.colorScheme == .dark ? (MyColorScheme.dark.image ?? "") : (MyColorScheme.light.image ?? "")
-                    Picker("Theme", selection: $myColorScheme) {
-                        ForEach(MyColorScheme.allCases) { colorScheme in
-                            Label(
-                                colorScheme.title,
-                                systemImage: colorScheme.image ?? fallback
-                            )
-                            .tag(colorScheme)
+                    row("Monthly budget", symbol: "target", color: .brandPink) {
+                        TextField("No limit", text: $budgetText)
+                            .keyboardType(.decimalPad)
+                            .multilineTextAlignment(.trailing)
+                            .focused($budgetFocused)
+                            .frame(maxWidth: 140)
+                    }
+                    NavigationLink { WalletsView() } label: {
+                        row("Wallets", symbol: "wallet.bifold.fill", color: .brand) {
+                            Text("\(library.wallets.count)").foregroundStyle(.secondary)
                         }
                     }
-                    Button("Language", systemImage: "globe") {
-                        openURL(.settings)
-                    }
-                    Button("Mail developer", systemImage: "envelope") {
-                        if MailView.canSendMail {
-                            showMailView = true
-                        } else {
-                            mailView.sendMailByURL()
+                    NavigationLink { CategoriesView() } label: {
+                        row("Categories", symbol: "square.grid.2x2.fill", color: .brandOrange) {
+                            Text("\(library.categories.count)").foregroundStyle(.secondary)
                         }
                     }
-                } header: {
-                    Text("App")
                 }
 
                 Section {
-                    if !isSubscribed {
-                        Button("Subscribe to xpenses+", systemImage: "star") {
-                            Navigation.shared.present(.paywall(feature: .default))
+                    Toggle(isOn: $liveActivity) {
+                        row("Today on Lock Screen", symbol: "platter.filled.top.iphone", color: .brandPink) {
+                            EmptyView()
                         }
                     }
-
-                    Button("Terms of Service", systemImage: "doc.text") {
-                        showPolicy = .terms
+                    .onChange(of: liveActivity) { _, enabled in
+                        if enabled, !router.require(.liveActivity) {
+                            liveActivity = false
+                            return
+                        }
+                        AppSync.liveActivityEnabled = enabled
                     }
-
-                    Button("Privacy Policy", systemImage: "hand.raised") {
-                        showPolicy = .privacy
-                    }
-
-                    Button("Reedem Code", systemImage: "giftcard") {
-                        showOfferCodeRedemption = true
-                    }
-
-                    Button("Restore Purchases", systemImage: "arrow.clockwise") {
-                        Task { try await AppStore.sync() }
-                    }
+                    ShortcutsLink()
+                        .shortcutsLinkStyle(.automaticOutline)
+                        .frame(maxWidth: .infinity)
+                        .listRowBackground(Color.clear)
                 } header: {
-                    Text("Subscription")
+                    Text("Quick add")
+                } footer: {
+                    Text(
+                        "Say “Add expense in xpenses” or “Log spending in xpenses” to Siri. Put “Add expense” on the Action Button, in Control Center or on the Lock Screen from their settings.",
+                    )
                 }
 
-//                Text("\(Bundle.appVersion) (\(Bundle.buildVersion))")
-//                    .frame(maxWidth: .infinity)
-//                    .listRowBackground(Color.clear)
+                Section("App") {
+                    Picker(selection: $scheme) {
+                        ForEach(AppColorScheme.allCases) { Text($0.title).tag($0) }
+                    } label: {
+                        row("Theme", symbol: "circle.lefthalf.filled", color: .brandPurple) { EmptyView() }
+                    }
+                    Button { openURL(URL(string: UIApplication.openSettingsURLString)!) } label: {
+                        row("Language", symbol: "globe", color: Color(hex: 0x3B82F6)) { EmptyView() }
+                    }
+                    if store.isSubscribed || library.transactions.isEmpty {
+                        ShareLink(item: CSVExport(library: library), preview: SharePreview("xpenses.csv")) {
+                            row("Export to CSV", symbol: "square.and.arrow.up.fill", color: .income) { EmptyView() }
+                        }
+                    } else {
+                        Button { router.paywall = .export } label: {
+                            row("Export to CSV", symbol: "square.and.arrow.up.fill", color: .income) {
+                                Image(systemName: "lock.fill").foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    if hasExamples {
+                        Button(role: .destructive) { Ledger.removeExamples() } label: {
+                            row("Remove example transactions", symbol: "wand.and.stars", color: .expense) { EmptyView()
+                            }
+                        }
+                    }
+                }
+
+                Section("Support") {
+                    Button { requestReview() } label: {
+                        row("Rate xpenses", symbol: "star.fill", color: .yellow) { EmptyView() }
+                    }
+                    Button { mail() } label: {
+                        row("Write to the developer", symbol: "envelope.fill", color: .brand) { EmptyView() }
+                    }
+                    Button { showPolicy = .terms } label: {
+                        row("Terms of Service", symbol: "doc.text.fill", color: .gray) { EmptyView() }
+                    }
+                    Button { showPolicy = .privacy } label: {
+                        row("Privacy Policy", symbol: "hand.raised.fill", color: .gray) { EmptyView() }
+                    }
+                    Button { redeem = true } label: {
+                        row("Redeem code", symbol: "giftcard.fill", color: .brandOrange) { EmptyView() }
+                    }
+                    Button { Task { try? await AppStore.sync() } } label: {
+                        row("Restore purchases", symbol: "arrow.clockwise", color: .gray) { EmptyView() }
+                    }
+                }
+
+                Section {
+                    Text("xpenses \(Bundle.appVersion) (\(Bundle.buildVersion))")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity)
+                        .listRowBackground(Color.clear)
+                }
             }
-            .preferredColorScheme(myColorScheme.colorScheme)
             .foregroundStyle(.primary)
             .navigationTitle("Settings")
-            .sheet(isPresented: $showMailView) { mailView }
-            .sheet(item: $showPolicy) { policyView($0) }
-            .offerCodeRedemption(isPresented: $showOfferCodeRedemption)
-            .sheet(isPresented: $showSelectCurrency) {
-                SelectCurrencyView(currency: $rates.generalCurrency)
-                    .presentationCornerRadius(30)
+            .sheet(item: $showPolicy) { Safari(url: $0).ignoresSafeArea() }
+            .sheet(isPresented: $selectGeneral) {
+                SelectCurrencyView(selection: generalBinding)
             }
-            .navigationDestination(isPresented: $showCategories) {
-                CategoriesView()
+            .offerCodeRedemption(isPresented: $redeem)
+            .onAppear { budgetText = budget.monthly.map { TransactionEditor.plain($0) } ?? "" }
+            .onChange(of: budgetFocused) { _, focused in
+                guard !focused else { return }
+                let value = Double(budgetText.replacing(",", with: "."))
+                budget.monthly = (value ?? 0) > 0 ? value : nil
+                budgetText = budget.monthly.map { TransactionEditor.plain($0) } ?? ""
+                AppSync.refresh()
             }
-            .onChange(of: rates.generalCurrency) { _, newGeneralCurrency in
-                Task.background {
-                    await dataStore.currencies.forEach { $0.isGeneral = false }
-                    await modelActor.edit(model: newGeneralCurrency) { $0.isGeneral = true }
-                    await rates.fetchGeneralCurrencyIfNeeded()
+            .toolbar {
+                if budgetFocused {
+                    ToolbarItem(placement: .keyboard) {
+                        Button("Done") { budgetFocused = false }
+                    }
                 }
             }
         }
     }
 
-    func policyView(_ url: URL) -> some View {
-        Safari(url: url)
-            .frame(width: screenSize.width)
-            .ignoresSafeArea()
+    private func row(
+        _ title: LocalizedStringResource,
+        symbol: String,
+        color: Color,
+        @ViewBuilder trailing: () -> some View,
+    ) -> some View {
+        HStack(spacing: 12) {
+            SymbolTile(symbol: symbol, color: color, size: 30)
+            Text(title)
+                .foregroundStyle(.primary)
+            Spacer()
+            trailing()
+        }
     }
 
-    var mailView: MailView {
-        MailView(
-            subject: "xpenses: suggestion/issue",
-            toRecipients: ["levochkaaa@icloud.com"],
-            body: ""
-        )
+    private func mail() {
+        let subject = "xpenses \(Bundle.appVersion)".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "xpenses"
+        if let url = URL(string: "mailto:levochkaaa@icloud.com?subject=\(subject)") { openURL(url) }
     }
 }
 
-enum MyColorScheme: String, CaseIterable, Identifiable {
-    case automatic, light, dark
+// MARK: - PlusBanner
 
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .automatic: "Automatic"
-        case .light: "Light"
-        case .dark: "Dark"
+private struct PlusBanner: View {
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "sparkles")
+                .font(.title2.weight(.bold))
+                .foregroundStyle(.white)
+                .frame(width: 48, height: 48)
+                .background(.white.opacity(0.2), in: .rect(cornerRadius: 14, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("xpenses+")
+                    .font(.headline)
+                Text("Unlimited wallets, Live Activity, export and more")
+                    .font(.subheadline)
+                    .opacity(0.85)
+            }
+            .foregroundStyle(.white)
+            Spacer()
+            Image(systemName: "chevron.right")
+                .foregroundStyle(.white.opacity(0.7))
         }
+        .padding(16)
+        .background(Brand.mesh, in: .rect(cornerRadius: 24, style: .continuous))
+    }
+}
+
+// MARK: - CSVExport
+
+/// All transactions as CSV for the share sheet.
+struct CSVExport: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(exportedContentType: .commaSeparatedText) { export in
+            Data(export.csv.utf8)
+        }
+        .suggestedFileName("xpenses.csv")
     }
 
-    var image: String? {
-        switch self {
-        case .automatic: nil
-        case .light: "sun.max"
-        case .dark: "moon"
-        }
-    }
+    let library: Library
 
-    var colorScheme: ColorScheme? {
-        switch self {
-        case .automatic: nil
-        case .light: .light
-        case .dark: .dark
+    var csv: String {
+        func escape(_ value: String) -> String {
+            if value.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" }) {
+                "\"\(value.replacing("\"", with: "\"\""))\""
+            } else {
+                value
+            }
         }
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withFullDate]
+        var lines = ["Date,Type,Amount,Currency,Category,Wallet,To wallet,To amount,Note"]
+        for transaction in library.transactions.reversed() {
+            let wallet = library.wallet(transaction.walletID)
+            let to = library.wallet(transaction.transferWalletID)
+            lines.append([
+                formatter.string(from: transaction.timestamp),
+                transaction.type.rawValue,
+                TransactionEditor.plain(transaction.amount),
+                library.code(of: wallet),
+                transaction.type == .transfer ? "" : (library.category(transaction.categoryID)?.name.localized ?? ""),
+                wallet?.name.localized ?? "",
+                to?.name.localized ?? "",
+                transaction.type == .transfer ? TransactionEditor.plain(transaction.transferAmount ?? 0) : "",
+                transaction.comment,
+            ]
+                .map(escape)
+                .joined(separator: ","))
+        }
+        return lines.joined(separator: "\n")
     }
 }

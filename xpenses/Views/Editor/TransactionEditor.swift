@@ -1,0 +1,549 @@
+// TransactionEditor.swift
+
+import SwiftUI
+
+// MARK: - TransactionEditor
+
+struct TransactionEditor: View {
+    enum AmountTarget { case amount, transfer }
+
+    @Environment(\.library) private var library
+    @Environment(\.dismiss) private var dismiss
+
+    @FocusState private var noteFocused: Bool
+    @State private var type: TransactionType
+    @State private var expression: String
+    @State private var transferExpression: String
+    @State private var walletID: Wallet.ID?
+    @State private var transferWalletID: Wallet.ID?
+    @State private var categoryID: Category.ID?
+    @State private var date: Date
+    @State private var comment: String
+    @State private var target = AmountTarget.amount
+    @State private var transferEdited = false
+    @State private var addCategory = false
+    @State private var confirmDelete = false
+    @State private var saved = 0
+
+    let request: EditorRequest
+
+    private var amount: Double { Calculator.evaluate(expression) }
+    private var wallet: Wallet? { library.wallet(walletID) }
+    private var transferWallet: Wallet? { library.wallet(transferWalletID) }
+    private var needsSecondAmount: Bool {
+        type == .transfer && transferWallet != nil && library.code(of: wallet).lowercased() != library
+            .code(of: transferWallet)
+            .lowercased()
+    }
+
+    private var transferAmount: Double {
+        guard needsSecondAmount else { return amount }
+        if transferEdited { return Calculator.evaluate(transferExpression) }
+        return suggestedTransfer ?? 0
+    }
+
+    /// The amount converted to the receiving wallet's currency with the cached rates.
+    private var suggestedTransfer: Double? {
+        guard let general = library.toGeneral(amount, wallet: wallet) else { return nil }
+        let code = library.code(of: transferWallet).lowercased()
+        if code == library.general.code.lowercased() { return general }
+        guard let rate = library.rates[code] else { return nil }
+        return (general * rate * 100).rounded() / 100
+    }
+
+    private var draft: TransactionDraft {
+        TransactionDraft(
+            type: type,
+            amount: amount,
+            transferAmount: type == .transfer ? transferAmount : nil,
+            walletID: walletID,
+            transferWalletID: type == .transfer ? transferWalletID : nil,
+            categoryID: type == .transfer ? nil : categoryID,
+            timestamp: date,
+            comment: comment.trimmingCharacters(in: .whitespacesAndNewlines),
+        )
+    }
+
+    init(request: EditorRequest) {
+        self.request = request
+        let draft = request.draft
+        _type = State(initialValue: draft.type)
+        _expression = State(initialValue: draft.amount > 0 ? Self.plain(draft.amount) : "")
+        _transferExpression = State(initialValue: (draft.transferAmount ?? 0) > 0
+            ? Self.plain(draft.transferAmount ?? 0)
+            : "")
+        _walletID = State(initialValue: draft.walletID)
+        _transferWalletID = State(initialValue: draft.transferWalletID)
+        _categoryID = State(initialValue: draft.categoryID)
+        _date = State(initialValue: draft.timestamp)
+        _comment = State(initialValue: draft.comment)
+        _transferEdited = State(initialValue: request.transaction != nil)
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                ScrollView {
+                    VStack(spacing: 20) {
+                        amountHeader
+                        walletRows
+                        if type != .transfer { categoryGrid }
+                        details
+                    }
+                    .padding(.horizontal)
+                    .padding(.top, 8)
+                    .padding(.bottom, 16)
+                }
+                .scrollDismissesKeyboard(.interactively)
+
+                if !noteFocused {
+                    Keypad(
+                        onKey: input,
+                        onDelete: deleteLast,
+                        onClear: clear,
+                    )
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .animation(.snappy, value: noteFocused)
+            .background(Color(.systemGroupedBackground))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close", systemImage: "xmark") { dismiss() }
+                }
+                ToolbarItem(placement: .principal) {
+                    Picker("Type", selection: $type.animation(.snappy)) {
+                        ForEach(TransactionType.allCases) { type in
+                            Text(type.name).tag(type)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .frame(width: 250)
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save", systemImage: "checkmark", action: save)
+                        .buttonStyle(.glassProminent)
+                        .disabled(!draft.isValid)
+                }
+            }
+            .onChange(of: type) { _, newType in
+                if let category = library.category(categoryID), category.type.rawValue != newType.rawValue {
+                    categoryID = nil
+                }
+                if newType == .transfer, transferWalletID == nil {
+                    transferWalletID = library.wallets.first(where: { $0.id != walletID })?.id
+                }
+                target = .amount
+            }
+            .sheet(isPresented: $addCategory) {
+                CategoryEditor(category: nil, type: CategoryType(rawValue: type.rawValue) ?? .expense)
+            }
+            .confirmationDialog("Delete this transaction?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                Button("Delete", role: .destructive) {
+                    if let transaction = request.transaction { Ledger.delete([transaction]) }
+                    dismiss()
+                }
+            }
+            .sensoryFeedback(.success, trigger: saved)
+        }
+        .presentationDragIndicator(.visible)
+    }
+
+    // MARK: Amount
+
+    private var amountHeader: some View {
+        VStack(spacing: 6) {
+            amountText(
+                expression: expression,
+                value: amount,
+                wallet: wallet,
+                active: target == .amount,
+            )
+            .onTapGesture { target = .amount
+                noteFocused = false
+            }
+
+            if needsSecondAmount {
+                Image(systemName: "arrow.down")
+                    .font(.headline)
+                    .foregroundStyle(.secondary)
+                amountText(
+                    expression: transferEdited ? transferExpression : Self.plain(suggestedTransfer ?? 0),
+                    value: transferAmount,
+                    wallet: transferWallet,
+                    active: target == .transfer,
+                    size: 34,
+                )
+                .onTapGesture {
+                    if !transferEdited {
+                        transferExpression = Self.plain(suggestedTransfer ?? 0)
+                        transferEdited = true
+                    }
+                    target = .transfer
+                    noteFocused = false
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 18)
+    }
+
+    // MARK: Wallets
+
+    private var walletRows: some View {
+        VStack(spacing: 0) {
+            walletPicker(title: type == .transfer ? "From" : "Wallet", selection: $walletID)
+            if type == .transfer {
+                Divider().padding(.leading, 58)
+                walletPicker(title: "To", selection: $transferWalletID)
+            }
+        }
+        .card(padding: 6)
+    }
+
+    // MARK: Categories
+
+    private var categoryGrid: some View {
+        let categories = library.categories.filter { $0.type.rawValue == type.rawValue }
+        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 14) {
+            ForEach(categories) { category in
+                let selected = category.id == categoryID
+                Button {
+                    withAnimation(.snappy) { categoryID = selected ? nil : category.id }
+                } label: {
+                    VStack(spacing: 6) {
+                        CategoryTile(category: category, size: 50)
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .stroke(category.color, lineWidth: selected ? 3 : 0)
+                                    .padding(-5)
+                            }
+                            .scaleEffect(selected ? 1.04 : 1)
+                            .opacity(categoryID == nil || selected ? 1 : 0.45)
+                        Text(category.name.localized)
+                            .font(.caption.weight(selected ? .bold : .medium))
+                            .foregroundStyle(selected ? .primary : .secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
+                    .padding(.top, 5)
+                }
+                .buttonStyle(.plain)
+            }
+            Button { addCategory = true } label: {
+                VStack(spacing: 6) {
+                    RoundedRectangle(cornerRadius: 15, style: .continuous)
+                        .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [5]))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 50, height: 50)
+                        .overlay {
+                            Image(systemName: "plus").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
+                        }
+                    Text("New")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.top, 5)
+            }
+            .buttonStyle(.plain)
+        }
+        .card(padding: 14)
+        .sensoryFeedback(.selection, trigger: categoryID)
+    }
+
+    // MARK: Details
+
+    private var details: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                SymbolTile(symbol: "calendar", color: .brandOrange, size: 32)
+                DatePicker(
+                    "Date",
+                    selection: $date,
+                    in: ...Date.now.addingTimeInterval(86400 * 365),
+                    displayedComponents: [.date],
+                )
+                .font(.body.weight(.medium))
+            }
+            .padding(10)
+            Divider().padding(.leading, 54)
+            HStack(spacing: 12) {
+                SymbolTile(symbol: "text.alignleft", color: .brandPurple, size: 32)
+                TextField("Note", text: $comment, axis: .vertical)
+                    .focused($noteFocused)
+                    .submitLabel(.done)
+                    .onSubmit { noteFocused = false }
+            }
+            .padding(10)
+            if request.transaction != nil {
+                Divider().padding(.leading, 54)
+                Button(role: .destructive) { confirmDelete = true } label: {
+                    HStack(spacing: 12) {
+                        SymbolTile(symbol: "trash.fill", color: .expense, size: 32)
+                        Text("Delete transaction")
+                        Spacer()
+                    }
+                    .padding(10)
+                }
+                .foregroundStyle(Color.expense)
+            }
+        }
+        .card(padding: 6)
+    }
+
+    private func amountText(
+        expression: String,
+        value: Double,
+        wallet: Wallet?,
+        active: Bool,
+        size: CGFloat = 54,
+    ) -> some View {
+        let currency = library.currency(of: wallet)
+        let sign = type == .expense ? "−" : type == .income ? "+" : ""
+        let shown = expression.isEmpty ? "0" : expression
+        return VStack(spacing: 2) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(sign + shown)
+                    .font(.system(size: size, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.4)
+                Text(currency?.symbol ?? currency?.currencyCode ?? library.general.code)
+                    .font(.system(size: size * 0.5, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.secondary)
+            }
+            .foregroundStyle(type == .income ? Color.income : .primary)
+            .opacity(expression.isEmpty ? 0.35 : 1)
+            if Calculator.hasOperation(expression) {
+                Text("= \(library.money(value, wallet: wallet))")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 4)
+        .background {
+            if needsSecondAmount, active {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(Color.brand.opacity(0.1))
+            }
+        }
+        .animation(.snappy, value: expression)
+    }
+
+    private func walletPicker(title: LocalizedStringResource, selection: Binding<Wallet.ID?>) -> some View {
+        Menu {
+            Picker(selection: selection) {
+                ForEach(library.wallets) { wallet in
+                    Label {
+                        Text(wallet.name.localized)
+                        Text(library.money(wallet.balance, wallet: wallet))
+                    } icon: {
+                        Image(systemName: "creditcard")
+                    }
+                    .tag(Optional(wallet.id))
+                }
+            } label: {
+                EmptyView()
+            }
+        } label: {
+            let wallet = library.wallet(selection.wrappedValue)
+            HStack(spacing: 12) {
+                WalletTile(wallet: wallet, size: 38)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text(wallet?.name.localized ?? String(localized: "Select"))
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.primary)
+                }
+                Spacer()
+                if let wallet {
+                    Text(library.money(wallet.balance, wallet: wallet))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                }
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(10)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+
+    static func plain(_ value: Double) -> String {
+        value
+            .formatted(.number.precision(.fractionLength(0...6))
+                .grouping(.never)
+                .locale(Locale(identifier: "en_US_POSIX")))
+    }
+
+    // MARK: Input
+
+    private func input(_ key: String) {
+        noteFocused = false
+        if target == .transfer {
+            transferExpression = Calculator.append(key, to: transferExpression)
+        } else {
+            expression = Calculator.append(key, to: expression)
+        }
+    }
+
+    private func deleteLast() {
+        if target == .transfer {
+            if !transferExpression.isEmpty { transferExpression.removeLast() }
+        } else if !expression.isEmpty {
+            expression.removeLast()
+        }
+    }
+
+    private func clear() {
+        if target == .transfer { transferExpression = "" } else { expression = "" }
+    }
+
+    private func save() {
+        guard draft.isValid else { return }
+        if let transaction = request.transaction {
+            Ledger.update(transaction, with: draft)
+        } else {
+            Ledger.add(draft)
+        }
+        saved += 1
+        dismiss()
+    }
+}
+
+// MARK: - Calculator
+
+enum Calculator {
+    static func hasOperation(_ expression: String) -> Bool {
+        expression.dropFirst().contains(where: { $0 == "+" || $0 == "−" || $0 == "×" || $0 == "÷" })
+    }
+
+    static func append(_ key: String, to expression: String) -> String {
+        let operators: Set = ["+", "−", "×", "÷"]
+        var expression = expression
+        if key == "=" { return Editor.plain(evaluate(expression)) }
+        if operators.contains(key) {
+            guard !expression.isEmpty else { return expression }
+            if let last = expression.last, operators.contains(String(last)) { expression.removeLast() }
+            return expression + key
+        }
+        let currentNumber = expression.split(whereSeparator: { operators.contains(String($0)) })
+            .last
+            .map(String.init) ?? ""
+        let endsWithOperator = expression.last.map { operators.contains(String($0)) } ?? true
+        let number = endsWithOperator ? "" : currentNumber
+        if key == "." {
+            if number.contains(".") { return expression }
+            return expression + (number.isEmpty ? "0." : ".")
+        }
+        if let dot = number.firstIndex(of: "."),
+           number.distance(from: dot, to: number.endIndex) > 2 { return expression }
+        if number == "0" { expression.removeLast() }
+        if number.count >= 12 { return expression }
+        return expression + key
+    }
+
+    /// Evaluates "12+3.5×2" left to right with × and ÷ first.
+    static func evaluate(_ expression: String) -> Double {
+        var numbers = [Double]()
+        var ops = [Character]()
+        var current = ""
+        for character in expression {
+            if "+−×÷".contains(character), !current.isEmpty {
+                numbers.append(Double(current) ?? 0)
+                ops.append(character)
+                current = ""
+            } else {
+                current.append(character)
+            }
+        }
+        if let value = Double(current) { numbers.append(value) } else if !ops.isEmpty { ops.removeLast() }
+        guard !numbers.isEmpty else { return 0 }
+        var terms = [numbers[0]]
+        var termOps = [Character]()
+        for (index, op) in ops.enumerated() where index + 1 < numbers.count {
+            let value = numbers[index + 1]
+            switch op {
+            case "×": terms[terms.count - 1] *= value
+            case "÷": terms[terms.count - 1] = value == 0 ? 0 : terms[terms.count - 1] / value
+            default:
+                terms.append(value)
+                termOps.append(op)
+            }
+        }
+        var result = terms[0]
+        for (index, op) in termOps.enumerated() {
+            result += op == "+" ? terms[index + 1] : -terms[index + 1]
+        }
+        return max((result * 100).rounded() / 100, 0)
+    }
+}
+
+private typealias Editor = TransactionEditor
+
+// MARK: - Keypad
+
+private struct Keypad: View {
+    let onKey: (String) -> Void
+    let onDelete: () -> Void
+    let onClear: () -> Void
+
+    private let rows: [[String]] = [
+        ["7", "8", "9", "÷"],
+        ["4", "5", "6", "×"],
+        ["1", "2", "3", "−"],
+        [".", "0", "⌫", "+"],
+    ]
+
+    var body: some View {
+        Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+            ForEach(rows, id: \.self) { row in
+                GridRow {
+                    ForEach(row, id: \.self) { key in
+                        keyButton(key)
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 10)
+        .padding(.bottom, 6)
+        .background(.bar)
+    }
+
+    @ViewBuilder private func keyButton(_ key: String) -> some View {
+        let isOperator = ["+", "−", "×", "÷"].contains(key)
+        Button {
+            switch key {
+            case "⌫": onDelete()
+            default: onKey(key)
+            }
+        } label: {
+            Group {
+                if key == "⌫" {
+                    Image(systemName: "delete.left")
+                } else {
+                    Text(key)
+                }
+            }
+            .font(.system(size: isOperator ? 26 : 28, weight: isOperator ? .semibold : .medium, design: .rounded))
+            .foregroundStyle(isOperator ? Color.brand : .primary)
+            .frame(maxWidth: .infinity)
+            .frame(height: 52)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.glass)
+        .buttonBorderShape(.roundedRectangle(radius: 18))
+        .simultaneousGesture(LongPressGesture(minimumDuration: 0.5).onEnded { _ in
+            if key == "⌫" { onClear() }
+        })
+    }
+}

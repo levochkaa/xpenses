@@ -3,157 +3,84 @@
 import StoreKit
 import SwiftUI
 
-enum Feature: String, Identifiable, CaseIterable {
-    case wallets
-    case sync
-    case analytics
-    case generalCurrency
-    case search
-    case limits
-    case edit
-    case icons
-    case currencies
-    case etc
-
-    static let `default`: Feature = .wallets
-
-    var id: String { rawValue }
-    var title: String {
-        switch self {
-        case .wallets: "Wallets"
-        case .sync: "Synchronization"
-        case .analytics: "Analytics"
-        case .generalCurrency: "General Currency"
-        case .search: "Search"
-        case .limits: "No Limits"
-        case .edit: "Edit Transactions"
-        case .icons: "Custom Icons"
-        case .currencies: "Custom Currencies"
-        case .etc: "Additional Features"
-        }
-    }
-
-    var description: String { "\(title).Description" }
-    var icon: String {
-        switch self {
-        case .wallets: "creditcard"
-        case .sync: "arrow.trianglehead.2.clockwise.rotate.90.icloud"
-        case .analytics: "chart.xyaxis.line"
-        case .generalCurrency: "dollarsign.circle"
-        case .search: "magnifyingglass"
-        case .limits: "lock.open"
-        case .edit: "pencil"
-        case .icons: "photo"
-        case .currencies: "dollarsign.circle"
-        case .etc: "star"
-        }
-    }
-}
-
-struct CustomPaywallView: View {
-    @Environment(\.colorScheme) private var colorScheme
-
-    var body: some View {
-        ScrollView {
-            VStack {
-                AppIconView()
-                    .padding(.top)
-
-                Text("xpenses+")
-                    .font(.largeTitle)
-                    .bold()
-
-                ForEach(Feature.allCases) { feature in
-                    HStack(alignment: .top) {
-                        Image(systemName: feature.icon)
-                            .font(.system(.largeTitle))
-                        VStack {
-                            Text(feature.title.localized)
-                                .lineLimit(1)
-                                .font(.title2)
-                                .bold()
-                            Text(feature.description.localized)
-                                .lineLimit(2)
-                                .font(.body)
-                                .foregroundStyle(Color.secondary)
-                                .multilineTextAlignment(.center)
-                        }
-                    }
-                }
-            }
-        }
-        .background(colorScheme == .dark ? .dark : .white)
-//        .overlay(alignment: .bottom) {}
-    }
-}
-
 struct PaywallView: View {
-    @State var feature: Feature
-
-    init(feature: Feature = .wallets) {
-        _feature = State(initialValue: feature)
-    }
-
-    @State private var store: Store = .shared
     @Environment(\.dismiss) private var dismiss
+    @State private var store = Store.shared
 
-    private var width: CGFloat { screenSize.width - 16 }
+    /// The feature that led here, shown first. Nil after onboarding.
+    let feature: Feature?
+
+    private var features: [Feature] {
+        guard let feature else { return Feature.allCases }
+        return [feature] + Feature.allCases.filter { $0 != feature }
+    }
 
     var body: some View {
         SubscriptionStoreView(productIDs: store.ids) {
-            VStack(spacing: 10) {
-                AppIconView()
-                    .padding(.top)
-
-                Text("xpenses+")
-                    .font(.largeTitle)
-                    .bold()
-
-                TabView(selection: $feature) {
-                    ForEach(Feature.allCases) { feature in
-                        self.feature(feature)
-                            .tag(feature)
+            ScrollView {
+                VStack(spacing: 22) {
+                    VStack(spacing: 10) {
+                        AppIconView(scale: 1.1)
+                            .shadow(color: Color.brand.opacity(0.5), radius: 20, y: 10)
+                        Text("xpenses+")
+                            .font(.system(size: 40, weight: .heavy, design: .rounded))
+                            .foregroundStyle(.white)
+                        Text("Everything you need to see where your money goes.")
+                            .font(.headline)
+                            .multilineTextAlignment(.center)
+                            .foregroundStyle(.white.opacity(0.85))
                     }
+                    .padding(.top, 36)
+
+                    VStack(alignment: .leading, spacing: 16) {
+                        ForEach(features) { feature in
+                            HStack(alignment: .top, spacing: 14) {
+                                SymbolTile(symbol: feature.symbol, color: feature.color, size: 40)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(feature.title)
+                                        .font(.headline)
+                                    Text(feature.subtitle)
+                                        .font(.subheadline)
+                                        .opacity(0.8)
+                                }
+                                .foregroundStyle(.white)
+                            }
+                        }
+                    }
+                    .padding(20)
+                    .background(.white.opacity(0.12), in: .rect(cornerRadius: 26, style: .continuous))
                 }
-                .tabViewStyle(.page)
+                .padding(.horizontal, 20)
             }
+            .scrollIndicators(.hidden)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Brand.mesh.ignoresSafeArea())
         }
-        .storeButton(.hidden, for: .redeemCode)
-        .storeButton(.hidden, for: .restorePurchases)
-        .storeButton(.visible, for: .cancellation)
         .subscriptionStoreControlStyle(.prominentPicker)
-        .subscriptionStoreButtonLabel(.action)
-//        .subscriptionStorePolicyDestination(for: .termsOfService) { policy(.terms) }
-//        .subscriptionStorePolicyDestination(for: .privacyPolicy) { policy(.privacy) }
+        .subscriptionStoreButtonLabel(.multiline)
+        .storeButton(.visible, for: .restorePurchases)
+        .storeButton(.visible, for: .policies)
+        .subscriptionStorePolicyDestination(url: .terms, for: .termsOfService)
+        .subscriptionStorePolicyDestination(url: .privacy, for: .privacyPolicy)
+        .tint(.brand)
+        .overlay(alignment: .topTrailing) {
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.body.weight(.bold))
+                    .frame(width: 36, height: 36)
+            }
+            .buttonStyle(.glass)
+            .buttonBorderShape(.circle)
+            .padding(.trailing, 16)
+            .padding(.top, 8)
+            .accessibilityLabel(Text("Close"))
+        }
         .onInAppPurchaseCompletion { _, result in
-            guard case let .success(.success(.verified(transaction))) = result else { return }
-            await store.update(transaction.subscriptionStatus)
+            guard case .success(.success(.verified)) = result else { return }
+            await store.refresh()
             dismiss()
         }
-        .interactiveDismissDisabled()
     }
-
-    @ViewBuilder func feature(_ feature: Feature) -> some View {
-        VStack {
-            Image(systemName: feature.icon)
-                .font(.system(.largeTitle))
-            Text(feature.title.localized)
-                .lineLimit(1)
-                .font(.title2)
-                .bold()
-            Text(feature.description.localized)
-                .lineLimit(2)
-                .font(.body)
-                .foregroundStyle(Color.secondary)
-                .multilineTextAlignment(.center)
-        }
-        .padding(20)
-        .background(.bar)
-        .clipShape(.rect(cornerRadius: 20))
-        .padding(.horizontal)
-    }
-}
-
-#Preview {
-    PaywallView()
 }

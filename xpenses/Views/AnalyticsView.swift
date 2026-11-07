@@ -1,154 +1,280 @@
 // AnalyticsView.swift
 
-import SwiftData
+import Charts
 import SwiftUI
 
 struct AnalyticsView: View {
-    @State private var month: Month = .from(calendar.component(.month, from: .now))
-    @State private var year: Int = calendar.component(.year, from: .now)
-    @State private var transactionType: TransactionType = .expense
+    private struct Slice: Identifiable {
+        let category: Category?
+        let amount: Double
 
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelActor) private var modelActor
-    @State private var dataStore: DataStore = .shared
-    @State private var rates: Rates = .shared
-    private var currentRates: [String: Double] { rates.currentRates }
+        var id: String { category?.id.uuidString ?? "none" }
+        var name: String { category?.name.localized ?? String(localized: "No category") }
+        var color: Color { category?.color ?? .gray }
+    }
+
+    @Environment(\.library) private var library
+    @State private var month = DateInterval.month().start
+    @State private var kind = CategoryType.expense
+    @State private var selectedAngle: Double?
+
+    private var interval: DateInterval { .month(month) }
     private var transactions: [WalletTransaction] {
-        dataStore.transactions
-            .sorted(by: { $0.timestamp > $1.timestamp })
-            .filter { $0.type != .transfer }
+        library.transactions(in: interval).filter { $0.type.rawValue == kind.rawValue }
     }
 
-    private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
-    private var categories: [(Category, Double)] {
-        dataStore.categories.map { category in
-            let transactions = currentTransactions.filter { $0.categoryID == category.id }
-            let sum = sum(transactions)
-            return (category, sum)
-        }.sorted(by: { $0.1 < $1.1 })
-    }
-
-    private var currencies: [DynamicCurrency] { dataStore.currencies }
-    private var icons: [DynamicWalletIcon] { dataStore.icons }
-
-    private var currentTransactions: [WalletTransaction] {
-        transactions
-            .filter { $0.month == month.number && $0.type == transactionType && $0.year == year }
-    }
-
-    private var months: [Month] {
-        var months = Set<Int>()
+    private var slices: [Slice] {
+        var totals = [Category.ID?: Double]()
         for transaction in transactions {
-            if year == calendar.component(.year, from: transaction.timestamp) {
-                months.insert(calendar.component(.month, from: transaction.timestamp))
-            }
+            totals[transaction.categoryID, default: 0] += library.toGeneral(
+                transaction.amount,
+                wallet: library.wallet(transaction.walletID),
+            ) ?? 0
         }
-        return Array(months).sorted().map { .from($0) }
-    }
-
-    private var years: [Int] {
-        var years = Set<Int>()
-        for transaction in transactions {
-            years.insert(calendar.component(.year, from: transaction.timestamp))
-        }
-        return Array(years).sorted()
+        return totals.map { Slice(category: library.category($0.key), amount: $0.value) }
+            .filter { $0.amount > 0 }
+            .sorted { $0.amount > $1.amount }
     }
 
     var body: some View {
+        let slices = slices
+        let total = slices.reduce(0) { $0 + $1.amount }
         NavigationStack {
-            Form {
-                Section {
-                    if years.count > 1 {
-                        Picker(selection: $year) {
-                            ForEach(years, id: \.self) { year in
-                                Text(String(year))
-                                    .tag(year)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                        .listRowSeparator(.hidden, edges: .bottom)
-                    }
-
-                    if months.count > 1 {
-                        Picker(selection: $month) {
-                            ForEach(months) { month in
-                                Text(calendar.shortMonthSymbols[month.number - 1])
-                                    .tag(month)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                        .listRowSeparator(.hidden, edges: .bottom)
-                    }
-
-                    Picker(selection: $transactionType) {
-                        ForEach(TransactionType.allCases.filter { $0 != .transfer }) { type in
-                            Text(type.name)
-                                .tag(type)
-                        }
+            ScrollView {
+                VStack(spacing: 20) {
+                    monthSwitcher
+                    Picker("Type", selection: $kind.animation(.snappy)) {
+                        Text("Expenses").tag(CategoryType.expense)
+                        Text("Income").tag(CategoryType.income)
                     }
                     .pickerStyle(.segmented)
-                    .listRowSeparator(.hidden, edges: .bottom)
-                } header: {
-                    Text("Filters")
-                }
 
-                Section {
-                    ForEach(categories, id: \.0) { category, sum in
-                        categoryView(category, sum: sum)
-                    }
-                    categoryView()
-                } header: {
-                    HStack {
-                        Text("Categories")
-                        Spacer()
-                        sumText(currentTransactions)
+                    if slices.isEmpty {
+                        ContentUnavailableView(
+                            kind == .expense ? "No expenses this month" : "No income this month",
+                            systemImage: "chart.pie",
+                            description: Text("Transactions you add will show up here."),
+                        )
+                        .frame(minHeight: 320)
+                    } else {
+                        donut(slices, total: total)
+                        stats(total: total)
+                        dailyChart
+                        breakdown(slices, total: total)
                     }
                 }
+                .padding(.horizontal)
+                .padding(.bottom, 32)
             }
+            .background(Color(.systemGroupedBackground))
             .navigationTitle("Analytics")
         }
-        .onAppear {
-            if let transaction = transactions.first {
-                month = .from(calendar.component(.month, from: transaction.timestamp))
-                year = calendar.component(.year, from: transaction.timestamp)
-            }
-        }
     }
 
-    @ViewBuilder func categoryView(_ category: Category? = nil, sum: Double? = nil) -> some View {
-        let transactions = currentTransactions.filter { $0.categoryID == category?.id }
-        if !transactions.isEmpty {
-            HStack {
-                if let category {
-                    CategoryIconView(icon: category.icon, color: category.color)
-                } else {
-                    CategoryIconView(icon: .creditcard)
+    // MARK: Month
+
+    private var monthSwitcher: some View {
+        HStack {
+            Button { shift(-1) } label: { Image(systemName: "chevron.left").frame(width: 32, height: 32) }
+            Spacer()
+            Text(month.formatted(.dateTime.month(.wide).year()))
+                .font(.headline)
+                .contentTransition(.numericText())
+            Spacer()
+            Button { shift(1) } label: { Image(systemName: "chevron.right").frame(width: 32, height: 32) }
+                .disabled(calendar.isDate(month, equalTo: .now, toGranularity: .month))
+        }
+        .font(.headline)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .glassEffect(.regular.interactive(), in: .capsule)
+    }
+
+    // MARK: Daily
+
+    private var dailyChart: some View {
+        let range = calendar.range(of: .day, in: .month, for: month) ?? 1..<31
+        let days: [(Date, Double)] = range.compactMap { day in
+            guard let date = calendar.date(bySetting: .day, value: day, of: month), date <= .now || !calendar.isDate(
+                month,
+                equalTo: .now,
+                toGranularity: .month,
+            ) else { return nil }
+            let sum = transactions
+                .filter { calendar.isDate($0.timestamp, inSameDayAs: date) }
+                .reduce(0) { $0 + (library.toGeneral($1.amount, wallet: library.wallet($1.walletID)) ?? 0) }
+            return (date, sum)
+        }
+        let average = days.isEmpty ? 0 : days.reduce(0) { $0 + $1.1 } / Double(days.count)
+        return VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(title: "By day")
+            Chart {
+                ForEach(days, id: \.0) { date, amount in
+                    BarMark(x: .value("Day", date, unit: .day), y: .value("Amount", amount))
+                        .clipShape(.rect(cornerRadius: 3))
+                        .foregroundStyle(kind == .expense
+                            ? AnyShapeStyle(Brand.gradient)
+                            : AnyShapeStyle(Color.income.gradient))
                 }
-                Text((category?.name ?? "No category").localized)
-                Spacer()
-                sumText(transactions, sum: sum)
+                if average > 0 {
+                    RuleMark(y: .value("Average", average))
+                        .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 4]))
+                        .foregroundStyle(.secondary)
+                        .annotation(position: .top, alignment: .leading) {
+                            Text("avg \(library.money(average, compact: true))")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                        }
+                }
             }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .day, count: 7)) { _ in
+                    AxisValueLabel(format: .dateTime.day())
+                }
+            }
+            .chartYAxis {
+                AxisMarks(position: .trailing) { value in
+                    AxisGridLine()
+                    AxisValueLabel {
+                        if let amount = value.as(Double.self) { Text(library.money(amount, compact: true)) }
+                    }
+                }
+            }
+            .frame(height: 180)
+            .card()
         }
     }
 
-    @ViewBuilder func sumText(_ transactions: [WalletTransaction], sum: Double? = nil) -> some View {
-        let sum = sum ?? self.sum(transactions)
-        Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: rates.generalCurrency.shortCode))")
-    }
+    // MARK: Donut
 
-    func sum(_ transactions: [WalletTransaction]) -> Double {
-        var sum = 0.0
-        for transaction in transactions {
-            let wallet = wallets.first { $0.id == transaction.walletID }
-            let currency = currencies.first { $0.id == wallet?.currencyID }
-            guard let currency, let rate = currentRates[currency.currencyCode.lowercased()] else { continue }
-            sum += transaction.rawAmount / rate
+    private func donut(_ slices: [Slice], total: Double) -> some View {
+        let selected = selectedSlice(slices)
+        return Chart(slices) { slice in
+            SectorMark(
+                angle: .value("Amount", slice.amount),
+                innerRadius: .ratio(0.64),
+                outerRadius: .ratio(selected?.id == slice.id ? 1 : 0.94),
+                angularInset: 2,
+            )
+            .cornerRadius(6)
+            .foregroundStyle(slice.color.gradient)
+            .opacity(selected == nil || selected?.id == slice.id ? 1 : 0.4)
         }
-        return sum
+        .chartAngleSelection(value: $selectedAngle)
+        .chartBackground { _ in
+            VStack(spacing: 4) {
+                Text(selected?.name ?? String(localized: kind == .expense ? "Spent" : "Earned"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Text(library.money(selected?.amount ?? total))
+                    .font(.system(size: 30, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                    .minimumScaleFactor(0.6)
+                    .lineLimit(1)
+                if let selected, total > 0 {
+                    Text((selected.amount / total).formatted(.percent.precision(.fractionLength(0))))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(selected.color)
+                }
+            }
+            .frame(maxWidth: 170)
+        }
+        .frame(height: 280)
+        .padding(.vertical, 8)
+        .card()
+        .animation(.snappy, value: selectedAngle)
     }
-}
 
-#Preview {
-    AnalyticsView()
-        .modelContainer(for: models, inMemory: true)
+    // MARK: Stats
+
+    private func stats(total: Double) -> some View {
+        let days: Int = {
+            if calendar.isDate(month, equalTo: .now, toGranularity: .month) {
+                return calendar.component(.day, from: .now)
+            }
+            return calendar.range(of: .day, in: .month, for: month)?.count ?? 30
+        }()
+        let biggest = transactions.max { a, b in
+            (library.toGeneral(a.amount, wallet: library.wallet(a.walletID)) ?? 0) < (library.toGeneral(
+                b.amount,
+                wallet: library.wallet(b.walletID),
+            ) ?? 0)
+        }
+        return HStack(spacing: 12) {
+            stat("Per day", value: library.money(total / Double(max(days, 1))), symbol: "calendar", color: .brand)
+            stat(
+                "Biggest",
+                value: biggest.map { library.amountText($0) } ?? "—",
+                symbol: "arrow.up.forward",
+                color: .brandPink,
+            )
+            stat("Count", value: "\(transactions.count)", symbol: "number", color: .brandOrange)
+        }
+    }
+
+    private func stat(_ title: LocalizedStringResource, value: String, symbol: String, color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SymbolTile(symbol: symbol, color: color, size: 28)
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Text(value)
+                .font(.subheadline.weight(.bold))
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+        }
+        .card(padding: 12)
+    }
+
+    // MARK: Breakdown
+
+    private func breakdown(_ slices: [Slice], total: Double) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(title: "Categories")
+            VStack(spacing: 16) {
+                ForEach(slices) { slice in
+                    HStack(spacing: 12) {
+                        CategoryTile(category: slice.category, size: 40)
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text(slice.name)
+                                    .font(.subheadline.weight(.semibold))
+                                Text((slice.amount / max(total, 1)).formatted(.percent.precision(.fractionLength(0))))
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.secondary)
+                                Spacer()
+                                Text(library.money(slice.amount))
+                                    .font(.subheadline.weight(.semibold))
+                                    .monospacedDigit()
+                            }
+                            ProgressBar(
+                                value: slice.amount / max(slices.first?.amount ?? 1, 1),
+                                color: slice.color,
+                                height: 6,
+                            )
+                        }
+                    }
+                }
+            }
+            .card()
+        }
+    }
+
+    private func shift(_ months: Int) {
+        withAnimation(.snappy) {
+            month = calendar.date(byAdding: .month, value: months, to: month) ?? month
+        }
+    }
+
+    private func selectedSlice(_ slices: [Slice]) -> Slice? {
+        guard let selectedAngle else { return nil }
+        var cumulative = 0.0
+        for slice in slices {
+            cumulative += slice.amount
+            if selectedAngle <= cumulative { return slice }
+        }
+        return nil
+    }
 }

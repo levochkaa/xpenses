@@ -1,190 +1,183 @@
 // CategoriesView.swift
 
-import SwiftUI
 import SwiftData
+import SwiftUI
+
+// MARK: - CategoriesView
 
 struct CategoriesView: View {
-    @State private var showAddCategory = false
-    @State private var editCategory: Category?
-    @State private var editMode: EditMode = .inactive
-    @State private var selectedCategoriesIDs = Set<Category.ID>()
-    @State private var query = ""
-    
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelActor) private var modelActor
-    @State private var dataStore: DataStore = .shared
-    @State private var store: Store = .shared
-    private var isSubscribed: Bool { store.isSubscribed }
-    private var categories: [Category] {
-        let categories = dataStore.categories.sorted(by: { $0.order < $1.order })
-        guard !query.isEmpty else { return categories }
-        return categories.filter { $0.filtered(query: query.lowercased()) }
-    }
-    
+    @Environment(\.library) private var library
+    @State private var type = CategoryType.expense
+    @State private var edit: Category?
+    @State private var add = false
+
+    private var categories: [Category] { library.categories.filter { $0.type == type } }
+
     var body: some View {
-        NavigationStack {
-            If(categories.isEmpty) {
-                ScrollView {
-                    ContentUnavailableView {
-                        Label("No categories available", systemImage: "archivebox")
-                    } description: {
-                        Text("Create one with a plus button")
-                    } actions: {
-                        Button {
-                            showAddCategory = true
-                        } label: {
-                            Label("Add category", systemImage: "plus")
-                        }
-                        .buttonStyle(.borderedProminent)
-                    }
-                    .frame(height: screenSize.height / 1.5)
+        List {
+            Section {
+                Picker("Type", selection: $type) {
+                    Text("Expenses").tag(CategoryType.expense)
+                    Text("Income").tag(CategoryType.income)
                 }
-            } else: {
-                List(selection: $selectedCategoriesIDs) {
-                    ForEach(categories) { category in
-                        item(category)
-                    }
-                    .onMove { from, to in
-                        var tempCategories = categories
-                        tempCategories.move(fromOffsets: from, toOffset: to)
-                        tempCategories
-                            .enumerated()
-                            .forEach { index, temp in
-                                categories.first(where: { $0.id == temp.id })?.order = index
-                            }
-                    }
-                }
-                .environment(\.editMode, $editMode)
-                .contextMenu(forSelectionType: Category.ID.self) { _ in
-                    Button("Deselect", systemImage: "circle") {
-                        withAnimation {
-                            editMode = .inactive
-                        }
-                    }
-                    Button("Delete", systemImage: "trash", role: .destructive) {
-                        Task.background {
-                            let categories = await categories
-                            await modelActor.delete(
-                                models: selectedCategoriesIDs.compactMap { id in
-                                    categories.first { $0.id == id }
-                                }
-                            )
-                            await main {
-                                withAnimation {
-                                    editMode = .inactive
-                                }
-                            }
-                        }
-                    }
-                }
+                .pickerStyle(.segmented)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
             }
-            .navigationTitle("Categories")
-            .searchable(text: $query, prompt: "Search categories...")
-            .sheet(item: $editCategory) { category in
-                CategoryView(category: category)
-                    .presentationCornerRadius(30)
-            }
-            .sheet(isPresented: $showAddCategory) {
-                CategoryView(category: nil)
-                    .presentationCornerRadius(30)
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(systemImage: editMode == .active ? "checkmark" : "pencil") {
-                        withAnimation {
-                            editMode = editMode == .active ? .inactive : .active
+            Section {
+                ForEach(categories) { category in
+                    Button { edit = category } label: {
+                        HStack(spacing: 12) {
+                            CategoryTile(category: category, size: 36)
+                            Text(category.name.localized).foregroundStyle(.primary)
+                            Spacer()
                         }
                     }
-                    .bold()
-                    .disabled(categories.isEmpty)
+                    .swipeActions {
+                        Button("Delete", systemImage: "trash", role: .destructive) {
+                            Persistence.context.delete(category)
+                            Ledger.commit()
+                        }
+                    }
                 }
-                
-                ToolbarItem(placement: .topBarTrailing) {
-                    if editMode == .active {
-                        Button(systemImage: "trash", role: .destructive) {
-                            Task.background {
-                                let categories = await categories
-                                await modelActor.delete(
-                                    models: selectedCategoriesIDs.compactMap { id in
-                                        categories.first { $0.id == id }
-                                    }
-                                )
-                                await main {
-                                    withAnimation {
-                                        editMode = .inactive
-                                    }
-                                }
-                            }
-                        }
-                        .bold()
-                        .tint(.red)
-                        .disabled(selectedCategoriesIDs.isEmpty)
-                    } else {
-                        Button(systemImage: "plus") {
-                            if categories.count < 5 || isSubscribed {
-                                showAddCategory = true
-                            } else {
-                                Navigation.shared.present(.paywall(feature: .limits))
-                            }
-                        }
+                .onMove { from, to in
+                    var list = categories
+                    list.move(fromOffsets: from, toOffset: to)
+                    for (index, category) in list.enumerated() {
+                        category.order = index
                     }
+                    Ledger.commit()
                 }
             }
         }
-    }
-    
-    func item(_ category: Category) -> some View {
-        Button {
-            editCategory = category
-        } label: {
-            HStack {
-                CategoryIconView(icon: category.icon, color: category.color)
-                Text(category.name.localized)
-                Spacer()
+        .navigationTitle("Categories")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) { EditButton() }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Add category", systemImage: "plus") { add = true }
             }
         }
-        .foregroundStyle(.primary)
-        .swipeActions(edge: .leading) {
-            Button(systemImage: "pencil") {
-                editCategory = category
-            }
-            .tint(.orange)
-        }
-        .swipeActions(edge: .trailing) {
-            Button(systemImage: "trash", role: .destructive) {
-                Task.background {
-                    await modelActor.delete(model: category)
-                }
-            }
-        }
-        .contextMenu {
-            if selectedCategoriesIDs.contains(category.id) {
-                Button("Deselect", systemImage: "circle") {
-                    withAnimation {
-                        _ = selectedCategoriesIDs.remove(category.id)
-                    }
-                }
-            } else {
-                Button("Select", systemImage: "checkmark.circle") {
-                    withAnimation {
-                        editMode = .active
-                        selectedCategoriesIDs.insert(category.id)
-                    }
-                }
-            }
-            Button("Edit", systemImage: "pencil") {
-                editCategory = category
-            }
-            Button("Delete", systemImage: "trash", role: .destructive) {
-                Task.background {
-                    await modelActor.delete(model: category)
-                }
-            }
-        }
+        .sheet(item: $edit) { CategoryEditor(category: $0, type: $0.type) }
+        .sheet(isPresented: $add) { CategoryEditor(category: nil, type: type) }
     }
 }
 
-#Preview {
-    CategoriesView()
-        .modelContainer(for: models, inMemory: true)
+// MARK: - CategoryEditor
+
+struct CategoryEditor: View {
+    static let palette: [Color] = [
+        Color(hex: 0x5B4BFF), Color(hex: 0x8B5CF6), Color(hex: 0xD946EF), Color(hex: 0xFF4F9A), Color(hex: 0xFF5B6B),
+        Color(hex: 0xFF7A1A),
+        Color(hex: 0xFF9F2E), Color(hex: 0xF5C518), Color(hex: 0x84CC16), Color(hex: 0x14C27A), Color(hex: 0x14B8A6),
+        Color(hex: 0x06B6D4),
+        Color(hex: 0x3B82F6), Color(hex: 0x64748B),
+    ]
+
+    @Environment(\.library) private var library
+    @Environment(\.dismiss) private var dismiss
+    @FocusState private var nameFocused
+    @State private var name: String
+    @State private var icon: CategoryIcon
+    @State private var color: Color
+    @State private var type: CategoryType
+
+    let category: Category?
+
+    init(category: Category?, type: CategoryType) {
+        self.category = category
+        _name = State(initialValue: category?.name.localized ?? "")
+        _icon = State(initialValue: category?.icon ?? .basket)
+        _color = State(initialValue: category?.color ?? Self.palette[0])
+        _type = State(initialValue: category?.type ?? type)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    VStack(spacing: 14) {
+                        SymbolTile(symbol: icon.filledImage, color: color, size: 76)
+                        TextField("Name", text: $name)
+                            .font(.title3.weight(.bold))
+                            .multilineTextAlignment(.center)
+                            .focused($nameFocused)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .listRowBackground(Color.clear)
+                }
+                Section {
+                    Picker("Type", selection: $type) {
+                        Text("Expense").tag(CategoryType.expense)
+                        Text("Income").tag(CategoryType.income)
+                    }
+                    .pickerStyle(.segmented)
+                }
+                Section("Color") {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 12) {
+                        ForEach(Self.palette.indices, id: \.self) { index in
+                            let swatch = Self.palette[index]
+                            Circle()
+                                .fill(swatch.gradient)
+                                .frame(width: 34, height: 34)
+                                .overlay {
+                                    if swatch.components.hex == color.components.hex {
+                                        Image(systemName: "checkmark")
+                                            .font(.caption.weight(.bold))
+                                            .foregroundStyle(.white)
+                                    }
+                                }
+                                .onTapGesture { color = swatch }
+                        }
+                    }
+                    .padding(.vertical, 4)
+                    ColorPicker("Custom color", selection: $color, supportsOpacity: false)
+                }
+                Section("Icon") {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 12) {
+                        ForEach(CategoryIcon.allCases) { item in
+                            SymbolTile(
+                                symbol: item.filledImage,
+                                color: item == icon ? color : Color(.tertiaryLabel),
+                                size: 42,
+                            )
+                            .onTapGesture { icon = item }
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+            }
+            .navigationTitle(category == nil ? "New category" : "Edit category")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close", systemImage: "xmark") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save", systemImage: "checkmark", action: save)
+                        .buttonStyle(.glassProminent)
+                        .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+            .onAppear { if category == nil { nameFocused = true } }
+        }
+    }
+
+    private func save() {
+        if let category {
+            if category.name.localized != name { category.name = name }
+            category.icon = icon
+            category.colorComponents = color.components
+            category.type = type
+        } else {
+            Persistence.context.insert(Category(
+                name: name,
+                icon: icon,
+                color: color,
+                type: type,
+                order: (library.categories.map(\.order).max() ?? -1) + 1,
+            ))
+        }
+        Ledger.commit()
+        dismiss()
+    }
 }

@@ -1,0 +1,102 @@
+name: xpenses
+options:
+  bundleIdPrefix: com.levochkaa
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    DEVELOPMENT_TEAM: 7Z2WHPKU8W
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: NO
+    SWIFT_EMIT_LOC_STRINGS: YES
+targets:
+  xpenses:
+    type: application
+    platform: iOS
+    sources:
+      - path: xpenses
+        excludes:
+          - "Info.plist"
+          - "**/.DS_Store"
+      - path: Shared
+    info:
+      path: xpenses/Info.plist
+      properties:
+        CFBundleDisplayName: xpenses
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.finance
+        ITSAppUsesNonExemptEncryption: false
+        UIApplicationSupportsIndirectInputEvents: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: launchScreenIcon
+          UIImageRespectsSafeAreaInsets: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [remote-notification]
+        NSSupportsLiveActivities: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.levochkaa.xpenses
+            CFBundleURLSchemes: [xpenses]
+    entitlements:
+      path: xpenses/xpenses.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.icloud-container-identifiers: [iCloud.xpenses]
+        com.apple.developer.icloud-services: [CloudKit]
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
+        com.apple.security.application-groups: [group.com.levochkaa.xpenses.shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.levochkaa.xpenses
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        DEVELOPMENT_ASSET_PATHS: "\"xpenses/Preview Assets.xcassets\""
+        ENABLE_PREVIEWS: YES
+    dependencies:
+      - target: xpensesWidgets
+  xpensesWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+        excludes: ["Info.plist"]
+      - path: Shared
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: xpenses
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widgets/Widgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.levochkaa.xpenses.shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.levochkaa.xpenses.widgets
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) WIDGET_EXTENSION
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+schemes:
+  xpenses:
+    build:
+      targets:
+        xpenses: all
+        xpensesWidgets: all
+    run:
+      config: Debug
+      storeKitConfiguration: xpenses/Configuration.storekit
+    archive:
+      config: Release

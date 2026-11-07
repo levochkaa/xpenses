@@ -1,0 +1,89 @@
+// MainView.swift
+
+import SwiftData
+import SwiftUI
+
+// MARK: - MainView
+
+struct MainView: View {
+    @AppStorage("onboardingPaywallShown", store: .shared) private var onboardingPaywallShown = false
+    @Environment(\.scenePhase) private var scenePhase
+    @Query(sort: \Wallet.order) private var wallets: [Wallet]
+    @Query(sort: \Category.order) private var categories: [Category]
+    @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
+    @Query private var currencies: [DynamicCurrency]
+    @Query private var icons: [DynamicWalletIcon]
+
+    @State private var router = Router.shared
+    @State private var rates = Rates.shared
+    @State private var store = Store.shared
+    @State private var budget = Budget.shared
+
+    private var library: Library {
+        Library(
+            wallets: wallets,
+            categories: categories,
+            transactions: transactions,
+            currencies: currencies,
+            icons: icons,
+            rates: rates.rates(base: Library.General.resolve(currencies).code),
+        )
+    }
+
+    /// Changes whenever something the widgets show changes.
+    private var fingerprint: [Double] {
+        [
+            Double(transactions.count),
+            transactions.reduce(0) { $0 + $1.amount },
+            wallets.reduce(0) { $0 + $1.balance },
+            transactions.first?.timestamp.timeIntervalSince1970 ?? 0,
+            Double(rates.rates(base: library.general.code).count),
+            budget.monthly ?? 0,
+        ]
+    }
+
+    var body: some View {
+        TabView(selection: $router.tab) {
+            Tab(value: AppTab.overview) { OverviewView().hidingSystemTabBar() }
+            Tab(value: AppTab.transactions) { TransactionsView().hidingSystemTabBar() }
+            Tab(value: AppTab.analytics) { AnalyticsView().hidingSystemTabBar() }
+            Tab(value: AppTab.settings) { SettingsView().hidingSystemTabBar() }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            FloatingTabBar(selection: $router.tab) { router.add() }
+        }
+        .ignoresSafeArea(.keyboard, edges: .bottom)
+        .sheet(item: $router.editor) { request in
+            TransactionEditor(request: request)
+                .environment(\.library, library)
+        }
+        .sheet(item: $router.paywall) { feature in
+            PaywallView(feature: feature)
+        }
+        .fullScreenCover(isPresented: .init(
+            get: { !onboardingPaywallShown && store.initialized && !store.isSubscribed && !Persistence.isDemo },
+            set: { if !$0 { onboardingPaywallShown = true } },
+        )) {
+            PaywallView(feature: nil)
+        }
+        .environment(\.library, library)
+        .onOpenURL { url in
+            if let link = DeepLink(url: url) { router.open(link) }
+        }
+        .task(id: library.general.code) {
+            await rates.refresh(base: library.general.code)
+        }
+        .onChange(of: fingerprint) { AppSync.refresh() }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            AppSync.refresh()
+            Task { await rates.refresh(base: library.general.code) }
+        }
+    }
+}
+
+private extension View {
+    func hidingSystemTabBar() -> some View {
+        toolbarVisibility(.hidden, for: .tabBar)
+    }
+}

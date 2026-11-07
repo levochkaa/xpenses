@@ -2,355 +2,172 @@
 
 import SwiftUI
 
-struct TransactionsView: View {
-    @State private var showAddTransaction = false
-    @State private var editTransaction: WalletTransaction?
-    @State private var editMode: EditMode = .inactive
-    @State private var selectedTransactionsIDs = Set<WalletTransaction.ID>()
-    @State private var query = ""
+// MARK: - TransactionsView
 
-    @Environment(\.modelActor) private var modelActor
-    @State private var dataStore: DataStore = .shared
-    @State private var rates: Rates = .shared
-    private var currentRates: [String: Double] { rates.currentRates }
-    @State private var store: Store = .shared
-    private var isSubscribed: Bool { store.isSubscribed }
-    private var wallets: [Wallet] { dataStore.wallets.sorted(by: { $0.order < $1.order }) }
-    private var categories: [Category] { dataStore.categories.sorted(by: { $0.order < $1.order }) }
-    private var currencies: [DynamicCurrency] { dataStore.currencies }
-    private var icons: [DynamicWalletIcon] { dataStore.icons }
-    private var transactions: [WalletTransaction] {
-        let transactions = dataStore.transactions.sorted(by: { $0.timestamp > $1.timestamp })
-        guard !query.isEmpty else { return transactions }
-        let query = query.lowercased()
-        return transactions
-            .filter { trx in
-                let wallet = wallets.first { $0.id == trx.walletID }
-                let category = categories.first { $0.id == trx.categoryID }
-                let currency = currencies.first(where: { $0.id == wallet?.currencyID })
-                let icon = icons.first(where: { $0.id == wallet?.iconID })
-                return trx.comment.lowercased().contains(query)
-                    || (wallet?.name ?? "No wallet").localized.lowercased().contains(query)
-                    || wallet?.filtered(query: query, currency: currency, icon: icon) ?? false
-                    || (category?.name ?? "No category").localized.lowercased().contains(query)
-                    || category?.filtered(query: query) ?? false
-                    || "\(trx.amount)".contains(query)
+struct TransactionsView: View {
+    enum Filter: String, CaseIterable, Identifiable {
+        case all, expense, income, transfer
+
+        var id: String { rawValue }
+        var title: LocalizedStringResource {
+            switch self {
+            case .all: "All"
+            case .expense: "Expenses"
+            case .income: "Income"
+            case .transfer: "Transfers"
             }
+        }
     }
 
-    private var dates: [(date: Date, transactions: [WalletTransaction])] {
-        Dictionary(grouping: transactions, by: { $0.rawDate })
-            .sorted(by: { $0.key > $1.key })
-            .map { (date: $0, transactions: $1) }
+    @AppStorage("example", store: .shared) private var hasExamples = false
+    @Environment(\.library) private var library
+    @State private var router = Router.shared
+    @State private var query = ""
+    @State private var filter = Filter.all
+    @State private var walletFilter: Wallet.ID?
+
+    private var filtered: [WalletTransaction] {
+        let query = query.lowercased().trimmingCharacters(in: .whitespaces)
+        return library.transactions.filter { transaction in
+            if filter != .all, transaction.type.rawValue != filter.rawValue { return false }
+            if let walletFilter, transaction.walletID != walletFilter,
+               transaction.transferWalletID != walletFilter { return false }
+            guard !query.isEmpty else { return true }
+            let wallet = library.wallet(transaction.walletID)
+            return transaction.comment.lowercased().contains(query)
+                || library.title(transaction).lowercased().contains(query)
+                || (wallet?.name.localized.lowercased().contains(query) ?? false)
+                || Editor.plain(transaction.amount).contains(query)
+        }
+    }
+
+    private var days: [(Date, [WalletTransaction])] {
+        Dictionary(grouping: filtered, by: { calendar.startOfDay(for: $0.timestamp) })
+            .sorted { $0.key > $1.key }
     }
 
     var body: some View {
         NavigationStack {
-            If(transactions.isEmpty) {
-                ScrollView {
+            Group {
+                if library.transactions.isEmpty {
                     ContentUnavailableView {
-                        Label("No transactions available", systemImage: "arrow.left.arrow.right.square")
+                        Label("No transactions yet", systemImage: "list.bullet.rectangle.portrait")
                     } description: {
-                        Text("Create one with a plus button")
+                        Text("Add one with + or ask Siri: “Add expense in xpenses”.")
                     } actions: {
-                        Button {
-                            showAddTransaction = true
-                        } label: {
-                            Label("Add transaction", systemImage: "plus")
-                        }
-                        .buttonStyle(.borderedProminent)
+                        Button("Add transaction", systemImage: "plus") { router.add() }
+                            .buttonStyle(.glassProminent)
                     }
-                    .frame(height: screenSize.height / 1.5)
-                }
-            } else: {
-                List(selection: $selectedTransactionsIDs) {
-                    ForEach(dates, id: \.date) { date, transactions in
-                        Section {
-                            ForEach(transactions) { transaction in
-                                item(transaction)
-                            }
-                        } header: {
-                            HStack {
-                                if calendar.isDateInTomorrow(date) {
-                                    Text("Tomorrow")
-                                } else if calendar.isDateInToday(date) {
-                                    Text("Today")
-                                } else if calendar.isDateInYesterday(date) {
-                                    Text("Yesterday")
-                                } else {
-                                    Text(date, style: .date)
-                                }
-
-                                Spacer()
-
-                                let sum = sum(transactions)
-                                Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: rates.generalCurrency.shortCode))")
-                            }
-                        }
-                    }
-                }
-                .environment(\.editMode, $editMode)
-                .contextMenu(forSelectionType: WalletTransaction.ID.self) { _ in
-                    Button("Deselect", systemImage: "circle") {
-                        withAnimation {
-                            editMode = .inactive
-                        }
-                    }
-                    Button("Delete", systemImage: "trash", role: .destructive) {
-                        Task.background {
-                            let transactions = await transactions
-                            await modelActor.delete(
-                                models: selectedTransactionsIDs.compactMap { id in
-                                    transactions.first { $0.id == id }
-                                }
-                            )
-                            await main {
-                                withAnimation {
-                                    editMode = .inactive
-                                }
-                            }
-                        }
-                    }
+                } else {
+                    list
                 }
             }
             .navigationTitle("Transactions")
-            .navigationBarTitleDisplayMode(.large)
-            .background { SearchingTracker() }
-            .searchable(text: $query, prompt: "Search transactions...")
-            .sheet(item: $editTransaction) { transaction in
-                TransactionView(transaction: transaction)
-                    .presentationCornerRadius(30)
-            }
-            .sheet(isPresented: $showAddTransaction) {
-                TransactionView(transaction: nil)
-                    .presentationCornerRadius(30)
-            }
-            .safeAreaInset(edge: .bottom) {
-                SafeAreaInsetView()
-            }
+            .searchable(text: $query, prompt: "Search transactions")
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(systemImage: editMode == .active ? "checkmark" : "pencil") {
-                        withAnimation {
-                            editMode = editMode == .active ? .inactive : .active
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Picker("Type", selection: $filter) {
+                            ForEach(Filter.allCases) { Text($0.title).tag($0) }
                         }
-                    }
-                    .bold()
-                    .disabled(transactions.isEmpty)
-                }
-
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    if editMode == .active {
-                        Button(systemImage: "trash", role: .destructive) {
-                            Task.background {
-                                let transactions = await transactions
-                                await modelActor.delete(
-                                    models: selectedTransactionsIDs.compactMap { id in
-                                        transactions.first { $0.id == id }
-                                    }
-                                )
-                                await main {
-                                    withAnimation {
-                                        editMode = .inactive
-                                    }
-                                }
-                            }
+                        Picker("Wallet", selection: $walletFilter) {
+                            Text("All wallets").tag(Wallet.ID?.none)
+                            ForEach(library.wallets) { Text($0.name.localized).tag(Optional($0.id)) }
                         }
-                        .bold()
-                        .tint(.red)
-                        .disabled(selectedTransactionsIDs.isEmpty)
-                    } else {
-                        Button(systemImage: "plus") {
-                            showAddTransaction = true
-                        }
-                        .bold()
+                    } label: {
+                        Label(
+                            "Filter",
+                            systemImage: filter == .all && walletFilter == nil
+                                ? "line.3.horizontal.decrease"
+                                : "line.3.horizontal.decrease.circle.fill",
+                        )
                     }
                 }
             }
         }
     }
 
-    @ViewBuilder func item(_ transaction: WalletTransaction) -> some View {
-        let category = categories.first { $0.id == transaction.categoryID }
-        let wallet = wallets.first { $0.id == transaction.walletID }
-        let walletCurrency = currencies.first { $0.id == wallet?.currencyID }
-        let transferWallet = wallets.first { $0.id == transaction.transferWalletID }
-        let transferWalletCurrency = currencies.first { $0.id == transferWallet?.currencyID }
-        Button {
-            if isSubscribed {
-                editTransaction = transaction
-            } else {
-                Navigation.shared.present(.paywall(feature: .edit))
-            }
-        } label: {
-            if transaction.type == .transfer {
-                HStack(alignment: .top) {
-                    CategoryIconView(systemImage: "arrow.triangle.swap")
-
-                    VStack(alignment: .leading) {
-                        Text((transferWallet?.name ?? "No wallet").localized)
-                        Text((wallet?.name ?? "No wallet").localized)
-                            .foregroundStyle(.gray)
-                        if !transaction.comment.isEmpty {
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Image(systemName: "pencil.line")
-                                    .frame(width: 22)
-                                Text(transaction.comment)
-                            }
-                            .foregroundStyle(.gray)
+    private var list: some View {
+        List {
+            if hasExamples, query.isEmpty, !Persistence.isDemo {
+                Section {
+                    HStack(spacing: 12) {
+                        SymbolTile(symbol: "wand.and.stars", color: .brandPurple, size: 36)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("These are example transactions")
+                                .font(.subheadline.weight(.semibold))
+                            Text("Look around, then remove them and add your own.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
                         }
-                    }
-
-                    Spacer()
-
-                    VStack(alignment: .trailing) {
-                        if transaction.transferAmount == transaction.amount {
-                            Text(NumberFormatter.transaction.string(
-                                from: transaction.transferAmount ?? 0,
-                                code: transferWalletCurrency?.shortCode ?? "$"
-                            ))
-                        } else {
-                            Text(transaction.displayTransferAmount(code: transferWalletCurrency?.shortCode ?? "$"))
-                            Text(transaction.displayAmount(code: walletCurrency?.shortCode ?? "$"))
-                                .foregroundStyle(.gray)
-                        }
+                        Spacer()
+                        Button("Remove") { withAnimation { Ledger.removeExamples() } }
+                            .buttonStyle(.glassProminent)
+                            .controlSize(.small)
                     }
                 }
-            } else {
-                HStack(alignment: .top) {
-                    if let category {
-                        CategoryIconView(icon: category.icon, color: category.color)
-                    } else {
-                        CategoryIconView(icon: .creditcard)
-                    }
-                    VStack(alignment: .leading) {
-                        HStack(alignment: .top) {
-                            Text((category?.name ?? "No category").localized)
-                                .bold()
-                            Spacer()
-                            Text(transaction.displayAmount(code: walletCurrency?.shortCode ?? "$"))
-                                .foregroundStyle(transaction.type == .income ? .green : .primary)
+            }
+            if filtered.isEmpty {
+                ContentUnavailableView.search(text: query)
+                    .listRowBackground(Color.clear)
+            }
+            ForEach(days, id: \.0) { day, transactions in
+                Section {
+                    ForEach(transactions) { transaction in
+                        Button { router.edit(transaction) } label: {
+                            TransactionRow(transaction: transaction)
                         }
-                        VStack(alignment: .leading) {
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Image(systemName: "creditcard")
-                                    .frame(width: 22)
-                                Text((wallet?.name ?? "No wallet").localized)
-                                Spacer()
-                                if let walletCurrency,
-                                   walletCurrency.currencyCode.lowercased() != rates.generalCurrencyCode,
-                                   let rate = currentRates[walletCurrency.currencyCode.lowercased()]
-                                {
-                                    Text(transaction.displayAmount(code: rates.generalCurrency.shortCode, rate: rate))
-                                }
-                            }
-                            if !transaction.comment.isEmpty {
-                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    Image(systemName: "pencil.line")
-                                        .frame(width: 22)
-                                    Text(transaction.comment)
-                                }
+                        .buttonStyle(.plain)
+                        .swipeActions(edge: .trailing) {
+                            Button("Delete", systemImage: "trash", role: .destructive) {
+                                withAnimation { Ledger.delete([transaction]) }
                             }
                         }
-                        .foregroundStyle(.gray)
+                        .swipeActions(edge: .leading) {
+                            Button("Duplicate", systemImage: "plus.square.on.square") {
+                                var draft = TransactionDraft(transaction)
+                                draft.timestamp = .now
+                                router.add(draft: draft)
+                            }
+                            .tint(.brand)
+                        }
+                        .contextMenu {
+                            Button("Edit", systemImage: "pencil") { router.edit(transaction) }
+                            Button("Duplicate", systemImage: "plus.square.on.square") {
+                                var draft = TransactionDraft(transaction)
+                                draft.timestamp = .now
+                                router.add(draft: draft)
+                            }
+                            Button("Delete", systemImage: "trash", role: .destructive) {
+                                withAnimation { Ledger.delete([transaction]) }
+                            }
+                        }
                     }
-                }
-            }
-        }
-        .foregroundStyle(.primary)
-        .swipeActions(edge: .leading) {
-            Button(systemImage: "pencil") {
-                if isSubscribed {
-                    editTransaction = transaction
-                } else {
-                    Navigation.shared.present(.paywall(feature: .edit))
-                }
-            }
-            .tint(.orange)
-        }
-        .swipeActions(edge: .trailing) {
-            Button(systemImage: "trash", role: .destructive) {
-                Task.background {
-                    await modelActor.delete(model: transaction)
-                }
-            }
-        }
-        .contextMenu {
-            if selectedTransactionsIDs.contains(transaction.id) {
-                Button("Deselect", systemImage: "circle") {
-                    withAnimation {
-                        _ = selectedTransactionsIDs.remove(transaction.id)
+                } header: {
+                    HStack {
+                        Text(dayTitle(day))
+                        Spacer()
+                        let net = transactions.reduce(0) { $0 + library.signedGeneral($1) }
+                        Text(library.money(net, sign: true))
+                            .monospacedDigit()
+                            .foregroundStyle(net > 0 ? Color.income : .secondary)
                     }
-                }
-            } else {
-                Button("Select", systemImage: "checkmark.circle") {
-                    withAnimation {
-                        editMode = .active
-                        selectedTransactionsIDs.insert(transaction.id)
-                    }
-                }
-            }
-            Button("Edit", systemImage: "pencil") {
-                if isSubscribed {
-                    editTransaction = transaction
-                } else {
-                    Navigation.shared.present(.paywall(feature: .edit))
-                }
-            }
-            Button("Delete", systemImage: "trash", role: .destructive) {
-                Task.background {
-                    await modelActor.delete(model: transaction)
+                    .font(.subheadline.weight(.semibold))
+                    .textCase(nil)
                 }
             }
         }
+        .listStyle(.insetGrouped)
     }
 
-    @ViewBuilder func sumText(_ transactions: [WalletTransaction]) -> some View {
-        let sum = sum(transactions)
-        Text("\(sum > 0 ? "+" : "")\(NumberFormatter.transaction.string(from: sum, code: rates.generalCurrency.shortCode))")
-    }
-
-    func sum(_ transactions: [WalletTransaction]) -> Double {
-        var sum = 0.0
-        for transaction in transactions {
-            let wallet = wallets.first { $0.id == transaction.walletID }
-            let currency = currencies.first { $0.id == wallet?.currencyID }
-            guard let currency, let rate = currentRates[currency.currencyCode.lowercased()] else { continue }
-            if transaction.type == .transfer {
-                let transferWallet = wallets.first { $0.id == transaction.transferWalletID }
-                let transferWalletCurrency = currencies.first { $0.id == transferWallet?.currencyID }
-                if let transferWalletCurrency,
-                   let transferRate = currentRates[transferWalletCurrency.currencyCode.lowercased()],
-                   let transferAmount = transaction.transferAmount
-                {
-                    sum -= transaction.amount / rate
-                    sum += transferAmount / transferRate
-                }
-            } else {
-                sum += transaction.rawAmount / rate
-            }
-        }
-        return sum
+    private func dayTitle(_ day: Date) -> String {
+        if calendar.isDateInToday(day) { return String(localized: "Today") }
+        if calendar.isDateInYesterday(day) { return String(localized: "Yesterday") }
+        let sameYear = calendar.isDate(day, equalTo: .now, toGranularity: .year)
+        return day.formatted(sameYear
+            ? .dateTime.weekday(.wide).day().month(.wide)
+            : .dateTime.day().month(.wide).year())
     }
 }
 
-struct SearchingTracker: View {
-    @Environment(\.isSearching) private var isSearching
-    @Environment(\.dismissSearch) private var dismissSearch
-
-    @State private var store: Store = .shared
-    private var isSubscribed: Bool { store.isSubscribed }
-
-    var body: some View {
-        EmptyView().onChange(of: isSearching) { _, isSearching in
-            guard isSearching, !isSubscribed else { return }
-            dismissSearch()
-            Navigation.shared.present(.paywall(feature: .search))
-        }
-    }
-}
-
-#Preview {
-    MainView()
-        .modelContainer(for: models, inMemory: true)
-}
+private typealias Editor = TransactionEditor

@@ -1,3 +1,0 @@
-// Constants.swift
-
-enum Constants {}
