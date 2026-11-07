@@ -65,6 +65,26 @@ struct TransactionEditor: View {
         )
     }
 
+    // MARK: Categories
+
+    /// Categories of the current type, most used in the last 90 days first.
+    private var sortedCategories: [Category] {
+        let since = Date.now.addingTimeInterval(-90 * 86400)
+        var uses = [Category.ID: Int]()
+        for transaction in library.transactions where transaction.timestamp > since {
+            if let id = transaction.categoryID { uses[id, default: 0] += 1 }
+        }
+        return library.categories
+            .filter { $0.type.rawValue == type.rawValue }
+            .enumerated()
+            .sorted { lhs, rhs in
+                let left = uses[lhs.element.id] ?? 0
+                let right = uses[rhs.element.id] ?? 0
+                return left == right ? lhs.offset < rhs.offset : left > right
+            }
+            .map(\.element)
+    }
+
     init(request: EditorRequest) {
         self.request = request
         let draft = request.draft
@@ -206,51 +226,27 @@ struct TransactionEditor: View {
         .card(padding: 6)
     }
 
-    // MARK: Categories
-
-    private var categoryGrid: some View {
-        let categories = library.categories.filter { $0.type.rawValue == type.rawValue }
-        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 14) {
-            ForEach(categories) { category in
-                let selected = category.id == categoryID
-                Button {
-                    withAnimation(.snappy) { categoryID = selected ? nil : category.id }
-                } label: {
-                    VStack(spacing: 6) {
-                        CategoryTile(category: category, size: 50)
-                            .overlay {
-                                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                    .stroke(category.color, lineWidth: selected ? 3 : 0)
-                                    .padding(-5)
-                            }
-                            .scaleEffect(selected ? 1.04 : 1)
-                            .opacity(categoryID == nil || selected ? 1 : 0.45)
-                        Text(category.name.localized)
-                            .font(.caption.weight(selected ? .bold : .medium))
-                            .foregroundStyle(selected ? .primary : .secondary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
+    /// Up to eight categories fit as a grid; more scroll sideways in two rows, so the date and
+    /// note stay in reach above the keypad.
+    @ViewBuilder private var categoryGrid: some View {
+        let categories = sortedCategories
+        Group {
+            if categories.count > 7 {
+                ScrollView(.horizontal) {
+                    LazyHGrid(
+                        rows: [GridItem(.fixed(78), spacing: 10), GridItem(.fixed(78), spacing: 10)],
+                        spacing: 8,
+                    ) {
+                        categoryCells(categories)
                     }
-                    .padding(.top, 5)
+                    .padding(.horizontal, 2)
                 }
-                .buttonStyle(.plain)
-            }
-            Button { addCategory = true } label: {
-                VStack(spacing: 6) {
-                    RoundedRectangle(cornerRadius: 15, style: .continuous)
-                        .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [5]))
-                        .foregroundStyle(.secondary)
-                        .frame(width: 50, height: 50)
-                        .overlay {
-                            Image(systemName: "plus").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
-                        }
-                    Text("New")
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
+                .scrollIndicators(.hidden)
+            } else {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 14) {
+                    categoryCells(categories)
                 }
-                .padding(.top, 5)
             }
-            .buttonStyle(.plain)
         }
         .card(padding: 14)
         .sensoryFeedback(.selection, trigger: categoryID)
@@ -294,6 +290,53 @@ struct TransactionEditor: View {
             }
         }
         .card(padding: 6)
+    }
+
+    @ViewBuilder private func categoryCells(_ categories: [Category]) -> some View {
+        ForEach(categories) { category in
+            let selected = category.id == categoryID
+            Button {
+                withAnimation(.snappy) { categoryID = selected ? nil : category.id }
+            } label: {
+                VStack(spacing: 6) {
+                    CategoryTile(category: category, size: 50)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                .stroke(category.color, lineWidth: selected ? 3 : 0)
+                                .padding(-5)
+                        }
+                        .scaleEffect(selected ? 1.04 : 1)
+                        .opacity(categoryID == nil || selected ? 1 : 0.45)
+                    Text(category.name.localized)
+                        .font(.caption.weight(selected ? .bold : .medium))
+                        .foregroundStyle(selected ? .primary : .secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                .frame(width: 76)
+                .padding(.top, 5)
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(selected ? .isSelected : [])
+        }
+        Button { addCategory = true } label: {
+            VStack(spacing: 6) {
+                RoundedRectangle(cornerRadius: 15, style: .continuous)
+                    .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [5]))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 50, height: 50)
+                    .overlay {
+                        Image(systemName: "plus").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
+                    }
+                Text("New")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+            }
+            .frame(width: 76)
+            .padding(.top, 5)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Add category"))
     }
 
     private func amountText(
