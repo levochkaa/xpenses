@@ -1,160 +1,217 @@
 {
-  "appPolicies" : {
-    "eula" : "",
-    "policies" : [
+  "appPolicies": {
+    "eula": "",
+    "policies": [
       {
-        "locale" : "en_US",
-        "policyText" : "",
-        "policyURL" : ""
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
       }
     ]
   },
-  "identifier" : "782144F9",
-  "nonRenewingSubscriptions" : [
-
-  ],
-  "products" : [
-
-  ],
-  "settings" : {
-    "_failTransactionsEnabled" : false,
-    "_locale" : "en_US",
-    "_storefront" : "USA",
-    "_storeKitErrors" : [
-      {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Load Products"
-      },
-      {
-        "current" : {
-          "index" : 1,
-          "type" : "purchase"
+  "identifier": "782144F9",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "24.99",
+      "familyShareable": true,
+      "internalID": "A1B2C3D6",
+      "localizations": [
+        {
+          "description": "All xpenses+ features, paid once",
+          "displayName": "xpenses+ Lifetime",
+          "locale": "en_US"
         },
-        "enabled" : false,
-        "name" : "Purchase"
+        {
+          "description": "Все функции xpenses+ одной покупкой",
+          "displayName": "xpenses+ навсегда",
+          "locale": "ru"
+        }
+      ],
+      "productID": "com.levochkaa.xpenses.plus.lifetime",
+      "referenceName": "xpenses+ Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": [
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Load Products"
       },
       {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Verification"
+        "current": {
+          "index": 1,
+          "type": "purchase"
+        },
+        "enabled": false,
+        "name": "Purchase"
       },
       {
-        "current" : null,
-        "enabled" : false,
-        "name" : "App Store Sync"
+        "current": null,
+        "enabled": false,
+        "name": "Verification"
       },
       {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Subscription Status"
+        "current": null,
+        "enabled": false,
+        "name": "App Store Sync"
       },
       {
-        "current" : null,
-        "enabled" : false,
-        "name" : "App Transaction"
+        "current": null,
+        "enabled": false,
+        "name": "Subscription Status"
       },
       {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Manage Subscriptions Sheet"
+        "current": null,
+        "enabled": false,
+        "name": "App Transaction"
       },
       {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Refund Request Sheet"
+        "current": null,
+        "enabled": false,
+        "name": "Manage Subscriptions Sheet"
       },
       {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Offer Code Redeem Sheet"
+        "current": null,
+        "enabled": false,
+        "name": "Refund Request Sheet"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Offer Code Redeem Sheet"
       }
     ],
-    "_timeRate" : 0
+    "_timeRate": 0
   },
-  "subscriptionGroups" : [
+  "subscriptionGroups": [
     {
-      "id" : "23B3B9E4",
-      "localizations" : [
-
-      ],
-      "name" : "xpenses+",
-      "subscriptions" : [
+      "id": "23B3B9E4",
+      "localizations": [],
+      "name": "xpenses+",
+      "subscriptions": [
         {
-          "adHocOffers" : [
-
-          ],
-          "codeOffers" : [
-
-          ],
-          "displayPrice" : "2.99",
-          "familyShareable" : true,
-          "groupNumber" : 1,
-          "internalID" : "D43701CD",
-          "introductoryOffer" : null,
-          "localizations" : [
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "2.99",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "D43701CD",
+          "introductoryOffer": null,
+          "localizations": [
             {
-              "description" : "Plus version for a month",
-              "displayName" : "xpenses+ monthly",
-              "locale" : "en_US"
+              "description": "Plus version for a month",
+              "displayName": "xpenses+ monthly",
+              "locale": "en_US"
             },
             {
-              "description" : "Плюс версия на месяц",
-              "displayName" : "xpenses+ на месяц",
-              "locale" : "ru"
+              "description": "Плюс версия на месяц",
+              "displayName": "xpenses+ на месяц",
+              "locale": "ru"
             }
           ],
-          "productID" : "com.levochkaa.xpenses.plus.month",
-          "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "xpenses+ monthly",
-          "subscriptionGroupID" : "23B3B9E4",
-          "type" : "RecurringSubscription",
-          "winbackOffers" : [
-
-          ]
+          "productID": "com.levochkaa.xpenses.plus.month",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "xpenses+ monthly",
+          "subscriptionGroupID": "23B3B9E4",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
         },
         {
-          "adHocOffers" : [
-
-          ],
-          "codeOffers" : [
-
-          ],
-          "displayPrice" : "19.99",
-          "familyShareable" : false,
-          "groupNumber" : 1,
-          "internalID" : "C18BA633",
-          "introductoryOffer" : {
-            "internalID" : "3B85E71F",
-            "paymentMode" : "free",
-            "subscriptionPeriod" : "P3D"
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "19.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "C18BA633",
+          "introductoryOffer": {
+            "internalID": "3B85E71F",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
           },
-          "localizations" : [
+          "localizations": [
             {
-              "description" : "Plus version for a year",
-              "displayName" : "xpenses+ yearly",
-              "locale" : "en_US"
+              "description": "Plus version for a year",
+              "displayName": "xpenses+ yearly",
+              "locale": "en_US"
             },
             {
-              "description" : "Плюс версия на год",
-              "displayName" : "xpenses+ на год",
-              "locale" : "ru"
+              "description": "Плюс версия на год",
+              "displayName": "xpenses+ на год",
+              "locale": "ru"
             }
           ],
-          "productID" : "com.levochkaa.xpenses.plus.year",
-          "recurringSubscriptionPeriod" : "P1Y",
-          "referenceName" : "xpenses+ yearly",
-          "subscriptionGroupID" : "23B3B9E4",
-          "type" : "RecurringSubscription",
-          "winbackOffers" : [
-
-          ]
+          "productID": "com.levochkaa.xpenses.plus.year",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "xpenses+ yearly",
+          "subscriptionGroupID": "23B3B9E4",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "16.99",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "A1B2C3D4",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "All xpenses+ features for a year",
+              "displayName": "xpenses+ Annual",
+              "locale": "en_US"
+            },
+            {
+              "description": "Все функции xpenses+ на год",
+              "displayName": "xpenses+ на год",
+              "locale": "ru"
+            }
+          ],
+          "productID": "com.levochkaa.xpenses.plus.annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "xpenses+ Annual",
+          "subscriptionGroupID": "23B3B9E4",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "3.99",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "A1B2C3D5",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "All xpenses+ features for a month",
+              "displayName": "xpenses+ Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "Все функции xpenses+ на месяц",
+              "displayName": "xpenses+ на месяц",
+              "locale": "ru"
+            }
+          ],
+          "productID": "com.levochkaa.xpenses.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "xpenses+ Monthly",
+          "subscriptionGroupID": "23B3B9E4",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
         }
       ]
     }
   ],
-  "version" : {
-    "major" : 4,
-    "minor" : 0
+  "version": {
+    "major": 4,
+    "minor": 0
   }
 }

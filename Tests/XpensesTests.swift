@@ -203,3 +203,14 @@ struct MoneyTests {
         #expect(try context.fetchCount(FetchDescriptor<DynamicCurrency>()) == 1)
     }
 }
+
+// MARK: - OfferTests
+
+struct OfferTests {
+    @Test func crossedOutPriceEndsLikeRealPrices() throws {
+        #expect(try Offer.original(of: #require(Decimal(string: "24.99"))) == #require(Decimal(string: "39.99")))
+        #expect(Offer.original(of: 2490) == 3990)
+        #expect(Offer.original(of: 249) == 399)
+        #expect(Offer.original(of: 25) == 40)
+    }
+}

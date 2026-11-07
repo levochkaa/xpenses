@@ -121,6 +121,10 @@ fileprivate extension MainView {
         case "settings": router.tab = .settings
         default: break
         }
+        if info.arguments.contains("-paywall") {
+            try? await Task.sleep(for: .milliseconds(600))
+            router.paywall = .wallets
+        }
         if let phrase = info.argumentValue("-openEditor") {
             try? await Task.sleep(for: .milliseconds(600))
             if let result = await QuickEntryParser.parse(phrase, library: Library.fetch(), useModel: false) {

@@ -9,41 +9,62 @@ struct OnboardingView: View {
         let symbol: String
         let title: LocalizedStringResource
         let text: LocalizedStringResource
-        let chips: [(String, LocalizedStringResource)]
     }
 
     @AppStorage("firstLaunchViewShown", store: .shared) private var onboarded = false
     @Environment(\.modelContext) private var context
     @State private var page = 0
-    @State private var currency: DynamicCurrency?
-    @State private var choosing = false
     @State private var checkingCloud = false
-    @State private var currencies = [DynamicCurrency].default
 
+    /// One feature per page. Every claim here is something the app does today.
     private let pages: [Page] = [
         Page(
             symbol: "chart.pie.fill",
             title: "See where your money goes",
-            text: "Expenses, income and transfers in one clear picture, by day, month and category.",
-            chips: [("basket.fill", "Groceries"), ("fork.knife", "Eating out"), ("car.side.fill", "Transport")],
+            text: "Spending by category, day and month in one chart.",
+        ),
+        Page(
+            symbol: "text.cursor",
+            title: "Type it like a note",
+            text: "Write “coffee 4.5” and xpenses fills in the amount and the category.",
         ),
         Page(
             symbol: "mic.fill",
-            title: "Add in a second",
-            text: "Type “coffee 4.5”, tap + or ask Siri. Widgets, Control Center and the Action Button work too.",
-            chips: [
-                ("mic.fill", "Siri"),
-                ("square.grid.2x2.fill", "Widgets"),
-                ("platter.filled.top.iphone", "Live Activity"),
-            ],
+            title: "Or just say it",
+            text: "Say “Add expense by voice in xpenses” to Siri, or put it on the Action Button.",
+        ),
+        Page(
+            symbol: "square.grid.2x2.fill",
+            title: "Widgets with buttons",
+            text: "Add an expense or income from the Home Screen, Lock Screen and Control Center.",
+        ),
+        Page(
+            symbol: "platter.filled.top.iphone",
+            title: "Today on the Lock Screen",
+            text: "A Live Activity keeps today's spending in sight.",
         ),
         Page(
             symbol: "globe",
-            title: "Every wallet, every currency",
-            text: "Cards, cash and crypto with live rates for 300+ currencies. Synced with iCloud. No accounts, no ads.",
-            chips: [("creditcard.fill", "Cards"), ("bitcoinsign", "Crypto"), ("icloud.fill", "iCloud")],
+            title: "Any currency",
+            text: "Cards, cash and crypto in 300+ currencies with live exchange rates.",
+        ),
+        Page(
+            symbol: "gauge.with.dots.needle.33percent",
+            title: "Monthly budget",
+            text: "Set a limit and see how much is left this month.",
+        ),
+        Page(
+            symbol: "icloud.fill",
+            title: "Synced with iCloud",
+            text: "Your data stays in your iCloud on all your devices. No accounts, no ads.",
         ),
     ]
+
+    /// The main currency comes from the region; Settings changes it.
+    private var general: String {
+        let code = Locale.current.currency?.identifier.lowercased() ?? "usd"
+        return [DynamicCurrency].default.contains { $0.id == code } ? code : "usd"
+    }
 
     var body: some View {
         ZStack {
@@ -53,12 +74,11 @@ struct OnboardingView: View {
                     ForEach(pages.indices, id: \.self) { index in
                         pageView(pages[index]).tag(index)
                     }
-                    currencyPage.tag(pages.count)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
 
                 HStack(spacing: 8) {
-                    ForEach(0...pages.count, id: \.self) { index in
+                    ForEach(pages.indices, id: \.self) { index in
                         Capsule()
                             .fill(.white.opacity(index == page ? 1 : 0.35))
                             .frame(width: index == page ? 22 : 8, height: 8)
@@ -72,7 +92,7 @@ struct OnboardingView: View {
                         if checkingCloud {
                             Label("Looking for your data in iCloud…", systemImage: "icloud")
                         } else {
-                            Text(page == pages.count ? "Start" : "Continue")
+                            Text(page == pages.count - 1 ? "Start" : "Continue")
                         }
                     }
                     .font(.title2.weight(.semibold))
@@ -90,88 +110,27 @@ struct OnboardingView: View {
             }
         }
         .preferredColorScheme(.dark)
-        .sheet(isPresented: $choosing) {
-            SelectCurrencyView(selection: $currency)
-                .environment(
-                    \.library,
-                    Library(
-                        wallets: [],
-                        categories: [],
-                        transactions: [],
-                        currencies: currencies,
-                        icons: [],
-                        rates: [:],
-                    ),
-                )
-        }
-        .onAppear {
-            let code = Locale.current.currency?.identifier.lowercased() ?? "usd"
-            currency = currencies.first(where: { $0.id == code }) ?? currencies.first(where: { $0.id == "usd" })
-        }
-    }
-
-    private var currencyPage: some View {
-        VStack(spacing: 24) {
-            Spacer()
-            Text(currency?.symbol ?? currency?.currencyCode ?? "$")
-                .font(.system(size: 72, weight: .heavy, design: .rounded))
-                .foregroundStyle(.white)
-                .frame(width: 170, height: 170)
-                .background(.white.opacity(0.16), in: .circle)
-                .minimumScaleFactor(0.4)
-            VStack(spacing: 12) {
-                Text("Your main currency")
-                    .font(.system(size: 32, weight: .heavy, design: .rounded))
-                Text("Totals and charts use it. Wallets can still be in any currency.")
-                    .font(.body.weight(.medium))
-                    .opacity(0.85)
-            }
-            .multilineTextAlignment(.center)
-            .foregroundStyle(.white)
-            .padding(.horizontal, 28)
-            Button { choosing = true } label: {
-                HStack {
-                    Text(currency?.name.localized ?? "")
-                    Text(currency?.currencyCode ?? "").opacity(0.7)
-                    Image(systemName: "chevron.down").font(.caption.weight(.bold))
-                }
-                .font(.headline)
-                .foregroundStyle(.white)
-                .padding(.horizontal, 18)
-                .padding(.vertical, 12)
-                .background(.white.opacity(0.16), in: .capsule)
-            }
-            .buttonStyle(.plain)
-            Spacer()
-        }
     }
 
     private func pageView(_ page: Page) -> some View {
-        VStack(spacing: 28) {
+        VStack(spacing: 36) {
             Spacer()
             ZStack {
                 Circle()
                     .fill(.white.opacity(0.14))
-                    .frame(width: 210, height: 210)
+                    .frame(width: 230, height: 230)
                 Circle()
                     .fill(.white.opacity(0.18))
-                    .frame(width: 150, height: 150)
+                    .frame(width: 164, height: 164)
                 Image(systemName: page.symbol)
-                    .font(.system(size: 64, weight: .bold))
+                    .font(.system(size: 72, weight: .bold))
                     .foregroundStyle(.white)
             }
-            // Long translations drop the last chips instead of wrapping inside a capsule.
-            ViewThatFits(in: .horizontal) {
-                ForEach((1...page.chips.count).reversed(), id: \.self) { count in
-                    chips(Array(page.chips.prefix(count)))
-                }
-            }
-            .padding(.horizontal, 16)
             VStack(spacing: 12) {
                 Text(page.title)
                     .font(.system(size: 32, weight: .heavy, design: .rounded))
                 Text(page.text)
-                    .font(.body.weight(.medium))
+                    .font(.title3.weight(.medium))
                     .opacity(0.85)
             }
             .multilineTextAlignment(.center)
@@ -181,27 +140,8 @@ struct OnboardingView: View {
         }
     }
 
-    private func chips(_ chips: [(String, LocalizedStringResource)]) -> some View {
-        HStack(spacing: 8) {
-            ForEach(chips.indices, id: \.self) { index in
-                Label {
-                    Text(chips[index].1)
-                } icon: {
-                    Image(systemName: chips[index].0)
-                }
-                .font(.subheadline.weight(.semibold))
-                .lineLimit(1)
-                .fixedSize()
-                .foregroundStyle(.white)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(.white.opacity(0.16), in: .capsule)
-            }
-        }
-    }
-
     private func next() {
-        if page < pages.count {
+        if page < pages.count - 1 {
             withAnimation { page += 1 }
             return
         }
@@ -235,11 +175,10 @@ struct OnboardingView: View {
 
     private func finish() async {
         let foundCloudData = await waitForCloudData()
-        let general = currency?.id ?? "usd"
         let existingWallets = (try? context.fetchCount(FetchDescriptor<Wallet>())) ?? 0
         // A second device gets the data from iCloud; adding defaults there would duplicate it.
         if existingWallets == 0, !foundCloudData {
-            for item in currencies {
+            for item in [DynamicCurrency].default {
                 item.isGeneral = item.id == general
                 context.insert(item)
             }

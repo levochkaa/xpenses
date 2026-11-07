@@ -22,12 +22,37 @@ import SwiftUI
     private(set) var isSubscribed = Persistence.isDemo
     private(set) var initialized = false
 
-    let ids = [
-        "com.levochkaa.xpenses.plus.year",
-        "com.levochkaa.xpenses.plus.month",
-    ]
+    /// Products the paywall sells, cheapest commitment last.
+    private(set) var products = [Plan: Product]()
+
+    /// Every product that unlocks xpenses+, including the 1.x subscriptions people still pay for.
+    private let entitlementIDs = Set(["com.levochkaa.xpenses.plus.year", "com.levochkaa.xpenses.plus.month"])
+        .union(Plan.allCases.map(\.rawValue))
 
     private init() {}
+
+    func loadProducts() async {
+        guard products.isEmpty,
+              let loaded = try? await Product.products(for: Plan.allCases.map(\.rawValue)) else { return }
+        products = Dictionary(uniqueKeysWithValues: loaded.compactMap { product in
+            Plan(rawValue: product.id).map { ($0, product) }
+        })
+    }
+
+    /// Buys a plan. Returns true when xpenses+ is unlocked.
+    func purchase(_ plan: Plan) async throws -> Bool {
+        guard let product = products[plan],
+              case .success(let verification) = try await product.purchase(),
+              case .verified(let transaction) = verification else { return false }
+        await transaction.finish()
+        await refresh()
+        return isSubscribed
+    }
+
+    func restore() async {
+        try? await AppStore.sync()
+        await refresh()
+    }
 
     func start() {
         Task {
@@ -44,10 +69,69 @@ import SwiftUI
         var subscribed = false
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result, transaction.revocationDate == nil else { continue }
-            if ids.contains(transaction.productID) { subscribed = true }
+            if entitlementIDs.contains(transaction.productID) { subscribed = true }
         }
         isSubscribed = subscribed || Persistence.isDemo || Self.debugPlus
         initialized = true
+    }
+}
+
+// MARK: - Plan
+
+/// What the paywall sells since 2.0. The 1.x subscriptions stay valid but are no longer offered.
+enum Plan: String, CaseIterable, Identifiable {
+    case lifetime = "com.levochkaa.xpenses.plus.lifetime"
+    case annual = "com.levochkaa.xpenses.plus.annual"
+    case monthly = "com.levochkaa.xpenses.plus.monthly"
+
+    var id: String { rawValue }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .lifetime: "Lifetime"
+        case .annual: "Annual"
+        case .monthly: "Monthly"
+        }
+    }
+}
+
+// MARK: - Offer
+
+/// A personal lifetime discount: 24 hours from the first time this person sees the paywall.
+enum Offer {
+    static let duration: TimeInterval = 24 * 60 * 60
+    /// The lifetime price is shown as this share of the crossed-out price (24.99 of 39.99).
+    static let share = 0.625
+
+    private static let key = "offerStartedAt"
+
+    static var endsAt: Date? {
+        let start = UserDefaults.shared.double(forKey: key)
+        return start > 0 ? Date(timeIntervalSince1970: start + duration) : nil
+    }
+
+    /// Starts the clock on the first paywall view; later views keep the same deadline.
+    static func start() {
+        guard UserDefaults.shared.double(forKey: key) == 0 else { return }
+        UserDefaults.shared.set(Date.now.timeIntervalSince1970, forKey: key)
+    }
+
+    static func isActive(at date: Date = .now) -> Bool {
+        guard let endsAt else { return false }
+        return date < endsAt
+    }
+
+    /// The crossed-out price, rounded the way prices end in that currency: 39.99, 3990, 399.
+    static func original(of price: Decimal) -> Decimal {
+        let amount = NSDecimalNumber(decimal: price).doubleValue
+        let value = amount / share
+        if amount != amount.rounded() {
+            return Decimal(string: String(format: "%.2f", value.rounded(.up) - 0.01)) ?? price
+        }
+        let digits = Int(log10(max(value, 1))) + 1
+        let step = pow(10, Double(max(digits - 2, 0)))
+        let rounded = (value / step).rounded(.up) * step - (step >= 10 ? step / 10 : 0)
+        return Decimal(string: String(format: "%.0f", rounded)) ?? price
     }
 }
 
