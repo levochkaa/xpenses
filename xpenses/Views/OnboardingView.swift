@@ -75,10 +75,12 @@ struct OnboardingView: View {
                             Text(page == pages.count ? "Start" : "Continue")
                         }
                     }
-                    .font(.headline)
+                    .font(.title2.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 56)
-                    .foregroundStyle(Color.brand)
+                    .frame(height: 60)
+                    .foregroundStyle(Color.brandFill)
                 }
                 .buttonStyle(.glassProminent)
                 .tint(.white)
@@ -158,20 +160,13 @@ struct OnboardingView: View {
                     .font(.system(size: 64, weight: .bold))
                     .foregroundStyle(.white)
             }
-            HStack(spacing: 8) {
-                ForEach(page.chips.indices, id: \.self) { index in
-                    Label {
-                        Text(page.chips[index].1)
-                    } icon: {
-                        Image(systemName: page.chips[index].0)
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(.white.opacity(0.16), in: .capsule)
+            // Long translations drop the last chips instead of wrapping inside a capsule.
+            ViewThatFits(in: .horizontal) {
+                ForEach((1...page.chips.count).reversed(), id: \.self) { count in
+                    chips(Array(page.chips.prefix(count)))
                 }
             }
+            .padding(.horizontal, 16)
             VStack(spacing: 12) {
                 Text(page.title)
                     .font(.system(size: 32, weight: .heavy, design: .rounded))
@@ -183,6 +178,25 @@ struct OnboardingView: View {
             .foregroundStyle(.white)
             .padding(.horizontal, 28)
             Spacer()
+        }
+    }
+
+    private func chips(_ chips: [(String, LocalizedStringResource)]) -> some View {
+        HStack(spacing: 8) {
+            ForEach(chips.indices, id: \.self) { index in
+                Label {
+                    Text(chips[index].1)
+                } icon: {
+                    Image(systemName: chips[index].0)
+                }
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .fixedSize()
+                .foregroundStyle(.white)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(.white.opacity(0.16), in: .capsule)
+            }
         }
     }
 
