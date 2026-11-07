@@ -73,6 +73,9 @@ struct MainView: View {
         .onOpenURL { url in
             if let link = DeepLink(url: url) { router.open(link) }
         }
+        .task {
+            if !Persistence.isDemo { Dedupe.run() }
+        }
         #if DEBUG
         .task { await openForScreenshots() }
         #endif
@@ -92,6 +95,7 @@ struct MainView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
+            if !Persistence.isDemo { Dedupe.run() }
             AppSync.refresh()
             Task { await rates.refresh(base: library.general.code) }
         }

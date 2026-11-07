@@ -9,6 +9,7 @@ struct TransactionEditor: View {
 
     @Environment(\.library) private var library
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     @FocusState private var noteFocused: Bool
     @State private var type: TransactionType
@@ -82,7 +83,8 @@ struct TransactionEditor: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
+            let compact = verticalSizeClass == .compact
+            (compact ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))) {
                 ScrollView {
                     VStack(spacing: 20) {
                         amountHeader
@@ -101,8 +103,10 @@ struct TransactionEditor: View {
                         onKey: input,
                         onDelete: deleteLast,
                         onClear: clear,
+                        keyHeight: compact ? 44 : 52,
                     )
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .frame(maxWidth: compact ? 360 : .infinity, maxHeight: compact ? .infinity : nil)
+                    .transition(.move(edge: compact ? .trailing : .bottom).combined(with: .opacity))
                 }
             }
             .animation(.snappy, value: noteFocused)
@@ -495,6 +499,7 @@ private struct Keypad: View {
     let onKey: (String) -> Void
     let onDelete: () -> Void
     let onClear: () -> Void
+    var keyHeight: CGFloat = 52
 
     private let rows: [[String]] = [
         ["7", "8", "9", "÷"],
@@ -537,7 +542,7 @@ private struct Keypad: View {
             .font(.system(size: isOperator ? 26 : 28, weight: isOperator ? .semibold : .medium, design: .rounded))
             .foregroundStyle(isOperator ? Color.brand : .primary)
             .frame(maxWidth: .infinity)
-            .frame(height: 52)
+            .frame(height: keyHeight)
             .contentShape(.rect)
         }
         .buttonStyle(.glass)

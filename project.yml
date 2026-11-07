@@ -42,7 +42,8 @@ targets:
           UIColorName: LaunchBackground
           UIImageName: launchScreenIcon
           UIImageRespectsSafeAreaInsets: false
-        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations:
+          [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UIBackgroundModes: [remote-notification]
         NSSupportsLiveActivities: true
         CFBundleURLTypes:

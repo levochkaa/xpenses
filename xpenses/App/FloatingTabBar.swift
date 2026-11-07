@@ -24,6 +24,8 @@ struct FloatingTabBar: View {
     @Binding var selection: AppTab
 
     @AppStorage("addButtonPlacement", store: .shared) private var placement = AddButtonPlacement.trailing
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
     @Namespace private var glass
     @Namespace private var pill
     @State private var dragging = false
@@ -33,16 +35,17 @@ struct FloatingTabBar: View {
 
     let onAdd: () -> Void
 
-    private let height: CGFloat = 62
+    private var height: CGFloat { verticalSizeClass == .compact ? 50 : 62 }
 
     var body: some View {
         GeometryReader { proxy in
             GlassEffectContainer(spacing: 12) {
                 HStack(spacing: 12) {
-                    if placement == .leading { addButton(width: proxy.size.width) }
+                    if placement == .leading { addButton(width: min(proxy.size.width, 620)) }
                     bar
-                    if placement == .trailing { addButton(width: proxy.size.width) }
+                    if placement == .trailing { addButton(width: min(proxy.size.width, 620)) }
                 }
+                .frame(maxWidth: 620)
                 .frame(maxWidth: .infinity)
             }
             .overlay(alignment: .bottom) {

@@ -10,6 +10,15 @@ import SwiftUI
 @MainActor @Observable final class Store {
     static let shared = Store()
 
+    /// `-plus` unlocks xpenses+ in Debug builds, to test paid features on a device.
+    private static var debugPlus: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-plus")
+        #else
+        false
+        #endif
+    }
+
     private(set) var isSubscribed = Persistence.isDemo
     private(set) var initialized = false
 
@@ -37,7 +46,7 @@ import SwiftUI
             guard case .verified(let transaction) = result, transaction.revocationDate == nil else { continue }
             if ids.contains(transaction.productID) { subscribed = true }
         }
-        isSubscribed = subscribed || Persistence.isDemo
+        isSubscribed = subscribed || Persistence.isDemo || Self.debugPlus
         initialized = true
     }
 }

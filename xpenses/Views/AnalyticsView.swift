@@ -69,6 +69,11 @@ struct AnalyticsView: View {
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Analytics")
         }
+        .task {
+            // Opens on the latest month with transactions when this month has none yet.
+            guard library.transactions(in: .month()).isEmpty, let latest = library.transactions.first else { return }
+            month = DateInterval.month(latest.timestamp).start
+        }
     }
 
     // MARK: Month

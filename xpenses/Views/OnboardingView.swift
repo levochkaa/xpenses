@@ -1,5 +1,6 @@
 // OnboardingView.swift
 
+import CloudKit
 import SwiftData
 import SwiftUI
 
@@ -16,6 +17,7 @@ struct OnboardingView: View {
     @State private var page = 0
     @State private var currency: DynamicCurrency?
     @State private var choosing = false
+    @State private var checkingCloud = false
     @State private var currencies = [DynamicCurrency].default
 
     private let pages: [Page] = [
@@ -66,14 +68,21 @@ struct OnboardingView: View {
                 .padding(.bottom, 20)
 
                 Button(action: next) {
-                    Text(page == pages.count ? "Start" : "Continue")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 56)
-                        .foregroundStyle(Color.brand)
+                    Group {
+                        if checkingCloud {
+                            Label("Looking for your data in iCloud…", systemImage: "icloud")
+                        } else {
+                            Text(page == pages.count ? "Start" : "Continue")
+                        }
+                    }
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 56)
+                    .foregroundStyle(Color.brand)
                 }
                 .buttonStyle(.glassProminent)
                 .tint(.white)
+                .disabled(checkingCloud)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 12)
             }
@@ -181,14 +190,40 @@ struct OnboardingView: View {
             withAnimation { page += 1 }
             return
         }
-        finish()
+        Task { await finish() }
     }
 
-    private func finish() {
+    /// A device that joins an existing iCloud library gets its data from CloudKit some seconds after
+    /// launch. When the user's private database already has the SwiftData zone, waits up to 30 seconds
+    /// for the import, so the defaults are not added next to the synced data.
+    private func waitForCloudData() async -> Bool {
+        guard FileManager.default.ubiquityIdentityToken != nil else { return false }
+        checkingCloud = true
+        defer { checkingCloud = false }
+        let hasZone: Bool
+        var reachable = true
+        do {
+            let zones = try await CKContainer(identifier: "iCloud.xpenses").privateCloudDatabase.allRecordZones()
+            hasZone = zones.contains { $0.zoneID.zoneName == "com.apple.coredata.cloudkit.zone" }
+        } catch {
+            hasZone = true // Offline or iCloud busy: wait a little in case data is on its way.
+            reachable = false
+        }
+        guard hasZone else { return false }
+        let deadline = Date.now.addingTimeInterval(reachable ? 30 : 4)
+        while Date.now < deadline {
+            if ((try? context.fetchCount(FetchDescriptor<Wallet>())) ?? 0) > 0 { return true }
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+        return false
+    }
+
+    private func finish() async {
+        let foundCloudData = await waitForCloudData()
         let general = currency?.id ?? "usd"
         let existingWallets = (try? context.fetchCount(FetchDescriptor<Wallet>())) ?? 0
         // A second device gets the data from iCloud; adding defaults there would duplicate it.
-        if existingWallets == 0 {
+        if existingWallets == 0, !foundCloudData {
             for item in currencies {
                 item.isGeneral = item.id == general
                 context.insert(item)

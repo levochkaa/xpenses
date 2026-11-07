@@ -173,3 +173,33 @@ struct MoneyTests {
         #expect(!Money.format(5, code: "USD").hasPrefix("+"))
     }
 }
+
+// MARK: - DedupeTests
+
+@MainActor struct DedupeTests {
+    @Test func removesDefaultCopiesButKeepsUserData() throws {
+        let container = try ModelContainer(
+            for: Schema(Persistence.models),
+            configurations: ModelConfiguration(
+                isStoredInMemoryOnly: true,
+                groupContainer: .none,
+                cloudKitDatabase: .none,
+            ),
+        )
+        let context = ModelContext(container)
+        let id = "00000000-0000-0000-0000-000000000000"
+        let renamed = Wallet(id: id, name: "BoG", currencyID: "gel", balance: 300, isDefault: true, iconID: nil)
+        let copy = Wallet(id: id, name: "Bank account", currencyID: "usd", balance: 0, isDefault: true, iconID: nil)
+        context.insert(renamed)
+        context.insert(copy)
+        context.insert(DynamicCurrency.usd)
+        context.insert(DynamicCurrency.usd)
+        try context.save()
+
+        Dedupe.run(context: context)
+
+        let wallets = try context.fetch(FetchDescriptor<Wallet>())
+        #expect(wallets.map(\.name) == ["BoG"])
+        #expect(try context.fetchCount(FetchDescriptor<DynamicCurrency>()) == 1)
+    }
+}
