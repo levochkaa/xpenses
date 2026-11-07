@@ -154,13 +154,13 @@ run_app() {
   if [[ $USE_DEVICE -eq 1 ]]; then
     pick_device
     xcrun devicectl device install app --device "$DEVICE_ID" "$app"
-    xcrun devicectl device process launch --terminate-existing --device "$DEVICE_ID" "$BUNDLE_ID" "${LAUNCH_ARGUMENTS[@]}"
+    xcrun devicectl device process launch --terminate-existing --device "$DEVICE_ID" "$BUNDLE_ID" ${LAUNCH_ARGUMENTS[@]+"${LAUNCH_ARGUMENTS[@]}"}
   else
     pick_simulator
     xcrun simctl boot "$SIMULATOR_ID" >/dev/null 2>&1 || true
     "$ROOT_DIR/script/simulator_boot_status.sh" --simulator-id "$SIMULATOR_ID" --timeout-seconds 120
     xcrun simctl install "$SIMULATOR_ID" "$app"
-    xcrun simctl launch --terminate-running-process "$SIMULATOR_ID" "$BUNDLE_ID" "${LAUNCH_ARGUMENTS[@]}"
+    xcrun simctl launch --terminate-running-process "$SIMULATOR_ID" "$BUNDLE_ID" ${LAUNCH_ARGUMENTS[@]+"${LAUNCH_ARGUMENTS[@]}"}
   fi
 }
 

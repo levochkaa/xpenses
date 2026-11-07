@@ -12,6 +12,7 @@ import Observation
 
     var monthly: Double? {
         didSet {
+            guard !Persistence.isDemo else { return }
             if let monthly, monthly > 0 {
                 cloud.set(monthly, forKey: Self.key)
                 UserDefaults.shared.set(monthly, forKey: Self.key)

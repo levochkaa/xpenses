@@ -53,11 +53,12 @@ enum Money {
     private static let isoCodes = Set(Locale.commonISOCurrencyCodes.map { $0.uppercased() })
 
     /// Formats `amount` in a currency. ISO currencies use the locale's currency style ("$4.50", "1 200 ₽"),
-    /// crypto and custom ones get the number and their short code ("0.25 BTC").
+    /// crypto and custom ones get the number and their code ("0.25 BTC"): their symbols, like "$" for USDT, are
+    /// ambiguous.
     static func format(
         _ amount: Double,
         code: String,
-        symbol: String? = nil,
+        symbol _: String? = nil,
         sign: Bool = false,
         compact: Bool = false,
     ) -> String {
@@ -77,7 +78,7 @@ enum Money {
                     .precision(.fractionLength(0...(compact ? 0 : 6)))
                     .notation(compact && abs(amount) >= 10000 ? .compactName : .automatic),
             )
-            text = "\(number) \(symbol ?? upper)"
+            text = "\(number) \(upper)"
         }
         if sign, amount > 0 { text = "+" + text }
         return text
