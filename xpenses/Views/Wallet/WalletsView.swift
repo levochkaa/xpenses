@@ -9,6 +9,9 @@ struct WalletsView: View {
     @State private var editWallet: Wallet?
     @State private var addWallet = false
     @State private var deleteWallet: Wallet?
+    @State private var showsArchived = false
+
+    private var archived: [Wallet] { library.wallets.filter { library.archived.contains($0.id) } }
 
     /// Balances summed per currency.
     private var byCurrency: [(DynamicCurrency?, Double)] {
@@ -60,43 +63,51 @@ struct WalletsView: View {
             }
 
             Section {
-                ForEach(library.wallets) { wallet in
-                    Button { editWallet = wallet } label: {
-                        HStack(spacing: 12) {
-                            WalletTile(wallet: wallet, size: 40)
-                            VStack(alignment: .leading, spacing: 2) {
-                                HStack(spacing: 4) {
-                                    Text(wallet.name.localized).font(.body.weight(.semibold))
-                                    if wallet.isDefault {
-                                        Image(systemName: "star.fill").font(.caption).foregroundStyle(.yellow)
-                                    }
-                                }
-                                Text(library.currency(of: wallet)?.name.localized ?? wallet.currencyID.uppercased())
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Text(library.money(wallet.balance, wallet: wallet))
-                                .font(.body.weight(.semibold))
-                                .monospacedDigit()
-                        }
-                    }
-                    .buttonStyle(.plain)
-                    .swipeActions {
-                        Button("Delete", systemImage: "trash", role: .destructive) { deleteWallet = wallet }
-                    }
+                ForEach(library.activeWallets) { wallet in
+                    row(wallet)
                 }
                 .onMove { from, to in
-                    var wallets = library.wallets
+                    var wallets = library.activeWallets
                     wallets.move(fromOffsets: from, toOffset: to)
-                    for (index, wallet) in wallets.enumerated() {
+                    // Archived wallets keep their places after the active ones.
+                    for (index, wallet) in (wallets + archived).enumerated() {
                         wallet.order = index
                     }
                     Ledger.commit()
                 }
             } footer: {
-                if !Store.shared.isSubscribed {
+                if !Store.shared.isSubscribed, archived.isEmpty {
                     Text("Free plan: up to \(Feature.freeWallets) wallets.")
+                }
+            }
+
+            if !archived.isEmpty {
+                if showsArchived {
+                    Section("Archived") {
+                        ForEach(archived) { wallet in
+                            row(wallet)
+                        }
+                    }
+                }
+                Section {
+                    Button {
+                        withAnimation { showsArchived.toggle() }
+                    } label: {
+                        Label(
+                            showsArchived
+                                ? String(localized: "Hide archived")
+                                : String(localized: "Show archived (\(archived.count))"),
+                            systemImage: showsArchived ? "chevron.up" : "archivebox",
+                        )
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.brand)
+                        .frame(maxWidth: .infinity)
+                    }
+                    .listRowBackground(Color.clear)
+                } footer: {
+                    if !Store.shared.isSubscribed {
+                        Text("Free plan: up to \(Feature.freeWallets) wallets.")
+                    }
                 }
             }
         }
@@ -122,6 +133,45 @@ struct WalletsView: View {
             }
         } message: {
             Text("Its transactions stay in the history without a wallet.")
+        }
+    }
+
+    private func row(_ wallet: Wallet) -> some View {
+        let isArchived = library.archived.contains(wallet.id)
+        return Button { editWallet = wallet } label: {
+            HStack(spacing: 12) {
+                WalletTile(wallet: wallet, size: 40)
+                    .opacity(isArchived ? 0.5 : 1)
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 4) {
+                        Text(wallet.name.localized).font(.body.weight(.semibold))
+                        if wallet.isDefault, !isArchived {
+                            Image(systemName: "star.fill").font(.caption).foregroundStyle(.yellow)
+                        }
+                    }
+                    Text(library.currency(of: wallet)?.name.localized ?? wallet.currencyID.uppercased())
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Text(library.money(wallet.balance, wallet: wallet))
+                    .font(.body.weight(.semibold))
+                    .monospacedDigit()
+            }
+            .foregroundStyle(isArchived ? .secondary : .primary)
+        }
+        .buttonStyle(.plain)
+        .swipeActions {
+            Button("Delete", systemImage: "trash", role: .destructive) { deleteWallet = wallet }
+        }
+        .swipeActions(edge: .leading) {
+            Button(
+                isArchived ? "Unarchive" : "Archive",
+                systemImage: isArchived ? "tray.and.arrow.up" : "archivebox",
+            ) {
+                withAnimation { WalletArchive.shared.set(wallet.id, archived: !isArchived) }
+            }
+            .tint(.gray)
         }
     }
 }

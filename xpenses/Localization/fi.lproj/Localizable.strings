@@ -758,3 +758,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "Käytä xpensesin tai ZenMoneyn CSV-vientiä.";
 "Imported transactions: %lld" = "Tuodut tapahtumat: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "Tuodaanko tapahtumat (%lld), lompakot (%lld) ja luokat (%lld)?";
+
+// 2.0: archived wallets
+"Archive" = "Arkistoi";
+"Archived" = "Arkistoitu";
+"Hide archived" = "Piilota arkistoidut";
+"Show archived (%lld)" = "Näytä arkistoidut (%lld)";
+"Unarchive" = "Palauta";

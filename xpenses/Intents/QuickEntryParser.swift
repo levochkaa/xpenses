@@ -281,8 +281,8 @@ import FoundationModels
                 : lower.contains(hint)
             guard found else { continue }
             currencyWords.append(hint)
-            if let wallet = library.wallets.first(where: { $0.isDefault && $0.currencyID == code })
-                ?? library.wallets.first(where: { $0.currencyID == code })
+            if let wallet = library.activeWallets.first(where: { $0.isDefault && $0.currencyID == code })
+                ?? library.activeWallets.first(where: { $0.currencyID == code })
             {
                 draft.walletID = wallet.id
             }

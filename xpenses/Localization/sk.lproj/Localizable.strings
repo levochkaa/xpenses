@@ -756,3 +756,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "Použite CSV z xpenses alebo ZenMoney.";
 "Imported transactions: %lld" = "Importované transakcie: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "Importovať transakcie (%lld), peňaženky (%lld) a kategórie (%lld)?";
+
+// 2.0: archived wallets
+"Archive" = "Archivovať";
+"Archived" = "Archivované";
+"Hide archived" = "Skryť archivované";
+"Show archived (%lld)" = "Zobraziť archivované (%lld)";
+"Unarchive" = "Obnoviť";

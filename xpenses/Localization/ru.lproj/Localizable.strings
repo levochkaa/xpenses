@@ -760,3 +760,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "Подойдёт CSV из xpenses или ZenMoney.";
 "Imported transactions: %lld" = "Импортировано транзакций: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "Импортировать транзакции (%lld), кошельки (%lld) и категории (%lld)?";
+
+// 2.0: archived wallets
+"Archive" = "В архив";
+"Archived" = "В архиве";
+"Hide archived" = "Скрыть архивные";
+"Show archived (%lld)" = "Показать архивные (%lld)";
+"Unarchive" = "Из архива";

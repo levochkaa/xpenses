@@ -751,3 +751,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "xpenses veya ZenMoney’den dışa aktarılmış bir CSV kullanın.";
 "Imported transactions: %lld" = "İçe aktarılan işlemler: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "İşlemler (%lld), cüzdanlar (%lld) ve kategoriler (%lld) içe aktarılsın mı?";
+
+// 2.0: archived wallets
+"Archive" = "Arşivle";
+"Archived" = "Arşivde";
+"Hide archived" = "Arşivlenenleri gizle";
+"Show archived (%lld)" = "Arşivlenenleri göster (%lld)";
+"Unarchive" = "Arşivden çıkar";

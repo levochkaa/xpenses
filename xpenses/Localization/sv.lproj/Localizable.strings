@@ -750,3 +750,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "Använd en CSV från xpenses eller ZenMoney.";
 "Imported transactions: %lld" = "Importerade transaktioner: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "Importera transaktioner (%lld), plånböcker (%lld) och kategorier (%lld)?";
+
+// 2.0: archived wallets
+"Archive" = "Arkivera";
+"Archived" = "Arkiverad";
+"Hide archived" = "Dölj arkiverade";
+"Show archived (%lld)" = "Visa arkiverade (%lld)";
+"Unarchive" = "Återställ";

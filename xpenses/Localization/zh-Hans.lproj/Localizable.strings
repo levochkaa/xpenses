@@ -753,3 +753,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "请使用从 xpenses 或 ZenMoney 导出的 CSV。";
 "Imported transactions: %lld" = "已导入交易：%lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "导入交易（%lld）、钱包（%lld）和类别（%lld）？";
+
+// 2.0: archived wallets
+"Archive" = "归档";
+"Archived" = "已归档";
+"Hide archived" = "隐藏已归档";
+"Show archived (%lld)" = "显示已归档（%lld）";
+"Unarchive" = "取消归档";

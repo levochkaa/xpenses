@@ -753,3 +753,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "xpenses या ZenMoney से एक्सपोर्ट की गई CSV इस्तेमाल करें।";
 "Imported transactions: %lld" = "इम्पोर्ट किए गए लेन-देन: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "लेन-देन (%lld), वॉलेट (%lld) और कैटेगरी (%lld) इम्पोर्ट करें?";
+
+// 2.0: archived wallets
+"Archive" = "आर्काइव करें";
+"Archived" = "आर्काइव में";
+"Hide archived" = "आर्काइव छिपाएँ";
+"Show archived (%lld)" = "आर्काइव दिखाएँ (%lld)";
+"Unarchive" = "आर्काइव से निकालें";

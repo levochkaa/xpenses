@@ -156,7 +156,7 @@ struct TransactionEditor: View {
                     categoryID = nil
                 }
                 if newType == .transfer, transferWalletID == nil {
-                    transferWalletID = library.wallets.first(where: { $0.id != walletID })?.id
+                    transferWalletID = library.activeWallets.first(where: { $0.id != walletID })?.id
                 }
                 target = .amount
             }
@@ -394,7 +394,11 @@ struct TransactionEditor: View {
     private func walletPicker(title: LocalizedStringResource, selection: Binding<Wallet.ID?>) -> some View {
         Menu {
             Picker(selection: selection) {
-                ForEach(library.wallets) { wallet in
+                // An archived wallet is offered only when the transaction is already in it.
+                ForEach(library.wallets
+                    .filter { !library.archived.contains($0.id) || $0.id == selection.wrappedValue })
+                {
+                    wallet in
                     Label {
                         Text(wallet.name.localized)
                         Text(library.money(wallet.balance, wallet: wallet))

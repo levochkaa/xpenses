@@ -78,7 +78,7 @@ struct WalletEntityQuery: EntityStringQuery {
 
     @MainActor func suggestedEntities() -> [WalletEntity] {
         let library = Library.fetch()
-        return library.wallets.map { WalletEntity($0, library: library) }
+        return library.activeWallets.map { WalletEntity($0, library: library) }
     }
 
     @MainActor func entities(matching string: String) -> [WalletEntity] {

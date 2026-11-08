@@ -29,6 +29,8 @@ struct Library {
     var currencies = [DynamicCurrency]()
     var icons = [DynamicWalletIcon]()
     var rates = [String: Double]()
+    /// Archived wallets: still in `wallets`, so their history and balances count, but not offered for new entries.
+    var archived = Set<Wallet.ID>()
 
     private(set) var walletByID = [Wallet.ID: Wallet]()
     private(set) var categoryByID = [Category.ID: Category]()
@@ -37,9 +39,13 @@ struct Library {
 
     var general: General { .resolve(currencies) }
 
+    /// The wallets offered for new transactions and on the overview.
+    var activeWallets: [Wallet] { wallets.filter { !archived.contains($0.id) } }
+
     var defaultWallet: Wallet? {
-        wallets.first(where: \.isDefault)
-            ?? transactions.first.flatMap { wallet($0.walletID) }
+        activeWallets.first(where: \.isDefault)
+            ?? transactions.first.flatMap { wallet($0.walletID) }.flatMap { archived.contains($0.id) ? nil : $0 }
+            ?? activeWallets.first
             ?? wallets.first
     }
 
@@ -56,6 +62,7 @@ struct Library {
         currencies: [DynamicCurrency],
         icons: [DynamicWalletIcon],
         rates: [String: Double],
+        archived: Set<Wallet.ID> = [],
     ) {
         self.wallets = wallets
         self.categories = categories
@@ -63,6 +70,7 @@ struct Library {
         self.currencies = currencies
         self.icons = icons
         self.rates = rates
+        self.archived = archived
         self.walletByID = Dictionary(wallets.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         self.categoryByID = Dictionary(categories.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         self.currencyByID = Dictionary(currencies.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
@@ -88,6 +96,7 @@ struct Library {
             currencies: currencies,
             icons: icons,
             rates: Rates.shared.rates(base: general.code),
+            archived: WalletArchive.stored,
         )
     }
 

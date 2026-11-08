@@ -758,3 +758,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "xpenses 또는 ZenMoney에서 내보낸 CSV를 사용하세요.";
 "Imported transactions: %lld" = "가져온 거래: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "거래(%lld), 지갑(%lld), 카테고리(%lld)를 가져올까요?";
+
+// 2.0: archived wallets
+"Archive" = "보관";
+"Archived" = "보관됨";
+"Hide archived" = "보관된 항목 숨기기";
+"Show archived (%lld)" = "보관된 항목 보기(%lld)";
+"Unarchive" = "보관 해제";

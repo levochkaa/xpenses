@@ -751,3 +751,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "ใช้ไฟล์ CSV ที่ส่งออกจาก xpenses หรือ ZenMoney";
 "Imported transactions: %lld" = "นำเข้ารายการแล้ว: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "นำเข้ารายการ (%lld) กระเป๋าเงิน (%lld) และหมวดหมู่ (%lld) ใช่ไหม";
+
+// 2.0: archived wallets
+"Archive" = "เก็บถาวร";
+"Archived" = "เก็บถาวรแล้ว";
+"Hide archived" = "ซ่อนที่เก็บถาวร";
+"Show archived (%lld)" = "แสดงที่เก็บถาวร (%lld)";
+"Unarchive" = "เลิกเก็บถาวร";

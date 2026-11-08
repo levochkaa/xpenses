@@ -758,3 +758,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "Uporabite CSV iz xpenses ali ZenMoney.";
 "Imported transactions: %lld" = "Uvožene transakcije: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "Uvozim transakcije (%lld), denarnice (%lld) in kategorije (%lld)?";
+
+// 2.0: archived wallets
+"Archive" = "Arhiviraj";
+"Archived" = "Arhivirano";
+"Hide archived" = "Skrij arhivirane";
+"Show archived (%lld)" = "Pokaži arhivirane (%lld)";
+"Unarchive" = "Obnovi";

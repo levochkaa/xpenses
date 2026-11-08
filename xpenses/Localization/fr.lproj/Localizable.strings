@@ -751,3 +751,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "Utilisez un CSV exporté depuis xpenses ou ZenMoney.";
 "Imported transactions: %lld" = "Transactions importées : %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "Importer %lld transactions, %lld portefeuilles et %lld catégories ?";
+
+// 2.0: archived wallets
+"Archive" = "Archiver";
+"Archived" = "Archivé";
+"Hide archived" = "Masquer les archivés";
+"Show archived (%lld)" = "Afficher les archivés (%lld)";
+"Unarchive" = "Désarchiver";

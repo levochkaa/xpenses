@@ -746,3 +746,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "xpenses または ZenMoney から書き出した CSV を使ってください。";
 "Imported transactions: %lld" = "読み込んだ取引: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "取引（%lld）、ウォレット（%lld）、カテゴリ（%lld）を読み込みますか？";
+
+// 2.0: archived wallets
+"Archive" = "アーカイブ";
+"Archived" = "アーカイブ済み";
+"Hide archived" = "アーカイブを隠す";
+"Show archived (%lld)" = "アーカイブを表示（%lld）";
+"Unarchive" = "アーカイブ解除";

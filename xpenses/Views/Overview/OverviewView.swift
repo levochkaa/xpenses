@@ -63,7 +63,7 @@ struct OverviewView: View {
             SectionTitle(title: "Wallets", action: "All") { showWallets = true }
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
-                    ForEach(library.wallets) { wallet in
+                    ForEach(library.activeWallets) { wallet in
                         Button { editWallet = wallet } label: { WalletCard(wallet: wallet) }
                             .buttonStyle(.plain)
                     }

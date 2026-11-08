@@ -748,3 +748,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "Gunakan CSV yang dieksport daripada xpenses atau ZenMoney.";
 "Imported transactions: %lld" = "Transaksi diimport: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "Import transaksi (%lld), dompet (%lld) dan kategori (%lld)?";
+
+// 2.0: archived wallets
+"Archive" = "Arkib";
+"Archived" = "Diarkibkan";
+"Hide archived" = "Sembunyikan arkib";
+"Show archived (%lld)" = "Tunjukkan arkib (%lld)";
+"Unarchive" = "Nyaharkib";

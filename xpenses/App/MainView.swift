@@ -21,6 +21,7 @@ struct MainView: View {
     @State private var rates = Rates.shared
     @State private var store = Store.shared
     @State private var budget = Budget.shared
+    @State private var archive = WalletArchive.shared
 
     private var library: Library {
         Library(
@@ -30,6 +31,7 @@ struct MainView: View {
             currencies: currencies,
             icons: icons,
             rates: rates.rates(base: Library.General.resolve(currencies).code),
+            archived: archive.ids,
         )
     }
 
@@ -153,6 +155,27 @@ fileprivate extension MainView {
                 )
                 print("importCSV: \(summary)")
                 try? FileManager.default.removeItem(at: url)
+            }
+        }
+        // `-walletSetup wallets.json` with {"balances": {"name": 12.5}, "archived": ["name"]}: sets balances and
+        // archives wallets by name once, then deletes the file. For moving a real setup over from another app.
+        if let name = info.argumentValue("-walletSetup"),
+           let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+        {
+            let url = documents.appending(path: name)
+            if let data = try? Data(contentsOf: url),
+               let setup = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+            {
+                let balances = setup["balances"] as? [String: Double] ?? [:]
+                let archived = Set((setup["archived"] as? [String] ?? []).map { $0.lowercased() })
+                for wallet in Library.fetch().wallets {
+                    let key = wallet.name.localized
+                    if let balance = balances[key] { wallet.balance = balance }
+                    WalletArchive.shared.set(wallet.id, archived: archived.contains(key.lowercased()))
+                }
+                Ledger.commit()
+                try? FileManager.default.removeItem(at: url)
+                print("walletSetup: done")
             }
         }
         if info.arguments.contains("-paywall") {

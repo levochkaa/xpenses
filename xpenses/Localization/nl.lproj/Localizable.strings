@@ -934,3 +934,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "Gebruik een CSV uit xpenses of ZenMoney.";
 "Imported transactions: %lld" = "Geïmporteerde transacties: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "%lld transacties, %lld portemonnees en %lld categorieën importeren?";
+
+// 2.0: archived wallets
+"Archive" = "Archiveer";
+"Archived" = "Gearchiveerd";
+"Hide archived" = "Verberg gearchiveerde";
+"Show archived (%lld)" = "Toon gearchiveerde (%lld)";
+"Unarchive" = "Dearchiveer";

@@ -749,3 +749,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "Használj xpenses- vagy ZenMoney-exportot (CSV).";
 "Imported transactions: %lld" = "Importált tranzakciók: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "Importálod a tranzakciókat (%lld), pénztárcákat (%lld) és kategóriákat (%lld)?";
+
+// 2.0: archived wallets
+"Archive" = "Archiválás";
+"Archived" = "Archivált";
+"Hide archived" = "Archiváltak elrejtése";
+"Show archived (%lld)" = "Archiváltak mutatása (%lld)";
+"Unarchive" = "Visszaállítás";

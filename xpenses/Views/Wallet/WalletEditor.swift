@@ -14,6 +14,7 @@ struct WalletEditor: View {
     @State private var currency: DynamicCurrency?
     @State private var balance: String
     @State private var isDefault: Bool
+    @State private var isArchived: Bool
     @State private var iconID: DynamicWalletIcon.ID?
     @State private var selectCurrency = false
     @State private var confirmDelete = false
@@ -25,6 +26,7 @@ struct WalletEditor: View {
         _name = State(initialValue: wallet?.name.localized ?? "")
         _balance = State(initialValue: wallet.map { TransactionEditor.plain($0.balance) } ?? "")
         _isDefault = State(initialValue: wallet?.isDefault ?? false)
+        _isArchived = State(initialValue: wallet.map { WalletArchive.shared.contains($0.id) } ?? false)
         _iconID = State(initialValue: wallet?.iconID)
     }
 
@@ -67,6 +69,9 @@ struct WalletEditor: View {
                             .monospacedDigit()
                     }
                     Toggle("Default wallet", isOn: $isDefault)
+                    if wallet != nil {
+                        Toggle("Archived", isOn: $isArchived)
+                    }
                 }
                 Section("Icon") {
                     WalletIconPicker(selection: $iconID)
@@ -121,6 +126,7 @@ struct WalletEditor: View {
             wallet.balance = value
             wallet.isDefault = isDefault
             wallet.iconID = iconID
+            WalletArchive.shared.set(wallet.id, archived: isArchived)
         } else {
             Persistence.context.insert(Wallet(
                 name: name,

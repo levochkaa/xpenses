@@ -757,3 +757,10 @@
 "Use a CSV exported from xpenses or ZenMoney." = "Hãy dùng tệp CSV xuất từ xpenses hoặc ZenMoney.";
 "Imported transactions: %lld" = "Đã nhập giao dịch: %lld";
 "Import %lld transactions, %lld wallets and %lld categories?" = "Nhập giao dịch (%lld), ví (%lld) và danh mục (%lld)?";
+
+// 2.0: archived wallets
+"Archive" = "Lưu trữ";
+"Archived" = "Đã lưu trữ";
+"Hide archived" = "Ẩn ví đã lưu trữ";
+"Show archived (%lld)" = "Hiện ví đã lưu trữ (%lld)";
+"Unarchive" = "Bỏ lưu trữ";
