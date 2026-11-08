@@ -4,22 +4,78 @@
     "style": "vivid",
     "locales": {
       "en": [
-        {"raw": "3-lock", "title": "Log expenses without opening the app", "highlight": "without opening"},
-        {"raw": "2-siri", "title": "Just tell Siri: “coffee 4.50”", "highlight": "Siri"},
-        {"raw": "4-home", "title": "Widgets for Home and Lock Screen", "highlight": "Widgets"},
-        {"raw": "1-editor", "title": "Add a transaction in a second", "highlight": "in a second"},
-        {"raw": "6-analytics", "title": "See where your money goes", "highlight": "money"},
-        {"raw": "5-overview", "title": "Bank, cash and crypto in one place", "highlight": "crypto"},
-        {"raw": "7-transactions", "title": "No ads. No account. iCloud sync.", "highlight": "iCloud"}
+        {
+          "raw": "3-lock",
+          "title": "Log expenses without opening the app",
+          "highlight": "without opening"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Just tell Siri: “coffee 4.50”",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Widgets for Home and Lock Screen",
+          "highlight": "Widgets"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Add a transaction in a second",
+          "highlight": "in a second"
+        },
+        {
+          "raw": "6-analytics",
+          "title": "See where your money goes",
+          "highlight": "money"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Bank, cash and crypto in one place",
+          "highlight": "crypto"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "No ads. No account. iCloud sync.",
+          "highlight": "iCloud"
+        }
       ],
       "ru": [
-        {"raw": "3-lock", "title": "Траты без открытия приложения", "highlight": "без открытия"},
-        {"raw": "2-siri", "title": "Скажите Siri: «кофе 250»", "highlight": "Siri"},
-        {"raw": "4-home", "title": "Виджеты на экране «Домой»", "highlight": "Виджеты"},
-        {"raw": "1-editor", "title": "Запись траты за секунду", "highlight": "за секунду"},
-        {"raw": "6-analytics", "title": "Видно, куда уходят деньги", "highlight": "деньги"},
-        {"raw": "5-overview", "title": "Банк, наличные и крипта вместе", "highlight": "крипта"},
-        {"raw": "7-transactions", "title": "Без рекламы и регистрации. iCloud", "highlight": "iCloud"}
+        {
+          "raw": "3-lock",
+          "title": "Траты без открытия приложения",
+          "highlight": "без открытия"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Скажите Siri: «кофе 250»",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Виджеты на экране «Домой»",
+          "highlight": "Виджеты"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Запись траты за секунду",
+          "highlight": "за секунду"
+        },
+        {
+          "raw": "6-analytics",
+          "title": "Видно, куда уходят деньги",
+          "highlight": "деньги"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Банк, наличные и крипта вместе",
+          "highlight": "крипта"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Без рекламы и регистрации. iCloud",
+          "highlight": "iCloud"
+        }
       ]
     }
   },
@@ -27,23 +83,1448 @@
     "name": "B-clarity",
     "style": "light",
     "locales": {
-      "en": [
-        {"raw": "6-analytics", "title": "Every dollar, clearly sorted", "highlight": "clearly sorted"},
-        {"raw": "5-overview", "title": "Your month and budget at a glance", "highlight": "budget"},
-        {"raw": "7-transactions", "title": "Find any transaction in seconds", "highlight": "in seconds"},
-        {"raw": "1-editor", "title": "Expense, income or transfer in a tap", "highlight": "in a tap"},
-        {"raw": "2-siri", "title": "Add with Siri, no app needed", "highlight": "Siri"},
-        {"raw": "4-home", "title": "Today’s spending on your Home Screen", "highlight": "Home Screen"},
-        {"raw": "3-lock", "title": "Live Activity keeps the day in sight", "highlight": "Live Activity"}
+      "ar-SA": [
+        {
+          "raw": "6-analytics",
+          "title": "كل نفقاتك مرتبة بوضوح",
+          "highlight": "مرتبة بوضوح"
+        },
+        {
+          "raw": "5-overview",
+          "title": "شهرك وميزانيتك في لمحة",
+          "highlight": "ميزانيتك"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "اعثر على أي معاملة في ثوانٍ",
+          "highlight": "في ثوانٍ"
+        },
+        {
+          "raw": "1-editor",
+          "title": "مصروف أو دخل أو تحويل بلمسة",
+          "highlight": "بلمسة"
+        },
+        {
+          "raw": "2-siri",
+          "title": "أضف عبر Siri دون فتح التطبيق",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "إنفاق اليوم على الشاشة الرئيسية",
+          "highlight": "الشاشة الرئيسية"
+        },
+        {
+          "raw": "3-lock",
+          "title": "النشاط المباشر يُبقي يومك أمامك",
+          "highlight": "النشاط المباشر"
+        }
+      ],
+      "ca": [
+        {
+          "raw": "6-analytics",
+          "title": "Cada despesa, ben ordenada",
+          "highlight": "ben ordenada"
+        },
+        {
+          "raw": "5-overview",
+          "title": "El mes i el pressupost d’un cop d’ull",
+          "highlight": "pressupost"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Troba qualsevol transacció en segons",
+          "highlight": "en segons"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Despesa, ingrés o transferència amb un toc",
+          "highlight": "amb un toc"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Afegeix amb Siri sense obrir l’app",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "La despesa d’avui a la pantalla d’inici",
+          "highlight": "pantalla d’inici"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Activitat en directe: el dia sempre a la vista",
+          "highlight": "Activitat en directe"
+        }
+      ],
+      "cs": [
+        {
+          "raw": "6-analytics",
+          "title": "Všechny výdaje přehledně roztříděné",
+          "highlight": "přehledně roztříděné"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Měsíc a rozpočet na první pohled",
+          "highlight": "rozpočet"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Každou transakci najdete během vteřin",
+          "highlight": "během vteřin"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Výdaj, příjem či převod jedním klepnutím",
+          "highlight": "jedním klepnutím"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Přidávejte přes Siri bez otevření aplikace",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Dnešní útraty přímo na ploše",
+          "highlight": "na ploše"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Živá aktivita: den stále na očích",
+          "highlight": "Živá aktivita"
+        }
+      ],
+      "da": [
+        {
+          "raw": "6-analytics",
+          "title": "Alle udgifter, klart sorteret",
+          "highlight": "klart sorteret"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Din måned og dit budget på et øjeblik",
+          "highlight": "budget"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Find enhver transaktion på sekunder",
+          "highlight": "på sekunder"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Udgift, indkomst eller overførsel med ét tryk",
+          "highlight": "med ét tryk"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Tilføj med Siri uden at åbne appen",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Dagens forbrug på din hjemmeskærm",
+          "highlight": "hjemmeskærm"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live-aktivitet holder dagen for øje",
+          "highlight": "Live-aktivitet"
+        }
+      ],
+      "de-DE": [
+        {
+          "raw": "6-analytics",
+          "title": "Alle Ausgaben, klar sortiert",
+          "highlight": "klar sortiert"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Monat und Budget auf einen Blick",
+          "highlight": "Budget"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Jede Transaktion in Sekunden finden",
+          "highlight": "in Sekunden"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Ausgabe, Einnahme, Übertragung – mit einem Tipp",
+          "highlight": "mit einem Tipp"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Mit Siri eintragen, ohne App zu öffnen",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Heutige Ausgaben auf dem Home-Bildschirm",
+          "highlight": "Home-Bildschirm"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live-Aktivität: der Tag immer im Blick",
+          "highlight": "Live-Aktivität"
+        }
+      ],
+      "el": [
+        {
+          "raw": "6-analytics",
+          "title": "Κάθε έξοδο, ξεκάθαρα ταξινομημένο",
+          "highlight": "ξεκάθαρα ταξινομημένο"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Ο μήνας και ο προϋπολογισμός με μια ματιά",
+          "highlight": "προϋπολογισμός"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Βρες κάθε συναλλαγή σε δευτερόλεπτα",
+          "highlight": "σε δευτερόλεπτα"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Έξοδο, έσοδο ή μεταφορά με ένα άγγιγμα",
+          "highlight": "με ένα άγγιγμα"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Καταχώριση με Siri, χωρίς την εφαρμογή",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Τα σημερινά έξοδα στην οθόνη Αφετηρίας",
+          "highlight": "οθόνη Αφετηρίας"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Ζωντανή δραστηριότητα: η μέρα πάντα μπροστά σου",
+          "highlight": "Ζωντανή δραστηριότητα"
+        }
+      ],
+      "en-AU": [
+        {
+          "raw": "6-analytics",
+          "title": "Every dollar, clearly sorted",
+          "highlight": "clearly sorted"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Your month and budget at a glance",
+          "highlight": "budget"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Find any transaction in seconds",
+          "highlight": "in seconds"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Expense, income or transfer in a tap",
+          "highlight": "in a tap"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Add with Siri, no app needed",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Today’s spending on your Home Screen",
+          "highlight": "Home Screen"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live Activity keeps the day in sight",
+          "highlight": "Live Activity"
+        }
+      ],
+      "en-CA": [
+        {
+          "raw": "6-analytics",
+          "title": "Every dollar, clearly sorted",
+          "highlight": "clearly sorted"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Your month and budget at a glance",
+          "highlight": "budget"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Find any transaction in seconds",
+          "highlight": "in seconds"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Expense, income or transfer in a tap",
+          "highlight": "in a tap"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Add with Siri, no app needed",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Today’s spending on your Home Screen",
+          "highlight": "Home Screen"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live Activity keeps the day in sight",
+          "highlight": "Live Activity"
+        }
+      ],
+      "en-GB": [
+        {
+          "raw": "6-analytics",
+          "title": "Every pound, clearly sorted",
+          "highlight": "clearly sorted"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Your month and budget at a glance",
+          "highlight": "budget"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Find any transaction in seconds",
+          "highlight": "in seconds"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Expense, income or transfer in a tap",
+          "highlight": "in a tap"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Add with Siri, no app needed",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Today’s spending on your Home Screen",
+          "highlight": "Home Screen"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live Activity keeps the day in sight",
+          "highlight": "Live Activity"
+        }
+      ],
+      "en-US": [
+        {
+          "raw": "6-analytics",
+          "title": "Every dollar, clearly sorted",
+          "highlight": "clearly sorted"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Your month and budget at a glance",
+          "highlight": "budget"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Find any transaction in seconds",
+          "highlight": "in seconds"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Expense, income or transfer in a tap",
+          "highlight": "in a tap"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Add with Siri, no app needed",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Today’s spending on your Home Screen",
+          "highlight": "Home Screen"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live Activity keeps the day in sight",
+          "highlight": "Live Activity"
+        }
+      ],
+      "es-ES": [
+        {
+          "raw": "6-analytics",
+          "title": "Cada gasto, bien ordenado",
+          "highlight": "bien ordenado"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Tu mes y tu presupuesto de un vistazo",
+          "highlight": "presupuesto"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Encuentra cualquier transacción en segundos",
+          "highlight": "en segundos"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Gasto, ingreso o transferencia con un toque",
+          "highlight": "con un toque"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Añade con Siri sin abrir la app",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "El gasto de hoy en tu pantalla de inicio",
+          "highlight": "pantalla de inicio"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Actividad en directo: el día siempre a la vista",
+          "highlight": "Actividad en directo"
+        }
+      ],
+      "es-MX": [
+        {
+          "raw": "6-analytics",
+          "title": "Cada gasto, bien ordenado",
+          "highlight": "bien ordenado"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Tu mes y tu presupuesto de un vistazo",
+          "highlight": "presupuesto"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Encuentra cualquier transacción en segundos",
+          "highlight": "en segundos"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Gasto, ingreso o transferencia con un toque",
+          "highlight": "con un toque"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Agrega con Siri sin abrir la app",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "El gasto de hoy en tu pantalla de inicio",
+          "highlight": "pantalla de inicio"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Actividad en vivo: tu día siempre a la vista",
+          "highlight": "Actividad en vivo"
+        }
+      ],
+      "fi": [
+        {
+          "raw": "6-analytics",
+          "title": "Kaikki kulut selkeästi lajiteltuina",
+          "highlight": "selkeästi lajiteltuina"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Kuukausi ja budjetti yhdellä silmäyksellä",
+          "highlight": "budjetti"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Löydä mikä tahansa tapahtuma sekunneissa",
+          "highlight": "sekunneissa"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Kulu, tulo tai siirto yhdellä napautuksella",
+          "highlight": "yhdellä napautuksella"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Kirjaa Sirillä avaamatta appia",
+          "highlight": "Sirillä"
+        },
+        {
+          "raw": "4-home",
+          "title": "Päivän kulut Koti-valikossa",
+          "highlight": "Koti-valikossa"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live-toiminto pitää päivän näkyvillä",
+          "highlight": "Live-toiminto"
+        }
+      ],
+      "fr-CA": [
+        {
+          "raw": "6-analytics",
+          "title": "Chaque dollar, clairement classé",
+          "highlight": "clairement classé"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Votre mois et votre budget en un coup d’œil",
+          "highlight": "budget"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Retrouvez une transaction en quelques secondes",
+          "highlight": "en quelques secondes"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Dépense, revenu ou transfert en un geste",
+          "highlight": "en un geste"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Ajoutez avec Siri, sans ouvrir l’app",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Les dépenses du jour sur l’écran d’accueil",
+          "highlight": "écran d’accueil"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Activité en direct : la journée sous les yeux",
+          "highlight": "Activité en direct"
+        }
+      ],
+      "fr-FR": [
+        {
+          "raw": "6-analytics",
+          "title": "Chaque dépense, clairement classée",
+          "highlight": "clairement classée"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Votre mois et votre budget en un coup d’œil",
+          "highlight": "budget"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Retrouvez une transaction en quelques secondes",
+          "highlight": "en quelques secondes"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Dépense, revenu ou transfert en un geste",
+          "highlight": "en un geste"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Ajoutez avec Siri, sans ouvrir l’app",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Les dépenses du jour sur l’écran d’accueil",
+          "highlight": "écran d’accueil"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Activité en direct : la journée sous les yeux",
+          "highlight": "Activité en direct"
+        }
+      ],
+      "he": [
+        {
+          "raw": "6-analytics",
+          "title": "כל ההוצאות, מסודרות בבירור",
+          "highlight": "מסודרות בבירור"
+        },
+        {
+          "raw": "5-overview",
+          "title": "החודש והתקציב במבט אחד",
+          "highlight": "התקציב"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "מוצאים כל עסקה בשניות",
+          "highlight": "בשניות"
+        },
+        {
+          "raw": "1-editor",
+          "title": "הוצאה, הכנסה או העברה בהקשה אחת",
+          "highlight": "בהקשה אחת"
+        },
+        {
+          "raw": "2-siri",
+          "title": "מוסיפים עם Siri, בלי לפתוח את האפליקציה",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "ההוצאות של היום במסך הבית",
+          "highlight": "מסך הבית"
+        },
+        {
+          "raw": "3-lock",
+          "title": "פעילות בזמן אמת: היום תמיד מול העיניים",
+          "highlight": "פעילות בזמן אמת"
+        }
+      ],
+      "hi": [
+        {
+          "raw": "6-analytics",
+          "title": "हर खर्च, साफ़-साफ़ छँटा हुआ",
+          "highlight": "साफ़-साफ़ छँटा हुआ"
+        },
+        {
+          "raw": "5-overview",
+          "title": "महीना और बजट, एक नज़र में",
+          "highlight": "बजट"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "कोई भी लेन-देन सेकंडों में खोजें",
+          "highlight": "सेकंडों में"
+        },
+        {
+          "raw": "1-editor",
+          "title": "खर्च, आमदनी या ट्रांसफ़र, बस एक टैप में",
+          "highlight": "एक टैप में"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Siri से जोड़ें, ऐप खोले बिना",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "आज का खर्च आपकी होम स्क्रीन पर",
+          "highlight": "होम स्क्रीन"
+        },
+        {
+          "raw": "3-lock",
+          "title": "लाइव ऐक्टिविटी से दिन हमेशा सामने",
+          "highlight": "लाइव ऐक्टिविटी"
+        }
+      ],
+      "hr": [
+        {
+          "raw": "6-analytics",
+          "title": "Svi troškovi, jasno razvrstani",
+          "highlight": "jasno razvrstani"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Mjesec i budžet na prvi pogled",
+          "highlight": "budžet"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Pronađite bilo koju transakciju u sekundi",
+          "highlight": "u sekundi"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Trošak, prihod ili prijenos jednim dodirom",
+          "highlight": "jednim dodirom"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Dodajte uz Siri, bez otvaranja aplikacije",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Današnja potrošnja na početnom zaslonu",
+          "highlight": "početnom zaslonu"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Aktivnost uživo drži dan na vidiku",
+          "highlight": "Aktivnost uživo"
+        }
+      ],
+      "hu": [
+        {
+          "raw": "6-analytics",
+          "title": "Minden kiadás, átláthatóan rendezve",
+          "highlight": "átláthatóan rendezve"
+        },
+        {
+          "raw": "5-overview",
+          "title": "A hónap és a keret egy pillantásra",
+          "highlight": "keret"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Bármely tranzakció másodpercek alatt",
+          "highlight": "másodpercek alatt"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Kiadás, bevétel vagy átutalás egy koppintással",
+          "highlight": "egy koppintással"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Rögzítés Sirivel, app megnyitása nélkül",
+          "highlight": "Sirivel"
+        },
+        {
+          "raw": "4-home",
+          "title": "A mai költések a Főképernyőn",
+          "highlight": "Főképernyőn"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Élő tevékenység: a nap mindig szem előtt",
+          "highlight": "Élő tevékenység"
+        }
+      ],
+      "id": [
+        {
+          "raw": "6-analytics",
+          "title": "Semua pengeluaran, tertata jelas",
+          "highlight": "tertata jelas"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Bulan dan anggaran dalam sekejap",
+          "highlight": "anggaran"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Temukan transaksi apa pun dalam hitungan detik",
+          "highlight": "hitungan detik"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Pengeluaran, pemasukan, atau transfer sekali ketuk",
+          "highlight": "sekali ketuk"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Catat lewat Siri tanpa membuka app",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Pengeluaran hari ini di Layar Utama",
+          "highlight": "Layar Utama"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Aktivitas Langsung menjaga hari tetap terlihat",
+          "highlight": "Aktivitas Langsung"
+        }
+      ],
+      "it": [
+        {
+          "raw": "6-analytics",
+          "title": "Ogni spesa, ordinata con chiarezza",
+          "highlight": "con chiarezza"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Il mese e il budget a colpo d’occhio",
+          "highlight": "budget"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Trova ogni transazione in pochi secondi",
+          "highlight": "in pochi secondi"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Spesa, entrata o trasferimento con un tocco",
+          "highlight": "con un tocco"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Aggiungi con Siri senza aprire l’app",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "La spesa di oggi nella schermata Home",
+          "highlight": "schermata Home"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Attività in tempo reale: la giornata sott’occhio",
+          "highlight": "Attività in tempo reale"
+        }
+      ],
+      "ja": [
+        {
+          "raw": "6-analytics",
+          "title": "すべての支出を、\nすっきり整理",
+          "highlight": "すっきり整理"
+        },
+        {
+          "raw": "5-overview",
+          "title": "今月の状況と予算を\nひと目で",
+          "highlight": "予算"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "どんな取引も\n数秒で見つかる",
+          "highlight": "数秒で"
+        },
+        {
+          "raw": "1-editor",
+          "title": "支出・収入・送金を\nワンタップで",
+          "highlight": "ワンタップ"
+        },
+        {
+          "raw": "2-siri",
+          "title": "アプリを開かず\nSiriで記録",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "今日の支出を\nホーム画面に",
+          "highlight": "ホーム画面"
+        },
+        {
+          "raw": "3-lock",
+          "title": "今日がいつも見える\nライブアクティビティ",
+          "highlight": "ライブアクティビティ"
+        }
+      ],
+      "ko": [
+        {
+          "raw": "6-analytics",
+          "title": "모든 지출, 깔끔하게 정리",
+          "highlight": "깔끔하게 정리"
+        },
+        {
+          "raw": "5-overview",
+          "title": "이번 달과 예산을 한눈에",
+          "highlight": "예산"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "어떤 거래든 몇 초 만에 찾기",
+          "highlight": "몇 초 만에"
+        },
+        {
+          "raw": "1-editor",
+          "title": "지출, 수입, 이체를 탭 한 번으로",
+          "highlight": "탭 한 번"
+        },
+        {
+          "raw": "2-siri",
+          "title": "앱을 열지 않고 Siri로 기록",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "오늘의 지출을 홈 화면에서",
+          "highlight": "홈 화면"
+        },
+        {
+          "raw": "3-lock",
+          "title": "실시간 현황으로 하루를 늘 확인",
+          "highlight": "실시간 현황"
+        }
+      ],
+      "ms": [
+        {
+          "raw": "6-analytics",
+          "title": "Setiap perbelanjaan, tersusun jelas",
+          "highlight": "tersusun jelas"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Bulan dan bajet anda sekali imbas",
+          "highlight": "bajet"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Cari sebarang transaksi dalam beberapa saat",
+          "highlight": "beberapa saat"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Perbelanjaan, pendapatan atau pemindahan sekali ketik",
+          "highlight": "sekali ketik"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Tambah dengan Siri tanpa buka app",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Perbelanjaan hari ini di Skrin Utama",
+          "highlight": "Skrin Utama"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Aktiviti Langsung sentiasa paparkan hari anda",
+          "highlight": "Aktiviti Langsung"
+        }
+      ],
+      "nl-NL": [
+        {
+          "raw": "6-analytics",
+          "title": "Elke uitgave, helder gesorteerd",
+          "highlight": "helder gesorteerd"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Je maand en budget in één oogopslag",
+          "highlight": "budget"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Vind elke transactie in seconden",
+          "highlight": "in seconden"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Uitgave, inkomen of overboeking met één tik",
+          "highlight": "met één tik"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Toevoegen met Siri, zonder de app",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Uitgaven van vandaag op je beginscherm",
+          "highlight": "beginscherm"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live Activity houdt je dag in beeld",
+          "highlight": "Live Activity"
+        }
+      ],
+      "no": [
+        {
+          "raw": "6-analytics",
+          "title": "Alle utgifter, tydelig sortert",
+          "highlight": "tydelig sortert"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Måneden og budsjettet med ett blikk",
+          "highlight": "budsjettet"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Finn enhver transaksjon på sekunder",
+          "highlight": "på sekunder"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Utgift, inntekt eller overføring med ett trykk",
+          "highlight": "med ett trykk"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Legg til med Siri uten å åpne appen",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Dagens forbruk på Hjem-skjermen",
+          "highlight": "Hjem-skjermen"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live-aktivitet holder dagen i syne",
+          "highlight": "Live-aktivitet"
+        }
+      ],
+      "pl": [
+        {
+          "raw": "6-analytics",
+          "title": "Wszystkie wydatki, jasno uporządkowane",
+          "highlight": "jasno uporządkowane"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Miesiąc i budżet na pierwszy rzut oka",
+          "highlight": "budżet"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Znajdź każdą transakcję w kilka sekund",
+          "highlight": "w kilka sekund"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Wydatek, przychód lub przelew jednym stuknięciem",
+          "highlight": "jednym stuknięciem"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Dodawaj przez Siri, bez otwierania aplikacji",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Dzisiejsze wydatki na ekranie początkowym",
+          "highlight": "ekranie początkowym"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Aktywność na żywo: dzień zawsze na widoku",
+          "highlight": "Aktywność na żywo"
+        }
+      ],
+      "pt-BR": [
+        {
+          "raw": "6-analytics",
+          "title": "Cada gasto, bem organizado",
+          "highlight": "bem organizado"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Seu mês e orçamento num relance",
+          "highlight": "orçamento"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Encontre qualquer transação em segundos",
+          "highlight": "em segundos"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Despesa, renda ou transferência em um toque",
+          "highlight": "em um toque"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Adicione com a Siri, sem abrir o app",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Os gastos de hoje na Tela de Início",
+          "highlight": "Tela de Início"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Atividade ao Vivo: o dia sempre à vista",
+          "highlight": "Atividade ao Vivo"
+        }
+      ],
+      "pt-PT": [
+        {
+          "raw": "6-analytics",
+          "title": "Cada despesa, bem organizada",
+          "highlight": "bem organizada"
+        },
+        {
+          "raw": "5-overview",
+          "title": "O seu mês e orçamento num relance",
+          "highlight": "orçamento"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Encontre qualquer transação em segundos",
+          "highlight": "em segundos"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Despesa, receita ou transferência num toque",
+          "highlight": "num toque"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Adicione com Siri, sem abrir a app",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Os gastos de hoje no ecrã principal",
+          "highlight": "ecrã principal"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Atividade em direto: o dia sempre à vista",
+          "highlight": "Atividade em direto"
+        }
+      ],
+      "ro": [
+        {
+          "raw": "6-analytics",
+          "title": "Toate cheltuielile, clar ordonate",
+          "highlight": "clar ordonate"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Luna și bugetul dintr-o privire",
+          "highlight": "bugetul"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Găsește orice tranzacție în câteva secunde",
+          "highlight": "în câteva secunde"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Cheltuială, venit sau transfer dintr-o atingere",
+          "highlight": "dintr-o atingere"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Adaugă cu Siri, fără să deschizi aplicația",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Cheltuielile de azi pe ecranul principal",
+          "highlight": "ecranul principal"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Activitate live: ziua mereu la vedere",
+          "highlight": "Activitate live"
+        }
       ],
       "ru": [
-        {"raw": "6-analytics", "title": "Все траты по полочкам", "highlight": "по полочкам"},
-        {"raw": "5-overview", "title": "Месяц и бюджет на одном экране", "highlight": "бюджет"},
-        {"raw": "7-transactions", "title": "Любая операция за секунды", "highlight": "за секунды"},
-        {"raw": "1-editor", "title": "Расход, доход или перевод в одно касание", "highlight": "в одно касание"},
-        {"raw": "2-siri", "title": "Записывайте траты голосом через Siri", "highlight": "Siri"},
-        {"raw": "4-home", "title": "Траты за день на экране «Домой»", "highlight": "за день"},
-        {"raw": "3-lock", "title": "Live Activity: день всегда на виду", "highlight": "Live Activity"}
+        {
+          "raw": "6-analytics",
+          "title": "Все траты по полочкам",
+          "highlight": "по полочкам"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Месяц и бюджет на одном экране",
+          "highlight": "бюджет"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Любая операция за секунды",
+          "highlight": "за секунды"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Расход, доход или перевод в одно касание",
+          "highlight": "в одно касание"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Записывайте траты голосом через Siri",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Траты за день на экране «Домой»",
+          "highlight": "за день"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live Activity: день всегда на виду",
+          "highlight": "Live Activity"
+        }
+      ],
+      "sk": [
+        {
+          "raw": "6-analytics",
+          "title": "Všetky výdavky prehľadne roztriedené",
+          "highlight": "prehľadne roztriedené"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Mesiac a rozpočet na prvý pohľad",
+          "highlight": "rozpočet"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Akúkoľvek transakciu nájdete za pár sekúnd",
+          "highlight": "za pár sekúnd"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Výdavok, príjem či prevod jedným ťuknutím",
+          "highlight": "jedným ťuknutím"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Pridávajte cez Siri bez otvorenia aplikácie",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Dnešné útraty priamo na ploche",
+          "highlight": "na ploche"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Živá aktivita: deň stále na očiach",
+          "highlight": "Živá aktivita"
+        }
+      ],
+      "sv": [
+        {
+          "raw": "6-analytics",
+          "title": "Alla utgifter, tydligt sorterade",
+          "highlight": "tydligt sorterade"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Månaden och budgeten på ett ögonkast",
+          "highlight": "budgeten"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Hitta varje transaktion på sekunder",
+          "highlight": "på sekunder"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Utgift, inkomst eller överföring med ett tryck",
+          "highlight": "med ett tryck"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Lägg till med Siri utan att öppna appen",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Dagens utgifter på hemskärmen",
+          "highlight": "hemskärmen"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live-aktivitet håller dagen i sikte",
+          "highlight": "Live-aktivitet"
+        }
+      ],
+      "th": [
+        {
+          "raw": "6-analytics",
+          "title": "ทุกค่าใช้จ่าย\nจัดหมวดชัดเจน",
+          "highlight": "จัดหมวดชัดเจน"
+        },
+        {
+          "raw": "5-overview",
+          "title": "เดือนนี้และงบประมาณ\nในแวบเดียว",
+          "highlight": "งบประมาณ"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "หาธุรกรรมใดก็ได้\nในไม่กี่วินาที",
+          "highlight": "ในไม่กี่วินาที"
+        },
+        {
+          "raw": "1-editor",
+          "title": "ค่าใช้จ่าย รายได้ หรือโอน\nแตะครั้งเดียว",
+          "highlight": "แตะครั้งเดียว"
+        },
+        {
+          "raw": "2-siri",
+          "title": "บันทึกผ่าน Siri\nไม่ต้องเปิดแอป",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "ยอดใช้จ่ายวันนี้\nบนหน้าจอโฮม",
+          "highlight": "หน้าจอโฮม"
+        },
+        {
+          "raw": "3-lock",
+          "title": "กิจกรรมสด\nให้เห็นวันนี้ตลอดเวลา",
+          "highlight": "กิจกรรมสด"
+        }
+      ],
+      "tr": [
+        {
+          "raw": "6-analytics",
+          "title": "Tüm harcamalarınız, net bir düzende",
+          "highlight": "net bir düzende"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Ayınız ve bütçeniz bir bakışta",
+          "highlight": "bütçeniz"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Her işlemi saniyeler içinde bulun",
+          "highlight": "saniyeler içinde"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Gider, gelir veya transfer tek dokunuşla",
+          "highlight": "tek dokunuşla"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Uygulamayı açmadan Siri ile ekleyin",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Bugünkü harcamalar ana ekranınızda",
+          "highlight": "ana ekranınızda"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Canlı Etkinlik ile gün hep gözünüzün önünde",
+          "highlight": "Canlı Etkinlik"
+        }
+      ],
+      "uk": [
+        {
+          "raw": "6-analytics",
+          "title": "Усі витрати по поличках",
+          "highlight": "по поличках"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Місяць і бюджет на одному екрані",
+          "highlight": "бюджет"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Будь-яка операція за секунди",
+          "highlight": "за секунди"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Витрата, дохід чи переказ одним дотиком",
+          "highlight": "одним дотиком"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Записуйте витрати голосом через Siri",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Витрати за день на початковому екрані",
+          "highlight": "початковому екрані"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Live Activity: день завжди перед очима",
+          "highlight": "Live Activity"
+        }
+      ],
+      "vi": [
+        {
+          "raw": "6-analytics",
+          "title": "Mọi khoản chi, phân loại rõ ràng",
+          "highlight": "phân loại rõ ràng"
+        },
+        {
+          "raw": "5-overview",
+          "title": "Tháng và ngân sách trong nháy mắt",
+          "highlight": "ngân sách"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Tìm mọi giao dịch trong vài giây",
+          "highlight": "trong vài giây"
+        },
+        {
+          "raw": "1-editor",
+          "title": "Chi tiêu, thu nhập hay chuyển khoản chỉ một chạm",
+          "highlight": "một chạm"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Thêm bằng Siri, không cần mở ứng dụng",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "Chi tiêu hôm nay trên Màn hình chính",
+          "highlight": "Màn hình chính"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Hoạt động trực tiếp giữ ngày luôn trong tầm mắt",
+          "highlight": "Hoạt động trực tiếp"
+        }
+      ],
+      "zh-Hans": [
+        {
+          "raw": "6-analytics",
+          "title": "每笔支出，\n分类清清楚楚",
+          "highlight": "清清楚楚"
+        },
+        {
+          "raw": "5-overview",
+          "title": "本月收支与预算，\n一目了然",
+          "highlight": "预算"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "任何交易，几秒找到",
+          "highlight": "几秒"
+        },
+        {
+          "raw": "1-editor",
+          "title": "支出、收入、转账，\n轻点即记",
+          "highlight": "轻点即记"
+        },
+        {
+          "raw": "2-siri",
+          "title": "用 Siri 记账，\n无需打开 App",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "今日支出，\n显示在主屏幕",
+          "highlight": "主屏幕"
+        },
+        {
+          "raw": "3-lock",
+          "title": "实时活动\n让今天一直在眼前",
+          "highlight": "实时活动"
+        }
+      ],
+      "zh-Hant": [
+        {
+          "raw": "6-analytics",
+          "title": "每筆支出，\n分類清清楚楚",
+          "highlight": "清清楚楚"
+        },
+        {
+          "raw": "5-overview",
+          "title": "本月收支與預算，\n一目了然",
+          "highlight": "預算"
+        },
+        {
+          "raw": "7-transactions",
+          "title": "任何交易，幾秒就找到",
+          "highlight": "幾秒"
+        },
+        {
+          "raw": "1-editor",
+          "title": "支出、收入、轉帳，\n點一下就記",
+          "highlight": "點一下"
+        },
+        {
+          "raw": "2-siri",
+          "title": "用 Siri 記帳，\n不必打開 App",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "4-home",
+          "title": "今日支出，\n顯示在主畫面",
+          "highlight": "主畫面"
+        },
+        {
+          "raw": "3-lock",
+          "title": "即時動態\n讓今天隨時看得到",
+          "highlight": "即時動態"
+        }
       ]
     }
   },
@@ -52,22 +1533,78 @@
     "style": "dark",
     "locales": {
       "en": [
-        {"raw": "5-overview", "title": "Every currency. Even crypto.", "highlight": "Even crypto."},
-        {"raw": "7-transactions", "title": "Transfers between any wallets", "highlight": "any wallets"},
-        {"raw": "6-analytics", "title": "All your money in one total", "highlight": "one total"},
-        {"raw": "1-editor", "title": "300+ currencies with live rates", "highlight": "live rates"},
-        {"raw": "2-siri", "title": "Log spending with Siri", "highlight": "Siri"},
-        {"raw": "3-lock", "title": "Today’s total on the Lock Screen", "highlight": "Lock Screen"},
-        {"raw": "4-home", "title": "Widgets and Control Center", "highlight": "Control Center"}
+        {
+          "raw": "5-overview",
+          "title": "Every currency. Even crypto.",
+          "highlight": "Even crypto."
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Transfers between any wallets",
+          "highlight": "any wallets"
+        },
+        {
+          "raw": "6-analytics",
+          "title": "All your money in one total",
+          "highlight": "one total"
+        },
+        {
+          "raw": "1-editor",
+          "title": "300+ currencies with live rates",
+          "highlight": "live rates"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Log spending with Siri",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Today’s total on the Lock Screen",
+          "highlight": "Lock Screen"
+        },
+        {
+          "raw": "4-home",
+          "title": "Widgets and Control Center",
+          "highlight": "Control Center"
+        }
       ],
       "ru": [
-        {"raw": "5-overview", "title": "Любая валюта. Даже крипта.", "highlight": "Даже крипта."},
-        {"raw": "7-transactions", "title": "Переводы между кошельками", "highlight": "кошельками"},
-        {"raw": "6-analytics", "title": "Все деньги в одной сумме", "highlight": "одной сумме"},
-        {"raw": "1-editor", "title": "300+ валют по живому курсу", "highlight": "живому курсу"},
-        {"raw": "2-siri", "title": "Траты голосом через Siri", "highlight": "Siri"},
-        {"raw": "3-lock", "title": "Итог дня на экране блокировки", "highlight": "экране блокировки"},
-        {"raw": "4-home", "title": "Виджеты и Пункт управления", "highlight": "Пункт управления"}
+        {
+          "raw": "5-overview",
+          "title": "Любая валюта. Даже крипта.",
+          "highlight": "Даже крипта."
+        },
+        {
+          "raw": "7-transactions",
+          "title": "Переводы между кошельками",
+          "highlight": "кошельками"
+        },
+        {
+          "raw": "6-analytics",
+          "title": "Все деньги в одной сумме",
+          "highlight": "одной сумме"
+        },
+        {
+          "raw": "1-editor",
+          "title": "300+ валют по живому курсу",
+          "highlight": "живому курсу"
+        },
+        {
+          "raw": "2-siri",
+          "title": "Траты голосом через Siri",
+          "highlight": "Siri"
+        },
+        {
+          "raw": "3-lock",
+          "title": "Итог дня на экране блокировки",
+          "highlight": "экране блокировки"
+        },
+        {
+          "raw": "4-home",
+          "title": "Виджеты и Пункт управления",
+          "highlight": "Пункт управления"
+        }
       ]
     }
   }
