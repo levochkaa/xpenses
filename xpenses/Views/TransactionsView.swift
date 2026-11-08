@@ -141,6 +141,8 @@ struct TransactionsView: View {
                             Button("Delete", systemImage: "trash", role: .destructive) {
                                 withAnimation { Ledger.delete([transaction]) }
                             }
+                            // The app's tint would otherwise colour the trash icon too.
+                            .tint(.red)
                         }
                     }
                 } header: {

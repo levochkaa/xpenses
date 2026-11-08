@@ -170,6 +170,7 @@ struct WalletIconPicker: View {
                             Persistence.context.delete(icon)
                             Ledger.commit()
                         }
+                        .tint(.red)
                     }
                 }
             }
