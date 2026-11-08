@@ -7,7 +7,7 @@ import SwiftData
 /// same ID. Only clear copies go: a wallet copy is removed only while it is empty and keeps its
 /// default name. Transactions are never touched.
 @MainActor enum Dedupe {
-    private static let defaultWalletNames: Set = ["Bank account", "Cash", "Crypto wallet"]
+    private static let defaultWalletNames: Set = ["Bank account", "Cash", "Crypto wallet", "Savings"]
 
     static func run(context: ModelContext? = nil) {
         let context = context ?? Persistence.context

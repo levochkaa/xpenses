@@ -214,3 +214,15 @@ struct OfferTests {
         #expect(Offer.original(of: 25) == 40)
     }
 }
+
+// MARK: - ExampleDataTests
+
+@MainActor struct ExampleDataTests {
+    @Test func amountsLookLikeLocalPrices() {
+        #expect(ExampleData.money(4.5, k: 1) == 4.5)
+        #expect(ExampleData.money(4.5, k: 0.9) == 4.05)
+        #expect(ExampleData.money(4.5, k: 90) == 405)
+        #expect(ExampleData.money(1450, k: 90) == 130_500)
+        #expect(ExampleData.money(12.34, k: 15800) == 194_970)
+    }
+}

@@ -47,7 +47,9 @@ struct TransactionTile: View {
     var size: CGFloat = 40
 
     var body: some View {
-        if transaction.type == .transfer {
+        if !transaction.isAlive {
+            Color.clear.frame(width: size, height: size)
+        } else if transaction.type == .transfer {
             SymbolTile(symbol: "arrow.left.arrow.right", color: .brand, size: size)
         } else {
             CategoryTile(category: library.category(transaction.categoryID), size: size)
@@ -178,6 +180,10 @@ struct TransactionRow: View {
     }
 
     var body: some View {
+        if transaction.isAlive { row }
+    }
+
+    private var row: some View {
         HStack(spacing: 12) {
             TransactionTile(transaction: transaction, size: 42)
             VStack(alignment: .leading, spacing: 2) {

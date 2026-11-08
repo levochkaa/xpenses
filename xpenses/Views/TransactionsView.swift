@@ -101,7 +101,7 @@ struct TransactionsView: View {
                                 .foregroundStyle(.secondary)
                         }
                         Spacer()
-                        Button("Remove") { withAnimation { Ledger.removeExamples() } }
+                        Button("Remove") { Ledger.removeExamples() }
                             .buttonStyle(.glassProminent)
                             .controlSize(.small)
                     }

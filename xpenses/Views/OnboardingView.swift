@@ -184,32 +184,7 @@ struct OnboardingView: View {
             }
             [DynamicWalletIcon].default.forEach(context.insert)
             [Category].default.forEach(context.insert)
-            [
-                Wallet(
-                    id: "00000000-0000-0000-0000-000000000000",
-                    name: "Bank account",
-                    currencyID: general,
-                    balance: 0,
-                    isDefault: true,
-                    iconID: nil,
-                    order: 0,
-                ),
-                Wallet(
-                    id: "00000000-0000-0000-0000-000000000001",
-                    name: "Cash",
-                    currencyID: general,
-                    balance: 0,
-                    isDefault: false,
-                    iconID: nil,
-                    order: 1,
-                ),
-            ].forEach(context.insert)
-            let scale = DemoData.scale[general] ?? 1
-            for example in [WalletTransaction].example {
-                example.amount = (example.amount * scale * 100).rounded() / 100
-                context.insert(example)
-            }
-            UserDefaults.shared.set(true, forKey: "example")
+            ExampleData.insert(into: context, general: general)
         }
         try? context.save()
         AppSync.refresh()

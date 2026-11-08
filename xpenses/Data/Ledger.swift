@@ -83,7 +83,8 @@ struct TransactionDraft: Equatable {
     static func update(_ transaction: WalletTransaction, with draft: TransactionDraft, context: ModelContext? = nil) {
         let context = context ?? Persistence.context
         guard let walletID = draft.walletID else { return }
-        move(transaction, direction: -1, context: context)
+        // An example never moved money, so an edited one only adds its new amount.
+        if !transaction.example { move(transaction, direction: -1, context: context) }
         transaction.type = draft.type
         transaction.amount = draft.amount
         transaction.walletID = walletID
@@ -109,11 +110,20 @@ struct TransactionDraft: Equatable {
 
     static func removeExamples(context: ModelContext? = nil) {
         let context = context ?? Persistence.context
-        let examples = (try? context.fetch(FetchDescriptor<WalletTransaction>(predicate: #Predicate { $0.example }))) ??
-            []
-        examples.forEach(context.delete)
-        UserDefaults.shared.set(false, forKey: "example")
+        ExampleData.removeBalances(context: context)
         commit(context)
+        // Deleted in a context of their own, the examples leave the main context together with its queries, as
+        // a deletion synced from iCloud does. Deleted here, the views bound to them would redraw first and read
+        // deleted models, which traps.
+        let other = ModelContext(context.container)
+        do {
+            try other.delete(model: WalletTransaction.self, where: #Predicate { $0.example })
+            try other.save()
+        } catch {
+            print("removeExamples: \(error)")
+        }
+        UserDefaults.shared.set(false, forKey: "example")
+        if context === Persistence.context { AppSync.refresh() }
     }
 
     static func delete(wallet: Wallet, context: ModelContext? = nil) {
