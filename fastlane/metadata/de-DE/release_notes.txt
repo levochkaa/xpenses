@@ -5,4 +5,7 @@ xpenses 2.0 ist eine neue App für iOS 26.
 • Tippe „Kaffee 3,50“ und xpenses füllt den Rest aus
 • Heutige Ausgaben als Live-Aktivität
 • Monatsbudget, neue Diagramme und CSV-Export
+• Import aus ZenMoney oder jeder CSV-Datei, kostenlos
+• Konten archivieren, die du nicht mehr nutzt
 • Suche und Bearbeiten sind jetzt kostenlos
+• Eine gelöschte Buchung gibt ihr Geld jetzt an das Konto zurück

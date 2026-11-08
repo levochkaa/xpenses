@@ -1,15 +1,31 @@
-xpenses is een applicatie ontworpen om je uitgaven te monitoren.
+xpenses is een snelle uitgaventracker die je privacy respecteert. Noteer een aankoop in een seconde, zie waar je geld naartoe gaat en houd al je portemonnees, kaarten en crypto op één plek bij.
 
-Functies:
-- Snelle en Eenvoudige Transactie-Invoer: Registreer je uitgavenactiviteiten eenvoudig en snel.
-- Aanpasbare Portemonnees en Categorieën: Personaliseer je portemonnees en categorieën door je favoriete iconen en kleuren te selecteren.
-- Apparaatoverkoepelende Synchronisatie: Houd je gegevens consistent op al je apparaten.
-- Geïntegreerde Rekenmachine en Valutaconverter: Gebruik ingebouwde tools voor berekeningen en het omrekenen van valuta.
-- Automatische Back-up van Gegevens: Zorg ervoor dat je informatie veilig wordt geback-upt zonder handmatige interventie.
-- Meerdere valuta’s: meer dan 300 valuta’s en wisselkoersen, inclusief cryptovaluta.
-- Aangepaste Valuta’s Maken: Voeg nieuwe valuta’s toe als de gewenste valuta niet beschikbaar is.
-- Schoon en Gebruiksvriendelijk Ontwerp: Geniet van een eenvoudige, intuïtieve en zorgvuldig ontworpen gebruikersinterface.
-- Zoekfunctionaliteit: Vind eenvoudig specifieke transacties of categorieën met behulp van de zoekfunctie.
+UITGAVEN NOTEREN ZONDER DE APP TE OPENEN
+• Zeg “Noteer uitgaven in xpenses” tegen Siri en daarna “koffie 3,50”
+• “Voeg uitgave toe” op de actieknop, in het bedieningspaneel of op het toegangsscherm
+• Typ “taxi 15” en xpenses vult bedrag, categorie en notitie in
+• Widgets voor het beginscherm en het toegangsscherm met de uitgaven van vandaag en deze maand
+• Een Live Activity houdt het totaal van vandaag op het toegangsscherm en in het Dynamic Island
 
-Voorwaarden: https://project10868033.tilda.ws/xpenses/terms  
+ZIE WAAR JE GELD NAARTOE GAAT
+• Uitgaven per categorie met een duidelijke grafiek voor elke maand
+• Dagelijkse uitgaven, gemiddelden en je grootste uitgaven
+• Een maandbudget met wat er vandaag nog over is
+
+ELKE PORTEMONNEE, ELKE VALUTA
+• Kaarten, contant geld, spaargeld en cryptowallets
+• Meer dan 300 valuta, waaronder USDT, BTC en TON, met actuele wisselkoersen
+• Overboekingen tussen portemonnees in verschillende valuta
+• Eén totaal in je hoofdvaluta
+• Archiveer portemonnees die je niet meer gebruikt
+
+PRIVACY VANAF DE BASIS
+• Geen advertenties, geen account, geen tracking
+• Gesynchroniseerd op al je apparaten via iCloud
+• Stap gratis over van ZenMoney of een andere app met een CSV-bestand
+• Exporteer alles naar CSV
+
+xpenses+ ontgrendelt onbeperkt portemonnees, CSV-export, eigen portemonnee-iconen en eigen valuta.
+
+Voorwaarden: https://project10868033.tilda.ws/xpenses/terms
 Privacy: https://project10868033.tilda.ws/xpenses/privacy

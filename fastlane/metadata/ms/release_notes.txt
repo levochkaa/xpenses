@@ -1,0 +1,11 @@
+xpenses 2.0 ialah app baharu yang dibina untuk iOS 26.
+
+• Reka bentuk baharu dengan Liquid Glass dan warna yang lebih terang
+• Tambah perbelanjaan dengan Siri, Butang Tindakan, Pusat Kawalan atau widget
+• Taip “kopi 6” dan xpenses mengisi selebihnya
+• Perbelanjaan hari ini dalam Aktiviti Langsung
+• Bajet bulanan, carta baharu dan eksport CSV
+• Import dari ZenMoney atau mana-mana fail CSV, percuma
+• Arkibkan dompet yang tidak lagi digunakan
+• Carian dan penyuntingan kini percuma
+• Memadam transaksi kini memulangkan wangnya ke dompet

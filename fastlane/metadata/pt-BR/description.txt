@@ -17,13 +17,15 @@ TODAS AS CONTAS E MOEDAS
 • Mais de 300 moedas, incluindo USDT, BTC e TON, com cotação atual
 • Transferências entre contas em moedas diferentes
 • Um total na sua moeda principal
+• Arquive as contas que você não usa mais
 
 PRIVADO
 • Sem anúncios, sem conta, sem rastreamento
 • Sincronização pelo iCloud
+• Traga seus dados do ZenMoney ou de qualquer app com um arquivo CSV, de graça
 • Exporte tudo para CSV
 
-O xpenses+ libera contas ilimitadas, a Atividade ao Vivo, exportação para CSV, ícones próprios para contas e moedas personalizadas.
+O xpenses+ libera contas ilimitadas, exportação para CSV, ícones próprios para contas e moedas personalizadas.
 
 Termos: https://project10868033.tilda.ws/xpenses/terms
 Privacidade: https://project10868033.tilda.ws/xpenses/privacy

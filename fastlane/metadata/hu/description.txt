@@ -1,15 +1,31 @@
-Az xpenses egy olyan alkalmazás, amely segít nyomon követni a kiadásait.
+Az xpenses gyors és privát kiadáskövető. Rögzíts egy vásárlást egy másodperc alatt, nézd meg, hová megy a pénzed, és tartsd egy helyen az összes tárcádat, kártyádat és kriptoegyenlegedet.
 
-Funkciók:
-- Gyors és egyszerű tranzakcióbevitel: Könnyedén és gyorsan rögzítheti kiadásait.
-- Testreszabható pénztárcák és kategóriák: Személyre szabhatja pénztárcáit és kategóriáit kedvenc ikonok és színek kiválasztásával.
-- Eszközök közötti szinkronizáció: Tartsa adatait egységesen minden eszközén.
-- Beépített számológép és valutaváltó: Használjon beépített eszközöket számításokhoz és valutaváltáshoz.
-- Automatikus adatmentés: Gondoskodjon róla, hogy adatai biztonságosan mentésre kerüljenek manuális beavatkozás nélkül.
-- Több valuta: több mint 300 valuta és árfolyam, beleértve a kriptovalutákat is.
-- Egyéni valuta létrehozása: Adjon hozzá új valutákat, ha a kívánt valuta nem érhető el.
-- Tiszta és felhasználóbarát design: Élvezze az egyszerű, intuitív és gondosan kidolgozott felhasználói felületet.
-- Keresési funkció: Könnyedén találja meg a kívánt tranzakciókat vagy kategóriákat a keresési funkcióval.
+KIADÁSOK AZ APP MEGNYITÁSA NÉLKÜL
+• Mondd Sirinek: „Rögzíts költést az xpenses appban”, majd: „kávé 900”
+• „Kiadás hozzáadása” a Műveletgombon, a Vezérlőközpontban vagy a zárolási képernyőn
+• Írd be: „taxi 3000”, és az xpenses kitölti az összeget, a kategóriát és a megjegyzést
+• Widgetek a Főképernyőre és a zárolási képernyőre a mai és a havi költéssel
+• Egy élő tevékenység a zárolási képernyőn és a Dynamic Islandben mutatja a napi összeget
+
+LÁSD, HOVÁ MEGY A PÉNZED
+• Költés kategóriánként, átlátható diagrammal bármelyik hónapra
+• Napi költés, átlagok és a legnagyobb kiadásaid
+• Havi keret, amely mutatja, mennyi maradt mára
+
+MINDEN TÁRCA, MINDEN PÉNZNEM
+• Kártyák, készpénz, megtakarítás és kriptotárcák
+• Több mint 300 pénznem, köztük USDT, BTC és TON, friss árfolyamokkal
+• Átvezetés különböző pénznemű tárcák között
+• Egy végösszeg a fő pénznemedben
+• Archiváld a tárcákat, amelyeket már nem használsz
+
+ADATVÉDELEM AZ ALAPOKTÓL
+• Nincs reklám, nincs fiók, nincs követés
+• Szinkronizálás az eszközeid között iCloudon keresztül
+• Költözz át ingyen a ZenMoneyból vagy bármely appból CSV-fájllal
+• Mindent exportálhatsz CSV-be
+
+Az xpenses+ korlátlan tárcát, CSV-exportot, egyéni tárcaikonokat és egyéni pénznemeket ad.
 
 Feltételek: https://project10868033.tilda.ws/xpenses/terms
 Adatvédelem: https://project10868033.tilda.ws/xpenses/privacy

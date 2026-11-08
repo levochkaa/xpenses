@@ -1,15 +1,31 @@
-xpenses er en applikation designet til at hjælpe dig med at overvåge dine udgifter.
+xpenses er en hurtig og privat udgiftstracker. Registrér et køb på et sekund, se hvor pengene bliver af, og hav alle tegnebøger, kort og kryptobeholdninger samlet ét sted.
 
-Funktioner:
-- Hurtig og Enkel Registrering af Transaktioner: Registrer nemt og hurtigt dine udgifter.
-- Tilpasselige Tegnebøger og Kategorier: Tilpas dine tegnebøger og kategorier ved at vælge dine foretrukne ikoner og farver.
-- Enhedssynkronisering: Hold dine data synkroniseret på tværs af alle dine enheder.
-- Indbygget Lommeregner og Valutakonverter: Brug de indbyggede værktøjer til beregninger og valutakonvertering.
-- Automatisk Databackup: Sikr, at dine oplysninger sikkerhedskopieres uden manuel indsats.
-- Flere valutaer: over 300 valutaer og vekselkurser, inklusive krypto.
-- Oprettelse af Egne Valutaer: Tilføj nye valutaer, hvis den, du har brug for, ikke allerede er tilgængelig.
-- Rent og Brugervenligt Design: Nyd en enkel, intuitiv og omhyggeligt udformet brugergrænseflade.
-- Søgefunktion: Find nemt specifikke transaktioner eller kategorier ved hjælp af søgefunktionen.
+REGISTRÉR UDGIFTER UDEN AT ÅBNE APPEN
+• Sig „Registrer forbrug i xpenses“ til Siri, og sig så „kaffe 40“
+• „Tilføj udgift“ på handlingsknappen, i Kontrolcenter eller på låseskærmen
+• Skriv „taxa 120“, så udfylder xpenses beløb, kategori og note
+• Widgets til hjemmeskærmen og låseskærmen med dagens og månedens forbrug
+• En Live-aktivitet viser dagens total på låseskærmen og i Dynamic Island
 
-Vilkår: https://project10868033.tilda.ws/xpenses/terms  
+SE HVOR PENGENE BLIVER AF
+• Forbrug pr. kategori med et overskueligt diagram for hver måned
+• Dagligt forbrug, gennemsnit og dine største udgifter
+• Et månedligt budget med det, der er tilbage i dag
+
+ALLE TEGNEBØGER, ALLE VALUTAER
+• Kort, kontanter, opsparing og kryptotegnebøger
+• Over 300 valutaer, bl.a. USDT, BTC og TON, med aktuelle kurser
+• Overførsler mellem tegnebøger i forskellige valutaer
+• Én samlet saldo i din hovedvaluta
+• Arkivér tegnebøger, du ikke længere bruger
+
+PRIVAT FRA BUNDEN
+• Ingen reklamer, ingen konto, ingen sporing
+• Synkroniseret mellem dine enheder med iCloud
+• Flyt gratis fra ZenMoney eller en anden app med en CSV-fil
+• Eksportér alt til CSV
+
+xpenses+ giver ubegrænsede tegnebøger, CSV-eksport, egne ikoner til tegnebøger og egne valutaer.
+
+Vilkår: https://project10868033.tilda.ws/xpenses/terms
 Privatliv: https://project10868033.tilda.ws/xpenses/privacy

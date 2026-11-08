@@ -1,15 +1,31 @@
-xpenses on sovellus, joka on suunniteltu auttamaan sinua seuraamaan menojasi.
+xpenses on nopea ja yksityinen kulujen seuranta. Kirjaa ostos sekunnissa, näe mihin rahasi menevät ja pidä kaikki lompakot, kortit ja kryptot yhdessä paikassa.
 
-Ominaisuudet:
-- Nopea ja Yksinkertainen Tapahtumien Kirjaus: Kirjaa kulutustapahtumasi helposti ja nopeasti.
-- Muokattavat Lompakot ja Kategoriat: Henkilökohtaista lompakkosi ja kategoriat valitsemalla haluamasi kuvakkeet ja värit.
-- Laitteiden Välinen Synkronointi: Pidä tietosi yhdenmukaisina kaikilla laitteillasi.
-- Sisäänrakennettu Laskin ja Valuuttamuunnin: Hyödynnä sisäänrakennettuja työkaluja laskutoimituksiin ja valuuttamuunnoksiin.
-- Automaattinen Tietojen Varmuuskopiointi: Varmista tietojesi turvallinen tallennus ilman manuaalista väliintuloa.
-- Useita Valuuttoja: yli 300 valuuttaa ja vaihtokurssit, mukaan lukien kryptovaluutat.
-- Mukautettujen Valuuttojen Luonti: Lisää uusia valuuttoja, jos tarvitsemaasi ei ole jo saatavilla.
-- Selkeä ja Käyttäjäystävällinen Suunnittelu: Nauti suoraviivaisesta, intuitiivisesta ja huolella suunnitellusta käyttöliittymästä.
-- Hakutoiminto: Löydä helposti tiettyjä tapahtumia tai kategorioita hakutoiminnon avulla.
+LISÄÄ KULUT AVAAMATTA SOVELLUSTA
+• Sano Sirille ”Kirjaa menot sovellukseen xpenses” ja sitten ”kahvi 3,50”
+• ”Lisää kulu” toimintopainikkeeseen, Ohjauskeskukseen tai lukitusnäytölle
+• Kirjoita ”taksi 15”, niin xpenses täyttää summan, luokan ja muistiinpanon
+• Widgetit Koti-valikkoon ja lukitusnäytölle päivän ja kuukauden kuluilla
+• Live-toiminto näyttää päivän summan lukitusnäytöllä ja Dynamic Islandissa
 
-Ehdot: https://project10868033.tilda.ws/xpenses/terms  
+NÄE MIHIN RAHASI MENEVÄT
+• Kulut luokittain selkeänä kaaviona mistä tahansa kuukaudesta
+• Päivittäiset kulut, keskiarvot ja suurimmat menosi
+• Kuukausibudjetti ja paljonko tälle päivälle on jäljellä
+
+KAIKKI LOMPAKOT, KAIKKI VALUUTAT
+• Kortit, käteinen, säästöt ja kryptolompakot
+• Yli 300 valuuttaa, myös USDT, BTC ja TON, ajantasaisilla kursseilla
+• Siirrot eri valuutan lompakoiden välillä
+• Yksi kokonaissumma päävaluutassasi
+• Arkistoi lompakot, joita et enää käytä
+
+YKSITYISYYS ENSIN
+• Ei mainoksia, ei tiliä, ei seurantaa
+• Synkronointi laitteidesi välillä iCloudin kautta
+• Siirry ilmaiseksi ZenMoneysta tai mistä tahansa sovelluksesta CSV-tiedostolla
+• Vie kaikki CSV-muotoon
+
+xpenses+ avaa rajattomat lompakot, CSV-viennin, omat lompakkokuvakkeet ja omat valuutat.
+
+Ehdot: https://project10868033.tilda.ws/xpenses/terms
 Tietosuoja: https://project10868033.tilda.ws/xpenses/privacy

@@ -1,0 +1,11 @@
+xpenses 2.0 on uusi sovellus, joka on tehty iOS 26:lle.
+
+• Uusi ulkoasu Liquid Glassilla ja kirkkaammilla väreillä
+• Lisää kuluja Sirillä, toimintopainikkeella, Ohjauskeskuksesta tai widgetistä
+• Kirjoita ”kahvi 3,50”, niin xpenses täyttää loput
+• Päivän kulut Live-toiminnossa
+• Kuukausibudjetti, uudet kaaviot ja CSV-vienti
+• Tuonti ZenMoneysta tai mistä tahansa CSV-tiedostosta, ilmaiseksi
+• Arkistoi lompakot, joita et enää käytä
+• Haku ja muokkaus ovat nyt ilmaisia
+• Poistetun tapahtuman rahat palaavat nyt lompakkoon

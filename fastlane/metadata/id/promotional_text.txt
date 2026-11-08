@@ -1,2 +1,1 @@
-xpenses adalah pelacak pengeluaran Anda. 
-Pantau pengeluaran dengan mudah lewat transaksi cepat, dompet yang dapat disesuaikan, dan sinkronisasi antar perangkat.
+Baru di 2.0: tambah pengeluaran tanpa membuka app lewat Siri, Tombol Tindakan, atau widget. Dompet bank, tunai, dan kripto dalam 300+ mata uang. Tanpa iklan dan akun.

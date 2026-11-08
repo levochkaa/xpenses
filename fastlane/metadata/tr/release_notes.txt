@@ -1,0 +1,11 @@
+xpenses 2.0, iOS 26 için yapılmış yepyeni bir uygulama.
+
+• Liquid Glass ve daha canlı renklerle yeni tasarım
+• Siri, Eylem düğmesi, Denetim Merkezi veya bir widget ile harcama ekleyin
+• “kahve 120” yazın, gerisini xpenses doldursun
+• Bugünkü harcamalar Canlı Etkinlik'te
+• Aylık bütçe, yeni grafikler ve CSV dışa aktarma
+• ZenMoney'den veya herhangi bir CSV dosyasından ücretsiz içe aktarma
+• Artık kullanmadığınız cüzdanları arşivleyin
+• Arama ve düzenleme artık ücretsiz
+• Bir işlemi sildiğinizde tutarı artık cüzdana geri döner

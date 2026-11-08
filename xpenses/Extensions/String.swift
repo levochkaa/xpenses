@@ -22,3 +22,8 @@ extension Character {
     static let plus = Character("+")
     static let minus = Character("-")
 }
+
+extension String {
+    /// The first letter in upper case, as a title starts: Russian dates come out as «ноябрь» and «пятница, 6 ноября».
+    var sentenceCased: String { prefix(1).uppercased() + dropFirst() }
+}

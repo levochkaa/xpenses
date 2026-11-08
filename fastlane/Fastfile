@@ -6,6 +6,11 @@ platform :ios do
     sh("cd .. && xcodegen generate --quiet")
   end
 
+  # The App Store version the metadata and screenshots go to: MARKETING_VERSION from project.yml.
+  def app_version
+    File.read("../project.yml")[/MARKETING_VERSION:\s*"([^"]+)"/, 1]
+  end
+
   def signing
     get_certificates(api_key_path: "fastlane/api_key.json")
     get_provisioning_profile(api_key_path: "fastlane/api_key.json", app_identifier: "com.levochkaa.xpenses")
@@ -52,6 +57,7 @@ platform :ios do
   lane :meta do
     upload_to_app_store(
       api_key_path: "fastlane/api_key.json",
+      app_version: app_version,
       skip_metadata: false,
       skip_screenshots: true,
       skip_binary_upload: true,
@@ -63,8 +69,10 @@ platform :ios do
   lane :screenshots do
     upload_to_app_store(
       api_key_path: "fastlane/api_key.json",
+      app_version: app_version,
       skip_metadata: true,
       skip_screenshots: false,
+      overwrite_screenshots: true,
       skip_binary_upload: true,
       force: true,
       precheck_include_in_app_purchases: false,

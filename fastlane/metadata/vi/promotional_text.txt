@@ -1,2 +1,1 @@
-xpenses là trình theo dõi chi tiêu của bạn. 
-Quản lý chi tiêu dễ dàng với giao dịch nhanh, ví tùy chỉnh và đồng bộ hóa giữa thiết bị.
+Mới trong 2.0: thêm chi tiêu không cần mở ứng dụng, bằng Siri, nút Tác vụ hoặc tiện ích. Ngân hàng, tiền mặt, crypto với 300+ tiền tệ. Không quảng cáo, không tài khoản.

@@ -1,2 +1,1 @@
-xpenses, kişisel harcama takipçinizdir. 
-Hızlı işlem girişleri, özelleştirilebilir cüzdanlar ve cihazlar arası senkronizasyon ile harcamalarınızı kolayca yönetin.
+2.0'da yeni: uygulamayı açmadan Siri, Eylem düğmesi veya widget ile harcama ekleyin. 300'den fazla para biriminde banka, nakit ve kripto cüzdanları. Reklamsız, hesapsız.

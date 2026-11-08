@@ -1,15 +1,31 @@
-xpenses je aplikacija osmišljena kako bi vam pomogla pratiti vaše troškove.
+xpenses je brz i privatan alat za praćenje troškova. Zabilježite kupnju u sekundi, pogledajte kamo vam odlazi novac i držite sve novčanike, kartice i kriptovalute na jednom mjestu.
 
-Značajke:
-- Brz i jednostavan unos transakcija: Jednostavno i brzo zabilježite svoje financijske aktivnosti.
-- Prilagodljivi novčanici i kategorije: Prilagodite svoje novčanike i kategorije odabirom omiljenih ikona i boja.
-- Sinkronizacija između uređaja: Održavajte dosljednost podataka na svim svojim uređajima.
-- Ugrađeni kalkulator i konverter valuta: Koristite ugrađene alate za izračune i konverziju valuta.
-- Automatsko sigurnosno kopiranje podataka: Osigurajte sigurnosnu kopiju svojih podataka bez ručne intervencije.
-- Više valuta: preko 300 valuta i tečajeva, uključujući kriptovalute.
-- Izrada prilagođenih valuta: Dodajte nove valute ako potrebna valuta nije dostupna.
-- Čist i user-friendly dizajn: Uživajte u jednostavnom, intuitivnom i pažljivo izrađenom korisničkom sučelju.
-- Funkcija pretraživanja: Lako pronađite određene transakcije ili kategorije pomoću funkcije pretraživanja.
+TROŠKOVI BEZ OTVARANJA APLIKACIJE
+• Recite Siri „Zabilježi potrošnju u aplikaciji xpenses“, a zatim „kava 2,50“
+• „Dodaj trošak“ na tipki Radnja, u Kontrolnom centru ili na zaključanom zaslonu
+• Upišite „taksi 10“ i xpenses popunjava iznos, kategoriju i bilješku
+• Widgeti za početni i zaključani zaslon s današnjom i mjesečnom potrošnjom
+• Aktivnost uživo drži današnji zbroj na zaključanom zaslonu i u Dynamic Island
+
+KAMO ODLAZI VAŠ NOVAC
+• Potrošnja po kategorijama s jasnim grafikonom za bilo koji mjesec
+• Dnevna potrošnja, prosjeci i najveći troškovi
+• Mjesečni budžet s iznosom koji vam je ostao za danas
+
+SVAKI NOVČANIK, SVAKA VALUTA
+• Kartice, gotovina, štednja i kripto novčanici
+• Više od 300 valuta, uključujući USDT, BTC i TON, s aktualnim tečajevima
+• Prijenosi između novčanika u različitim valutama
+• Jedan zbroj u vašoj glavnoj valuti
+• Arhivirajte novčanike koje više ne koristite
+
+PRIVATNOST OD TEMELJA
+• Bez oglasa, bez računa, bez praćenja
+• Sinkronizacija na svim vašim uređajima putem iClouda
+• Besplatan prelazak iz ZenMoneyja ili bilo koje aplikacije uz CSV datoteku
+• Izvoz svih podataka u CSV
+
+xpenses+ otključava neograničen broj novčanika, izvoz u CSV, vlastite ikone novčanika i vlastite valute.
 
 Uvjeti: https://project10868033.tilda.ws/xpenses/terms
 Privatnost: https://project10868033.tilda.ws/xpenses/privacy

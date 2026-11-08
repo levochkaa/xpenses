@@ -1,15 +1,31 @@
-xpenses és una aplicació dissenyada per ajudar-te a controlar les teves despeses.
+xpenses és un registre de despeses ràpid i privat. Apunta una compra en un segon, mira en què se’n van els diners i tingues tots els moneders, targetes i criptomonedes en un sol lloc.
 
-Funcions:
-- Entrada Ràpida i Senzilla de Transaccions: Registra fàcilment i ràpidament les teves activitats de despesa.
-- Carteres i Categories Personalitzables: Personalitza les teves carteres i categories seleccionant les icones i colors que prefereixis.
-- Sincronització entre Dispositius: Mantén les teves dades consistents a tots els teus dispositius.
-- Calculadora i Convertidor de Moneda Integrats: Utilitza eines integrades per fer càlculs i convertir monedes.
-- Còpia de Seguretat Automàtica de Dades: Garanteix que la teva informació estigui segura sense intervenció manual.
-- Múltiples monedes: més de 300 monedes i tipus de canvi, incloent-hi criptomonedes.
-- Creació de Monedes Personalitzades: Afegeix noves monedes si la que necessites no està disponible.
-- Disseny Nete i Intuïtiu: Gaudeix d'una interfície fàcil d’utilitzar, intuïtiva i acuradament dissenyada.
-- Funció de Cerca: Troba fàcilment transaccions o categories específiques mitjançant la cerca.
+APUNTA DESPESES SENSE OBRIR L’APP
+• Digues a Siri «Apunta una despesa a xpenses» i després «cafè 1,50»
+• «Afegir despesa» al botó d’acció, al centre de control o a la pantalla bloquejada
+• Escriu «taxi 12» i xpenses omple l’import, la categoria i la nota
+• Widgets per a la pantalla d’inici i la pantalla bloquejada amb la despesa d’avui i del mes
+• Una activitat en directe mostra el total d’avui a la pantalla bloquejada i a la Dynamic Island
 
-Condicions: https://project10868033.tilda.ws/xpenses/terms  
-Privacitat: https://project10868033.tilda.ws/xpenses/privacy
+MIRA EN QUÈ SE’N VAN ELS DINERS
+• Despeses per categoria amb un gràfic clar de qualsevol mes
+• Despesa diària, mitjanes i les despeses més grans
+• Un pressupost mensual amb el que et queda per avui
+
+TOTS ELS MONEDERS, TOTES LES MONEDES
+• Targetes, efectiu, estalvis i moneders de criptomonedes
+• Més de 300 monedes, incloses USDT, BTC i TON, amb el canvi actual
+• Transferències entre moneders en monedes diferents
+• Un total en la teva moneda principal
+• Arxiva els moneders que ja no fas servir
+
+PRIVAT PER DISSENY
+• Sense anuncis, sense compte, sense rastreig
+• Sincronització entre els teus dispositius amb iCloud
+• Passa’t gratis des de ZenMoney o qualsevol app amb un fitxer CSV
+• Exporta-ho tot a CSV
+
+xpenses+ desbloqueja moneders il·limitats, l’exportació a CSV, icones pròpies per als moneders i monedes personalitzades.
+
+Condicions: https://project10868033.tilda.ws/xpenses/terms
+Privadesa: https://project10868033.tilda.ws/xpenses/privacy

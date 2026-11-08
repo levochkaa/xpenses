@@ -5,5 +5,7 @@ xpenses 2.0 is a new app built for iOS 26.
 • Type “coffee 4.5” and xpenses fills in the rest
 • Today’s spending in a Live Activity
 • Monthly budget, new charts and CSV export
+• Import from ZenMoney or any CSV file, free
+• Archive wallets you no longer use
 • Search and editing are now free
 • Deleting a transaction now returns its money to the wallet

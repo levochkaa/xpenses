@@ -1,15 +1,31 @@
-xpenses è un'applicazione progettata per aiutarti a monitorare le tue spese.
+xpenses è un’app veloce e privata per tenere traccia delle spese. Registra un acquisto in un secondo, scopri dove vanno i tuoi soldi e tieni tutti i portafogli, le carte e le criptovalute in un unico posto.
 
-Caratteristiche:
-- Inserimento Rapido e Semplice delle Transazioni: Registra facilmente e rapidamente le tue attività di spesa.
-- Portafogli e Categorie Personalizzabili: Personalizza i tuoi portafogli e categorie selezionando icone e colori preferiti.
-- Sincronizzazione su Dispositivi Multipli: Mantieni i tuoi dati coerenti su tutti i tuoi dispositivi.
-- Calcolatrice e Convertitore di Valuta Integrati: Usa strumenti integrati per calcoli e conversioni di valute.
-- Backup Automatico dei Dati: Assicura il salvataggio sicuro delle tue informazioni senza intervento manuale.
-- Valute Multiple: oltre 300 valute e tassi di cambio, incluse le criptovalute.
-- Creazione di Valute Personalizzate: Aggiungi nuove valute se quella di cui hai bisogno non è già disponibile.
-- Design Pulito e Intuitivo: Goditi un'interfaccia utente semplice, intuitiva e accuratamente progettata.
-- Funzionalità di Ricerca: Trova facilmente transazioni o categorie specifiche utilizzando la funzione di ricerca.
+REGISTRA LE SPESE SENZA APRIRE L’APP
+• Di’ a Siri «Registra una spesa in xpenses» e poi «caffè 1,20»
+• «Aggiungi spesa» sul tasto Azione, in Centro di Controllo o sulla schermata di blocco
+• Scrivi «taxi 15» e xpenses compila importo, categoria e nota
+• Widget per la schermata Home e la schermata di blocco con le spese di oggi e del mese
+• Un’Attività in tempo reale mostra il totale di oggi sulla schermata di blocco e nella Dynamic Island
 
-Termini: https://project10868033.tilda.ws/xpenses/terms  
+SCOPRI DOVE VANNO I TUOI SOLDI
+• Spese per categoria con un grafico chiaro per ogni mese
+• Spesa giornaliera, medie e le spese più grandi
+• Un budget mensile con quanto ti resta per oggi
+
+OGNI PORTAFOGLIO, OGNI VALUTA
+• Carte, contanti, risparmi e portafogli crypto
+• Oltre 300 valute, tra cui USDT, BTC e TON, con tassi di cambio aggiornati
+• Trasferimenti tra portafogli in valute diverse
+• Un unico totale nella tua valuta principale
+• Archivia i portafogli che non usi più
+
+PRIVACY DI SERIE
+• Niente pubblicità, niente account, nessun tracciamento
+• Sincronizzazione tra i tuoi dispositivi con iCloud
+• Passa gratis da ZenMoney o da qualsiasi app con un file CSV
+• Esporta tutto in CSV
+
+xpenses+ sblocca portafogli illimitati, l’esportazione CSV, icone personalizzate per i portafogli e valute personalizzate.
+
+Termini: https://project10868033.tilda.ws/xpenses/terms
 Privacy: https://project10868033.tilda.ws/xpenses/privacy

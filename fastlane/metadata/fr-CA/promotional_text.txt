@@ -1,2 +1,1 @@
-xpenses est votre outil de suivi des dépenses. 
-Suivez vos dépenses facilement avec des entrées rapides, des portefeuilles personnalisables et la synchronisation.
+Nouveau dans la 2.0 : ajoutez une dépense sans ouvrir l’appli, avec Siri, le bouton Action ou un widget. Banque, comptant et crypto en 300+ devises. Sans pub ni compte.

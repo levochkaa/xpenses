@@ -1,0 +1,11 @@
+xpenses 2.0 là ứng dụng mới được xây dựng cho iOS 26.
+
+• Thiết kế mới với Liquid Glass và màu sắc tươi sáng hơn
+• Thêm chi tiêu bằng Siri, nút Tác vụ, Trung tâm điều khiển hoặc tiện ích
+• Gõ “cà phê 35000” và xpenses điền phần còn lại
+• Chi tiêu hôm nay trong Hoạt động trực tiếp
+• Ngân sách hằng tháng, biểu đồ mới và xuất CSV
+• Nhập miễn phí từ ZenMoney hoặc bất kỳ tệp CSV nào
+• Lưu trữ những ví bạn không còn dùng
+• Tìm kiếm và chỉnh sửa giờ đã miễn phí
+• Xóa giao dịch giờ sẽ trả lại tiền vào ví

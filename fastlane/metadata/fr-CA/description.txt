@@ -1,15 +1,31 @@
-xpenses est une application conçue pour vous aider à suivre vos dépenses.
+xpenses est un outil de suivi des dépenses rapide et privé. Notez un achat en une seconde, voyez où va votre argent et gardez tous vos portefeuilles, cartes et cryptos au même endroit.
 
-Caractéristiques :
-- Saisie Rapide et Simple des Transactions : Enregistrez facilement et rapidement vos activités de dépenses.
-- Portefeuilles et Catégories Personnalisables : Personnalisez vos portefeuilles et catégories en choisissant vos icônes et couleurs préférées.
-- Synchronisation entre Appareils : Gardez vos données cohérentes sur tous vos appareils.
-- Calculatrice et Convertisseur de Devises Intégrés : Utilisez des outils intégrés pour les calculs et la conversion des devises.
-- Sauvegarde Automatique des Données : Assurez-vous que vos informations sont sauvegardées en toute sécurité sans intervention manuelle.
-- Devises Multiples : plus de 300 devises et taux de change, y compris les cryptomonnaies.
-- Création de Devises Personnalisées : Ajoutez de nouvelles devises si celle dont vous avez besoin n’est pas encore disponible.
-- Design Clair et Convivial : Profitez d’une interface utilisateur simple, intuitive et soigneusement conçue.
-- Fonctionnalité de Recherche : Trouvez facilement des transactions ou catégories spécifiques grâce à la fonction de recherche.
+NOTEZ VOS DÉPENSES SANS OUVRIR L’APPLI
+• Dites à Siri « Enregistre une dépense dans xpenses », puis « café 3,25 »
+• « Ajouter une dépense » sur le bouton Action, dans le centre de contrôle ou sur l’écran verrouillé
+• Tapez « taxi 15 » et xpenses remplit le montant, la catégorie et la note
+• Des widgets pour l’écran d’accueil et l’écran verrouillé avec les dépenses du jour et du mois
+• Une activité en direct garde le total du jour sur l’écran verrouillé et dans la Dynamic Island
 
-Conditions : https://project10868033.tilda.ws/xpenses/terms  
+VOYEZ OÙ VA VOTRE ARGENT
+• Dépenses par catégorie avec un graphique clair pour n’importe quel mois
+• Dépenses par jour, moyennes et vos plus grosses dépenses
+• Un budget mensuel avec ce qu’il reste pour aujourd’hui
+
+TOUS VOS PORTEFEUILLES, TOUTES LES DEVISES
+• Cartes, argent comptant, épargne et portefeuilles crypto
+• Plus de 300 devises, dont USDT, BTC et TON, au taux de change actuel
+• Virements entre portefeuilles dans des devises différentes
+• Un total dans votre devise principale
+• Archivez les portefeuilles que vous n’utilisez plus
+
+PRIVÉ DÈS LA CONCEPTION
+• Aucune publicité, aucun compte, aucun pistage
+• Synchronisé entre vos appareils avec iCloud
+• Passez gratuitement de ZenMoney ou de toute autre appli avec un fichier CSV
+• Exportez tout en CSV
+
+xpenses+ débloque les portefeuilles illimités, l’exportation CSV, des icônes de portefeuille personnalisées et des devises personnalisées.
+
+Conditions : https://project10868033.tilda.ws/xpenses/terms
 Confidentialité : https://project10868033.tilda.ws/xpenses/privacy

@@ -1,15 +1,31 @@
-xpenses to aplikacja zaprojektowana, aby pomóc Ci monitorować swoje wydatki.
+xpenses to szybka i prywatna aplikacja do śledzenia wydatków. Zapisz zakup w sekundę, zobacz, na co idą pieniądze, i trzymaj wszystkie portfele, karty i kryptowaluty w jednym miejscu.
 
-Funkcje:
-- Szybkie i Proste Wprowadzanie Transakcji: Łatwo i szybko zapisuj swoje wydatki.
-- Personalizowane Portfele i Kategorie: Dostosuj portfele i kategorie, wybierając ulubione ikony i kolory.
-- Synchronizacja na Wszystkich Urządzeniach: Utrzymuj spójność danych na wszystkich swoich urządzeniach.
-- Wbudowany Kalkulator i Przelicznik Walut: Korzystaj z narzędzi do obliczeń i konwersji walut.
-- Automatyczne Tworzenie Kopii Zapasowych: Zapewnij bezpieczeństwo swoich danych bez ręcznej interwencji.
-- Obsługa Wielu Walut: ponad 300 walut i kursów wymiany, w tym kryptowaluty.
-- Tworzenie Własnych Walut: Dodaj nowe waluty, jeśli potrzebnej nie ma na liście.
-- Czysty i Przyjazny dla Użytkownika Projekt: Korzystaj z prostego, intuicyjnego i starannie zaprojektowanego interfejsu użytkownika.
-- Funkcja Wyszukiwania: Łatwo znajdź konkretne transakcje lub kategorie za pomocą funkcji wyszukiwania.
+WYDATKI BEZ OTWIERANIA APLIKACJI
+• Powiedz Siri „Zapisz wydatek w xpenses”, a potem „kawa 15”
+• „Dodaj wydatek” na przycisku czynności, w centrum sterowania lub na ekranie blokady
+• Wpisz „taxi 30”, a xpenses uzupełni kwotę, kategorię i notatkę
+• Widżety na ekran początkowy i ekran blokady z wydatkami z dziś i z tego miesiąca
+• Aktywność na żywo pokazuje dzisiejszą sumę na ekranie blokady i w Dynamic Island
 
-Warunki: https://project10868033.tilda.ws/xpenses/terms  
+ZOBACZ, NA CO IDĄ PIENIĄDZE
+• Wydatki według kategorii na czytelnym wykresie za dowolny miesiąc
+• Wydatki dzienne, średnie i największe wydatki
+• Budżet miesięczny i to, co zostało na dziś
+
+KAŻDY PORTFEL, KAŻDA WALUTA
+• Karty, gotówka, oszczędności i portfele kryptowalut
+• Ponad 300 walut, w tym USDT, BTC i TON, z aktualnymi kursami
+• Przelewy między portfelami w różnych walutach
+• Jedna suma w Twojej głównej walucie
+• Archiwizuj portfele, których już nie używasz
+
+PRYWATNOŚĆ OD PODSTAW
+• Bez reklam, bez konta, bez śledzenia
+• Synchronizacja między urządzeniami przez iCloud
+• Przenieś się za darmo z ZenMoney lub innej aplikacji za pomocą pliku CSV
+• Eksport wszystkiego do CSV
+
+xpenses+ odblokowuje nieograniczoną liczbę portfeli, eksport do CSV, własne ikony portfeli i własne waluty.
+
+Warunki: https://project10868033.tilda.ws/xpenses/terms
 Prywatność: https://project10868033.tilda.ws/xpenses/privacy

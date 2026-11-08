@@ -1,15 +1,31 @@
-xpenses es una aplicación diseñada para ayudarte a controlar tus gastos.
+xpenses es un control de gastos rápido y privado. Apunta una compra en un segundo, mira en qué se te va el dinero y ten todas tus carteras, tarjetas y criptomonedas en un solo sitio.
 
-Características:
-- Entrada Rápida y Sencilla de Transacciones: Registra tus actividades de gasto de forma fácil y rápida.
-- Carteras y Categorías Personalizables: Personaliza tus carteras y categorías eligiendo tus iconos y colores preferidos.
-- Sincronización entre Dispositivos: Mantén tus datos consistentes en todos tus dispositivos.
-- Calculadora y Convertidor de Moneda Integrados: Utiliza herramientas integradas para cálculos y conversión de monedas.
-- Respaldo Automático de Datos: Asegúrate de que tu información se respalde de manera segura sin intervención manual.
-- Múltiples monedas: más de 300 monedas y tipos de cambio, incluyendo criptomonedas.
-- Creación de Monedas Personalizadas: Agrega nuevas monedas si la que necesitas no está disponible.
-- Diseño Limpio e Intuitivo: Disfruta de una interfaz de usuario sencilla, intuitiva y cuidadosamente diseñada.
-- Función de Búsqueda: Encuentra fácilmente transacciones o categorías específicas usando la búsqueda.
+APUNTA GASTOS SIN ABRIR LA APP
+• Dile a Siri «Apunta un gasto en xpenses» y luego «café 1,80»
+• «Añadir gasto» en el botón de acción, el centro de control o la pantalla bloqueada
+• Escribe «taxi 12» y xpenses rellena el importe, la categoría y la nota
+• Widgets para la pantalla de inicio y la pantalla bloqueada con el gasto de hoy y del mes
+• Una Actividad en directo muestra el total de hoy en la pantalla bloqueada y en la Dynamic Island
 
-Términos: https://project10868033.tilda.ws/xpenses/terms  
+MIRA EN QUÉ SE VA TU DINERO
+• Gastos por categoría con un gráfico claro de cualquier mes
+• Gasto diario, medias y tus mayores gastos
+• Un presupuesto mensual con lo que te queda para hoy
+
+TODAS TUS CARTERAS, TODAS LAS DIVISAS
+• Tarjetas, efectivo, ahorros y carteras cripto
+• Más de 300 divisas, incluidas USDT, BTC y TON, con tipos de cambio actualizados
+• Transferencias entre carteras en distintas divisas
+• Un total en tu divisa principal
+• Archiva las carteras que ya no usas
+
+PRIVADO POR DISEÑO
+• Sin anuncios, sin cuenta, sin rastreo
+• Sincronizado entre tus dispositivos con iCloud
+• Pásate gratis desde ZenMoney o cualquier app con un archivo CSV
+• Exporta todo a CSV
+
+xpenses+ desbloquea carteras ilimitadas, la exportación a CSV, iconos propios para las carteras y divisas personalizadas.
+
+Términos: https://project10868033.tilda.ws/xpenses/terms
 Privacidad: https://project10868033.tilda.ws/xpenses/privacy

@@ -1,15 +1,31 @@
-xpenses er en applikasjon designet for å hjelpe deg med å overvåke utgiftene dine.
+xpenses er en rask og privat utgiftsoversikt. Registrer et kjøp på et sekund, se hvor pengene går, og ha alle lommebøker, kort og kryptobeholdninger samlet på ett sted.
 
-Funksjoner:
-- Rask og Enkel Transaksjonsregistrering: Registrer utgiftsaktivitetene dine enkelt og raskt.
-- Tilpassbare Lommebøker og Kategorier: Tilpass lommebøker og kategorier ved å velge dine foretrukne ikoner og farger.
-- Synkronisering på Tvers av Enheter: Hold dataene dine konsistente på alle enhetene dine.
-- Integrert Kalkulator og Valutakonverter: Bruk innebygde verktøy for beregninger og valutakonverteringer.
-- Automatisk Databackup: Sikre at informasjonen din er trygt sikkerhetskopiert uten manuell intervensjon.
-- Flere valutaer: over 300 valutaer og valutakurser, inkludert kryptovalutaer.
-- Egendefinerte Valutaer: Legg til nye valutaer dersom den du trenger ikke allerede er tilgjengelig.
-- Rent og Brukervennlig Design: Nyt et enkelt, intuitivt og nøye utformet brukergrensesnitt.
-- Søkemulighet: Finn enkelt spesifikke transaksjoner eller kategorier med søkefunksjonen.
+REGISTRER UTGIFTER UTEN Å ÅPNE APPEN
+• Si «Registrer forbruk i xpenses» til Siri, og så «kaffe 45»
+• «Legg til utgift» på handlingsknappen, i Kontrollsenter eller på låseskjermen
+• Skriv «taxi 200», så fyller xpenses inn beløp, kategori og notat
+• Widgeter for Hjem-skjermen og låseskjermen med dagens og månedens forbruk
+• En Live-aktivitet viser dagens sum på låseskjermen og i Dynamic Island
 
-Vilkår: https://project10868033.tilda.ws/xpenses/terms  
+SE HVOR PENGENE GÅR
+• Forbruk per kategori med et oversiktlig diagram for hvilken som helst måned
+• Daglig forbruk, gjennomsnitt og de største utgiftene dine
+• Et månedsbudsjett som viser hva som er igjen i dag
+
+ALLE LOMMEBØKER, ALLE VALUTAER
+• Kort, kontanter, sparing og kryptolommebøker
+• Over 300 valutaer, blant annet USDT, BTC og TON, med oppdaterte kurser
+• Overføringer mellom lommebøker i ulike valutaer
+• Én totalsum i hovedvalutaen din
+• Arkiver lommebøker du ikke bruker lenger
+
+PERSONVERN FRA GRUNNEN AV
+• Ingen reklame, ingen konto, ingen sporing
+• Synkronisert mellom enhetene dine med iCloud
+• Flytt gratis fra ZenMoney eller en annen app med en CSV-fil
+• Eksporter alt til CSV
+
+xpenses+ gir ubegrensede lommebøker, CSV-eksport, egne ikoner for lommebøker og egne valutaer.
+
+Vilkår: https://project10868033.tilda.ws/xpenses/terms
 Personvern: https://project10868033.tilda.ws/xpenses/privacy

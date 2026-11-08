@@ -1,2 +1,1 @@
-xpenses je váš osobní sledovač výdajů.
-Usnadňuje sledování vašich výdajů pomocí rychlých záznamů transakcí, přizpůsobitelných peněženek a synchronizace mezi zařízeními.
+Novinka ve 2.0: přidávejte výdaje bez otevření aplikace přes Siri, Akční tlačítko nebo widget. Banka, hotovost i krypto ve 300+ měnách. Bez reklam a bez účtu.

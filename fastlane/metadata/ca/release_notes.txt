@@ -1,0 +1,11 @@
+xpenses 2.0 és una app nova feta per a iOS 26.
+
+• Disseny nou amb Liquid Glass i colors més vius
+• Afegeix despeses amb Siri, el botó d’acció, el centre de control o un widget
+• Escriu «cafè 1,50» i xpenses omple la resta
+• La despesa d’avui en una activitat en directe
+• Pressupost mensual, gràfics nous i exportació a CSV
+• Importa des de ZenMoney o qualsevol fitxer CSV, gratis
+• Arxiva els moneders que ja no fas servir
+• La cerca i l’edició ara són gratuïtes
+• En eliminar una transacció, els diners tornen al moneder

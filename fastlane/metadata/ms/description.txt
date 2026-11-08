@@ -1,15 +1,31 @@
-xpenses adalah aplikasi yang direka untuk membantu anda memantau perbelanjaan anda.
+xpenses ialah penjejak perbelanjaan yang pantas dan peribadi. Catat pembelian dalam sesaat, lihat ke mana wang anda pergi dan simpan semua dompet, kad dan baki kripto di satu tempat.
 
-Ciri-ciri:
-- Kemudahan dan Kepantasan Masukkan Transaksi: Catat aktiviti perbelanjaan anda dengan mudah dan pantas.
-- Dompet dan Kategori Boleh Diubahsuai: Peribadikan dompet dan kategori anda dengan memilih ikon dan warna kegemaran.
-- Penyelarasan Merentas Peranti: Kekalkan data anda seragam di semua peranti anda.
-- Kalkulator dan Penukar Mata Wang Terbina Dalam: Gunakan alat terbina dalam untuk pengiraan dan penukaran mata wang.
-- Sandaran Data Automatik: Pastikan maklumat anda disandarkan dengan selamat tanpa campur tangan manual.
-- Mata Wang Pelbagai: lebih 300 mata wang dan kadar pertukaran termasuk mata wang kripto.
-- Penciptaan Mata Wang Tersuai: Tambahkan mata wang baru jika yang anda perlukan tidak tersedia.
-- Reka Bentuk Bersih dan Mesra Pengguna: Nikmati antara muka pengguna yang mudah, intuitif, dan direka dengan teliti.
-- Fungsi Carian: Cari transaksi atau kategori tertentu dengan mudah menggunakan ciri carian.
+CATAT PERBELANJAAN TANPA MEMBUKA APP
+• Sebut “Catat perbelanjaan dalam xpenses” kepada Siri, kemudian “kopi 6”
+• Tambah Perbelanjaan pada Butang Tindakan, dalam Pusat Kawalan atau pada Skrin Kunci
+• Taip “teksi 15” dan xpenses mengisi jumlah, kategori dan nota
+• Widget Skrin Utama dan Skrin Kunci dengan perbelanjaan hari ini dan bulan ini
+• Aktiviti Langsung memaparkan jumlah hari ini pada Skrin Kunci dan dalam Dynamic Island
 
-Terma: https://project10868033.tilda.ws/xpenses/terms  
+LIHAT KE MANA WANG ANDA PERGI
+• Perbelanjaan mengikut kategori dengan carta yang jelas untuk mana-mana bulan
+• Perbelanjaan harian, purata dan perbelanjaan terbesar anda
+• Bajet bulanan dengan baki untuk hari ini
+
+SEMUA DOMPET, SEMUA MATA WANG
+• Kad, tunai, simpanan dan dompet kripto
+• Lebih 300 mata wang termasuk USDT, BTC dan TON, dengan kadar pertukaran terkini
+• Pindahan antara dompet dalam mata wang berbeza
+• Satu jumlah dalam mata wang utama anda
+• Arkibkan dompet yang tidak lagi digunakan
+
+PRIVASI SEJAK AWAL
+• Tiada iklan, tiada akaun, tiada penjejakan
+• Diselaraskan merentas peranti anda dengan iCloud
+• Berpindah secara percuma dari ZenMoney atau mana-mana app dengan fail CSV
+• Eksport semuanya ke CSV
+
+xpenses+ membuka dompet tanpa had, eksport CSV, ikon dompet tersuai dan mata wang tersuai.
+
+Terma: https://project10868033.tilda.ws/xpenses/terms
 Privasi: https://project10868033.tilda.ws/xpenses/privacy

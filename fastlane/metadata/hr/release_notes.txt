@@ -1,0 +1,11 @@
+xpenses 2.0 nova je aplikacija izrađena za iOS 26.
+
+• Novi dizajn s Liquid Glassom i živopisnijim bojama
+• Dodajte troškove putem Siri, tipke Radnja, Kontrolnog centra ili widgeta
+• Upišite „kava 2,50“ i xpenses popunjava ostalo
+• Današnja potrošnja u aktivnosti uživo
+• Mjesečni budžet, novi grafikoni i izvoz u CSV
+• Uvoz iz ZenMoneyja ili bilo koje CSV datoteke, besplatno
+• Arhivirajte novčanike koje više ne koristite
+• Pretraživanje i uređivanje sada su besplatni
+• Brisanje transakcije sada vraća novac u novčanik

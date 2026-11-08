@@ -169,6 +169,7 @@ struct TransactionsView: View {
         return day.formatted(sameYear
             ? .dateTime.weekday(.wide).day().month(.wide)
             : .dateTime.day().month(.wide).year())
+            .sentenceCased
     }
 }
 

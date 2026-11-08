@@ -17,13 +17,15 @@ JEDES KONTO, JEDE WÄHRUNG
 • Über 300 Währungen inklusive USDT, BTC und TON mit aktuellen Kursen
 • Überweisungen zwischen Konten in verschiedenen Währungen
 • Eine Gesamtsumme in deiner Hauptwährung
+• Konten archivieren, die du nicht mehr nutzt
 
 PRIVAT
 • Keine Werbung, kein Konto, kein Tracking
 • Synchronisierung über iCloud
+• Kostenloser Umzug aus ZenMoney oder jeder App mit CSV-Datei
 • Export aller Buchungen als CSV
 
-xpenses+ schaltet unbegrenzte Konten, die Live-Aktivität, CSV-Export, eigene Konto-Symbole und eigene Währungen frei.
+xpenses+ schaltet unbegrenzte Konten, CSV-Export, eigene Konto-Symbole und eigene Währungen frei.
 
 Nutzungsbedingungen: https://project10868033.tilda.ws/xpenses/terms
 Datenschutz: https://project10868033.tilda.ws/xpenses/privacy

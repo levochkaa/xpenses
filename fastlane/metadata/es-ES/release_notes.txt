@@ -1,0 +1,11 @@
+xpenses 2.0 es una app nueva creada para iOS 26.
+
+• Nuevo diseño con Liquid Glass y colores más vivos
+• Añade gastos con Siri, el botón de acción, el centro de control o un widget
+• Escribe «café 1,80» y xpenses rellena el resto
+• El gasto de hoy en una Actividad en directo
+• Presupuesto mensual, gráficos nuevos y exportación a CSV
+• Importa desde ZenMoney o cualquier archivo CSV, gratis
+• Archiva las carteras que ya no usas
+• Buscar y editar ahora es gratis
+• Al eliminar una transacción, el dinero vuelve a la cartera

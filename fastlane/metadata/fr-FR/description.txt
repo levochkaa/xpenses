@@ -17,13 +17,15 @@ TOUS LES COMPTES, TOUTES LES DEVISES
 • Plus de 300 devises, dont USDT, BTC et TON, au taux actuel
 • Virements entre comptes dans des devises différentes
 • Un total dans votre devise principale
+• Archivez les comptes que vous n’utilisez plus
 
 PRIVÉ
 • Sans publicité, sans compte, sans pistage
 • Synchronisation avec iCloud
+• Venez de ZenMoney ou de toute autre app avec un fichier CSV, gratuitement
 • Export de tout en CSV
 
-xpenses+ débloque les comptes illimités, l’activité en direct, l’export CSV, des icônes de compte personnalisées et des devises personnalisées.
+xpenses+ débloque les comptes illimités, l’export CSV, des icônes de compte personnalisées et des devises personnalisées.
 
 Conditions : https://project10868033.tilda.ws/xpenses/terms
 Confidentialité : https://project10868033.tilda.ws/xpenses/privacy

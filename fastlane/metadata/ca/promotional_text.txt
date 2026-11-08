@@ -1,2 +1,1 @@
-xpenses és el teu rastrejador de despeses. 
-Controla les teves despeses amb entrades ràpides, carteres personalitzables i sincronització entre dispositius.
+Novetat de la 2.0: afegeix despeses sense obrir l’app amb Siri, el botó d’acció o un widget. Banc, efectiu i cripto en més de 300 monedes. Sense anuncis ni compte.

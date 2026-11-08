@@ -44,7 +44,7 @@ struct OverviewView: View {
                 .padding(.bottom, 32)
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle(Date.now.formatted(.dateTime.month(.wide)))
+            .navigationTitle(Date.now.formatted(.dateTime.month(.wide)).sentenceCased)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Wallets", systemImage: "wallet.bifold") { showWallets = true }

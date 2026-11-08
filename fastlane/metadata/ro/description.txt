@@ -1,15 +1,31 @@
-xpenses este o aplicație concepută pentru a te ajuta să îți monitorizezi cheltuielile.
+xpenses este o aplicație rapidă și privată pentru urmărirea cheltuielilor. Notează o cumpărătură într-o secundă, vezi unde se duc banii și ține toate portofelele, cardurile și criptomonedele într-un singur loc.
 
-Caracteristici:
-- Introducere Rapidă și Simplă a Tranzacțiilor: Înregistrează cu ușurință și rapid activitățile tale de cheltuieli.
-- Portofele și Categorii Personalizabile: Personalizează portofelele și categoriile selectând icoanele și culorile preferate.
-- Sincronizare pe Mai Multe Dispozitive: Menține datele tale coerente pe toate dispozitivele tale.
-- Calculator Integrat și Convertor Valutar: Utilizează instrumentele integrate pentru calcule și conversii valutare.
-- Backup Automat al Datelor: Asigură-te că informațiile tale sunt salvate în siguranță, fără intervenție manuală.
-- Multiple Monede: peste 300 de monede și rate de schimb, inclusiv criptomonede.
-- Creare de Monede Personalizate: Adaugă monede noi dacă cea de care ai nevoie nu este deja disponibilă.
-- Design Curat și Prietenos cu Utilizatorul: Bucură-te de o interfață simplă, intuitivă și atent concepută.
-- Funcționalitate de Căutare: Găsește cu ușurință tranzacții sau categorii specifice folosind funcția de căutare.
+CHELTUIELI FĂRĂ SĂ DESCHIZI APLICAȚIA
+• Spune-i lui Siri „Notează cheltuieli în xpenses”, apoi „cafea 12”
+• „Adaugă cheltuială” pe butonul Acțiune, în Centrul de control sau pe ecranul de blocare
+• Scrie „taxi 25” și xpenses completează suma, categoria și nota
+• Widgeturi pentru ecranul principal și ecranul de blocare cu cheltuielile de azi și din luna curentă
+• O activitate live ține totalul zilei pe ecranul de blocare și în Dynamic Island
 
-Termeni: https://project10868033.tilda.ws/xpenses/terms  
+VEZI UNDE SE DUC BANII
+• Cheltuieli pe categorii, cu un grafic clar pentru orice lună
+• Cheltuieli zilnice, medii și cele mai mari cheltuieli
+• Un buget lunar cu ce a mai rămas pentru azi
+
+ORICE PORTOFEL, ORICE MONEDĂ
+• Carduri, numerar, economii și portofele crypto
+• Peste 300 de monede, inclusiv USDT, BTC și TON, cu cursuri actualizate
+• Transferuri între portofele în monede diferite
+• Un total în moneda ta principală
+• Arhivează portofelele pe care nu le mai folosești
+
+CONFIDENȚIALITATE DIN CONSTRUCȚIE
+• Fără reclame, fără cont, fără urmărire
+• Sincronizare între dispozitivele tale prin iCloud
+• Mută-te gratuit din ZenMoney sau din orice aplicație cu un fișier CSV
+• Exportă totul în CSV
+
+xpenses+ deblochează portofele nelimitate, exportul CSV, pictograme proprii pentru portofele și monede personalizate.
+
+Termeni: https://project10868033.tilda.ws/xpenses/terms
 Confidențialitate: https://project10868033.tilda.ws/xpenses/privacy

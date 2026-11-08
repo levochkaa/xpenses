@@ -1,15 +1,31 @@
-xpenses je aplikácia navrhnutá na sledovanie vašich výdavkov.
+xpenses je rýchla a súkromná evidencia výdavkov. Zapíšte nákup za sekundu, pozrite sa, kam miznú peniaze, a majte všetky peňaženky, karty aj kryptomeny na jednom mieste.
 
-Funkcie:
-- Rýchle a Jednoduché Zaznamenávanie Transakcií: Jednoducho a rýchlo si zapíšte svoje výdavky.
-- Prispôsobiteľné Peňaženky a Kategórie: Prispôsobte si peňaženky a kategórie výberom obľúbených ikon a farieb.
-- Synchronizácia Naprieč Zariadeniami: Udržujte svoje údaje konzistentné na všetkých zariadeniach.
-- Integrovaná Kalkulačka a Konvertor Mien: Používajte vstavané nástroje na výpočty a prevody mien.
-- Automatické Zálohovanie Dát: Uistite sa, že vaše údaje sú bezpečne zálohované bez manuálneho zásahu.
-- Podpora Viacerých Mien: viac než 300 mien a výmenných kurzov vrátane kryptomien.
-- Tvorba Vlastných Mien: Pridajte nové meny, ak požadovaná mena nie je dostupná.
-- Čistý a Užívateľsky Prívetivý Dizajn: Užívajte si jednoduché, intuitívne a starostlivo navrhnuté rozhranie.
-- Funkcia Vyhľadávania: Jednoducho nájdite konkrétne transakcie alebo kategórie pomocou vyhľadávania.
+VÝDAVKY BEZ OTVÁRANIA APLIKÁCIE
+• Povedzte Siri „Zapíš útratu v xpenses“ a potom „káva 2,50“
+• „Pridať výdavok“ na Akčnom tlačidle, v Ovládacom centre alebo na zamknutej obrazovke
+• Napíšte „taxi 10“ a xpenses doplní sumu, kategóriu aj poznámku
+• Widgety na plochu a zamknutú obrazovku s dnešnou a mesačnou útratou
+• Živá aktivita ukazuje dnešný súčet na zamknutej obrazovke a v Dynamic Island
 
-Podmienky: https://project10868033.tilda.ws/xpenses/terms  
-Ochrana súkromia: https://project10868033.tilda.ws/xpenses/privacy
+KAM MIZNÚ VAŠE PENIAZE
+• Útraty podľa kategórií s prehľadným grafom za ľubovoľný mesiac
+• Denná útrata, priemery a najväčšie výdavky
+• Mesačný rozpočet a koľko zostáva na dnes
+
+KAŽDÁ PEŇAŽENKA, KAŽDÁ MENA
+• Karty, hotovosť, sporenie a kryptopeňaženky
+• Viac ako 300 mien vrátane USDT, BTC a TON s aktuálnymi kurzami
+• Prevody medzi peňaženkami v rôznych menách
+• Jeden súčet v hlavnej mene
+• Archivácia peňaženiek, ktoré už nepoužívate
+
+SÚKROMIE OD ZÁKLADU
+• Bez reklám, bez účtu, bez sledovania
+• Synchronizácia medzi vašimi zariadeniami cez iCloud
+• Prechod zo ZenMoney alebo inej aplikácie cez súbor CSV, zadarmo
+• Export všetkých údajov do CSV
+
+xpenses+ odomyká neobmedzený počet peňaženiek, export do CSV, vlastné ikony peňaženiek a vlastné meny.
+
+Podmienky: https://project10868033.tilda.ws/xpenses/terms
+Súkromie: https://project10868033.tilda.ws/xpenses/privacy

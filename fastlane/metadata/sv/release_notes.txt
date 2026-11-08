@@ -1,0 +1,11 @@
+xpenses 2.0 är en ny app byggd för iOS 26.
+
+• Ny design med Liquid Glass och klarare färger
+• Lägg till utgifter med Siri, åtgärdsknappen, Kontrollcenter eller en widget
+• Skriv ”kaffe 40” så fyller xpenses i resten
+• Dagens utgifter i en Live-aktivitet
+• Månadsbudget, nya diagram och CSV-export
+• Import från ZenMoney eller valfri CSV-fil, gratis
+• Arkivera plånböcker du inte längre använder
+• Sökning och redigering är nu gratis
+• När du raderar en transaktion går pengarna nu tillbaka till plånboken

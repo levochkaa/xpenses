@@ -17,13 +17,15 @@ EVERY WALLET, EVERY CURRENCY
 • 300+ currencies including USDT, BTC and TON, with live exchange rates
 • Transfers between wallets in different currencies
 • One total in your main currency
+• Archive wallets you no longer use
 
 PRIVATE BY DESIGN
 • No ads, no account, no tracking
 • Synced across your devices with iCloud
+• Move over from ZenMoney or any app with a CSV file, for free
 • Export everything to CSV
 
-xpenses+ unlocks unlimited wallets, the Live Activity, CSV export, custom wallet icons and custom currencies.
+xpenses+ unlocks unlimited wallets, CSV export, custom wallet icons and custom currencies.
 
 Terms: https://project10868033.tilda.ws/xpenses/terms
 Privacy: https://project10868033.tilda.ws/xpenses/privacy

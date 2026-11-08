@@ -1,15 +1,31 @@
-xpenses är en applikation utformad för att hjälpa dig övervaka dina utgifter.
+xpenses är en snabb och privat utgiftsapp. Logga ett köp på en sekund, se vart pengarna tar vägen och ha alla plånböcker, kort och kryptotillgångar på ett ställe.
 
-Funktioner:
-- Snabb och Enkel Transaktionsinmatning: Registrera dina utgifter enkelt och snabbt.
-- Anpassningsbara Plånböcker och Kategorier: Anpassa dina plånböcker och kategorier genom att välja dina favoritikoner och färger.
-- Synkronisering mellan Enheter: Håll dina data konsekventa på alla dina enheter.
-- Integrerad Kalkylator och Valutakonverterare: Använd inbyggda verktyg för beräkningar och valutaomvandlingar.
-- Automatisk Säkerhetskopiering: Säkerställ att dina uppgifter säkerhetskopieras automatiskt utan manuellt ingrepp.
-- Flera Valutor: över 300 valutor och växelkurser, inklusive kryptovalutor.
-- Anpassade Valutor: Lägg till nya valutor om den du behöver inte finns.
-- Ren och Användarvänlig Design: Njut av ett enkelt, intuitivt och noggrant utformat användargränssnitt.
-- Sökmöjlighet: Hitta enkelt specifika transaktioner eller kategorier med hjälp av sökfunktionen.
+LOGGA UTGIFTER UTAN ATT ÖPPNA APPEN
+• Säg ”Logga utgifter i xpenses” till Siri och sedan ”kaffe 40”
+• ”Lägg till utgift” på åtgärdsknappen, i Kontrollcenter eller på låsskärmen
+• Skriv ”taxi 250” så fyller xpenses i belopp, kategori och anteckning
+• Widgetar för hemskärmen och låsskärmen med dagens och månadens utgifter
+• En Live-aktivitet visar dagens summa på låsskärmen och i Dynamic Island
 
-Villkor: https://project10868033.tilda.ws/xpenses/terms  
+SE VART PENGARNA TAR VÄGEN
+• Utgifter per kategori i ett tydligt diagram för valfri månad
+• Utgifter per dag, snitt och dina största utgifter
+• En månadsbudget som visar vad som finns kvar i dag
+
+ALLA PLÅNBÖCKER, ALLA VALUTOR
+• Kort, kontanter, sparande och kryptoplånböcker
+• Över 300 valutor, bland annat USDT, BTC och TON, med aktuella kurser
+• Överföringar mellan plånböcker i olika valutor
+• En totalsumma i din huvudvaluta
+• Arkivera plånböcker du inte längre använder
+
+INTEGRITET FRÅN GRUNDEN
+• Ingen reklam, inget konto, ingen spårning
+• Synkas mellan dina enheter med iCloud
+• Flytta gratis från ZenMoney eller valfri app med en CSV-fil
+• Exportera allt till CSV
+
+xpenses+ låser upp obegränsat antal plånböcker, CSV-export, egna plånboksikoner och egna valutor.
+
+Villkor: https://project10868033.tilda.ws/xpenses/terms
 Integritet: https://project10868033.tilda.ws/xpenses/privacy

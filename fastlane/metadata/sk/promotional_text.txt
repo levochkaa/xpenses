@@ -1,2 +1,1 @@
-xpenses je váš sledovač výdavkov. 
-Sledujte výdavky jednoducho: rýchle záznamy, prispôsobiteľné peňaženky, synchronizácia zariadení.
+Novinka v 2.0: pridávajte výdavky bez otvorenia aplikácie cez Siri, Akčné tlačidlo alebo widget. Banka, hotovosť aj krypto v 300+ menách. Bez reklám a bez účtu.

@@ -1,2 +1,1 @@
-xpenses es tu rastreador de gastos. 
-Controla tus gastos fácilmente con entradas rápidas, carteras personalizables y sincronización entre dispositivos.
+Novedad en la 2.0: añade gastos sin abrir la app con Siri, el botón de acción o un widget. Banco, efectivo y cripto en más de 300 divisas. Sin anuncios ni cuenta.
