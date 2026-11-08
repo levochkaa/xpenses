@@ -696,7 +696,6 @@
 "Expense by voice" = "Expense by voice";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Listens for something like “coffee 4.50”, then records it. Run it again to stop.";
 "Live Activities are off." = "Live Activities are off.";
-"Looking for your data in iCloud…" = "Looking for your data in iCloud…";
 "No amount in “%@”. Try “coffee 4.50”." = "No amount in “%@”. Try “coffee 4.50”.";
 "Open xpenses once and allow the microphone and speech recognition." = "Open xpenses once and allow the microphone and speech recognition.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”.";

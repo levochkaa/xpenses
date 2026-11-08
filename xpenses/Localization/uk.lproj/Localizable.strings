@@ -680,7 +680,6 @@
 "Expense by voice" = "Витрата голосом";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Слухає фразу на кшталт «кава 4,50» і записує її. Запустіть ще раз, щоб зупинити.";
 "Live Activities are off." = "Live Activities вимкнено.";
-"Looking for your data in iCloud…" = "Шукаємо ваші дані в iCloud…";
 "No amount in “%@”. Try “coffee 4.50”." = "У «%@» немає суми. Спробуйте «кава 4,50».";
 "Open xpenses once and allow the microphone and speech recognition." = "Відкрийте xpenses один раз і дозвольте доступ до мікрофона й розпізнавання мовлення.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Призначте «Витрата голосом» кнопці дії (Параметри → Кнопка дії → Команда → xpenses), натисніть її і скажіть «кава 4,50». Siri також знає «Запиши витрату в xpenses».";

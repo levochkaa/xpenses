@@ -687,7 +687,6 @@
 "Expense by voice" = "ค่าใช้จ่ายด้วยเสียง";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "ฟังคำพูดอย่าง “กาแฟ 60” แล้วบันทึกไว้ เรียกใช้อีกครั้งเพื่อหยุด";
 "Live Activities are off." = "กิจกรรมสดปิดอยู่";
-"Looking for your data in iCloud…" = "กำลังค้นหาข้อมูลของคุณใน iCloud…";
 "No amount in “%@”. Try “coffee 4.50”." = "ไม่มีจำนวนเงินใน “%@” ลองพูดว่า “กาแฟ 60”";
 "Open xpenses once and allow the microphone and speech recognition." = "เปิด xpenses หนึ่งครั้งแล้วอนุญาตไมโครโฟนและการรู้จำคำพูด";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "ตั้ง “ค่าใช้จ่ายด้วยเสียง” ให้กับปุ่มการทำงาน (การตั้งค่า → ปุ่มการทำงาน → คำสั่งลัด → xpenses) กดปุ่มแล้วพูดว่า “กาแฟ 60” Siri ก็เข้าใจ “บันทึกการใช้จ่ายใน xpenses” เช่นกัน";

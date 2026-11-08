@@ -270,7 +270,9 @@ struct OfferTests {
         #expect(wallets.first { $0.name == "Solo GEL" }?.balance == 2566 - 49 - 5.5)
         #expect(wallets.first { $0.name == "Solo USD" }?.balance == 2000)
         #expect(try context.fetchCount(FetchDescriptor<WalletTransaction>()) == 4)
-        #expect(try context.fetch(FetchDescriptor<xpenses.Category>()).first { $0.name == "транспорт" }?.icon == .carSide)
+        #expect(try context.fetch(FetchDescriptor<xpenses.Category>())
+            .first { $0.name == "транспорт" }?
+            .icon == .carSide)
     }
 
     @Test func readsOwnExport() throws {
@@ -284,5 +286,50 @@ struct OfferTests {
         #expect(file.rows[0].note == "latte, oat")
         #expect(file.rows[1].type == .transfer)
         #expect(file.rows[1].toWallet == "Cash")
+    }
+}
+
+// MARK: - ExampleSyncTests
+
+@MainActor struct ExampleSyncTests {
+    @Test func syncedDataReplacesExamples() throws {
+        let container = try ModelContainer(
+            for: Schema(Persistence.models),
+            configurations: ModelConfiguration(
+                isStoredInMemoryOnly: true,
+                groupContainer: .none,
+                cloudKitDatabase: .none,
+            ),
+        )
+        let context = ModelContext(container)
+        ExampleData.insert(into: context, general: "usd")
+        try context.save()
+        UserDefaults.shared.set(true, forKey: "exampleCloudExpected")
+        #expect(try context.fetchCount(FetchDescriptor<Wallet>()) == 3)
+
+        // The examples alone are not synced data.
+        ExampleData.cleanUpAfterSync(context: context)
+        #expect(try context.fetchCount(FetchDescriptor<WalletTransaction>(predicate: #Predicate { $0.example })) > 0)
+
+        // iCloud delivers a wallet with an older transaction.
+        let synced = Wallet(name: "Tinkoff", currencyID: "rub", balance: 1000, isDefault: true, iconID: nil)
+        context.insert(synced)
+        context.insert(WalletTransaction(
+            timestamp: .now.addingTimeInterval(-86400 * 400),
+            comment: "",
+            categoryID: nil,
+            walletID: synced.id,
+            transferWalletID: nil,
+            amount: 10,
+            transferAmount: 0,
+            type: .expense,
+        ))
+        try context.save()
+        ExampleData.cleanUpAfterSync(context: context)
+
+        let fresh = ModelContext(container)
+        #expect(try fresh.fetchCount(FetchDescriptor<WalletTransaction>(predicate: #Predicate { $0.example })) == 0)
+        #expect(try fresh.fetch(FetchDescriptor<Wallet>()).map(\.name) == ["Tinkoff"])
+        #expect(UserDefaults.shared.bool(forKey: "example") == false)
     }
 }

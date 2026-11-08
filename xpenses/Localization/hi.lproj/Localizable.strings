@@ -689,7 +689,6 @@
 "Expense by voice" = "आवाज़ से खर्च";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "“कॉफ़ी 4.50” जैसा वाक्यांश सुनता है और उसे दर्ज करता है। रोकने के लिए फिर से चलाएँ।";
 "Live Activities are off." = "लाइव ऐक्टिविटीज़ बंद हैं।";
-"Looking for your data in iCloud…" = "iCloud में आपका डेटा खोजा जा रहा है…";
 "No amount in “%@”. Try “coffee 4.50”." = "“%@” में कोई राशि नहीं है। “कॉफ़ी 4.50” आज़माएँ।";
 "Open xpenses once and allow the microphone and speech recognition." = "xpenses एक बार खोलें और माइक्रोफ़ोन और स्पीच रिकग्निशन की अनुमति दें।";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "“आवाज़ से खर्च” को ऐक्शन बटन पर लगाएँ (सेटिंग्ज़ → ऐक्शन बटन → शॉर्टकट → xpenses), उसे दबाएँ और “कॉफ़ी 4.50” बोलें। Siri “xpenses में खर्च लिखें” भी समझती है।";

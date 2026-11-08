@@ -88,6 +88,9 @@ struct MainView: View {
             await rates.refresh(base: library.general.code)
         }
         .onChange(of: fingerprint) { AppSync.refresh() }
+        .onChange(of: [wallets.count, transactions.count]) {
+            if !Persistence.isDemo { ExampleData.cleanUpAfterSync(context: Persistence.context) }
+        }
         .onChange(of: transactions.count(where: { !$0.example })) { _, count in
             // Asks for a rating after the 5th, 25th and 100th real transaction, never on first launch.
             guard !Persistence.isDemo, let milestone = [5, 25, 100].last(where: { count >= $0 }),

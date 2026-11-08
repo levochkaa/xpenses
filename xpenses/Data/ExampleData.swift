@@ -1,5 +1,6 @@
 // ExampleData.swift
 
+import CloudKit
 import SwiftData
 import SwiftUI
 
@@ -10,6 +11,9 @@ import SwiftUI
 ///
 /// Example transactions never move money. The wallets get example balances instead, and `remove` takes
 /// them back, so the user's own transactions keep counting from zero.
+///
+/// A user who already has data in iCloud may finish onboarding before CloudKit delivers it, so the examples go
+/// in anyway; when the real data arrives, `cleanUpAfterSync` removes them with their wallets.
 @MainActor enum ExampleData {
     private enum Kind: Int {
         case salary, transport, home, groceries, eatingOut, clothes, entertainment, subscriptions
@@ -30,8 +34,13 @@ import SwiftUI
 
     static let days = 90
 
-    /// Example balance per wallet, so that removing the examples takes back only what they added.
+    /// Example balance per wallet, so that removing the examples takes back only what they added. Its keys are
+    /// the example wallets.
     private static let balancesKey = "exampleBalances"
+    /// When the examples went in: a synced transaction is older.
+    private static let sinceKey = "exampleSince"
+    /// Whether this iCloud account had xpenses data when onboarding began, so more may still arrive.
+    private static let cloudKey = "exampleCloudExpected"
 
     static func insert(into context: ModelContext, general: String) {
         var random = SystemRandomNumberGenerator()
@@ -40,7 +49,6 @@ import SwiftUI
         let savingsK = DemoData.scale[savingsCurrency] ?? 1
 
         let bank = Wallet(
-            id: "00000000-0000-0000-0000-000000000000",
             name: "Bank account",
             currencyID: general,
             balance: money(Double.random(in: 1900...3100, using: &random), k: k),
@@ -49,7 +57,6 @@ import SwiftUI
             order: 0,
         )
         let cash = Wallet(
-            id: "00000000-0000-0000-0000-000000000001",
             name: "Cash",
             currencyID: general,
             balance: money(Double(Int.random(in: 6...24, using: &random) * 10), k: k),
@@ -58,7 +65,6 @@ import SwiftUI
             order: 1,
         )
         let savings = Wallet(
-            id: "00000000-0000-0000-0000-000000000002",
             name: "Savings",
             currencyID: savingsCurrency,
             balance: money(Double(Int.random(in: 30...60, using: &random) * 100), k: savingsK),
@@ -98,7 +104,49 @@ import SwiftUI
             ))
         }
 
+        UserDefaults.shared.set(Date.now.timeIntervalSince1970, forKey: sinceKey)
         UserDefaults.shared.set(true, forKey: "example")
+    }
+
+    /// Looks for the app's CloudKit zone in the user's private database, without waiting for the import. A zone
+    /// means this account used xpenses before; when iCloud can't be asked, data may be on its way too.
+    static func checkCloud() async {
+        guard FileManager.default.ubiquityIdentityToken != nil else {
+            UserDefaults.shared.set(false, forKey: cloudKey)
+            return
+        }
+        let expected: Bool
+        do {
+            let zones = try await CKContainer(identifier: "iCloud.xpenses").privateCloudDatabase.allRecordZones()
+            expected = zones.contains { $0.zoneID.zoneName == "com.apple.coredata.cloudkit.zone" }
+        } catch {
+            expected = true
+        }
+        UserDefaults.shared.set(expected, forKey: cloudKey)
+    }
+
+    /// Removes the examples, their wallets included, once the user's own data has come from iCloud: a wallet that
+    /// is not an example one, or a transaction older than the examples. Wallets that hold the user's own
+    /// transactions stay.
+    static func cleanUpAfterSync(context: ModelContext) {
+        let defaults = UserDefaults.shared
+        guard defaults.bool(forKey: "example"), defaults.bool(forKey: cloudKey),
+              let balances = defaults.dictionary(forKey: balancesKey) as? [String: Double]
+        else { return }
+        let since = Date(timeIntervalSince1970: defaults.double(forKey: sinceKey))
+        let wallets = (try? context.fetch(FetchDescriptor<Wallet>())) ?? []
+        let own = (try? context.fetch(FetchDescriptor<WalletTransaction>(predicate: #Predicate { !$0.example }))) ?? []
+        let synced = wallets.contains { balances[$0.id.uuidString] == nil } || own.contains { $0.timestamp < since }
+        guard synced else { return }
+        let used = Set(own.flatMap { [$0.walletID] + ($0.transferWalletID.map { [$0] } ?? []) })
+        let examples = Set(wallets.filter { balances[$0.id.uuidString] != nil && !used.contains($0.id) }.map(\.id))
+        Ledger.removeExamples(context: context)
+        defaults.set(false, forKey: cloudKey)
+        guard !examples.isEmpty else { return }
+        let other = ModelContext(context.container)
+        try? other.delete(model: Wallet.self, where: #Predicate { examples.contains($0.id) })
+        try? other.save()
+        Ledger.commit(context)
     }
 
     /// Takes the example balances back from the wallets that still exist.

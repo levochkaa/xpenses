@@ -692,7 +692,6 @@
 "Expense by voice" = "Výdavok hlasom";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Počúva frázu ako „káva 4,50“ a zapíše ju. Ďalším spustením počúvanie ukončíte.";
 "Live Activities are off." = "Živé aktivity sú vypnuté.";
-"Looking for your data in iCloud…" = "Hľadajú sa vaše dáta v iCloude…";
 "No amount in “%@”. Try “coffee 4.50”." = "V „%@“ chýba suma. Skúste „káva 4,50“.";
 "Open xpenses once and allow the microphone and speech recognition." = "Raz otvorte xpenses a povoľte mikrofón a rozpoznávanie reči.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Priraďte „Výdavok hlasom“ akčnému tlačidlu (Nastavenia → Akčné tlačidlo → Skratka → xpenses), stlačte ho a povedzte „káva 4,50“. Siri pozná aj „Zapíš útratu v xpenses“.";

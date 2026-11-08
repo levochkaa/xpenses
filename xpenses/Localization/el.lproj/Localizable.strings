@@ -689,7 +689,6 @@
 "Expense by voice" = "Έξοδο με φωνή";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Ακούει μια φράση όπως «καφές 4,50» και την καταγράφει. Εκτέλεσέ το ξανά για διακοπή.";
 "Live Activities are off." = "Οι Ζωντανές δραστηριότητες είναι απενεργοποιημένες.";
-"Looking for your data in iCloud…" = "Αναζήτηση των δεδομένων σου στο iCloud…";
 "No amount in “%@”. Try “coffee 4.50”." = "Δεν υπάρχει ποσό στο «%@». Δοκίμασε «καφές 4,50».";
 "Open xpenses once and allow the microphone and speech recognition." = "Άνοιξε το xpenses μία φορά και επίτρεψε το μικρόφωνο και την αναγνώριση ομιλίας.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Βάλε το «Έξοδο με φωνή» στο Κουμπί ενεργειών (Ρυθμίσεις → Κουμπί ενεργειών → Συντόμευση → xpenses), πάτησέ το και πες «καφές 4,50». Η Siri ξέρει επίσης το «Κατέγραψε έξοδο στο xpenses».";

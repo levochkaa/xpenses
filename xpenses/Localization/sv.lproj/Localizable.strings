@@ -686,7 +686,6 @@
 "Expense by voice" = "Utgift med rösten";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Lyssnar efter något som ”kaffe 4,50” och registrerar det. Kör den igen för att sluta.";
 "Live Activities are off." = "Live-aktiviteter är avstängda.";
-"Looking for your data in iCloud…" = "Letar efter dina data i iCloud…";
 "No amount in “%@”. Try “coffee 4.50”." = "Inget belopp i ”%@”. Prova ”kaffe 4,50”.";
 "Open xpenses once and allow the microphone and speech recognition." = "Öppna xpenses en gång och tillåt mikrofonen och taligenkänning.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Lägg ”Utgift med rösten” på åtgärdsknappen (Inställningar → Åtgärdsknapp → Genväg → xpenses), tryck på den och säg ”kaffe 4,50”. Siri känner också till ”Logga utgifter i xpenses”.";

@@ -1,6 +1,5 @@
 // OnboardingView.swift
 
-import CloudKit
 import SwiftData
 import SwiftUI
 
@@ -14,7 +13,6 @@ struct OnboardingView: View {
     @AppStorage("firstLaunchViewShown", store: .shared) private var onboarded = false
     @Environment(\.modelContext) private var context
     @State private var page = 0
-    @State private var checkingCloud = false
 
     /// One feature per page. Every claim here is something the app does today.
     private let pages: [Page] = [
@@ -88,28 +86,23 @@ struct OnboardingView: View {
                 .padding(.bottom, 20)
 
                 Button(action: next) {
-                    Group {
-                        if checkingCloud {
-                            Label("Looking for your data in iCloud…", systemImage: "icloud")
-                        } else {
-                            Text(page == pages.count - 1 ? "Start" : "Continue")
-                        }
-                    }
-                    .font(.title2.weight(.semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 60)
-                    .foregroundStyle(Color.brandFill)
+                    Text(page == pages.count - 1 ? "Start" : "Continue")
+                        .font(.title2.weight(.semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 60)
+                        .foregroundStyle(Color.brandFill)
                 }
                 .buttonStyle(.glassProminent)
                 .tint(.white)
-                .disabled(checkingCloud)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 12)
             }
         }
         .preferredColorScheme(.dark)
+        // Not bound to the view: the answer is still useful after onboarding ends.
+        .onAppear { Task { await ExampleData.checkCloud() } }
     }
 
     private func pageView(_ page: Page) -> some View {
@@ -145,39 +138,15 @@ struct OnboardingView: View {
             withAnimation { page += 1 }
             return
         }
-        Task { await finish() }
+        finish()
     }
 
-    /// A device that joins an existing iCloud library gets its data from CloudKit some seconds after
-    /// launch. When the user's private database already has the SwiftData zone, waits up to 30 seconds
-    /// for the import, so the defaults are not added next to the synced data.
-    private func waitForCloudData() async -> Bool {
-        guard FileManager.default.ubiquityIdentityToken != nil else { return false }
-        checkingCloud = true
-        defer { checkingCloud = false }
-        let hasZone: Bool
-        var reachable = true
-        do {
-            let zones = try await CKContainer(identifier: "iCloud.xpenses").privateCloudDatabase.allRecordZones()
-            hasZone = zones.contains { $0.zoneID.zoneName == "com.apple.coredata.cloudkit.zone" }
-        } catch {
-            hasZone = true // Offline or iCloud busy: wait a little in case data is on its way.
-            reachable = false
-        }
-        guard hasZone else { return false }
-        let deadline = Date.now.addingTimeInterval(reachable ? 30 : 4)
-        while Date.now < deadline {
-            if ((try? context.fetchCount(FetchDescriptor<Wallet>())) ?? 0) > 0 { return true }
-            try? await Task.sleep(for: .milliseconds(500))
-        }
-        return false
-    }
-
-    private func finish() async {
-        let foundCloudData = await waitForCloudData()
+    /// Never waits for iCloud: the import goes on in the background from launch, and examples added here make
+    /// way for it when it arrives (`ExampleData.cleanUpAfterSync`).
+    private func finish() {
         let existingWallets = (try? context.fetchCount(FetchDescriptor<Wallet>())) ?? 0
-        // A second device gets the data from iCloud; adding defaults there would duplicate it.
-        if existingWallets == 0, !foundCloudData {
+        // Data that iCloud already delivered during onboarding needs no defaults next to it.
+        if existingWallets == 0 {
             for item in [DynamicCurrency].default {
                 item.isGeneral = item.id == general
                 context.insert(item)

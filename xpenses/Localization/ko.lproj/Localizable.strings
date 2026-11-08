@@ -694,7 +694,6 @@
 "Expense by voice" = "음성 지출";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "“커피 4500” 같은 말을 듣고 기록합니다. 다시 실행하면 중단됩니다.";
 "Live Activities are off." = "실시간 현황이 꺼져 있습니다.";
-"Looking for your data in iCloud…" = "iCloud에서 데이터를 찾는 중…";
 "No amount in “%@”. Try “coffee 4.50”." = "“%@”에 금액이 없습니다. “커피 4500”처럼 말해 보세요.";
 "Open xpenses once and allow the microphone and speech recognition." = "xpenses를 한 번 열고 마이크와 음성 인식을 허용하세요.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "‘음성 지출’을 동작 버튼에 지정하고(설정 → 동작 버튼 → 단축어 → xpenses), 버튼을 누른 다음 “커피 4500”이라고 말하세요. Siri는 “xpenses에 지출 기록”도 알아듣습니다.";

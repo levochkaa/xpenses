@@ -870,7 +870,6 @@
 "Expense by voice" = "Uitgave met stem";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Luistert naar iets als “koffie 4,50” en registreert het. Voer het opnieuw uit om te stoppen.";
 "Live Activities are off." = "Live Activities staan uit.";
-"Looking for your data in iCloud…" = "Je gegevens in iCloud zoeken…";
 "No amount in “%@”. Try “coffee 4.50”." = "Geen bedrag in “%@”. Probeer “koffie 4,50”.";
 "Open xpenses once and allow the microphone and speech recognition." = "Open xpenses één keer en sta de microfoon en spraakherkenning toe.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Zet “Uitgave met stem” op de Actieknop (Instellingen → Actieknop → Opdracht → xpenses), druk erop en zeg “koffie 4,50”. Siri kent ook “Noteer uitgaven in xpenses”.";

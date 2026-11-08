@@ -685,7 +685,6 @@
 "Expense by voice" = "Kiadás hanggal";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Meghallgat egy kifejezést, például: „kávé 4,50”, majd rögzíti. A leállításhoz futtasd újra.";
 "Live Activities are off." = "Az élő tevékenységek ki vannak kapcsolva.";
-"Looking for your data in iCloud…" = "Adatok keresése az iCloudban…";
 "No amount in “%@”. Try “coffee 4.50”." = "Nincs összeg ebben: „%@”. Próbáld így: „kávé 4,50”.";
 "Open xpenses once and allow the microphone and speech recognition." = "Nyisd meg egyszer az xpensest, és engedélyezd a mikrofont és a beszédfelismerést.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Állítsd be a „Kiadás hanggal” parancsot a Műveletgombra (Beállítások → Műveletgomb → Parancs → xpenses), nyomd meg, és mondd: „kávé 4,50”. A Siri ezt is ismeri: „Rögzíts költést az xpenses appban”.";

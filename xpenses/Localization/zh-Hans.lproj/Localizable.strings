@@ -689,7 +689,6 @@
 "Expense by voice" = "语音记支出";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "聆听类似“咖啡 25”的内容并记录下来。再次运行即可停止。";
 "Live Activities are off." = "实时活动已关闭。";
-"Looking for your data in iCloud…" = "正在iCloud中查找你的数据…";
 "No amount in “%@”. Try “coffee 4.50”." = "“%@”中没有金额。试试“咖啡 25”。";
 "Open xpenses once and allow the microphone and speech recognition." = "请打开一次xpenses，并允许使用麦克风和语音识别。";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "将“语音记支出”设置到操作按钮（设置 → 操作按钮 → 快捷指令 → xpenses），按下按钮并说“咖啡 25”。Siri 也能听懂“用xpenses记账”。";

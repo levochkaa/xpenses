@@ -687,7 +687,6 @@
 "Expense by voice" = "Sesle gider";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "“kahve 4,50” gibi bir ifadeyi dinler ve kaydeder. Durdurmak için yeniden çalıştırın.";
 "Live Activities are off." = "Canlı Etkinlikler kapalı.";
-"Looking for your data in iCloud…" = "Verileriniz iCloud’da aranıyor…";
 "No amount in “%@”. Try “coffee 4.50”." = "“%@” içinde tutar yok. “kahve 4,50” gibi deneyin.";
 "Open xpenses once and allow the microphone and speech recognition." = "xpenses’i bir kez açın ve mikrofona ve konuşma tanımaya izin verin.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "“Sesle Gider”i Eylem Düğmesi’ne atayın (Ayarlar → Eylem Düğmesi → Kestirme → xpenses), düğmeye basın ve “kahve 4,50” deyin. Siri “xpenses ile harcama kaydet” komutunu da bilir.";

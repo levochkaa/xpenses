@@ -693,7 +693,6 @@
 "Expense by voice" = "Chi tiêu bằng giọng nói";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Nghe một câu như “cà phê 30000” rồi ghi lại. Chạy lại để dừng.";
 "Live Activities are off." = "Hoạt động trực tiếp đang tắt.";
-"Looking for your data in iCloud…" = "Đang tìm dữ liệu của bạn trong iCloud…";
 "No amount in “%@”. Try “coffee 4.50”." = "Không có số tiền trong “%@”. Hãy thử “cà phê 30000”.";
 "Open xpenses once and allow the microphone and speech recognition." = "Hãy mở xpenses một lần và cho phép micrô cùng nhận dạng giọng nói.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Đặt “Chi tiêu bằng giọng nói” cho Nút Tác vụ (Cài đặt → Nút Tác vụ → Phím tắt → xpenses), nhấn nút và nói “cà phê 30000”. Siri cũng hiểu “Ghi chi tiêu trong xpenses”.";

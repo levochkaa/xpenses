@@ -692,7 +692,6 @@
 "Expense by voice" = "Cheltuială prin voce";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Ascultă o frază ca „cafea 4,50” și o înregistrează. Rulează din nou pentru a opri.";
 "Live Activities are off." = "Activitățile live sunt dezactivate.";
-"Looking for your data in iCloud…" = "Se caută datele tale în iCloud…";
 "No amount in “%@”. Try “coffee 4.50”." = "Nicio sumă în „%@”. Încearcă „cafea 4,50”.";
 "Open xpenses once and allow the microphone and speech recognition." = "Deschide xpenses o dată și permite microfonul și recunoașterea vorbirii.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Pune „Cheltuială prin voce” pe butonul de acțiune (Configurări → Butonul de acțiune → Scurtătură → xpenses), apasă-l și spune „cafea 4,50”. Siri știe și „Notează cheltuieli în xpenses”.";

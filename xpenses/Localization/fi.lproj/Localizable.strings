@@ -694,7 +694,6 @@
 "Expense by voice" = "Kulu puheella";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Kuuntelee esimerkiksi lauseen ”kahvi 4,50” ja kirjaa sen. Lopeta suorittamalla uudelleen.";
 "Live Activities are off." = "Live-toiminnot ovat pois päältä.";
-"Looking for your data in iCloud…" = "Etsitään tietojasi iCloudista…";
 "No amount in “%@”. Try “coffee 4.50”." = "Ei summaa lauseessa ”%@”. Kokeile ”kahvi 4,50”.";
 "Open xpenses once and allow the microphone and speech recognition." = "Avaa xpenses kerran ja salli mikrofoni ja puheentunnistus.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Aseta ”Kulu puheella” toimintopainikkeelle (Asetukset → Toimintopainike → Pikakomento → xpenses), paina sitä ja sano ”kahvi 4,50”. Siri tuntee myös lauseen ”Kirjaa menot sovellukseen xpenses”.";

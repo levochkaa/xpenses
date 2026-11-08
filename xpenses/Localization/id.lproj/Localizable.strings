@@ -681,7 +681,6 @@
 "Expense by voice" = "Pengeluaran dengan suara";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "Mendengarkan ucapan seperti “kopi 25000”, lalu mencatatnya. Jalankan lagi untuk berhenti.";
 "Live Activities are off." = "Aktivitas Langsung nonaktif.";
-"Looking for your data in iCloud…" = "Mencari data Anda di iCloud…";
 "No amount in “%@”. Try “coffee 4.50”." = "Tidak ada jumlah dalam “%@”. Coba “kopi 25000”.";
 "Open xpenses once and allow the microphone and speech recognition." = "Buka xpenses sekali dan izinkan mikrofon serta pengenalan ucapan.";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "Pasang “Pengeluaran dengan Suara” di Tombol Tindakan (Pengaturan → Tombol Tindakan → Pintasan → xpenses), tekan tombolnya, lalu ucapkan “kopi 25000”. Siri juga mengenali “Catat pengeluaran di xpenses”.";

@@ -682,7 +682,6 @@
 "Expense by voice" = "音声で支出";
 "Listens for something like “coffee 4.50”, then records it. Run it again to stop." = "「コーヒー 450」のような言葉を聞き取って記録します。もう一度実行すると停止します。";
 "Live Activities are off." = "ライブアクティビティがオフになっています。";
-"Looking for your data in iCloud…" = "iCloudでデータを探しています…";
 "No amount in “%@”. Try “coffee 4.50”." = "「%@」に金額がありません。「コーヒー 450」のように話してください。";
 "Open xpenses once and allow the microphone and speech recognition." = "xpensesを一度開いて、マイクと音声認識を許可してください。";
 "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”." = "「音声で支出」をアクションボタンに設定し（設定 → アクションボタン → ショートカット → xpenses）、ボタンを押して「コーヒー 450」と話します。Siriは「xpensesで支出を記録」にも対応しています。";
