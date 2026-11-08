@@ -153,12 +153,19 @@ struct SettingsView: View {
                     }
                 }
 
+                Section {
+                    Button { mail() } label: {
+                        row("Write to the developer", symbol: "envelope.fill", color: .brand) { EmptyView() }
+                    }
+                } footer: {
+                    Text(
+                        "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you.",
+                    )
+                }
+
                 Section("Support") {
                     Button { requestReview() } label: {
                         row("Rate xpenses", symbol: "star.fill", color: .yellow) { EmptyView() }
-                    }
-                    Button { mail() } label: {
-                        row("Write to the developer", symbol: "envelope.fill", color: .brand) { EmptyView() }
                     }
                     Button { showPolicy = .terms } label: {
                         row("Terms of Service", symbol: "doc.text.fill", color: .gray) { EmptyView() }
