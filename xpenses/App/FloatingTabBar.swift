@@ -27,7 +27,6 @@ struct FloatingTabBar: View {
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     @Namespace private var glass
-    @Namespace private var pill
     @State private var dragging = false
     @State private var dragOffset: CGFloat = 0
     @State private var target: AddButtonPlacement?
@@ -35,17 +34,25 @@ struct FloatingTabBar: View {
 
     let onAdd: () -> Void
 
-    private var height: CGFloat { verticalSizeClass == .compact ? 50 : 62 }
+    private var height: CGFloat { Self.height(compact: verticalSizeClass == .compact) }
+
+    /// The + button's side when it stands over the middle of the bar, and the room the tabs leave it.
+    private var inlineSize: CGFloat { height - 8 }
+    private var inlineGap: CGFloat { inlineSize + 16 }
 
     var body: some View {
         GeometryReader { proxy in
+            let width = min(proxy.size.width, 620)
             GlassEffectContainer(spacing: 12) {
                 HStack(spacing: 12) {
-                    if placement == .leading { addButton(width: min(proxy.size.width, 620)) }
-                    bar
-                    if placement == .trailing { addButton(width: min(proxy.size.width, 620)) }
+                    if placement == .leading { addButton(width: width) }
+                    bar(width: placement == .center ? width : width - height - 12)
+                    if placement == .trailing { addButton(width: width) }
                 }
-                .frame(maxWidth: 620)
+                .overlay {
+                    // Over the bar, not in its glass, so that the pressed button swells past the bar.
+                    if placement == .center { addButton(width: width, inline: true) }
+                }
                 .frame(maxWidth: .infinity)
             }
             .overlay(alignment: .bottom) {
@@ -62,54 +69,23 @@ struct FloatingTabBar: View {
 
     // MARK: Bar
 
-    private var bar: some View {
-        HStack(spacing: 0) {
-            ForEach(Array(Self.tabs.enumerated()), id: \.offset) { index, tab in
-                if placement == .center, index == Self.tabs.count / 2 {
-                    addButton(width: 0, inline: true)
-                }
-                tabButton(tab.0, title: tab.1, symbol: tab.2)
-            }
+    private func bar(width: CGFloat) -> some View {
+        LensTabStrip(
+            items: Self.tabs.map { LensTabStrip.Item(title: String(localized: $0.1), symbol: $0.2) },
+            selectedIndex: Self.tabs.firstIndex { $0.0 == selection },
+            width: width,
+            height: height,
+            gap: placement == .center ? LensTabStrip.Gap(index: Self.tabs.count / 2, length: inlineGap) : nil,
+        ) { index in
+            selection = Self.tabs[index].0
         }
-        .padding(4)
-        .frame(height: height)
-        .glassEffect(.regular.interactive(), in: .capsule)
-        .glassEffectID("bar", in: glass)
-    }
-
-    private func tabButton(_ tab: AppTab, title: LocalizedStringResource, symbol: String) -> some View {
-        let selected = selection == tab
-        return Button {
-            withAnimation(.snappy(duration: 0.28)) { selection = tab }
-        } label: {
-            VStack(spacing: 3) {
-                Image(systemName: symbol)
-                    .font(.system(size: 19, weight: .semibold))
-                    .frame(height: 22)
-                Text(title)
-                    .font(.system(size: 10, weight: .semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-            }
-            .foregroundStyle(selected ? Color.brand : .primary)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background {
-                if selected {
-                    Capsule()
-                        .fill(Color.primary.opacity(0.08))
-                        .matchedGeometryEffect(id: "pill", in: pill)
-                }
-            }
-            .contentShape(.capsule)
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .frame(width: width, height: height)
     }
 
     // MARK: + button
 
     private func addButton(width: CGFloat, inline: Bool = false) -> some View {
-        let size: CGFloat = inline ? 54 : height
+        let size: CGFloat = inline ? inlineSize : height
         return Image(systemName: "plus")
             .font(.system(size: inline ? 22 : 24, weight: .bold))
             .foregroundStyle(Color.ink)
@@ -143,6 +119,8 @@ struct FloatingTabBar: View {
         .transition(.opacity)
         .allowsHitTesting(false)
     }
+
+    static func height(compact: Bool) -> CGFloat { compact ? 50 : 62 }
 
     private func moveGesture(width: CGFloat) -> some Gesture {
         LongPressGesture(minimumDuration: 0.35)

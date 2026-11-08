@@ -47,13 +47,14 @@ struct MainView: View {
 
     var body: some View {
         TabView(selection: $router.tab) {
-            Tab(value: AppTab.overview) { OverviewView().hidingSystemTabBar() }
-            Tab(value: AppTab.transactions) { TransactionsView().hidingSystemTabBar() }
-            Tab(value: AppTab.analytics) { AnalyticsView().hidingSystemTabBar() }
-            Tab(value: AppTab.settings) { SettingsView().hidingSystemTabBar() }
+            Tab(value: AppTab.overview) { OverviewView().besideFloatingTabBar() }
+            Tab(value: AppTab.transactions) { TransactionsView().besideFloatingTabBar() }
+            Tab(value: AppTab.analytics) { AnalyticsView().besideFloatingTabBar() }
+            Tab(value: AppTab.settings) { SettingsView().besideFloatingTabBar() }
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        .overlay(alignment: .bottom) {
             FloatingTabBar(selection: $router.tab) { router.add() }
+                .ignoresSafeArea(.keyboard, edges: .bottom)
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .sheet(item: $router.editor) { request in
@@ -105,8 +106,27 @@ struct MainView: View {
 }
 
 private extension View {
-    func hidingSystemTabBar() -> some View {
-        toolbarVisibility(.hidden, for: .tabBar)
+    /// Hides the system tab bar and lets lists scroll their last rows above the floating one.
+    func besideFloatingTabBar() -> some View {
+        modifier(FloatingTabBarSpace())
+    }
+}
+
+// MARK: - FloatingTabBarSpace
+
+/// The tab bar floats over the tabs. Safe area does not reach the scroll views inside a tab's `NavigationStack`,
+/// but content margins do, so the last rows scroll up above the bar.
+private struct FloatingTabBarSpace: ViewModifier {
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+    func body(content: Content) -> some View {
+        content
+            .toolbarVisibility(.hidden, for: .tabBar)
+            .contentMargins(
+                .bottom,
+                FloatingTabBar.height(compact: verticalSizeClass == .compact) + 12,
+                for: .scrollContent,
+            )
     }
 }
 
