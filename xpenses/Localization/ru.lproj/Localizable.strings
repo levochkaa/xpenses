@@ -750,3 +750,13 @@
 "Check your connection and try again." = "Проверьте подключение и попробуйте снова.";
 "OK" = "ОК";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "Я делаю xpenses один. Если у вас есть xpenses+ или вы думаете его оформить, но не хватает какой-то функции, напишите мне, и я её сделаю.";
+
+// 2.0: CSV import
+"Import from CSV" = "Импорт из CSV";
+"Add to my data" = "Добавить к моим данным";
+"Replace all data" = "Заменить все данные";
+"Replace deletes every transaction, wallet and category first." = "Замена сначала удалит все транзакции, кошельки и категории.";
+"Couldn't read this file" = "Не удалось прочитать файл";
+"Use a CSV exported from xpenses or ZenMoney." = "Подойдёт CSV из xpenses или ZenMoney.";
+"Imported transactions: %lld" = "Импортировано транзакций: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "Импортировать транзакции (%lld), кошельки (%lld) и категории (%lld)?";

@@ -746,3 +746,13 @@
 "Check your connection and try again." = "Verifică conexiunea și încearcă din nou.";
 "OK" = "OK";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "Dezvolt xpenses singur. Dacă ai xpenses+ sau te gândești să-l iei și îți lipsește o funcție, scrie-mi și o fac pentru tine.";
+
+// 2.0: CSV import
+"Import from CSV" = "Importă din CSV";
+"Add to my data" = "Adaugă la datele mele";
+"Replace all data" = "Înlocuiește toate datele";
+"Replace deletes every transaction, wallet and category first." = "Înlocuirea șterge mai întâi toate tranzacțiile, portofelele și categoriile.";
+"Couldn't read this file" = "Fișierul nu poate fi citit";
+"Use a CSV exported from xpenses or ZenMoney." = "Folosește un CSV exportat din xpenses sau ZenMoney.";
+"Imported transactions: %lld" = "Tranzacții importate: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "Imporți tranzacțiile (%lld), portofelele (%lld) și categoriile (%lld)?";

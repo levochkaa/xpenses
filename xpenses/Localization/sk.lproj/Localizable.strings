@@ -746,3 +746,13 @@
 "Check your connection and try again." = "Skontrolujte pripojenie a skúste to znova.";
 "OK" = "OK";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "xpenses vyvíjam sám. Ak máte xpenses+ alebo o ňom uvažujete a chýba vám nejaká funkcia, napíšte mi a urobím ju pre vás.";
+
+// 2.0: CSV import
+"Import from CSV" = "Import z CSV";
+"Add to my data" = "Pridať k mojim údajom";
+"Replace all data" = "Nahradiť všetky údaje";
+"Replace deletes every transaction, wallet and category first." = "Nahradenie najprv odstráni všetky transakcie, peňaženky a kategórie.";
+"Couldn't read this file" = "Súbor sa nepodarilo prečítať";
+"Use a CSV exported from xpenses or ZenMoney." = "Použite CSV z xpenses alebo ZenMoney.";
+"Imported transactions: %lld" = "Importované transakcie: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "Importovať transakcie (%lld), peňaženky (%lld) a kategórie (%lld)?";

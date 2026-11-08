@@ -736,3 +736,13 @@
 "Check your connection and try again." = "Controlla la connessione e riprova.";
 "OK" = "OK";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "Sviluppo xpenses da solo. Se hai xpenses+ o ci stai pensando e ti manca una funzione, scrivimi e la realizzerò per te.";
+
+// 2.0: CSV import
+"Import from CSV" = "Importa da CSV";
+"Add to my data" = "Aggiungi ai miei dati";
+"Replace all data" = "Sostituisci tutti i dati";
+"Replace deletes every transaction, wallet and category first." = "La sostituzione elimina prima tutte le transazioni, i portafogli e le categorie.";
+"Couldn't read this file" = "Impossibile leggere il file";
+"Use a CSV exported from xpenses or ZenMoney." = "Usa un CSV esportato da xpenses o ZenMoney.";
+"Imported transactions: %lld" = "Transazioni importate: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "Importare %lld transazioni, %lld portafogli e %lld categorie?";

@@ -748,3 +748,13 @@
 "Check your connection and try again." = "Comprova la connexió i torna-ho a provar.";
 "OK" = "D’acord";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "Desenvolupo xpenses tot sol. Si tens xpenses+ o t’ho estàs pensant i et falta alguna funció, escriu-me i la faré per a tu.";
+
+// 2.0: CSV import
+"Import from CSV" = "Importa des de CSV";
+"Add to my data" = "Afegeix a les meves dades";
+"Replace all data" = "Substitueix totes les dades";
+"Replace deletes every transaction, wallet and category first." = "Substituir esborra primer totes les transaccions, carteres i categories.";
+"Couldn't read this file" = "No s’ha pogut llegir el fitxer";
+"Use a CSV exported from xpenses or ZenMoney." = "Fes servir un CSV exportat d’xpenses o ZenMoney.";
+"Imported transactions: %lld" = "Transaccions importades: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "Vols importar %lld transaccions, %lld carteres i %lld categories?";

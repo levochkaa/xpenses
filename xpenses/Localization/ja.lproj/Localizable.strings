@@ -736,3 +736,13 @@
 "Check your connection and try again." = "接続を確認して、もう一度お試しください。";
 "OK" = "OK";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "xpenses は私ひとりで開発しています。xpenses+ をお使いの方、または検討中で足りない機能がある方は、ご連絡ください。あなたのために作ります。";
+
+// 2.0: CSV import
+"Import from CSV" = "CSVから読み込む";
+"Add to my data" = "今のデータに追加";
+"Replace all data" = "すべてのデータを置き換える";
+"Replace deletes every transaction, wallet and category first." = "置き換えると、まずすべての取引、ウォレット、カテゴリが削除されます。";
+"Couldn't read this file" = "ファイルを読み込めませんでした";
+"Use a CSV exported from xpenses or ZenMoney." = "xpenses または ZenMoney から書き出した CSV を使ってください。";
+"Imported transactions: %lld" = "読み込んだ取引: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "取引（%lld）、ウォレット（%lld）、カテゴリ（%lld）を読み込みますか？";

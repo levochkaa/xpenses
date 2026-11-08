@@ -738,3 +738,13 @@
 "Check your connection and try again." = "Semak sambungan anda dan cuba lagi.";
 "OK" = "OK";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "Saya membina xpenses sendirian. Jika anda mempunyai xpenses+ atau sedang memikirkannya dan ada ciri yang tiada, tulis kepada saya dan saya akan membinanya untuk anda.";
+
+// 2.0: CSV import
+"Import from CSV" = "Import daripada CSV";
+"Add to my data" = "Tambah pada data saya";
+"Replace all data" = "Ganti semua data";
+"Replace deletes every transaction, wallet and category first." = "Menggantikan akan memadam semua transaksi, dompet dan kategori dahulu.";
+"Couldn't read this file" = "Tidak dapat membaca fail";
+"Use a CSV exported from xpenses or ZenMoney." = "Gunakan CSV yang dieksport daripada xpenses atau ZenMoney.";
+"Imported transactions: %lld" = "Transaksi diimport: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "Import transaksi (%lld), dompet (%lld) dan kategori (%lld)?";

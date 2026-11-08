@@ -741,3 +741,13 @@
 "Check your connection and try again." = "Bağlantınızı kontrol edip yeniden deneyin.";
 "OK" = "Tamam";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "xpenses'i tek başıma geliştiriyorum. xpenses+ aboneliğiniz varsa ya da almayı düşünüyorsanız ve bir özellik eksikse bana yazın, sizin için yapayım.";
+
+// 2.0: CSV import
+"Import from CSV" = "CSV’den içe aktar";
+"Add to my data" = "Verilerime ekle";
+"Replace all data" = "Tüm verileri değiştir";
+"Replace deletes every transaction, wallet and category first." = "Değiştirme önce tüm işlemleri, cüzdanları ve kategorileri siler.";
+"Couldn't read this file" = "Dosya okunamadı";
+"Use a CSV exported from xpenses or ZenMoney." = "xpenses veya ZenMoney’den dışa aktarılmış bir CSV kullanın.";
+"Imported transactions: %lld" = "İçe aktarılan işlemler: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "İşlemler (%lld), cüzdanlar (%lld) ve kategoriler (%lld) içe aktarılsın mı?";

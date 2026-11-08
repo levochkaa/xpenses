@@ -226,3 +226,63 @@ struct OfferTests {
         #expect(ExampleData.money(12.34, k: 15800) == 194_970)
     }
 }
+
+// MARK: - CSVImportTests
+
+@MainActor struct CSVImportTests {
+    static let zen = """
+    \u{FEFF}date;categoryName;payee;comment;outcomeAccountName;outcome;outcomeCurrencyShortTitle;incomeAccountName;income;incomeCurrencyShortTitle;createdDate;changedDate;qrCode
+    2026-11-08;"еда / ресторан";;;"Solo GEL";"49";GEL;"Solo GEL";"0";GEL;"2026-11-08 20:23:52";"2026-11-08 20:23:53";
+    2026-11-07;"транспорт";"URENT";"на работу; утром";"Solo GEL";"5.5";GEL;"Solo GEL";"0";GEL;"2026-11-07 09:10:00";"";
+    2026-11-01;"зп";;;"Solo USD";"0";USD;"Solo USD";"3000";USD;"2026-11-01 10:00:00";"";
+    2026-10-31;;;;"Solo USD";"1000";USD;"Solo GEL";"2566";GEL;"2026-10-31 11:00:00";"";
+    """
+
+    @Test func readsZenMoney() throws {
+        let file = try CSVImport.parse(Self.zen)
+        #expect(file.rows.count == 4)
+        #expect(file.rows[0].type == .expense)
+        #expect(file.rows[0].category == "еда")
+        #expect(file.rows[0].note == "ресторан")
+        #expect(file.rows[1].note == "на работу; утром")
+        #expect(file.rows[2].type == .income)
+        #expect(file.rows[2].amount == 3000)
+        #expect(file.rows[3].type == .transfer)
+        #expect(file.rows[3].toWallet == "Solo GEL")
+        #expect(file.rows[3].toAmount == 2566)
+        #expect(file.wallets.map(\.name) == ["Solo GEL", "Solo USD"])
+        #expect(file.wallets.map(\.currency) == ["gel", "usd"])
+    }
+
+    @Test func importsWithBalances() throws {
+        let container = try ModelContainer(
+            for: Schema(Persistence.models),
+            configurations: ModelConfiguration(
+                isStoredInMemoryOnly: true,
+                groupContainer: .none,
+                cloudKitDatabase: .none,
+            ),
+        )
+        let context = ModelContext(container)
+        let summary = try CSVImport.parse(Self.zen).apply(replace: true, context: context)
+        #expect(summary == CSVImport.Summary(transactions: 4, wallets: 2, categories: 3))
+        let wallets = try context.fetch(FetchDescriptor<Wallet>())
+        #expect(wallets.first { $0.name == "Solo GEL" }?.balance == 2566 - 49 - 5.5)
+        #expect(wallets.first { $0.name == "Solo USD" }?.balance == 2000)
+        #expect(try context.fetchCount(FetchDescriptor<WalletTransaction>()) == 4)
+        #expect(try context.fetch(FetchDescriptor<xpenses.Category>()).first { $0.name == "транспорт" }?.icon == .carSide)
+    }
+
+    @Test func readsOwnExport() throws {
+        let csv = """
+        Date,Type,Amount,Currency,Category,Wallet,To wallet,To amount,Note
+        2026-11-08T09:30:00Z,expense,4.5,USD,Coffee,Card,,,"latte, oat"
+        2026-11-07,transfer,100,USD,,Card,Cash,100,
+        """
+        let file = try CSVImport.parse(csv)
+        #expect(file.rows.count == 2)
+        #expect(file.rows[0].note == "latte, oat")
+        #expect(file.rows[1].type == .transfer)
+        #expect(file.rows[1].toWallet == "Cash")
+    }
+}

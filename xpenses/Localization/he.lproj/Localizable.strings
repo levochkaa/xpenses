@@ -743,3 +743,13 @@
 "Check your connection and try again." = "בדוק את החיבור ונסה שוב.";
 "OK" = "אישור";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "אני מפתח את xpenses לבד. אם יש לך xpenses+ או שאתה שוקל להירשם וחסרה לך תכונה, כתוב לי ואבנה אותה בשבילך.";
+
+// 2.0: CSV import
+"Import from CSV" = "ייבוא מ-CSV";
+"Add to my data" = "הוספה לנתונים שלי";
+"Replace all data" = "החלפת כל הנתונים";
+"Replace deletes every transaction, wallet and category first." = "ההחלפה מוחקת קודם את כל התנועות, הארנקים והקטגוריות.";
+"Couldn't read this file" = "לא ניתן לקרוא את הקובץ";
+"Use a CSV exported from xpenses or ZenMoney." = "השתמשו בקובץ CSV מ-xpenses או מ-ZenMoney.";
+"Imported transactions: %lld" = "תנועות שיובאו: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "לייבא תנועות (%lld), ארנקים (%lld) וקטגוריות (%lld)?";

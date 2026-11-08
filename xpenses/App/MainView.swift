@@ -141,6 +141,20 @@ fileprivate extension MainView {
         case "settings": router.tab = .settings
         default: break
         }
+        // `-importCSV zen.csv [-importReplace]`: imports a file from the app's Documents once, then deletes it.
+        if let name = info.argumentValue("-importCSV"),
+           let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+        {
+            let url = documents.appending(path: name)
+            if let text = try? String(contentsOf: url, encoding: .utf8), let file = try? CSVImport.parse(text) {
+                let summary = file.apply(
+                    replace: info.arguments.contains("-importReplace"),
+                    context: Persistence.context,
+                )
+                print("importCSV: \(summary)")
+                try? FileManager.default.removeItem(at: url)
+            }
+        }
         if info.arguments.contains("-paywall") {
             try? await Task.sleep(for: .milliseconds(600))
             router.paywall = .wallets

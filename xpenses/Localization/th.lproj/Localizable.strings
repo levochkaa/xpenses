@@ -741,3 +741,13 @@
 "Check your connection and try again." = "ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง";
 "OK" = "ตกลง";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "ผมพัฒนา xpenses คนเดียว หากคุณมี xpenses+ หรือกำลังคิดจะสมัคร แต่ยังขาดฟีเจอร์บางอย่าง เขียนมาหาผม แล้วผมจะทำให้";
+
+// 2.0: CSV import
+"Import from CSV" = "นำเข้าจาก CSV";
+"Add to my data" = "เพิ่มลงในข้อมูลของฉัน";
+"Replace all data" = "แทนที่ข้อมูลทั้งหมด";
+"Replace deletes every transaction, wallet and category first." = "การแทนที่จะลบรายการ กระเป๋าเงิน และหมวดหมู่ทั้งหมดก่อน";
+"Couldn't read this file" = "อ่านไฟล์นี้ไม่ได้";
+"Use a CSV exported from xpenses or ZenMoney." = "ใช้ไฟล์ CSV ที่ส่งออกจาก xpenses หรือ ZenMoney";
+"Imported transactions: %lld" = "นำเข้ารายการแล้ว: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "นำเข้ารายการ (%lld) กระเป๋าเงิน (%lld) และหมวดหมู่ (%lld) ใช่ไหม";

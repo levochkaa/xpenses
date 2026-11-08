@@ -739,3 +739,13 @@
 "Check your connection and try again." = "Ellenőrizd a kapcsolatot, és próbáld újra.";
 "OK" = "OK";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "Az xpenses-t egyedül fejlesztem. Ha van xpenses+ előfizetésed, vagy gondolkodsz rajta, és hiányzik egy funkció, írj nekem, és elkészítem neked.";
+
+// 2.0: CSV import
+"Import from CSV" = "Importálás CSV-ből";
+"Add to my data" = "Hozzáadás az adataimhoz";
+"Replace all data" = "Összes adat cseréje";
+"Replace deletes every transaction, wallet and category first." = "A csere előbb törli az összes tranzakciót, pénztárcát és kategóriát.";
+"Couldn't read this file" = "A fájl nem olvasható";
+"Use a CSV exported from xpenses or ZenMoney." = "Használj xpenses- vagy ZenMoney-exportot (CSV).";
+"Imported transactions: %lld" = "Importált tranzakciók: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "Importálod a tranzakciókat (%lld), pénztárcákat (%lld) és kategóriákat (%lld)?";

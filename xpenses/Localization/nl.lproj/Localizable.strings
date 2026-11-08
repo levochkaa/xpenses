@@ -924,3 +924,13 @@
 "Check your connection and try again." = "Controleer je verbinding en probeer het opnieuw.";
 "OK" = "OK";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "Ik maak xpenses in mijn eentje. Heb je xpenses+ of denk je erover na en mis je een functie? Schrijf me en ik bouw hem voor je.";
+
+// 2.0: CSV import
+"Import from CSV" = "Importeren uit CSV";
+"Add to my data" = "Toevoegen aan mijn gegevens";
+"Replace all data" = "Alle gegevens vervangen";
+"Replace deletes every transaction, wallet and category first." = "Vervangen verwijdert eerst alle transacties, portemonnees en categorieën.";
+"Couldn't read this file" = "Kan dit bestand niet lezen";
+"Use a CSV exported from xpenses or ZenMoney." = "Gebruik een CSV uit xpenses of ZenMoney.";
+"Imported transactions: %lld" = "Geïmporteerde transacties: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "%lld transacties, %lld portemonnees en %lld categorieën importeren?";

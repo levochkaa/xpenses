@@ -747,3 +747,13 @@
 "Check your connection and try again." = "Kiểm tra kết nối và thử lại.";
 "OK" = "OK";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "Tôi tự phát triển xpenses một mình. Nếu bạn có xpenses+ hoặc đang cân nhắc đăng ký mà còn thiếu tính năng nào, hãy viết cho tôi và tôi sẽ làm nó cho bạn.";
+
+// 2.0: CSV import
+"Import from CSV" = "Nhập từ CSV";
+"Add to my data" = "Thêm vào dữ liệu của tôi";
+"Replace all data" = "Thay thế toàn bộ dữ liệu";
+"Replace deletes every transaction, wallet and category first." = "Thay thế sẽ xóa trước mọi giao dịch, ví và danh mục.";
+"Couldn't read this file" = "Không đọc được tệp";
+"Use a CSV exported from xpenses or ZenMoney." = "Hãy dùng tệp CSV xuất từ xpenses hoặc ZenMoney.";
+"Imported transactions: %lld" = "Đã nhập giao dịch: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "Nhập giao dịch (%lld), ví (%lld) và danh mục (%lld)?";

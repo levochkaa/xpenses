@@ -743,3 +743,13 @@
 "Check your connection and try again." = "请检查网络连接后重试。";
 "OK" = "好";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "xpenses 由我一个人开发。如果你已订阅 xpenses+ 或正在考虑订阅，但缺少某个功能，请写信给我，我会为你做出来。";
+
+// 2.0: CSV import
+"Import from CSV" = "从 CSV 导入";
+"Add to my data" = "添加到我的数据";
+"Replace all data" = "替换全部数据";
+"Replace deletes every transaction, wallet and category first." = "替换会先删除所有交易、钱包和类别。";
+"Couldn't read this file" = "无法读取此文件";
+"Use a CSV exported from xpenses or ZenMoney." = "请使用从 xpenses 或 ZenMoney 导出的 CSV。";
+"Imported transactions: %lld" = "已导入交易：%lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "导入交易（%lld）、钱包（%lld）和类别（%lld）？";

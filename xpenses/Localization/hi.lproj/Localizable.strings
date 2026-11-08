@@ -743,3 +743,13 @@
 "Check your connection and try again." = "अपना कनेक्शन जाँचें और फिर से कोशिश करें।";
 "OK" = "ठीक है";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "मैं xpenses अकेले बनाता हूँ। अगर आपके पास xpenses+ है या आप इसे लेने की सोच रहे हैं और कोई फ़ीचर नहीं है, तो मुझे लिखें, मैं उसे आपके लिए बना दूँगा।";
+
+// 2.0: CSV import
+"Import from CSV" = "CSV से इम्पोर्ट करें";
+"Add to my data" = "मेरे डेटा में जोड़ें";
+"Replace all data" = "सारा डेटा बदलें";
+"Replace deletes every transaction, wallet and category first." = "बदलने पर पहले सभी लेन-देन, वॉलेट और कैटेगरी हट जाती हैं।";
+"Couldn't read this file" = "फ़ाइल पढ़ी नहीं जा सकी";
+"Use a CSV exported from xpenses or ZenMoney." = "xpenses या ZenMoney से एक्सपोर्ट की गई CSV इस्तेमाल करें।";
+"Imported transactions: %lld" = "इम्पोर्ट किए गए लेन-देन: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "लेन-देन (%lld), वॉलेट (%lld) और कैटेगरी (%lld) इम्पोर्ट करें?";

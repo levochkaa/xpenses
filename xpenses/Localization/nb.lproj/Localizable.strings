@@ -742,3 +742,13 @@
 "Check your connection and try again." = "Sjekk tilkoblingen og prøv igjen.";
 "OK" = "OK";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "Jeg lager xpenses alene. Har du xpenses+ eller vurderer det og savner en funksjon, skriv til meg, så lager jeg den for deg.";
+
+// 2.0: CSV import
+"Import from CSV" = "Importer fra CSV";
+"Add to my data" = "Legg til i mine data";
+"Replace all data" = "Erstatt alle data";
+"Replace deletes every transaction, wallet and category first." = "Erstatt sletter først alle transaksjoner, lommebøker og kategorier.";
+"Couldn't read this file" = "Kunne ikke lese filen";
+"Use a CSV exported from xpenses or ZenMoney." = "Bruk en CSV fra xpenses eller ZenMoney.";
+"Imported transactions: %lld" = "Importerte transaksjoner: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "Importere transaksjoner (%lld), lommebøker (%lld) og kategorier (%lld)?";

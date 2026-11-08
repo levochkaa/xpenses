@@ -24,6 +24,9 @@ struct SettingsView: View {
     @State private var voiceLanguages = VoiceLanguages.recognizer
     @State private var showPolicy: URL?
     @State private var redeem = false
+    @State private var importing = false
+    @State private var pendingImport: CSVImport?
+    @State private var importResult: ImportResult?
     @State private var budgetText = ""
     @State private var selectGeneral = false
 
@@ -38,6 +41,13 @@ struct SettingsView: View {
                 Persistence.save()
                 Task { await Rates.shared.refresh(base: currency.currencyCode) }
             },
+        )
+    }
+
+    private var importTitle: String {
+        guard let summary = pendingImport?.summary else { return "" }
+        return String(
+            localized: "Import \(summary.transactions) transactions, \(summary.wallets) wallets and \(summary.categories) categories?",
         )
     }
 
@@ -145,6 +155,11 @@ struct SettingsView: View {
                             }
                         }
                     }
+                    Button { importing = true } label: {
+                        row("Import from CSV", symbol: "square.and.arrow.down.fill", color: Color(hex: 0x3B82F6)) {
+                            EmptyView()
+                        }
+                    }
                     if hasExamples {
                         Button(role: .destructive) { Ledger.removeExamples() } label: {
                             row("Remove example transactions", symbol: "wand.and.stars", color: .expense) { EmptyView()
@@ -196,6 +211,39 @@ struct SettingsView: View {
                 SelectCurrencyView(selection: generalBinding)
             }
             .offerCodeRedemption(isPresented: $redeem)
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.commaSeparatedText, .plainText, .text]) {
+                result in
+                guard let url = try? result.get() else { return }
+                let access = url.startAccessingSecurityScopedResource()
+                defer { if access { url.stopAccessingSecurityScopedResource() } }
+                if let text = try? String(contentsOf: url, encoding: .utf8), let file = try? CSVImport.parse(text) {
+                    pendingImport = file
+                } else {
+                    importResult = .failed
+                }
+            }
+            .confirmationDialog(
+                importTitle,
+                isPresented: .init(get: { pendingImport != nil }, set: { if !$0 { pendingImport = nil } }),
+                titleVisibility: .visible,
+            ) {
+                Button("Add to my data") { runImport(replace: false) }
+                Button("Replace all data", role: .destructive) { runImport(replace: true) }
+                Button("Cancel", role: .cancel) { pendingImport = nil }
+            } message: {
+                Text("Replace deletes every transaction, wallet and category first.")
+            }
+            .alert(item: $importResult) { result in
+                switch result {
+                case .failed:
+                    Alert(
+                        title: Text("Couldn't read this file"),
+                        message: Text("Use a CSV exported from xpenses or ZenMoney."),
+                    )
+                case .imported(let count):
+                    Alert(title: Text("Imported transactions: \(count)"))
+                }
+            }
             .onAppear { budgetText = budget.monthly.map { TransactionEditor.plain($0) } ?? "" }
             .onChange(of: budgetFocused) { _, focused in
                 guard !focused else { return }
@@ -227,6 +275,13 @@ struct SettingsView: View {
             Spacer()
             trailing()
         }
+    }
+
+    private func runImport(replace: Bool) {
+        guard let file = pendingImport else { return }
+        pendingImport = nil
+        let summary = file.apply(replace: replace, context: Persistence.context)
+        importResult = .imported(summary.transactions)
     }
 
     private func mail() {
@@ -284,7 +339,6 @@ struct CSVExport: Transferable {
             }
         }
         let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withFullDate]
         var lines = ["Date,Type,Amount,Currency,Category,Wallet,To wallet,To amount,Note"]
         for transaction in library.transactions.reversed() {
             let wallet = library.wallet(transaction.walletID)
@@ -304,6 +358,20 @@ struct CSVExport: Transferable {
                 .joined(separator: ","))
         }
         return lines.joined(separator: "\n")
+    }
+}
+
+// MARK: - ImportResult
+
+private enum ImportResult: Identifiable {
+    case imported(Int)
+    case failed
+
+    var id: String {
+        switch self {
+        case .imported(let count): "imported\(count)"
+        case .failed: "failed"
+        }
     }
 }
 

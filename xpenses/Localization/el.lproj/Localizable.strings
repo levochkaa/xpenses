@@ -743,3 +743,13 @@
 "Check your connection and try again." = "Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.";
 "OK" = "OK";
 "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you." = "Φτιάχνω το xpenses μόνος μου. Αν έχετε το xpenses+ ή το σκέφτεστε και σας λείπει κάποια λειτουργία, γράψτε μου και θα τη φτιάξω για εσάς.";
+
+// 2.0: CSV import
+"Import from CSV" = "Εισαγωγή από CSV";
+"Add to my data" = "Προσθήκη στα δεδομένα μου";
+"Replace all data" = "Αντικατάσταση όλων των δεδομένων";
+"Replace deletes every transaction, wallet and category first." = "Η αντικατάσταση διαγράφει πρώτα όλες τις συναλλαγές, τα πορτοφόλια και τις κατηγορίες.";
+"Couldn't read this file" = "Δεν ήταν δυνατή η ανάγνωση του αρχείου";
+"Use a CSV exported from xpenses or ZenMoney." = "Χρησιμοποιήστε CSV από το xpenses ή το ZenMoney.";
+"Imported transactions: %lld" = "Συναλλαγές που εισήχθησαν: %lld";
+"Import %lld transactions, %lld wallets and %lld categories?" = "Εισαγωγή συναλλαγών (%lld), πορτοφολιών (%lld) και κατηγοριών (%lld);";
