@@ -21,6 +21,7 @@ struct SettingsView: View {
     @State private var router = Router.shared
     @State private var liveActivity = AppSync.liveActivityEnabled
     @State private var voiceAllowed = VoiceEntryController.hasPermissions
+    @State private var voiceLanguages = VoiceLanguages.recognizer
     @State private var showPolicy: URL?
     @State private var redeem = false
     @State private var budgetText = ""
@@ -81,10 +82,12 @@ struct SettingsView: View {
                 Section {
                     Button {
                         Task {
-                            if await VoiceEntryController.requestPermissions() {
-                                voiceAllowed = true
-                                try? await VoiceEntryController.shared.toggle()
+                            // Allow only asks for access; listening starts from Try it.
+                            guard voiceAllowed else {
+                                voiceAllowed = await VoiceEntryController.requestPermissions()
+                                return
                             }
+                            try? await VoiceEntryController.shared.toggle()
                         }
                     } label: {
                         row("Expense by voice", symbol: "mic.fill", color: .expense) {
@@ -94,13 +97,14 @@ struct SettingsView: View {
                     }
                     Picker(selection: $voiceLocale) {
                         Text("Automatic").tag("")
-                        ForEach(VoiceLanguages.options, id: \.self) { identifier in
-                            Text(Locale.current.localizedString(forIdentifier: identifier) ?? identifier)
-                                .tag(identifier)
+                        ForEach(voiceLanguages, id: \.self) { identifier in
+                            Text(VoiceLanguages.name(identifier)).tag(identifier)
                         }
                     } label: {
                         row("Voice language", symbol: "character.bubble.fill", color: .brandPurple) { EmptyView() }
                     }
+                    .pickerStyle(.navigationLink)
+                    .task { voiceLanguages = await VoiceLanguages.all() }
                     Toggle(isOn: $liveActivity) {
                         row("Today on Lock Screen", symbol: "platter.filled.top.iphone", color: .brandPink) {
                             EmptyView()
@@ -298,19 +302,38 @@ struct CSVExport: Transferable {
 
 // MARK: - VoiceLanguages
 
-/// Languages offered for voice entry: the user's own languages the recognizer supports on device.
+/// Languages offered for voice entry: every one the on-device dictation or the speech recognizer knows, the
+/// user's own languages first and the rest by name.
 enum VoiceLanguages {
-    static let options: [String] = {
-        let supported = Set(SFSpeechRecognizer.supportedLocales().map(\.identifier))
-        var seen = Set<String>()
-        return (Locale.preferredLanguages + ["en-US", "ru-RU"])
-            .map { $0.replacing("_", with: "-") }
-            .compactMap { language in
-                if supported.contains(language) || supported
-                    .contains(language.replacing("-", with: "_")) { return language }
-                return supported.first { $0.hasPrefix(String(language.prefix(2))) }
+    /// What `SFSpeechRecognizer` knows, available at once.
+    static let recognizer = sorted(SFSpeechRecognizer.supportedLocales().map { $0.identifier(.bcp47) })
+
+    /// Adds the languages on-device dictation knows.
+    static func all() async -> [String] {
+        let dictation = await DictationTranscriber.supportedLocales.map { $0.identifier(.bcp47) }
+        return sorted(recognizer + dictation)
+    }
+
+    static func name(_ identifier: String) -> String {
+        Locale.current.localizedString(forIdentifier: identifier) ?? identifier
+    }
+
+    private static func sorted(_ identifiers: [String]) -> [String] {
+        let unique = Array(Set(identifiers.map { $0.replacing("_", with: "-") }))
+        let preferred = Locale.preferredLanguages.map { $0.replacing("_", with: "-") }
+        func rank(_ identifier: String) -> Int {
+            if let index = preferred.firstIndex(of: identifier) { return index }
+            let code = Locale(identifier: identifier).language.languageCode
+            if let index = preferred.firstIndex(where: { Locale(identifier: $0).language.languageCode == code }) {
+                return preferred.count + index
             }
-            .map { $0.replacing("_", with: "-") }
-            .filter { seen.insert($0).inserted }
-    }()
+            return Int.max
+        }
+        return unique.sorted { lhs, rhs in
+            let left = rank(lhs)
+            let right = rank(rhs)
+            if left != right { return left < right }
+            return name(lhs).localizedStandardCompare(name(rhs)) == .orderedAscending
+        }
+    }
 }
