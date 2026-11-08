@@ -7,7 +7,8 @@ struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var store = Store.shared
-    @State private var plan = Plan.lifetime
+    /// The lifetime offer is the default while it runs; after it, the annual plan.
+    @State private var plan = Offer.endsAt == nil || Offer.isActive() ? Plan.lifetime : Plan.annual
     @State private var purchasing = false
     @State private var failed = false
 
@@ -26,6 +27,16 @@ struct PaywallView: View {
         case .annual: String(localized: "Renews every year at \(product.displayPrice). Cancel anytime.")
         case .monthly: String(localized: "Renews every month at \(product.displayPrice). Cancel anytime.")
         }
+    }
+
+    /// What a year costs month by month, and the annual plan's saving on it.
+    private var annualSaving: (twelveMonths: Decimal, share: Double)? {
+        guard let annual = store.products[.annual]?.price, let monthly = store.products[.monthly]?.price else {
+            return nil
+        }
+        let twelveMonths = monthly * 12
+        let share = 1 - NSDecimalNumber(decimal: annual / twelveMonths).doubleValue
+        return share > 0.05 ? (twelveMonths, share) : nil
     }
 
     var body: some View {
@@ -98,8 +109,9 @@ struct PaywallView: View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             let offer = Offer.isActive(at: context.date)
             VStack(spacing: 0) {
-                ForEach(Plan.allCases) { item in
-                    if item != Plan.allCases.first { Divider().padding(.leading, 44) }
+                let plans = order(offer: offer)
+                ForEach(plans) { item in
+                    if item != plans.first { Divider().padding(.leading, 44) }
                     row(item, offer: offer)
                 }
                 Button(action: buy) {
@@ -161,12 +173,9 @@ struct PaywallView: View {
                         Text(item.title)
                             .font(.headline)
                         if item == .lifetime, offer {
-                            Text(verbatim: "−\(Int(((1 - Offer.share) * 100).rounded()))%")
-                                .font(.subheadline.weight(.bold))
-                                .foregroundStyle(Color.brandFill)
-                                .padding(.horizontal, 7)
-                                .padding(.vertical, 2)
-                                .background(.white, in: .rect(cornerRadius: 5))
+                            badge(1 - Offer.share)
+                        } else if item == .annual, !offer, let saving = annualSaving {
+                            badge(saving.share)
                         }
                     }
                     if item == .lifetime, offer, let endsAt = Offer.endsAt {
@@ -181,10 +190,22 @@ struct PaywallView: View {
                                 .background(Color.brandFill, in: .capsule)
                         }
                     }
+                    if item == .annual, !offer, let product, let saving = annualSaving {
+                        HStack(spacing: 6) {
+                            Text(saving.twelveMonths, format: product.priceFormatStyle)
+                                .strikethrough()
+                            Text(price(.annual, product))
+                        }
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                    }
                 }
                 Spacer(minLength: 8)
                 VStack(alignment: .trailing, spacing: 6) {
-                    if let product {
+                    if let product, item == .annual, !offer, annualSaving != nil {
+                        Text(String(localized: "\((product.price / 12).formatted(product.priceFormatStyle)) / month"))
+                            .font(.headline.monospacedDigit())
+                    } else if let product {
                         Text(price(item, product))
                             .font(.headline.monospacedDigit())
                         if item == .lifetime, offer {
@@ -205,6 +226,21 @@ struct PaywallView: View {
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .sensoryFeedback(.selection, trigger: selected)
+    }
+
+    private func badge(_ share: Double) -> some View {
+        Text(verbatim: "−\(Int((share * 100).rounded()))%")
+            .font(.subheadline.weight(.bold))
+            .foregroundStyle(Color.brandFill)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 2)
+            .background(.white, in: .rect(cornerRadius: 5))
+    }
+
+    /// The lifetime offer leads while it runs; after it, the plans go from monthly to lifetime with the annual
+    /// plan in the middle.
+    private func order(offer: Bool) -> [Plan] {
+        offer ? [.lifetime, .annual, .monthly] : [.monthly, .annual, .lifetime]
     }
 
     private func price(_ item: Plan, _ product: Product) -> String {
