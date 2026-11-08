@@ -12,7 +12,7 @@ import SwiftUI
         "usd": 1, "eur": 0.9, "gbp": 0.8, "rub": 90, "uah": 41, "kzt": 480, "try": 34, "brl": 5.4, "mxn": 18,
         "inr": 84, "jpy": 150, "cny": 7.2, "krw": 1350, "pln": 4, "czk": 23, "chf": 0.9, "cad": 1.4, "aud": 1.5,
         "gel": 2.7, "kgs": 87, "ils": 3.7, "sek": 10.5, "nok": 10.8, "dkk": 6.8, "thb": 34, "vnd": 25000,
-        "idr": 15800, "myr": 4.5, "huf": 360, "ron": 4.5, "sar": 3.75, "aed": 3.67,
+        "idr": 15800, "myr": 4.5, "huf": 360, "ron": 4.5, "sar": 3.75, "aed": 3.67, "twd": 32, "hkd": 7.8,
     ]
 
     static var general: DynamicCurrency {
