@@ -20,3 +20,9 @@ Preview.html
 .build/
 xpenses.xcodeproj/
 fastlane/screenshot-sets/
+
+# Signing leftovers from fastlane and go-ios
+*.p12
+*.certSigningRequest
+selfIdentity.plist
+__pycache__/

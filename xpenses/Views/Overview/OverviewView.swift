@@ -168,7 +168,7 @@ struct OverviewView: View {
 private struct BalanceCard: View {
     @Environment(\.library) private var library
     @State private var budget = Budget.shared
-    @State private var hidden = false
+    @AppStorage("balanceHidden", store: .shared) private var hidden = false
 
     let spent: Double
     let earned: Double
