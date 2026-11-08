@@ -27,5 +27,5 @@ PRIVATNOST OD TEMELJA
 
 xpenses+ otključava neograničen broj novčanika, izvoz u CSV, vlastite ikone novčanika i vlastite valute.
 
-Uvjeti: https://project10868033.tilda.ws/xpenses/terms
-Privatnost: https://project10868033.tilda.ws/xpenses/privacy
+Uvjeti: https://xpenses.su/terms
+Privatnost: https://xpenses.su/privacy

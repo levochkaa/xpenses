@@ -27,5 +27,5 @@ xpenses คือแอปบันทึกรายจ่ายที่รว
 
 xpenses+ ปลดล็อกกระเป๋าเงินไม่จำกัด การส่งออก CSV ไอคอนกระเป๋าเงินแบบกำหนดเอง และสกุลเงินที่กำหนดเอง
 
-ข้อกำหนด: https://project10868033.tilda.ws/xpenses/terms
-ความเป็นส่วนตัว: https://project10868033.tilda.ws/xpenses/privacy
+ข้อกำหนด: https://xpenses.su/terms
+ความเป็นส่วนตัว: https://xpenses.su/privacy

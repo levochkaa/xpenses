@@ -27,5 +27,5 @@ PRIVACY DI SERIE
 
 xpenses+ sblocca portafogli illimitati, l’esportazione CSV, icone personalizzate per i portafogli e valute personalizzate.
 
-Termini: https://project10868033.tilda.ws/xpenses/terms
-Privacy: https://project10868033.tilda.ws/xpenses/privacy
+Termini: https://xpenses.su/terms
+Privacy: https://xpenses.su/privacy

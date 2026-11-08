@@ -27,5 +27,5 @@
 
 Το xpenses+ ξεκλειδώνει απεριόριστα πορτοφόλια, εξαγωγή σε CSV, δικά σας εικονίδια πορτοφολιών και δικά σας νομίσματα.
 
-Όροι: https://project10868033.tilda.ws/xpenses/terms
-Απόρρητο: https://project10868033.tilda.ws/xpenses/privacy
+Όροι: https://xpenses.su/terms
+Απόρρητο: https://xpenses.su/privacy

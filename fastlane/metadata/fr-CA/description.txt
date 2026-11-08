@@ -27,5 +27,5 @@ PRIVÉ DÈS LA CONCEPTION
 
 xpenses+ débloque les portefeuilles illimités, l’exportation CSV, des icônes de portefeuille personnalisées et des devises personnalisées.
 
-Conditions : https://project10868033.tilda.ws/xpenses/terms
-Confidentialité : https://project10868033.tilda.ws/xpenses/privacy
+Conditions : https://xpenses.su/terms
+Confidentialité : https://xpenses.su/privacy

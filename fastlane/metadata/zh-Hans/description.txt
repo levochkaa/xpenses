@@ -27,5 +27,5 @@ xpenses 是一款快速、注重隐私的记账应用。一秒记下一笔消费
 
 xpenses+ 解锁无限钱包、CSV 导出、自定义钱包图标和自定义货币。
 
-条款：https://project10868033.tilda.ws/xpenses/terms
-隐私：https://project10868033.tilda.ws/xpenses/privacy
+条款：https://xpenses.su/terms
+隐私：https://xpenses.su/privacy

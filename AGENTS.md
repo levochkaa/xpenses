@@ -14,9 +14,13 @@
 
 ## Release
 
-- Bump `CURRENT_PROJECT_VERSION` in `project.yml` above the last build in App Store Connect (2.0.0 shipped as 22), then `./build.sh archive --archive-path PATH`.
+- Bump `CURRENT_PROJECT_VERSION` in `project.yml` above the last build in App Store Connect (2.0.0 shipped as 23), then `./build.sh archive --archive-path PATH`.
 - Upload with `xcodebuild -exportArchive` (method `app-store-connect`, destination `upload`, automatic signing, `-authenticationKey*` from `fastlane/api_key.json`) under `PATH=/usr/bin:/bin:/usr/sbin:/sbin`: Homebrew's rsync breaks the IPA copy step ("exportArchive Copy failed"). `fastlane beta` hits the same error and numbers builds per version.
 - Screenshots: capture raws with `-demo` (plus `-marketing`, `-tab`, `-openEditor`, `-AppleLanguages`) on "xpenses 27", compose with `script/appstore`, copy set A into `fastlane/screenshots/<locale>`, then `fastlane ios screenshots`; text with `fastlane ios meta`. The product page header and search results asset: render with `script/appstore/creative.swift`, upload with `docs/aso/tools/assets.py` (fastlane has no Asset Library support). Submitting for review is Lev's.
+
+## Website
+
+- `site/` is xpenses.su (landing, terms, privacy, support), served by Caddy on the services droplet from `/var/www/xpenses.su`. Publish with `script/site/deploy.sh`. The app links to `/terms` and `/privacy`; App Store Connect uses `/`, `/support` and `/privacy`.
 
 ## Data rules
 

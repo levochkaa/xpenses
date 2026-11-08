@@ -27,5 +27,5 @@ ADATVÉDELEM AZ ALAPOKTÓL
 
 Az xpenses+ korlátlan tárcát, CSV-exportot, egyéni tárcaikonokat és egyéni pénznemeket ad.
 
-Feltételek: https://project10868033.tilda.ws/xpenses/terms
-Adatvédelem: https://project10868033.tilda.ws/xpenses/privacy
+Feltételek: https://xpenses.su/terms
+Adatvédelem: https://xpenses.su/privacy

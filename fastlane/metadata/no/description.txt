@@ -27,5 +27,5 @@ PERSONVERN FRA GRUNNEN AV
 
 xpenses+ gir ubegrensede lommebøker, CSV-eksport, egne ikoner for lommebøker og egne valutaer.
 
-Vilkår: https://project10868033.tilda.ws/xpenses/terms
-Personvern: https://project10868033.tilda.ws/xpenses/privacy
+Vilkår: https://xpenses.su/terms
+Personvern: https://xpenses.su/privacy

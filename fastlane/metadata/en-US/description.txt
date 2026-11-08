@@ -27,5 +27,5 @@ PRIVATE BY DESIGN
 
 xpenses+ unlocks unlimited wallets, CSV export, custom wallet icons and custom currencies.
 
-Terms: https://project10868033.tilda.ws/xpenses/terms
-Privacy: https://project10868033.tilda.ws/xpenses/privacy
+Terms: https://xpenses.su/terms
+Privacy: https://xpenses.su/privacy

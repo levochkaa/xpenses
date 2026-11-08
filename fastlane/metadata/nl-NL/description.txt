@@ -27,5 +27,5 @@ PRIVACY VANAF DE BASIS
 
 xpenses+ ontgrendelt onbeperkt portemonnees, CSV-export, eigen portemonnee-iconen en eigen valuta.
 
-Voorwaarden: https://project10868033.tilda.ws/xpenses/terms
-Privacy: https://project10868033.tilda.ws/xpenses/privacy
+Voorwaarden: https://xpenses.su/terms
+Privacy: https://xpenses.su/privacy

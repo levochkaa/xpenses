@@ -27,5 +27,5 @@ GİZLİLİK EN BAŞTAN
 
 xpenses+ sınırsız cüzdan, CSV dışa aktarma, özel cüzdan simgeleri ve özel para birimlerinin kilidini açar.
 
-Koşullar: https://project10868033.tilda.ws/xpenses/terms
-Gizlilik: https://project10868033.tilda.ws/xpenses/privacy
+Koşullar: https://xpenses.su/terms
+Gizlilik: https://xpenses.su/privacy

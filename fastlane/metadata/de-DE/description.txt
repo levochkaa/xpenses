@@ -27,5 +27,5 @@ PRIVAT
 
 xpenses+ schaltet unbegrenzte Konten, CSV-Export, eigene Konto-Symbole und eigene Währungen frei.
 
-Nutzungsbedingungen: https://project10868033.tilda.ws/xpenses/terms
-Datenschutz: https://project10868033.tilda.ws/xpenses/privacy
+Nutzungsbedingungen: https://xpenses.su/terms
+Datenschutz: https://xpenses.su/privacy

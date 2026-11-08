@@ -27,5 +27,5 @@ PRYWATNOŚĆ OD PODSTAW
 
 xpenses+ odblokowuje nieograniczoną liczbę portfeli, eksport do CSV, własne ikony portfeli i własne waluty.
 
-Warunki: https://project10868033.tilda.ws/xpenses/terms
-Prywatność: https://project10868033.tilda.ws/xpenses/privacy
+Warunki: https://xpenses.su/terms
+Prywatność: https://xpenses.su/privacy

@@ -27,5 +27,5 @@ RIÊNG TƯ TỪ GỐC
 
 xpenses+ mở khóa số ví không giới hạn, xuất CSV, biểu tượng ví tùy chỉnh và tiền tệ tùy chỉnh.
 
-Điều khoản: https://project10868033.tilda.ws/xpenses/terms
-Quyền riêng tư: https://project10868033.tilda.ws/xpenses/privacy
+Điều khoản: https://xpenses.su/terms
+Quyền riêng tư: https://xpenses.su/privacy

@@ -27,5 +27,5 @@ xpenses היא אפליקציה מהירה ופרטית למעקב אחר הוצ
 
 xpenses+ פותח ארנקים ללא הגבלה, ייצוא ל־CSV, סמלים משלך לארנקים ומטבעות משלך.
 
-תנאים: https://project10868033.tilda.ws/xpenses/terms
-פרטיות: https://project10868033.tilda.ws/xpenses/privacy
+תנאים: https://xpenses.su/terms
+פרטיות: https://xpenses.su/privacy

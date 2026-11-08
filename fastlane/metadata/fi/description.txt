@@ -27,5 +27,5 @@ YKSITYISYYS ENSIN
 
 xpenses+ avaa rajattomat lompakot, CSV-viennin, omat lompakkokuvakkeet ja omat valuutat.
 
-Ehdot: https://project10868033.tilda.ws/xpenses/terms
-Tietosuoja: https://project10868033.tilda.ws/xpenses/privacy
+Ehdot: https://xpenses.su/terms
+Tietosuoja: https://xpenses.su/privacy

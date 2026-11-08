@@ -27,5 +27,5 @@ INTEGRITET FRÅN GRUNDEN
 
 xpenses+ låser upp obegränsat antal plånböcker, CSV-export, egna plånboksikoner och egna valutor.
 
-Villkor: https://project10868033.tilda.ws/xpenses/terms
-Integritet: https://project10868033.tilda.ws/xpenses/privacy
+Villkor: https://xpenses.su/terms
+Integritet: https://xpenses.su/privacy

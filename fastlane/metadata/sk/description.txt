@@ -27,5 +27,5 @@ SÚKROMIE OD ZÁKLADU
 
 xpenses+ odomyká neobmedzený počet peňaženiek, export do CSV, vlastné ikony peňaženiek a vlastné meny.
 
-Podmienky: https://project10868033.tilda.ws/xpenses/terms
-Súkromie: https://project10868033.tilda.ws/xpenses/privacy
+Podmienky: https://xpenses.su/terms
+Súkromie: https://xpenses.su/privacy

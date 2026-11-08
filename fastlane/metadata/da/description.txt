@@ -27,5 +27,5 @@ PRIVAT FRA BUNDEN
 
 xpenses+ giver ubegrænsede tegnebøger, CSV-eksport, egne ikoner til tegnebøger og egne valutaer.
 
-Vilkår: https://project10868033.tilda.ws/xpenses/terms
-Privatliv: https://project10868033.tilda.ws/xpenses/privacy
+Vilkår: https://xpenses.su/terms
+Privatliv: https://xpenses.su/privacy

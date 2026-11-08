@@ -27,5 +27,5 @@ PRIVADO DE RAIZ
 
 O xpenses+ desbloqueia carteiras ilimitadas, exportação para CSV, ícones próprios para as carteiras e moedas personalizadas.
 
-Termos: https://project10868033.tilda.ws/xpenses/terms
-Privacidade: https://project10868033.tilda.ws/xpenses/privacy
+Termos: https://xpenses.su/terms
+Privacidade: https://xpenses.su/privacy

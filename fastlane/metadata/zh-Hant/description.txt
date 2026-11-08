@@ -27,5 +27,5 @@ xpenses 是一款快速、重視隱私的記帳 App。一秒記下一筆消費�
 
 xpenses+ 解鎖無限錢包、CSV 匯出、自訂錢包圖像和自訂貨幣。
 
-條款：https://project10868033.tilda.ws/xpenses/terms
-隱私權：https://project10868033.tilda.ws/xpenses/privacy
+條款：https://xpenses.su/terms
+隱私權：https://xpenses.su/privacy

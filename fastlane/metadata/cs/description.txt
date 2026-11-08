@@ -27,5 +27,5 @@ SOUKROMÍ OD ZÁKLADU
 
 xpenses+ odemyká neomezený počet peněženek, export do CSV, vlastní ikony peněženek a vlastní měny.
 
-Podmínky: https://project10868033.tilda.ws/xpenses/terms
-Soukromí: https://project10868033.tilda.ws/xpenses/privacy
+Podmínky: https://xpenses.su/terms
+Soukromí: https://xpenses.su/privacy

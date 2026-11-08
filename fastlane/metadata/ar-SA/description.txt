@@ -27,5 +27,5 @@ xpenses تطبيق سريع وخاص لتتبّع المصاريف. سجّل أ�
 
 يتيح xpenses+ محافظ غير محدودة والتصدير إلى CSV وأيقونات مخصصة للمحافظ وعملات مخصصة.
 
-الشروط: https://project10868033.tilda.ws/xpenses/terms
-الخصوصية: https://project10868033.tilda.ws/xpenses/privacy
+الشروط: https://xpenses.su/terms
+الخصوصية: https://xpenses.su/privacy

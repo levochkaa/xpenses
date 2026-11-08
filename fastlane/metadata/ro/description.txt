@@ -27,5 +27,5 @@ CONFIDENȚIALITATE DIN CONSTRUCȚIE
 
 xpenses+ deblochează portofele nelimitate, exportul CSV, pictograme proprii pentru portofele și monede personalizate.
 
-Termeni: https://project10868033.tilda.ws/xpenses/terms
-Confidențialitate: https://project10868033.tilda.ws/xpenses/privacy
+Termeni: https://xpenses.su/terms
+Confidențialitate: https://xpenses.su/privacy

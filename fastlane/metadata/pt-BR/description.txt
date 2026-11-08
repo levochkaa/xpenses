@@ -27,5 +27,5 @@ PRIVADO
 
 O xpenses+ libera contas ilimitadas, exportação para CSV, ícones próprios para contas e moedas personalizadas.
 
-Termos: https://project10868033.tilda.ws/xpenses/terms
-Privacidade: https://project10868033.tilda.ws/xpenses/privacy
+Termos: https://xpenses.su/terms
+Privacidade: https://xpenses.su/privacy

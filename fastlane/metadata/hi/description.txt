@@ -27,5 +27,5 @@ xpenses एक तेज़ और प्राइवेट खर्च ट्�
 
 xpenses+ में अनलिमिटेड वॉलेट, CSV एक्सपोर्ट, वॉलेट के लिए अपने आइकन और अपनी करेंसी मिलती हैं।
 
-शर्तें: https://project10868033.tilda.ws/xpenses/terms
-गोपनीयता: https://project10868033.tilda.ws/xpenses/privacy
+शर्तें: https://xpenses.su/terms
+गोपनीयता: https://xpenses.su/privacy

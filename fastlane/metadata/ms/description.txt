@@ -27,5 +27,5 @@ PRIVASI SEJAK AWAL
 
 xpenses+ membuka dompet tanpa had, eksport CSV, ikon dompet tersuai dan mata wang tersuai.
 
-Terma: https://project10868033.tilda.ws/xpenses/terms
-Privasi: https://project10868033.tilda.ws/xpenses/privacy
+Terma: https://xpenses.su/terms
+Privasi: https://xpenses.su/privacy

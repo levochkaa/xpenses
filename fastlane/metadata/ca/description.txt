@@ -27,5 +27,5 @@ PRIVAT PER DISSENY
 
 xpenses+ desbloqueja moneders il·limitats, l’exportació a CSV, icones pròpies per als moneders i monedes personalitzades.
 
-Condicions: https://project10868033.tilda.ws/xpenses/terms
-Privadesa: https://project10868033.tilda.ws/xpenses/privacy
+Condicions: https://xpenses.su/terms
+Privadesa: https://xpenses.su/privacy

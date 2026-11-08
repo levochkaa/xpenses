@@ -27,5 +27,5 @@ xpensesは、すばやく使えてプライバシーも守れる家計簿アプ�
 
 xpenses+では、ウォレット数の制限解除、CSV書き出し、ウォレットのカスタムアイコン、カスタム通貨が使えます。
 
-利用規約: https://project10868033.tilda.ws/xpenses/terms
-プライバシー: https://project10868033.tilda.ws/xpenses/privacy
+利用規約: https://xpenses.su/terms
+プライバシー: https://xpenses.su/privacy

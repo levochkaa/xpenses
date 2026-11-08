@@ -27,5 +27,5 @@ PRIVAT SEJAK AWAL
 
 xpenses+ membuka dompet tanpa batas, ekspor CSV, ikon dompet sendiri, dan mata uang kustom.
 
-Ketentuan: https://project10868033.tilda.ws/xpenses/terms
-Privasi: https://project10868033.tilda.ws/xpenses/privacy
+Ketentuan: https://xpenses.su/terms
+Privasi: https://xpenses.su/privacy
