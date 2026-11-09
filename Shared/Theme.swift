@@ -44,6 +44,7 @@ extension Color {
 
 enum Money {
     private static let isoCodes = Set(Locale.commonISOCurrencyCodes.map { $0.uppercased() })
+    private static let fractionDigits = NSCache<NSString, NSNumber>()
 
     /// Formats `amount` in a currency. ISO currencies use the locale's currency style ("$4.50", "1 200 ₽"),
     /// crypto and custom ones get the number and their code ("0.25 BTC"): their symbols, like "$" for USDT, are
@@ -57,7 +58,7 @@ enum Money {
     ) -> String {
         let upper = code.uppercased()
         let whole = abs(amount.rounded() - amount) < 0.005
-        let digits = compact || whole || abs(amount) >= 10000 ? 0 : 2
+        let digits = compact || whole || abs(amount) >= 10000 ? 0 : min(2, fractionDigits(upper))
         var text: String
         if isoCodes.contains(upper) {
             text = amount.formatted(
@@ -75,5 +76,15 @@ enum Money {
         }
         if sign, amount > 0 { text = "+" + text }
         return text
+    }
+
+    /// The fraction digits a currency is shown with: none for yen, won or forint.
+    private static func fractionDigits(_ code: String) -> Int {
+        if let cached = fractionDigits.object(forKey: code as NSString) { return cached.intValue }
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.currencyCode = code
+        fractionDigits.setObject(formatter.maximumFractionDigits as NSNumber, forKey: code as NSString)
+        return formatter.maximumFractionDigits
     }
 }
