@@ -72,10 +72,6 @@ SHOTS = [
     ("4-home", ["-marketing", "homescreen"]), ("5-overview", []), ("6-analytics", ["-tab", "analytics"]),
     ("7-transactions", ["-tab", "transactions"]),
 ]
-# The editor opens as a narrow sheet and the widgets don't fit the Duo's landscape screen.
-DUO_SHOTS = {"2-siri", "3-lock", "5-overview", "6-analytics", "7-transactions"}
-if DUO:
-    SHOTS = [shot for shot in SHOTS if shot[0] in DUO_SHOTS]
 
 for asc, lang, region, currency in CONFIGS:
     if ONLY and asc not in ONLY:
