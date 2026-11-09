@@ -96,6 +96,8 @@ struct OnboardingView: View {
                 }
                 .buttonStyle(.glassProminent)
                 .tint(.white)
+                // As wide as on a phone on the unfolded iPhone Duo and iPad.
+                .frame(maxWidth: 440)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 12)
             }

@@ -11,6 +11,8 @@ struct PaywallView: View {
     @State private var plan = Offer.endsAt == nil || Offer.isActive() ? Plan.lifetime : Plan.annual
     @State private var purchasing = false
     @State private var failed = false
+    /// The plans go beside the features when the sheet is wider than tall: the unfolded iPhone Duo and iPad.
+    @State private var wide = false
 
     /// The feature that led here, shown first. Nil after onboarding.
     let feature: Feature?
@@ -42,29 +44,17 @@ struct PaywallView: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             Color.brandFill.ignoresSafeArea()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    header
-                    ForEach(features) { feature in
-                        HStack(alignment: .top, spacing: 14) {
-                            SymbolTile(symbol: feature.symbol, color: feature.color, size: 36)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(feature.title)
-                                    .font(.headline)
-                                Text(feature.subtitle)
-                                    .font(.subheadline)
-                                    .opacity(0.75)
-                            }
-                            .foregroundStyle(.white)
-                        }
-                    }
+            if wide {
+                HStack(spacing: 0) {
+                    featureList
+                    checkout
+                        .frame(width: 430)
+                        .frame(maxHeight: .infinity, alignment: .bottom)
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 64)
-                .padding(.bottom, 24)
+            } else {
+                featureList
+                    .safeAreaInset(edge: .bottom, spacing: 0) { checkout }
             }
-            .scrollIndicators(.hidden)
-            .safeAreaInset(edge: .bottom, spacing: 0) { checkout }
 
             Button("Close", systemImage: "xmark") { dismiss() }
                 .labelStyle(.iconOnly)
@@ -76,6 +66,7 @@ struct PaywallView: View {
                 .padding(.leading, 16)
                 .padding(.top, 8)
         }
+        .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height * 1.15 } action: { wide = $0 }
         .preferredColorScheme(.dark)
         .task {
             Offer.start()
@@ -86,6 +77,31 @@ struct PaywallView: View {
         } message: {
             Text("Check your connection and try again.")
         }
+    }
+
+    private var featureList: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                header
+                ForEach(features) { feature in
+                    HStack(alignment: .top, spacing: 14) {
+                        SymbolTile(symbol: feature.symbol, color: feature.color, size: 36)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(feature.title)
+                                .font(.headline)
+                            Text(feature.subtitle)
+                                .font(.subheadline)
+                                .opacity(0.75)
+                        }
+                        .foregroundStyle(.white)
+                    }
+                }
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 64)
+            .padding(.bottom, 24)
+        }
+        .scrollIndicators(.hidden)
     }
 
     private var header: some View {

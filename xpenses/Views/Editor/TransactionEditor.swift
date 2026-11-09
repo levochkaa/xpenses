@@ -9,9 +9,13 @@ struct TransactionEditor: View {
 
     @Environment(\.library) private var library
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.verticalSizeClass) private var verticalSizeClass
-
     @FocusState private var noteFocused: Bool
+    /// The keypad goes beside the form when the sheet is wider than tall: iPhone landscape, the unfolded iPhone Duo
+    /// and iPad.
+    @State private var wide = false
+    /// Room for taller keys beside the form on the unfolded iPhone Duo, not in iPhone landscape.
+    @State private var tall = false
+
     @State private var type: TransactionType
     @State private var expression: String
     @State private var transferExpression: String
@@ -103,7 +107,7 @@ struct TransactionEditor: View {
 
     var body: some View {
         NavigationStack {
-            let compact = verticalSizeClass == .compact
+            let compact = wide
             (compact ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))) {
                 ScrollView {
                     VStack(spacing: 20) {
@@ -123,13 +127,18 @@ struct TransactionEditor: View {
                         onKey: input,
                         onDelete: deleteLast,
                         onClear: clear,
-                        keyHeight: compact ? 44 : 52,
+                        keyHeight: compact ? (tall ? 64 : 44) : 52,
+                        fillsHeight: compact,
                     )
                     .frame(maxWidth: compact ? 360 : .infinity, maxHeight: compact ? .infinity : nil)
                     .transition(.move(edge: compact ? .trailing : .bottom).combined(with: .opacity))
                 }
             }
             .animation(.snappy, value: noteFocused)
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+                wide = size.width > size.height * 1.15
+                tall = size.height > 480
+            }
             .background(Color(.systemGroupedBackground))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -558,6 +567,8 @@ private struct Keypad: View {
     let onDelete: () -> Void
     let onClear: () -> Void
     var keyHeight: CGFloat = 52
+    /// Beside the form, the keys sit at the bottom of a bar as tall as the sheet.
+    var fillsHeight = false
 
     private let rows: [[String]] = [
         ["7", "8", "9", "÷"],
@@ -579,6 +590,7 @@ private struct Keypad: View {
         .padding(.horizontal, 12)
         .padding(.top, 10)
         .padding(.bottom, 6)
+        .frame(maxHeight: fillsHeight ? .infinity : nil, alignment: .bottom)
         .background(.bar)
     }
 

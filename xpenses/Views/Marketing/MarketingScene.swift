@@ -112,6 +112,23 @@ struct MarketingScene: View {
     // MARK: Home Screen
 
     private var homescreen: some View {
+        // Portrait stacks the widgets; the unfolded iPhone Duo's landscape screen puts the large one beside them.
+        ViewThatFits(in: .vertical) {
+            VStack(spacing: 22) {
+                smallWidgets
+                widget(.systemLarge, width: 364, height: 380)
+            }
+            .padding(.top, 70)
+            .frame(maxHeight: .infinity, alignment: .top)
+            HStack(alignment: .top, spacing: 22) {
+                smallWidgets
+                widget(.systemLarge, width: 364, height: 362)
+            }
+            .frame(maxHeight: .infinity)
+        }
+    }
+
+    private var smallWidgets: some View {
         VStack(spacing: 22) {
             widget(.systemMedium, width: 364, height: 170)
             HStack(spacing: 22) {
@@ -122,10 +139,7 @@ struct MarketingScene: View {
                 }
                 .frame(width: 170, height: 170)
             }
-            widget(.systemLarge, width: 364, height: 380)
         }
-        .padding(.top, 70)
-        .frame(maxHeight: .infinity, alignment: .top)
     }
 
     // MARK: Siri
