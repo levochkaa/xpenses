@@ -104,6 +104,8 @@ struct MarketingScene: View {
             )
             .padding(18)
             .background(Color(hex: 0x1A1440).opacity(0.78), in: .rect(cornerRadius: 26, style: .continuous))
+            // The system keeps a Live Activity about phone width on wide screens: 448pt on the unfolded iPhone Duo.
+            .frame(maxWidth: 448)
             .padding(.horizontal, 14)
             .padding(.bottom, 120)
         }

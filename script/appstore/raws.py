@@ -5,7 +5,9 @@ Files are <out>/<locale>-<raw>.png, as compose.swift reads them. Set B in sets.j
 
 With DUO=<udid> and AGENT_DEVICE=<agent-device command bound to it> set, it takes the unfolded iPhone Duo's shots
 instead (2853x2007, landscape): simctl's screenshot doesn't rotate the Duo's inner screen, agent-device's does.
-Unfold the simulator first (agent-device fold open)."""
+Unfold the simulator first (agent-device fold open).
+
+RAWS=1-editor,3-lock retakes only those shots."""
 import os
 import re
 import subprocess
@@ -72,6 +74,8 @@ SHOTS = [
     ("4-home", ["-marketing", "homescreen"]), ("5-overview", []), ("6-analytics", ["-tab", "analytics"]),
     ("7-transactions", ["-tab", "transactions"]),
 ]
+if os.environ.get("RAWS"):
+    SHOTS = [shot for shot in SHOTS if shot[0] in os.environ["RAWS"].split(",")]
 
 for asc, lang, region, currency in CONFIGS:
     if ONLY and asc not in ONLY:

@@ -513,7 +513,7 @@
 "%@ over" = "%@ over";
 "%@ over budget" = "%@ over budget";
 "%@/day" = "%@/day";
-"%lld transactions today" = "%lld transactions today";
+"%lld transactions today" = "Transactions today: %lld";
 "Add" = "Add";
 "Add ${amount} expense for ${category}" = "Add ${amount} expense for ${category}";
 "Add ${amount} income for ${category}" = "Add ${amount} income for ${category}";

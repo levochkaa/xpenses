@@ -14,7 +14,7 @@
 
 ## Release
 
-- Bump `CURRENT_PROJECT_VERSION` in `project.yml` above the last build in App Store Connect (2.0.0 shipped as 26), then `./build.sh archive --archive-path PATH`.
+- Bump `CURRENT_PROJECT_VERSION` in `project.yml` above the last build in App Store Connect (2.0.0 shipped as 27), then `./build.sh archive --archive-path PATH`.
 - Upload with `xcodebuild -exportArchive` (method `app-store-connect`, destination `upload`, automatic signing, `-authenticationKey*` from `fastlane/api_key.json`) under `PATH=/usr/bin:/bin:/usr/sbin:/sbin`: Homebrew's rsync breaks the IPA copy step ("exportArchive Copy failed"). `fastlane beta` hits the same error and numbers builds per version.
 - Screenshots: `script/appstore/raws.py` captures the raws on "xpenses 27", `compose.swift` frames them; copy set B-clarity into `fastlane/screenshots/<locale>`, then `fastlane ios screenshots`; text with `fastlane ios meta`. The product page header and search results asset: render with `script/appstore/creative.swift`, upload with `docs/aso/tools/assets.py` (fastlane has no Asset Library support). Submitting for review is Lev's.
 - iPhone Duo screenshots (2853x2007, unfolded landscape) go through the Asset Library too: on the "xpenses Duo" simulator (iOS 27.2 iPhone19-4 runtime), unfold it (`agent-device fold open`), run `raws.py` with `DUO=<udid>` and `AGENT_DEVICE=<agent-device bound to it>`, compose with `compose.swift … duo`, upload with `assets.py duo <out>/B-clarity`.

@@ -10,8 +10,8 @@ struct TransactionEditor: View {
     @Environment(\.library) private var library
     @Environment(\.dismiss) private var dismiss
     @FocusState private var noteFocused: Bool
-    /// The keypad goes beside the form when the sheet is wider than tall: iPhone landscape, the unfolded iPhone Duo
-    /// and iPad.
+    /// The amount and the keypad go beside the form when the sheet is wider than tall: iPhone landscape and the
+    /// unfolded iPhone Duo.
     @State private var wide = false
     /// Room for taller keys beside the form on the unfolded iPhone Duo, not in iPhone landscape.
     @State private var tall = false
@@ -111,7 +111,7 @@ struct TransactionEditor: View {
             (compact ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))) {
                 ScrollView {
                     VStack(spacing: 20) {
-                        amountHeader
+                        if !compact { amountHeader }
                         walletRows
                         if type != .transfer { categoryGrid }
                         details
@@ -122,16 +122,22 @@ struct TransactionEditor: View {
                 }
                 .scrollDismissesKeyboard(.interactively)
 
-                if !noteFocused {
-                    Keypad(
-                        onKey: input,
-                        onDelete: deleteLast,
-                        onClear: clear,
-                        keyHeight: compact ? (tall ? 64 : 44) : 52,
-                        fillsHeight: compact,
-                    )
-                    .frame(maxWidth: compact ? 360 : .infinity, maxHeight: compact ? .infinity : nil)
-                    .transition(.move(edge: compact ? .trailing : .bottom).combined(with: .opacity))
+                if compact {
+                    // Like Calculator: the amount being typed sits right above the keys.
+                    VStack(spacing: 0) {
+                        amountHeader
+                            .frame(maxHeight: .infinity)
+                        if !noteFocused {
+                            keypad(keyHeight: tall ? 64 : 44)
+                                .transition(.move(edge: .bottom).combined(with: .opacity))
+                        }
+                    }
+                    .frame(maxWidth: 360)
+                    .background(.bar)
+                } else if !noteFocused {
+                    keypad(keyHeight: 52)
+                        .background(.bar)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
             .animation(.snappy, value: noteFocused)
@@ -299,6 +305,10 @@ struct TransactionEditor: View {
             }
         }
         .card(padding: 6)
+    }
+
+    private func keypad(keyHeight: CGFloat) -> some View {
+        Keypad(onKey: input, onDelete: deleteLast, onClear: clear, keyHeight: keyHeight)
     }
 
     @ViewBuilder private func categoryCells(_ categories: [Category]) -> some View {
@@ -567,8 +577,6 @@ private struct Keypad: View {
     let onDelete: () -> Void
     let onClear: () -> Void
     var keyHeight: CGFloat = 52
-    /// Beside the form, the keys sit at the bottom of a bar as tall as the sheet.
-    var fillsHeight = false
 
     private let rows: [[String]] = [
         ["7", "8", "9", "÷"],
@@ -590,8 +598,6 @@ private struct Keypad: View {
         .padding(.horizontal, 12)
         .padding(.top, 10)
         .padding(.bottom, 6)
-        .frame(maxHeight: fillsHeight ? .infinity : nil, alignment: .bottom)
-        .background(.bar)
     }
 
     @ViewBuilder private func keyButton(_ key: String) -> some View {

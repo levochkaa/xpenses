@@ -511,7 +511,7 @@
 "%@ over" = "%@ over";
 "%@ over budget" = "%@ over budget";
 "%@/day" = "%@/dag";
-"%lld transactions today" = "%lld transaktioner i dag";
+"%lld transactions today" = "Transaktioner i dag: %lld";
 "Add" = "Tilføj";
 "Add ${amount} expense for ${category}" = "Tilføj udgift på ${amount} til ${category}";
 "Add ${amount} income for ${category}" = "Tilføj indkomst på ${amount} til ${category}";

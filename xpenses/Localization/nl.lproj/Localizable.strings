@@ -687,7 +687,7 @@
 "%@ over" = "%@ te veel";
 "%@ over budget" = "%@ boven budget";
 "%@/day" = "%@/dag";
-"%lld transactions today" = "%lld transacties vandaag";
+"%lld transactions today" = "Transacties vandaag: %lld";
 "Add" = "Voeg toe";
 "Add ${amount} expense for ${category}" = "Voeg uitgave van ${amount} toe voor ${category}";
 "Add ${amount} income for ${category}" = "Voeg inkomen van ${amount} toe voor ${category}";
