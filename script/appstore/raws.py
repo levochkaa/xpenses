@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Captures raw App Store shots on "xpenses 27" from the installed Debug build, for every App Store locale
 with its language, region and currency: python3 script/appstore/raws.py <out dir> [locale ...]
-Files are <out>/<locale>-<raw>.png, as compose.swift reads them. Set B in sets.json uses these locale keys."""
+Files are <out>/<locale>-<raw>.png, as compose.swift reads them. Set B in sets.json uses these locale keys.
+
+With DUO=<udid> and AGENT_DEVICE=<agent-device command bound to it> set, it takes the unfolded iPhone Duo's shots
+instead (2853x2007, landscape): simctl's screenshot doesn't rotate the Duo's inner screen, agent-device's does.
+Unfold the simulator first (agent-device fold open)."""
 import os
 import re
 import subprocess
 import sys
 import time
 
-U = "4642F747-2E7A-433D-AEAE-C07CD488B000"
+DUO = os.environ.get("DUO")
+AGENT_DEVICE = os.environ.get("AGENT_DEVICE")
+U = DUO or "4642F747-2E7A-433D-AEAE-C07CD488B000"
 B = "com.levochkaa.xpenses"
 REPO = "/Users/lev/Developer/xpenses"
 OUT = sys.argv[1]
@@ -54,7 +60,10 @@ def sh(*args):
 
 
 os.makedirs(OUT, exist_ok=True)
-sh("xcrun", "simctl", "ui", U, "appearance", "light")
+if DUO:
+    sh(AGENT_DEVICE, "settings", "appearance", "light")
+else:
+    sh("xcrun", "simctl", "ui", U, "appearance", "light")
 sh("xcrun", "simctl", "status_bar", U, "override", "--time", "9:41", "--batteryState", "charged",
    "--batteryLevel", "100", "--cellularBars", "4", "--wifiBars", "3", "--operatorName", "")
 
@@ -63,6 +72,10 @@ SHOTS = [
     ("4-home", ["-marketing", "homescreen"]), ("5-overview", []), ("6-analytics", ["-tab", "analytics"]),
     ("7-transactions", ["-tab", "transactions"]),
 ]
+# The editor opens as a narrow sheet and the widgets don't fit the Duo's landscape screen.
+DUO_SHOTS = {"2-siri", "3-lock", "5-overview", "6-analytics", "7-transactions"}
+if DUO:
+    SHOTS = [shot for shot in SHOTS if shot[0] in DUO_SHOTS]
 
 for asc, lang, region, currency in CONFIGS:
     if ONLY and asc not in ONLY:
@@ -71,12 +84,18 @@ for asc, lang, region, currency in CONFIGS:
     amount = f"{price:g}"
     for raw, extra in SHOTS:
         args = extra if extra is not None else ["-openEditor", f"{word(lang)} {amount}"]
-        sh("xcrun", "simctl", "terminate", U, B)
-        time.sleep(1)
-        sh("xcrun", "simctl", "launch", U, B, "-demo", "-demoCurrency", currency,
-           "-AppleLanguages", f"({lang})", "-AppleLocale", region, *args)
+        launch = ["-demo", "-demoCurrency", currency, "-AppleLanguages", f"({lang})", "-AppleLocale", region, *args]
+        if DUO:
+            sh(AGENT_DEVICE, "open", B, "--relaunch", *[part for arg in launch for part in ("--launch-args", arg)])
+        else:
+            sh("xcrun", "simctl", "terminate", U, B)
+            time.sleep(1)
+            sh("xcrun", "simctl", "launch", U, B, *launch)
         time.sleep(6)
-        sh("xcrun", "simctl", "io", U, "screenshot", f"{OUT}/{asc}-{raw}.png")
+        if DUO:
+            sh(AGENT_DEVICE, "screenshot", f"{OUT}/{asc}-{raw}.png", "--pixel-density", "3")
+        else:
+            sh("xcrun", "simctl", "io", U, "screenshot", f"{OUT}/{asc}-{raw}.png")
     print(asc, flush=True)
 
 sh("xcrun", "simctl", "terminate", U, B)
