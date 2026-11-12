@@ -9,6 +9,10 @@ import SwiftUI
 /// letting go selects the tab under it. Ported from ArtWorkout's `GlassSegmentedPicker`.
 ///
 /// `gap` leaves room between two tabs for the + button, which is drawn over the capsule, not in it.
+///
+/// A `.vertical` strip stands as the system's tab bar stands on the unfolded iPhone Duo: icons only, 40 × 50 pt tabs
+/// 6 pt inside its ends and 4 pt inside its sides, with a 44 × 58 pt selection. Its tabs keep their titles for
+/// VoiceOver.
 struct LensTabStrip: UIViewRepresentable {
     struct Item: Equatable {
         let title: String
@@ -31,11 +35,18 @@ struct LensTabStrip: UIViewRepresentable {
     fileprivate struct Drawn: Equatable {
         let items: [Item]
         let size: CGSize
+        let axis: Axis
         let colorScheme: ColorScheme
         let scale: CGFloat
     }
 
     static let inset: CGFloat = 4
+    /// The standing strip's width and its tabs' length.
+    static let standingWidth: CGFloat = 48
+    static let standingTabLength: CGFloat = 50
+
+    private static let standingInset: CGFloat = 6
+    private static let standingSelectionOutset = CGSize(width: 2, height: 4)
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.displayScale) private var displayScale
@@ -45,15 +56,51 @@ struct LensTabStrip: UIViewRepresentable {
     let selectedIndex: Int?
     let width: CGFloat
     let height: CGFloat
+    var axis = Axis.horizontal
     var gap: Gap?
     let onSelect: (Int) -> Void
 
+    private var layout: LensTabStripView.Layout {
+        switch axis {
+        case .horizontal:
+            LensTabStripView.Layout(
+                axis: .horizontal,
+                inset: Self.inset,
+                crossInset: Self.inset,
+                gap: gap,
+                isRTL: layoutDirection == .rightToLeft,
+            )
+        case .vertical:
+            LensTabStripView.Layout(
+                axis: .vertical,
+                inset: Self.standingInset,
+                crossInset: Self.inset,
+                selectionOutset: Self.standingSelectionOutset,
+                gap: gap,
+            )
+        }
+    }
+
     private var segmentSize: CGSize {
         let count = CGFloat(max(1, items.count))
-        return CGSize(
-            width: max(0, (width - 2 * Self.inset - (gap?.length ?? 0)) / count),
-            height: height - 2 * Self.inset,
-        )
+        let layout = layout
+        let gap = gap?.length ?? 0
+        return switch axis {
+        case .horizontal:
+            CGSize(
+                width: max(0, (width - 2 * layout.inset - gap) / count),
+                height: height - 2 * layout.crossInset,
+            )
+        case .vertical:
+            CGSize(
+                width: width - 2 * layout.crossInset,
+                height: max(0, (height - 2 * layout.inset - gap) / count),
+            )
+        }
+    }
+
+    static func standingHeight(forItems count: Int) -> CGFloat {
+        CGFloat(count) * standingTabLength + 2 * standingInset
     }
 
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -67,15 +114,7 @@ struct LensTabStrip: UIViewRepresentable {
 
     func updateUIView(_ view: LensTabStripView, context: Context) {
         context.coordinator.onSelect = onSelect
-        view.update(
-            segments: segments(context.coordinator),
-            layout: LensTabStripView.Layout(
-                inset: Self.inset,
-                gap: gap,
-                isRTL: layoutDirection == .rightToLeft,
-            ),
-            selectedIndex: selectedIndex,
-        )
+        view.update(segments: segments(context.coordinator), layout: layout, selectedIndex: selectedIndex)
     }
 
     func sizeThatFits(_: ProposedViewSize, uiView _: LensTabStripView, context _: Context) -> CGSize? {
@@ -84,14 +123,14 @@ struct LensTabStrip: UIViewRepresentable {
 
     /// Draws each tab twice, plain and selected, only when the tabs, their size or the appearance change.
     private func segments(_ coordinator: Coordinator) -> [LensTabStripView.Segment] {
-        let drawn = Drawn(items: items, size: segmentSize, colorScheme: colorScheme, scale: displayScale)
+        let drawn = Drawn(items: items, size: segmentSize, axis: axis, colorScheme: colorScheme, scale: displayScale)
         guard coordinator.drawn != drawn else { return coordinator.segments }
         coordinator.segments = items.map { item in
             LensTabStripView.Segment(
                 title: item.title,
                 image: draw(item, selected: false),
                 selectedImage: draw(item, selected: true),
-                length: segmentSize.width,
+                length: axis == .horizontal ? segmentSize.width : segmentSize.height,
             )
         }
         coordinator.drawn = drawn
@@ -103,11 +142,13 @@ struct LensTabStrip: UIViewRepresentable {
             Image(systemName: item.symbol)
                 .font(.system(size: 19, weight: .semibold))
                 .frame(height: 22)
-            Text(item.title)
-                .font(.system(size: 10, weight: .semibold))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .padding(.horizontal, 2)
+            if axis == .horizontal {
+                Text(item.title)
+                    .font(.system(size: 10, weight: .semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, 2)
+            }
         }
         .foregroundStyle(selected ? Color.brand : Color.primary)
         .frame(width: segmentSize.width, height: segmentSize.height)
@@ -132,7 +173,12 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     }
 
     struct Layout: Equatable {
+        var axis = Axis.horizontal
+        /// From the strip's ends to the first and last tabs, and from its sides to every tab.
         var inset: CGFloat = 0
+        var crossInset: CGFloat = 0
+        /// How far the selection reaches past its tab on each side.
+        var selectionOutset = CGSize.zero
         var gap: LensTabStrip.Gap?
         var isRTL = false
     }
@@ -185,6 +231,8 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     private var isLifted = false
     private var lowering: Task<Void, Never>?
     private var fallbackFrame: CGRect?
+
+    private var isHorizontal: Bool { layout.axis == .horizontal }
 
     init() {
         super.init(frame: .zero)
@@ -243,13 +291,8 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         var offset = layout.inset
         for (index, segment) in segments.enumerated() where buttons.indices.contains(index) {
             if let gap = layout.gap, gap.index == index { offset += gap.length }
-            let start = layout.isRTL ? bounds.width - offset - segment.length : offset
-            let frame = CGRect(
-                x: start,
-                y: layout.inset,
-                width: segment.length,
-                height: bounds.height - 2 * layout.inset,
-            )
+            let start = isHorizontal && layout.isRTL ? bounds.width - offset - segment.length : offset
+            let frame = tabFrame(start: start, length: segment.length)
             buttons[index].frame = frame
             selectedLabels[index].frame = frame
             offset += segment.length
@@ -313,7 +356,7 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     /// it changes nothing that is already where it should be.
     private func placeSelection(springDuration: TimeInterval?) {
         let index = selectedIndex.flatMap { buttons.indices.contains($0) ? $0 : nil }
-        let frame = drag.map(lensFrame) ?? index.map { buttons[$0].frame }
+        let frame = drag.map(lensFrame) ?? index.map { selectionFrame(around: buttons[$0].frame) }
         guard let lens else {
             placeFallbackSelection(frame, springDuration: springDuration)
             return
@@ -405,14 +448,15 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     // MARK: Dragging
 
     @objc private func dragged(_ recognizer: LiquidLensTabRecognizer) {
-        let position = recognizer.location(in: stripView).x
+        let location = recognizer.location(in: stripView)
+        let position = isHorizontal ? location.x : location.y
         switch recognizer.state {
         case .began:
             guard let index = segmentIndex(nearest: position) else { return }
             let frame = buttons[index].frame
             drag = Drag(
-                lensStart: frame.minX,
-                lensLength: frame.width,
+                lensStart: isHorizontal ? frame.minX : frame.minY,
+                lensLength: isHorizontal ? frame.width : frame.height,
                 touchStart: position,
                 touch: position,
                 time: CACurrentMediaTime(),
@@ -426,7 +470,8 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         case .ended:
             guard let drag else { return }
             self.drag = nil
-            if let index = segmentIndex(nearest: lensFrame(drag).midX) {
+            let lens = lensFrame(drag)
+            if let index = segmentIndex(nearest: isHorizontal ? lens.midX : lens.midY) {
                 choose(index)
             }
             placeSelection(springDuration: Self.springDuration)
@@ -445,9 +490,23 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
 
     /// The lens during a drag: the touched tab's size, moved by the finger and kept inside the strip.
     private func lensFrame(_ drag: Drag) -> CGRect {
-        let farthest = max(layout.inset, stripView.bounds.width - layout.inset - drag.lensLength)
+        let length = isHorizontal ? stripView.bounds.width : stripView.bounds.height
+        let farthest = max(layout.inset, length - layout.inset - drag.lensLength)
         let start = min(max(drag.lensStart + drag.touch - drag.touchStart, layout.inset), farthest)
-        return CGRect(x: start, y: layout.inset, width: drag.lensLength, height: bounds.height - 2 * layout.inset)
+        return selectionFrame(around: tabFrame(start: start, length: drag.lensLength))
+    }
+
+    /// A tab's frame from where it starts along the strip.
+    private func tabFrame(start: CGFloat, length: CGFloat) -> CGRect {
+        if isHorizontal {
+            CGRect(x: start, y: layout.crossInset, width: length, height: bounds.height - 2 * layout.crossInset)
+        } else {
+            CGRect(x: layout.crossInset, y: start, width: bounds.width - 2 * layout.crossInset, height: length)
+        }
+    }
+
+    private func selectionFrame(around frame: CGRect) -> CGRect {
+        frame.insetBy(dx: -layout.selectionOutset.width, dy: -layout.selectionOutset.height)
     }
 
     private func segmentIndex(nearest position: CGFloat) -> Int? {
@@ -457,7 +516,11 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     }
 
     private func distance(from position: CGFloat, to frame: CGRect) -> CGFloat {
-        max(frame.minX - position, 0, position - frame.maxX)
+        if isHorizontal {
+            max(frame.minX - position, 0, position - frame.maxX)
+        } else {
+            max(frame.minY - position, 0, position - frame.maxY)
+        }
     }
 }
 

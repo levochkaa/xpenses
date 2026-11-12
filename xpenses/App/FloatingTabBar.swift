@@ -164,3 +164,46 @@ struct FloatingTabBar: View {
         return .center
     }
 }
+
+// MARK: - SideTabBar
+
+/// The tabs standing in the strip the system keeps for its tab bar on the unfolded iPhone Duo, as ArtWorkout's
+/// and the system's bars stand there, with the + button under them. The column keeps to the bottom of the strip,
+/// under the thumb; the system puts the toolbar's buttons at its top.
+struct SideTabBar: View {
+    static let width = LensTabStrip.standingWidth
+
+    private static let spacing: CGFloat = 12
+
+    @Binding var selection: AppTab
+
+    let onAdd: () -> Void
+
+    var body: some View {
+        GlassEffectContainer(spacing: Self.spacing) {
+            VStack(spacing: Self.spacing) {
+                LensTabStrip(
+                    items: FloatingTabBar.tabs.map { LensTabStrip.Item(title: String(localized: $0.1), symbol: $0.2) },
+                    selectedIndex: FloatingTabBar.tabs.firstIndex { $0.0 == selection },
+                    width: Self.width,
+                    height: LensTabStrip.standingHeight(forItems: FloatingTabBar.tabs.count),
+                    axis: .vertical,
+                ) { index in
+                    selection = FloatingTabBar.tabs[index].0
+                }
+                .frame(width: Self.width, height: LensTabStrip.standingHeight(forItems: FloatingTabBar.tabs.count))
+
+                Button(action: onAdd) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 20, weight: .bold))
+                        .foregroundStyle(Color.ink)
+                        .frame(width: Self.width, height: Self.width)
+                        .contentShape(.circle)
+                }
+                .buttonStyle(.plain)
+                .glassEffect(.regular.tint(.highlight).interactive(), in: .circle)
+                .accessibilityLabel(Text("Add transaction"))
+            }
+        }
+    }
+}

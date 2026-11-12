@@ -18,6 +18,8 @@ struct MainView: View {
     @Query private var icons: [DynamicWalletIcon]
 
     @State private var router = Router.shared
+    /// Where the system stands its tab bar: the unfolded iPhone Duo. `nil` lays the tabs along the bottom.
+    @State private var barEdge: HorizontalEdge?
     @State private var rates = Rates.shared
     @State private var store = Store.shared
     @State private var budget = Budget.shared
@@ -49,16 +51,22 @@ struct MainView: View {
 
     var body: some View {
         TabView(selection: $router.tab) {
-            Tab(value: AppTab.overview) { OverviewView().besideFloatingTabBar() }
-            Tab(value: AppTab.transactions) { TransactionsView().besideFloatingTabBar() }
-            Tab(value: AppTab.analytics) { AnalyticsView().besideFloatingTabBar() }
-            Tab(value: AppTab.settings) { SettingsView().besideFloatingTabBar() }
+            Tab(value: AppTab.overview) { OverviewView().besideFloatingTabBar(standing: barEdge != nil) }
+            Tab(value: AppTab.transactions) { TransactionsView().besideFloatingTabBar(standing: barEdge != nil) }
+            Tab(value: AppTab.analytics) { AnalyticsView().besideFloatingTabBar(standing: barEdge != nil) }
+            Tab(value: AppTab.settings) { SettingsView().besideFloatingTabBar(standing: barEdge != nil) }
         }
         .overlay(alignment: .bottom) {
-            FloatingTabBar(selection: $router.tab) { router.add() }
-                .ignoresSafeArea(.keyboard, edges: .bottom)
+            if barEdge == nil {
+                FloatingTabBar(selection: $router.tab) { router.add() }
+                    .ignoresSafeArea(.keyboard, edges: .bottom)
+            }
+        }
+        .overlay {
+            if let barEdge { sideTabBar(on: barEdge) }
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)
+        .background(VerticalBarEdgeReader { barEdge = $0 })
         .sheet(item: $router.editor) { request in
             TransactionEditor(request: request)
                 .environment(\.library, library)
@@ -110,10 +118,32 @@ struct MainView: View {
     }
 }
 
+private extension MainView {
+    /// The column stands in the middle of the strip the system keeps for its bar, and the safe area already keeps
+    /// the tabs' content out of that strip.
+    func sideTabBar(on edge: HorizontalEdge) -> some View {
+        GeometryReader { proxy in
+            let strip = edge == .leading ? proxy.safeAreaInsets.leading : proxy.safeAreaInsets.trailing
+            SideTabBar(selection: $router.tab) { router.add() }
+                .frame(width: max(strip, SideTabBar.width))
+                .padding(.bottom, 4)
+                .frame(
+                    maxWidth: .infinity,
+                    maxHeight: .infinity,
+                    alignment: edge == .leading ? .bottomLeading : .bottomTrailing,
+                )
+                // Out of the safe area into the strip: a reader that ignores the safe area reports no insets.
+                .offset(x: edge == .leading ? -strip : strip)
+        }
+        .ignoresSafeArea(.keyboard, edges: .bottom)
+    }
+}
+
 private extension View {
-    /// Hides the system tab bar and lets lists scroll their last rows above the floating one.
-    func besideFloatingTabBar() -> some View {
-        modifier(FloatingTabBarSpace())
+    /// Hides the system tab bar and lets lists scroll their last rows above the floating one, which a standing bar
+    /// does not cover.
+    func besideFloatingTabBar(standing: Bool) -> some View {
+        modifier(FloatingTabBarSpace(standing: standing))
     }
 }
 
@@ -124,12 +154,14 @@ private extension View {
 private struct FloatingTabBarSpace: ViewModifier {
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
+    let standing: Bool
+
     func body(content: Content) -> some View {
         content
             .toolbarVisibility(.hidden, for: .tabBar)
             .contentMargins(
                 .bottom,
-                FloatingTabBar.height(compact: verticalSizeClass == .compact) + 12,
+                standing ? 0 : FloatingTabBar.height(compact: verticalSizeClass == .compact) + 12,
                 for: .scrollContent,
             )
     }

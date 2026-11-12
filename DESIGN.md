@@ -46,6 +46,7 @@ Who: one person logging their own spending several times a day, often away from 
 - One focal point per screen: Overview = the balance card, Transactions = today, Analytics = the month's total in the chart, Editor = the amount.
 - RHYTHM 2: screens share the grouped-card system, with one break each (the ink balance card, the full-width chart).
 - Tab bar: four tabs in a glass capsule and a separate lime + the user can move left, centre or right.
+- Where the system stands its bar on the side (iPhone Duo, iOS 27.1 `verticalBarEdge`), the tabs stand in the strip it keeps for it as a column of icons, the lime + under them, at the bottom of the strip under the thumb. The system puts the toolbar buttons at the top of that strip.
 
 ## Motion
 
