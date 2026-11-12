@@ -10,9 +10,9 @@ import SwiftUI
 ///
 /// `gap` leaves room between two tabs for the + button, which is drawn over the capsule, not in it.
 ///
-/// A `.vertical` strip stands as the system's tab bar stands on the unfolded iPhone Duo: icons only, 40 × 50 pt tabs
-/// 6 pt inside its ends and 4 pt inside its sides, with a 44 × 58 pt selection. Its tabs keep their titles for
-/// VoiceOver.
+/// A `.vertical` strip stands as the system's tab bar stands on iPhone Duo: icons only, 40 × 50 pt tabs 6 pt inside
+/// its ends and 4 pt inside its sides, with a 44 × 58 pt selection. Held, it widens and shows the titles
+/// (`LensTabHold`); it expects the + button under it.
 struct LensTabStrip: UIViewRepresentable {
     struct Item: Equatable {
         let title: String
@@ -77,6 +77,7 @@ struct LensTabStrip: UIViewRepresentable {
                 crossInset: Self.inset,
                 selectionOutset: Self.standingSelectionOutset,
                 gap: gap,
+                widensOnHold: true,
             )
         }
     }
@@ -164,6 +165,10 @@ struct LensTabStrip: UIViewRepresentable {
 /// the lens lie in a strip clipped to the capsule; a lifted lens is drawn above it and is not clipped. Every move
 /// starts from where the lens is on screen, so quick touches run into each other instead of skipping the
 /// animation. Where UIKit has no lens, a glass view springs between the tabs instead.
+/// A strip that `widensOnHold` is held as the system's tab bar is on iPhone Duo (`LensTabHold`): the touch lifts
+/// the lens and grows the capsule, and after 0.2 s, or as soon as the finger moves, the capsule widens and shows
+/// the titles. A display link steps the springs and lays out the capsule, the tabs and the lens from them, so they
+/// move as one; the release springs back in Core Animation.
 final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     struct Segment {
         let title: String
@@ -181,6 +186,8 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         var selectionOutset = CGSize.zero
         var gap: LensTabStrip.Gap?
         var isRTL = false
+        /// A standing strip with the + button under it that widens and shows its titles while held.
+        var widensOnHold = false
     }
 
     /// A finger holding the lens; positions are along the strip.
@@ -192,6 +199,19 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         let time: TimeInterval
     }
 
+    /// A finger holding a strip that widens; positions are along the strip, in this view.
+    private struct Hold {
+        let startIndex: Int
+        let touchStart: CGFloat
+        var touch: CGFloat
+        let time: TimeInterval
+        var lastTime: TimeInterval
+        var press: LensTabSpring
+        var expand: LensTabSpring
+        /// The lens's centre along the strip, in the resting capsule's coordinates.
+        var lens: LensTabSpring
+    }
+
     private static let springDuration: TimeInterval = 0.4
     /// A short spring keeps the lens under a moving finger without jumps.
     private static let followDuration: TimeInterval = 0.18
@@ -199,6 +219,16 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     /// The least time the lens stays lifted after a tap, so that it crosses the strip as a lens.
     private static let liftDuration: TimeInterval = 0.3
     private static let selectionTint = UIColor.label.withAlphaComponent(0.08)
+    /// A held strip widens after this long, or as soon as the finger moves this far.
+    private static let holdExpandDelay: TimeInterval = 0.2
+    private static let holdExpandDistance: CGFloat = 4
+    private static let holdTitleFont = UIFont.systemFont(ofSize: 10, weight: .medium)
+    /// Keeps a held title off the widened capsule's sides; a long title shrinks before it reaches them.
+    private static let holdTitleInset: CGFloat = 6
+    /// The titles fade out on release before the narrowing capsule passes them.
+    private static let holdTitleFadeDuration: TimeInterval = 0.15
+    /// How far the lifted lens's container reaches past the strip, so a held capsule and its lens are not cut.
+    private static let liftedContainerOutset: CGFloat = 100
 
     var onSelect: ((Int) -> Void)?
 
@@ -224,10 +254,17 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     private var lens: LiquidLens?
     private var buttons = [LensTabButton]()
     private var selectedLabels = [UIImageView]()
+    /// The titles a hold shows: over the tabs, and under the lens in the selected color.
+    private var titleLabels = [UILabel]()
+    private var selectedTitleLabels = [UILabel]()
+    /// The tabs' resting frames in the strip; a hold moves and scales the tabs from them.
+    private var segmentFrames = [CGRect]()
     private var segments = [Segment]()
     private var layout = Layout()
     private var selectedIndex: Int?
     private var drag: Drag?
+    private var hold: Hold?
+    private var holdLink: CADisplayLink?
     private var isLifted = false
     private var lowering: Task<Void, Never>?
     private var fallbackFrame: CGRect?
@@ -279,24 +316,19 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        liftedContainer.frame = bounds
-        backgroundView.frame = bounds
-        clipView.frame = backgroundView.contentView.bounds
-        clipView.layer.cornerRadius = min(bounds.width, bounds.height) / 2
-        stripView.frame = clipView.bounds
-        selectedLabelsView.frame = stripView.bounds
-        restingTintView.frame = selectedLabelsView.bounds
-        labelsView.frame = stripView.bounds
-
+        let outset = Self.liftedContainerOutset
+        liftedContainer.frame = bounds.insetBy(dx: -outset, dy: -outset)
+        // A widening strip's titles and grown tabs run past the resting capsule while it springs back, as the
+        // system's do.
+        clipView.clipsToBounds = !layout.widensOnHold
         var offset = layout.inset
-        for (index, segment) in segments.enumerated() where buttons.indices.contains(index) {
+        segmentFrames = segments.enumerated().map { index, segment in
             if let gap = layout.gap, gap.index == index { offset += gap.length }
             let start = isHorizontal && layout.isRTL ? bounds.width - offset - segment.length : offset
-            let frame = tabFrame(start: start, length: segment.length)
-            buttons[index].frame = frame
-            selectedLabels[index].frame = frame
             offset += segment.length
+            return tabFrame(start: start, length: segment.length)
         }
+        layoutCapsule()
         placeSelection(springDuration: nil)
     }
 
@@ -306,6 +338,18 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
             return nil
         }
         return labelsView.hitTest(convert(point, to: labelsView), with: event) ?? self
+    }
+
+    private static func makeTitleLabel(in container: UIView) -> UILabel {
+        let label = UILabel()
+        label.font = holdTitleFont
+        label.textAlignment = .center
+        label.adjustsFontSizeToFitWidth = true
+        label.minimumScaleFactor = 0.7
+        label.alpha = 0
+        label.isAccessibilityElement = false
+        container.addSubview(label)
+        return label
     }
 
     func update(segments: [Segment], layout: Layout, selectedIndex: Int?) {
@@ -332,6 +376,7 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
             buttons[index].configure(segment, showsSelectedImage: lens == nil)
             selectedLabels[index].image = segment.selectedImage
         }
+        updateTitles()
         if isRebuilt { cancelDrag() }
         setNeedsLayout()
         select(selectedIndex, animated: !isRebuilt && window != nil)
@@ -340,6 +385,75 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     /// The drag leaves the capsule's own response to the touch running.
     func gestureRecognizer(_: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith _: UIGestureRecognizer) -> Bool {
         true
+    }
+
+    /// Steps the springs on real time, so a slow frame does not slow the motion down, and lays the strip out
+    /// from them.
+    fileprivate func stepHold() {
+        guard var hold, let rest = holdRest() else {
+            holdLink?.invalidate()
+            holdLink = nil
+            return
+        }
+        let now = CACurrentMediaTime()
+        let time = CGFloat(min(now - hold.lastTime, 1.0 / 15.0))
+        hold.lastTime = now
+        if now - hold.time >= Self.holdExpandDelay {
+            hold.expand.target = 1
+        }
+        hold.press.advance(by: time)
+        hold.expand.advance(by: time)
+        let held = LensTabHold(press: hold.press.value, expand: hold.expand.value, rest: rest)
+        if let first = held.itemCenters.first, let last = held.itemCenters.last {
+            // The capsule's growth carries the lens with the pressed tab; from there it follows the finger.
+            let start = held.itemCenters[min(hold.startIndex, held.itemCenters.count - 1)]
+            hold.lens.target = held.capsuleFrame.minY + min(max(start + hold.touch - hold.touchStart, first), last)
+        }
+        hold.lens.advance(by: time)
+        self.hold = hold
+        layoutCapsule()
+        placeSelection(springDuration: nil)
+    }
+
+    /// Lays out the capsule and its tabs: at rest, or as the hold has them.
+    private func layoutCapsule() {
+        let outset = Self.liftedContainerOutset
+        let resting = CGRect(origin: CGPoint(x: outset, y: outset), size: bounds.size)
+        let held = heldStrip()
+        let capsule = held.map { $0.capsuleFrame.offsetBy(dx: resting.minX, dy: resting.minY) } ?? resting
+        backgroundView.frame = capsule
+        clipView.frame = backgroundView.contentView.bounds
+        clipView.layer.cornerRadius = min(capsule.width, capsule.height) / 2
+        stripView.frame = clipView.bounds
+        selectedLabelsView.frame = stripView.bounds
+        restingTintView.frame = selectedLabelsView.bounds
+        labelsView.frame = stripView.bounds
+
+        let itemScale = hold.map { 1 + (LensTabHold.liftedItemScale - 1) * $0.press.value } ?? 1
+        let titleAlpha = hold.map { min(1, max(0, $0.expand.value * 2.5)) } ?? 0
+        for (index, frame) in segmentFrames.enumerated() where buttons.indices.contains(index) {
+            var center = CGPoint(x: frame.midX, y: frame.midY)
+            var transform = CGAffineTransform.identity
+            if let held, held.itemCenters.indices.contains(index) {
+                center = CGPoint(x: capsule.width / 2, y: held.itemCenters[index])
+                // The icon grows on top of the tab's scale and rises; the title keeps its place under the tab's
+                // centre, so the two rise together as the system's do.
+                let scale = itemScale * held.iconScale
+                transform = CGAffineTransform(a: scale, b: 0, c: 0, d: scale, tx: 0, ty: held.iconOffset * itemScale)
+            }
+            for view in [buttons[index], selectedLabels[index]] as [UIView] {
+                view.bounds = CGRect(origin: .zero, size: frame.size)
+                view.center = center
+                view.transform = transform
+            }
+            guard titleLabels.indices.contains(index), selectedTitleLabels.indices.contains(index) else { continue }
+            for label in [titleLabels[index], selectedTitleLabels[index]] {
+                label.center = CGPoint(x: center.x, y: center.y + LensTabHold.titleOffset * itemScale)
+                label.transform = CGAffineTransform(scaleX: itemScale, y: itemScale)
+                // UIKit adds a second animation of the alpha to the first, so the release's fade stays its only one.
+                if label.alpha != titleAlpha { label.alpha = titleAlpha }
+            }
+        }
     }
 
     private func select(_ index: Int?, animated: Bool) {
@@ -355,8 +469,8 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     /// Puts the lens over the selected tab, or under the finger during a drag. Called by every layout pass, so
     /// it changes nothing that is already where it should be.
     private func placeSelection(springDuration: TimeInterval?) {
-        let index = selectedIndex.flatMap { buttons.indices.contains($0) ? $0 : nil }
-        let frame = drag.map(lensFrame) ?? index.map { selectionFrame(around: buttons[$0].frame) }
+        let index = selectedIndex.flatMap { segmentFrames.indices.contains($0) ? $0 : nil }
+        let frame = holdLensFrame() ?? drag.map(lensFrame) ?? index.map { selectionFrame(around: segmentFrames[$0]) }
         guard let lens else {
             placeFallbackSelection(frame, springDuration: springDuration)
             return
@@ -376,7 +490,11 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
                 )
             }
         }
-        lens.place(frame, isLifted: isLifted, springDuration: springDuration)
+        if hold != nil, springDuration == nil, let frame {
+            lens.follow(frame)
+        } else {
+            lens.place(frame, isLifted: isLifted, springDuration: springDuration)
+        }
     }
 
     private func placeFallbackSelection(_ frame: CGRect?, springDuration: TimeInterval?) {
@@ -448,12 +566,16 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     // MARK: Dragging
 
     @objc private func dragged(_ recognizer: LiquidLensTabRecognizer) {
+        guard !layout.widensOnHold else {
+            held(recognizer)
+            return
+        }
         let location = recognizer.location(in: stripView)
         let position = isHorizontal ? location.x : location.y
         switch recognizer.state {
         case .began:
             guard let index = segmentIndex(nearest: position) else { return }
-            let frame = buttons[index].frame
+            let frame = segmentFrames[index]
             drag = Drag(
                 lensStart: isHorizontal ? frame.minX : frame.minY,
                 lensLength: isHorizontal ? frame.width : frame.height,
@@ -482,9 +604,13 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     }
 
     private func cancelDrag() {
-        guard drag != nil else { return }
+        guard drag != nil || hold != nil else { return }
         drag = nil
-        placeSelection(springDuration: Self.springDuration)
+        if hold != nil {
+            endHold()
+        } else {
+            placeSelection(springDuration: Self.springDuration)
+        }
         lower(after: 0)
     }
 
@@ -510,8 +636,8 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     }
 
     private func segmentIndex(nearest position: CGFloat) -> Int? {
-        buttons.indices.min { lhs, rhs in
-            distance(from: position, to: buttons[lhs].frame) < distance(from: position, to: buttons[rhs].frame)
+        segmentFrames.indices.filter(buttons.indices.contains).min { lhs, rhs in
+            distance(from: position, to: segmentFrames[lhs]) < distance(from: position, to: segmentFrames[rhs])
         }
     }
 
@@ -521,6 +647,204 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         } else {
             max(frame.minY - position, 0, position - frame.maxY)
         }
+    }
+
+    // MARK: Holding
+
+    /// A standing strip that widens: the finger lifts it, widens it and carries the lens; letting go selects the
+    /// tab under the lens.
+    private func held(_ recognizer: LiquidLensTabRecognizer) {
+        let position = recognizer.location(in: self).y
+        switch recognizer.state {
+        case .began:
+            guard let rest = holdRest(), let index = segmentIndex(nearest: position) else { return }
+            let start = holdStartOnScreen(rest: rest, pressedIndex: index)
+            let now = CACurrentMediaTime()
+            var press = LensTabSpring.press(at: start.press)
+            press.target = 1
+            hold = Hold(
+                startIndex: index,
+                touchStart: position,
+                touch: position,
+                time: now,
+                lastTime: now,
+                press: press,
+                expand: .expand(at: start.expand),
+                lens: .lens(at: start.lensCenter),
+            )
+            // The hold drives the capsule from what is on screen; a release still running would add to it.
+            let driven: [[UIView]] = [
+                [backgroundView, clipView, stripView, selectedLabelsView, restingTintView, labelsView],
+                buttons,
+                selectedLabels,
+                titleLabels,
+                selectedTitleLabels,
+            ]
+            for view in driven.joined() {
+                view.layer.removeAllAnimations()
+            }
+            lift()
+            layoutCapsule()
+            placeSelection(springDuration: Self.springDuration)
+            startHoldLink()
+        case .changed:
+            guard var hold else { return }
+            hold.touch = position
+            // A moving finger widens the strip at once.
+            if abs(position - hold.touchStart) > Self.holdExpandDistance {
+                hold.expand.target = 1
+            }
+            self.hold = hold
+        case .ended:
+            guard let hold, let rest = holdRest() else {
+                cancelDrag()
+                return
+            }
+            let index = LensTabHold.expanded(rest)
+                .itemIndex(startIndex: hold.startIndex, translation: hold.touch - hold.touchStart)
+            endHold()
+            // The lens lowers onto the chosen tab in one move: UIKit resizes it along its lowering, and a spring to
+            // the resting frame while still lifted would race that resize and bend the lens's ends to points.
+            lowering?.cancel()
+            lowering = nil
+            isLifted = false
+            if segments.indices.contains(index) {
+                choose(index)
+            }
+            placeSelection(springDuration: Self.springDuration)
+        default:
+            cancelDrag()
+        }
+    }
+
+    /// The resting strip a hold widens; `nil` when this strip does not widen.
+    private func holdRest() -> LensTabHold.Rest? {
+        guard layout.widensOnHold, let first = segmentFrames.first else { return nil }
+        return LensTabHold.Rest(
+            size: bounds.size,
+            itemCenters: segmentFrames.map(\.midY),
+            lensSize: selectionFrame(around: first).size,
+            hasAccessoryBelow: true,
+        )
+    }
+
+    /// The strip as the running hold has it.
+    private func heldStrip() -> LensTabHold? {
+        guard let hold, let rest = holdRest() else { return nil }
+        return LensTabHold(press: hold.press.value, expand: hold.expand.value, rest: rest)
+    }
+
+    /// The lens's frame in the held strip; `nil` without a hold.
+    private func holdLensFrame() -> CGRect? {
+        guard let hold, let held = heldStrip() else { return nil }
+        return held.lensFrame(
+            center: hold.lens.value - held.capsuleFrame.minY,
+            liftedOutset: lens == nil ? 0 : LiquidLens.liftedOutset,
+        )
+    }
+
+    /// A press during a release's animation starts from what is on screen, so quick taps do not jump.
+    private func holdStartOnScreen(
+        rest: LensTabHold.Rest,
+        pressedIndex: Int,
+    ) -> (press: CGFloat, expand: CGFloat, lensCenter: CGFloat) {
+        var lensCenter = selectedIndex.flatMap { rest.itemCenters.indices.contains($0) ? rest.itemCenters[$0] : nil }
+            ?? rest.itemCenters[pressedIndex]
+        let lensView = lens?.view ?? fallbackSelectionView
+        if let lensLayer = lensView.layer.presentation(), let container = lensView.superview {
+            lensCenter = container.convert(lensLayer.position, to: self).y
+        }
+        guard let capsule = backgroundView.layer.presentation() else { return (0, 0, lensCenter) }
+        // By the width, which grows all the way.
+        let width = capsule.bounds.width
+        let pressedWidth = LensTabHold.pressed(rest).capsuleFrame.width
+        let expandedWidth = LensTabHold.expanded(rest).capsuleFrame.width
+        guard width > pressedWidth else {
+            return (max(0, (width - rest.size.width) / max(1, pressedWidth - rest.size.width)), 0, lensCenter)
+        }
+        return (1, (width - pressedWidth) / max(1, expandedWidth - pressedWidth), lensCenter)
+    }
+
+    private func startHoldLink() {
+        guard holdLink == nil else { return }
+        let link = CADisplayLink(
+            target: LensTabHoldLinkTarget(strip: self),
+            selector: #selector(LensTabHoldLinkTarget.step(_:)),
+        )
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
+        link.add(to: .main, forMode: .common)
+        holdLink = link
+    }
+
+    /// Lets the strip spring back to rest in Core Animation: the tab switch the release starts stalls the main
+    /// thread, which a collapse stepped frame by frame would show. The caller lowers and places the lens.
+    private func endHold() {
+        holdLink?.invalidate()
+        holdLink = nil
+        hold = nil
+        // The titles fade first, on their own curve, as the system's do; the spring below leaves their alpha alone.
+        UIView.animate(
+            withDuration: Self.holdTitleFadeDuration,
+            delay: 0,
+            options: [.curveEaseInOut, .beginFromCurrentState, .allowUserInteraction],
+        ) {
+            for label in self.titleLabels + self.selectedTitleLabels {
+                label.alpha = 0
+            }
+        }
+        UIView.animate(
+            springDuration: Self.springDuration,
+            bounce: 0,
+            initialSpringVelocity: 0,
+            delay: 0,
+            options: [.beginFromCurrentState, .allowUserInteraction],
+            animations: layoutCapsule,
+        )
+    }
+
+    /// The titles a hold shows, sized to the widened capsule; none for a strip that does not widen.
+    private func updateTitles() {
+        let count = layout.widensOnHold ? segments.count : 0
+        while titleLabels.count < count {
+            titleLabels.append(Self.makeTitleLabel(in: labelsView))
+            selectedTitleLabels.append(Self.makeTitleLabel(in: lens == nil ? labelsView : selectedLabelsView))
+        }
+        while titleLabels.count > count {
+            titleLabels.removeLast().removeFromSuperview()
+            selectedTitleLabels.removeLast().removeFromSuperview()
+        }
+        let width = LensTabHold.expandedWidth(forItems: count) - 2 * Self.holdTitleInset
+        let height = ceil(Self.holdTitleFont.lineHeight)
+        for (index, segment) in segments.enumerated() where titleLabels.indices.contains(index) {
+            titleLabels[index].text = segment.title
+            titleLabels[index].textColor = .label
+            // Without a lens nothing shows the selected copy, so it stays empty.
+            selectedTitleLabels[index].text = lens == nil ? nil : segment.title
+            selectedTitleLabels[index].textColor = UIColor(Color.brand)
+            for label in [titleLabels[index], selectedTitleLabels[index]] {
+                label.transform = .identity
+                label.bounds = CGRect(x: 0, y: 0, width: width, height: height)
+            }
+        }
+    }
+}
+
+// MARK: - LensTabHoldLinkTarget
+
+/// Holds the strip weakly: a display link keeps its target alive until it is invalidated.
+@MainActor private final class LensTabHoldLinkTarget: NSObject {
+    private weak var strip: LensTabStripView?
+
+    init(strip: LensTabStripView) {
+        self.strip = strip
+    }
+
+    @objc func step(_ link: CADisplayLink) {
+        guard let strip else {
+            link.invalidate()
+            return
+        }
+        strip.stepHold()
     }
 }
 
