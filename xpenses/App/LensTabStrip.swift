@@ -8,12 +8,13 @@ import SwiftUI
 /// Telegram's have: a touch lifts the lens and brings it to the finger, the lens follows the finger, and
 /// letting go selects the tab under it. Ported from ArtWorkout's `GlassSegmentedPicker`.
 ///
-/// `gap` leaves room between two tabs for the + button, which is drawn over the capsule, not in it.
+/// `add` draws the lime + button in the same glass container as the capsule, as ArtWorkout's bars do, so the two
+/// are drawn as one glass: beside the capsule, over a `gap` between two tabs in its middle, or under a standing
+/// strip. A long press on the + moves it, and `AddButton.onMove` reports the finger.
 ///
 /// A `.vertical` strip stands as the system's tab bar stands on iPhone Duo: icons only, 40 × 50 pt tabs 6 pt inside
 /// its ends and 4 pt inside its sides, with a 44 × 58 pt selection. Held, it widens and shows the titles
-/// (`LensTabHold`). With `onAdd` it draws the + button under the tabs, in the same glass container as their
-/// capsule, as ArtWorkout's side column does.
+/// (`LensTabHold`).
 struct LensTabStrip: UIViewRepresentable {
     struct Item: Equatable {
         let title: String
@@ -26,9 +27,19 @@ struct LensTabStrip: UIViewRepresentable {
         let length: CGFloat
     }
 
+    /// The + button. A standing strip puts it under the tabs whatever `placement` says.
+    struct AddButton {
+        var placement = AddButtonPlacement.trailing
+        let onTap: () -> Void
+        /// Lets a long press move the button: the finger's horizontal offset, and `nil` when it lets go.
+        var onMove: ((CGFloat?) -> Void)?
+        /// VoiceOver's actions that move the button.
+        var onPlace: ((AddButtonPlacement) -> Void)?
+    }
+
     final class Coordinator {
         var onSelect: ((Int) -> Void)?
-        var onAdd: (() -> Void)?
+        var add: AddButton?
 
         fileprivate var drawn: Drawn?
         fileprivate var segments = [LensTabStripView.Segment]()
@@ -46,8 +57,8 @@ struct LensTabStrip: UIViewRepresentable {
     /// The standing strip's width and its tabs' length.
     static let standingWidth: CGFloat = 48
     static let standingTabLength: CGFloat = 50
-    /// The gap between a standing strip and the + button under it.
-    static let accessorySpacing: CGFloat = 12
+    /// The gap between the capsule and the + button beside or under it.
+    static let addSpacing: CGFloat = 12
 
     private static let standingInset: CGFloat = 6
     private static let standingSelectionOutset = CGSize(width: 2, height: 4)
@@ -62,9 +73,33 @@ struct LensTabStrip: UIViewRepresentable {
     let height: CGFloat
     var axis = Axis.horizontal
     var gap: Gap?
-    /// A standing strip draws the + button under its tabs when this is set.
-    var onAdd: (() -> Void)?
+    var add: AddButton?
     let onSelect: (Int) -> Void
+
+    private var accessory: LensTabStripView.Accessory? {
+        guard let add else { return nil }
+        return switch axis {
+        case .vertical:
+            LensTabStripView.Accessory(placement: .trailing, spacing: Self.addSpacing, side: width, symbolSize: 20)
+        case .horizontal where add.placement == .center:
+            // Over the gap, a little smaller than the capsule is high.
+            LensTabStripView.Accessory(
+                placement: .center,
+                spacing: 0,
+                side: height - 8,
+                symbolSize: 22,
+                isMovable: add.onMove != nil,
+            )
+        case .horizontal:
+            LensTabStripView.Accessory(
+                placement: add.placement,
+                spacing: Self.addSpacing,
+                side: height,
+                symbolSize: 24,
+                isMovable: add.onMove != nil,
+            )
+        }
+    }
 
     private var layout: LensTabStripView.Layout {
         switch axis {
@@ -75,6 +110,7 @@ struct LensTabStrip: UIViewRepresentable {
                 crossInset: Self.inset,
                 gap: gap,
                 isRTL: layoutDirection == .rightToLeft,
+                accessory: accessory,
             )
         case .vertical:
             LensTabStripView.Layout(
@@ -84,36 +120,31 @@ struct LensTabStrip: UIViewRepresentable {
                 selectionOutset: Self.standingSelectionOutset,
                 gap: gap,
                 widensOnHold: true,
-                accessorySpacing: onAdd == nil ? nil : Self.accessorySpacing,
+                accessory: accessory,
             )
         }
+    }
+
+    /// The capsule's length along the strip: all of it, or what the + button beside or under it leaves.
+    private var capsuleLength: CGFloat {
+        let length = axis == .horizontal ? width : height
+        guard let accessory, accessory.placement != .center else { return length }
+        return max(0, length - accessory.spacing - accessory.side)
     }
 
     private var segmentSize: CGSize {
         let count = CGFloat(max(1, items.count))
         let layout = layout
-        let gap = gap?.length ?? 0
+        let along = max(0, (capsuleLength - 2 * layout.inset - (gap?.length ?? 0)) / count)
         return switch axis {
-        case .horizontal:
-            CGSize(
-                width: max(0, (width - 2 * layout.inset - gap) / count),
-                height: height - 2 * layout.crossInset,
-            )
-        case .vertical:
-            CGSize(
-                width: width - 2 * layout.crossInset,
-                height: max(
-                    0,
-                    (height - (layout.accessorySpacing.map { $0 + width } ?? 0) - 2 * layout.inset - gap)
-                        / count,
-                ),
-            )
+        case .horizontal: CGSize(width: along, height: height - 2 * layout.crossInset)
+        case .vertical: CGSize(width: width - 2 * layout.crossInset, height: along)
         }
     }
 
     /// The standing capsule with the + button under it.
     static func standingHeight(forItems count: Int) -> CGFloat {
-        CGFloat(count) * standingTabLength + 2 * standingInset + accessorySpacing + standingWidth
+        CGFloat(count) * standingTabLength + 2 * standingInset + addSpacing + standingWidth
     }
 
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -122,13 +153,15 @@ struct LensTabStrip: UIViewRepresentable {
         let view = LensTabStripView()
         let coordinator = context.coordinator
         view.onSelect = { [weak coordinator] index in coordinator?.onSelect?(index) }
-        view.onAccessory = { [weak coordinator] in coordinator?.onAdd?() }
+        view.onAccessory = { [weak coordinator] in coordinator?.add?.onTap() }
+        view.onAccessoryMove = { [weak coordinator] offset in coordinator?.add?.onMove?(offset) }
+        view.onAccessoryPlace = { [weak coordinator] placement in coordinator?.add?.onPlace?(placement) }
         return view
     }
 
     func updateUIView(_ view: LensTabStripView, context: Context) {
         context.coordinator.onSelect = onSelect
-        context.coordinator.onAdd = onAdd
+        context.coordinator.add = add
         view.update(segments: segments(context.coordinator), layout: layout, selectedIndex: selectedIndex)
     }
 
@@ -202,8 +235,20 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         var isRTL = false
         /// A standing strip that widens and shows its titles while held.
         var widensOnHold = false
-        /// The gap to the + button under a standing strip; `nil` without one.
-        var accessorySpacing: CGFloat?
+        var accessory: Accessory?
+    }
+
+    /// The + button: a glass circle in the capsule's glass container.
+    struct Accessory: Equatable {
+        /// Beside the capsule, at its leading or trailing end, or over the `gap` in its middle; a standing strip
+        /// takes `.trailing` as under it.
+        var placement: AddButtonPlacement
+        /// From the capsule; none over the gap.
+        var spacing: CGFloat
+        var side: CGFloat
+        var symbolSize: CGFloat
+        /// A long press moves it.
+        var isMovable = false
     }
 
     /// A finger holding the lens; positions are along the strip.
@@ -248,6 +293,9 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
 
     var onSelect: ((Int) -> Void)?
     var onAccessory: (() -> Void)?
+    /// A long press moving the + button: the finger's horizontal offset, `nil` when it lets go.
+    var onAccessoryMove: ((CGFloat?) -> Void)?
+    var onAccessoryPlace: ((AddButtonPlacement) -> Void)?
 
     /// Where the lifted lens is drawn: it holds the capsule and does not clip.
     private let liftedContainer = UIView()
@@ -259,7 +307,7 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         return UIVisualEffectView(effect: effect)
     }()
 
-    /// The lime + button under a standing strip.
+    /// The lime + button.
     private let accessoryView: UIVisualEffectView = {
         let effect = UIGlassEffect(style: .regular)
         effect.isInteractive = true
@@ -271,6 +319,12 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     }()
 
     private let accessoryButton = UIButton(type: .custom)
+    private let moveRecognizer = UILongPressGestureRecognizer()
+    /// Where the finger took the + button, in this view.
+    private var moveStart: CGFloat?
+    private var accessorySymbolSize: CGFloat?
+    /// The middle of the gap between the tabs, along the capsule.
+    private var gapCenter: CGFloat?
     private let backgroundView: UIVisualEffectView = {
         let effect = UIGlassEffect(style: .regular)
         effect.isInteractive = true
@@ -308,10 +362,44 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
 
     private var isHorizontal: Bool { layout.axis == .horizontal }
 
-    /// The capsule at rest, in this view and in the glass container alike: all of it, or above the + button.
+    /// The capsule at rest, in this view and in the glass container alike: all of it, or what the + button beside
+    /// or under it leaves.
     private var restingCapsuleFrame: CGRect {
-        guard let spacing = layout.accessorySpacing else { return bounds }
-        return CGRect(x: 0, y: 0, width: bounds.width, height: max(0, bounds.height - spacing - bounds.width))
+        guard let accessory = layout.accessory, accessory.placement != .center else { return bounds }
+        let room = accessory.side + accessory.spacing
+        guard isHorizontal else {
+            return CGRect(x: 0, y: 0, width: bounds.width, height: max(0, bounds.height - room))
+        }
+        let width = max(0, bounds.width - room)
+        return CGRect(x: accessoryIsOnTheRight ? 0 : room, y: 0, width: width, height: bounds.height)
+    }
+
+    /// The + button at rest.
+    private var restingAccessoryFrame: CGRect {
+        guard let accessory = layout.accessory else { return .zero }
+        let side = accessory.side
+        guard isHorizontal else {
+            return CGRect(
+                x: (bounds.width - side) / 2,
+                y: bounds.height - side,
+                width: side,
+                height: side,
+            )
+        }
+        let y = (bounds.height - side) / 2
+        switch accessory.placement {
+        case .center:
+            let capsule = restingCapsuleFrame
+            let center = capsule.minX + (gapCenter ?? capsule.width / 2)
+            return CGRect(x: center - side / 2, y: y, width: side, height: side)
+        case .leading,
+             .trailing:
+            return CGRect(x: accessoryIsOnTheRight ? bounds.width - side : 0, y: y, width: side, height: side)
+        }
+    }
+
+    private var accessoryIsOnTheRight: Bool {
+        (layout.accessory?.placement == .trailing) != layout.isRTL
     }
 
     init() {
@@ -321,14 +409,9 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         liftedContainer.addSubview(glassContainerView)
         glassContainerView.contentView.addSubview(backgroundView)
         glassContainerView.contentView.addSubview(accessoryView)
-        let plus = UIImage(
-            systemName: "plus",
-            withConfiguration: UIImage.SymbolConfiguration(pointSize: 20, weight: .bold),
-        )?
-            .withTintColor(UIColor(Color.ink), renderingMode: .alwaysOriginal)
-        // The interactive glass answers the press, so the + does not dim.
-        accessoryButton.setImage(plus, for: .normal)
-        accessoryButton.setImage(plus, for: .highlighted)
+        moveRecognizer.minimumPressDuration = 0.35
+        moveRecognizer.addTarget(self, action: #selector(movedAccessory(_:)))
+        accessoryView.addGestureRecognizer(moveRecognizer)
         accessoryButton.accessibilityLabel = String(localized: "Add transaction")
         accessoryButton.addTarget(self, action: #selector(accessoryTapped), for: .touchUpInside)
         accessoryView.contentView.addSubview(accessoryButton)
@@ -375,25 +458,29 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         let outset = Self.liftedContainerOutset
         liftedContainer.frame = bounds.insetBy(dx: -outset, dy: -outset)
         glassContainerView.frame = CGRect(origin: CGPoint(x: outset, y: outset), size: bounds.size)
-        accessoryView.isHidden = layout.accessorySpacing == nil
-        if let spacing = layout.accessorySpacing {
-            accessoryView.frame = CGRect(
-                x: 0,
-                y: restingCapsuleFrame.maxY + spacing,
-                width: bounds.width,
-                height: bounds.width,
-            )
-            accessoryButton.frame = accessoryView.contentView.bounds
-        }
         // A widening strip's titles and grown tabs run past the resting capsule while it springs back, as the
         // system's do.
         clipView.clipsToBounds = !layout.widensOnHold
+        let capsuleLength = isHorizontal ? restingCapsuleFrame.width : restingCapsuleFrame.height
         var offset = layout.inset
+        gapCenter = nil
         segmentFrames = segments.enumerated().map { index, segment in
-            if let gap = layout.gap, gap.index == index { offset += gap.length }
-            let start = isHorizontal && layout.isRTL ? restingCapsuleFrame.width - offset - segment.length : offset
+            if let gap = layout.gap, gap.index == index {
+                let center = offset + gap.length / 2
+                gapCenter = isHorizontal && layout.isRTL ? capsuleLength - center : center
+                offset += gap.length
+            }
+            let start = isHorizontal && layout.isRTL ? capsuleLength - offset - segment.length : offset
             offset += segment.length
             return tabFrame(start: start, length: segment.length)
+        }
+        accessoryView.isHidden = layout.accessory == nil
+        if layout.accessory != nil {
+            // By bounds and centre: a moving button carries a transform.
+            let frame = restingAccessoryFrame
+            accessoryView.bounds = CGRect(origin: .zero, size: frame.size)
+            accessoryView.center = CGPoint(x: frame.midX, y: frame.midY)
+            accessoryButton.frame = accessoryView.contentView.bounds
         }
         layoutCapsule()
         placeSelection(springDuration: nil)
@@ -425,6 +512,9 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
 
     func update(segments: [Segment], layout: Layout, selectedIndex: Int?) {
         let isRebuilt = self.segments.count != segments.count || self.layout != layout
+        let isAccessoryMoved = self.layout.accessory != nil && self.layout.accessory != layout.accessory
+            && window != nil
+        updateAccessory(layout.accessory)
         self.segments = segments
         self.layout = layout
         while buttons.count < segments.count {
@@ -451,6 +541,18 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         if isRebuilt { cancelDrag() }
         setNeedsLayout()
         select(selectedIndex, animated: !isRebuilt && window != nil)
+        if isAccessoryMoved {
+            // The capsule makes room and the + button takes its new place in one spring.
+            UIView.animate(
+                springDuration: 0.38,
+                bounce: 0.2,
+                initialSpringVelocity: 0,
+                delay: 0,
+                options: [.beginFromCurrentState, .allowUserInteraction],
+            ) {
+                self.layoutIfNeeded()
+            }
+        }
     }
 
     /// The drag leaves the capsule's own response to the touch running.
@@ -489,6 +591,65 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         self.hold = hold
         layoutCapsule()
         placeSelection(springDuration: nil)
+    }
+
+    private func updateAccessory(_ accessory: Accessory?) {
+        guard let accessory else { return }
+        if accessorySymbolSize != accessory.symbolSize {
+            accessorySymbolSize = accessory.symbolSize
+            let plus = UIImage(
+                systemName: "plus",
+                withConfiguration: UIImage.SymbolConfiguration(pointSize: accessory.symbolSize, weight: .bold),
+            )?
+                .withTintColor(UIColor(Color.ink), renderingMode: .alwaysOriginal)
+            // The interactive glass answers the press, so the + does not dim.
+            accessoryButton.setImage(plus, for: .normal)
+            accessoryButton.setImage(plus, for: .highlighted)
+        }
+        moveRecognizer.isEnabled = accessory.isMovable
+        accessoryButton.accessibilityCustomActions = accessory.isMovable
+            ? [
+                (String(localized: "Move to the left"), AddButtonPlacement.leading),
+                (String(localized: "Move to the middle"), .center),
+                (String(localized: "Move to the right"), .trailing),
+            ].map { name, placement in
+                UIAccessibilityCustomAction(name: name) { [weak self] _ in
+                    self?.onAccessoryPlace?(placement)
+                    return true
+                }
+            }
+            : nil
+    }
+
+    /// A long press lifts the + button, and the finger carries it along the bar; where it lets go is the caller's.
+    @objc private func movedAccessory(_ recognizer: UILongPressGestureRecognizer) {
+        let position = recognizer.location(in: self).x
+        switch recognizer.state {
+        case .began:
+            moveStart = position
+            UIView.animate(springDuration: 0.3, bounce: 0.2) {
+                self.accessoryView.transform = CGAffineTransform(scaleX: 1.12, y: 1.12)
+            }
+            onAccessoryMove?(0)
+        case .changed:
+            guard let moveStart else { return }
+            let offset = position - moveStart
+            accessoryView.transform = CGAffineTransform(translationX: offset, y: 0).scaledBy(x: 1.12, y: 1.12)
+            onAccessoryMove?(offset)
+        default:
+            guard moveStart != nil else { return }
+            moveStart = nil
+            UIView.animate(
+                springDuration: 0.38,
+                bounce: 0.2,
+                initialSpringVelocity: 0,
+                delay: 0,
+                options: [.beginFromCurrentState, .allowUserInteraction],
+            ) {
+                self.accessoryView.transform = .identity
+            }
+            onAccessoryMove?(nil)
+        }
     }
 
     @objc private func accessoryTapped() {
@@ -804,7 +965,7 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
             size: restingCapsuleFrame.size,
             itemCenters: segmentFrames.map(\.midY),
             lensSize: selectionFrame(around: first).size,
-            hasAccessoryBelow: true,
+            hasAccessoryBelow: layout.accessory != nil,
         )
     }
 
