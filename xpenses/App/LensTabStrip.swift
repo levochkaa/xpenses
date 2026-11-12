@@ -307,6 +307,10 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         return UIVisualEffectView(effect: effect)
     }()
 
+    /// Holds the + button over the middle of the capsule, outside the glass container: there the container would
+    /// blend the circle's glass into the capsule's and blur it. Lies over the container, in its coordinates.
+    private let inlineAccessoryHost = UIView()
+
     /// The lime + button.
     private let accessoryView: UIVisualEffectView = {
         let effect = UIGlassEffect(style: .regular)
@@ -407,6 +411,7 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         backgroundColor = .clear
         addSubview(liftedContainer)
         liftedContainer.addSubview(glassContainerView)
+        liftedContainer.addSubview(inlineAccessoryHost)
         glassContainerView.contentView.addSubview(backgroundView)
         glassContainerView.contentView.addSubview(accessoryView)
         moveRecognizer.minimumPressDuration = 0.35
@@ -458,6 +463,7 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         let outset = Self.liftedContainerOutset
         liftedContainer.frame = bounds.insetBy(dx: -outset, dy: -outset)
         glassContainerView.frame = CGRect(origin: CGPoint(x: outset, y: outset), size: bounds.size)
+        inlineAccessoryHost.frame = glassContainerView.frame
         // A widening strip's titles and grown tabs run past the resting capsule while it springs back, as the
         // system's do.
         clipView.clipsToBounds = !layout.widensOnHold
@@ -475,7 +481,11 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
             return tabFrame(start: start, length: segment.length)
         }
         accessoryView.isHidden = layout.accessory == nil
-        if layout.accessory != nil {
+        if let accessory = layout.accessory {
+            let host = accessory.placement == .center && isHorizontal
+                ? inlineAccessoryHost
+                : glassContainerView.contentView
+            if accessoryView.superview !== host { host.addSubview(accessoryView) }
             // By bounds and centre: a moving button carries a transform.
             let frame = restingAccessoryFrame
             accessoryView.bounds = CGRect(origin: .zero, size: frame.size)
