@@ -7,7 +7,7 @@ import SwiftUI
 struct TransactionEditor: View {
     enum AmountTarget { case amount, transfer }
 
-    @AppStorage("keypadLayout", store: .shared) private var keypadLayout = KeypadLayout.calculator
+    @AppStorage("keypadLayout", store: .shared) private var keypadLayout = KeypadLayout.phone
     @Environment(\.library) private var library
     @Environment(\.dismiss) private var dismiss
     @FocusState private var noteFocused: Bool
@@ -579,17 +579,17 @@ private typealias Editor = TransactionEditor
 
 // MARK: - KeypadLayout
 
-/// Which digits the keypad's top row holds: 7 8 9 like Calculator and computer keyboards, or 1 2 3 like the phone
-/// dialer and most banking apps.
+/// Which digits the keypad's top row holds: 1 2 3 like the phone dialer and most money apps (the default), or 7 8 9
+/// like Calculator and computer keyboards.
 enum KeypadLayout: String, CaseIterable, Identifiable {
-    case calculator, phone
+    case phone, calculator
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .calculator: "7 8 9"
         case .phone: "1 2 3"
+        case .calculator: "7 8 9"
         }
     }
 

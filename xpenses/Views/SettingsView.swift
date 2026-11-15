@@ -12,7 +12,7 @@ struct SettingsView: View {
     @AppStorage("colorScheme", store: .shared) private var scheme = AppColorScheme.automatic
     @AppStorage("example", store: .shared) private var hasExamples = false
     @AppStorage("voice.locale", store: .shared) private var voiceLocale = ""
-    @AppStorage("keypadLayout", store: .shared) private var keypadLayout = KeypadLayout.calculator
+    @AppStorage("keypadLayout", store: .shared) private var keypadLayout = KeypadLayout.phone
     @Environment(\.library) private var library
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
