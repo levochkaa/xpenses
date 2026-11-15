@@ -141,9 +141,15 @@ struct TransactionEditor: View {
                 }
             }
             .animation(.snappy, value: noteFocused)
-            .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
-                wide = size.width > size.height * 1.15
-                tall = size.height > 480
+            .background {
+                // Measured without the keyboard: on the folded iPhone Duo the note's keyboard leaves the sheet
+                // wider than tall, which moved the amount beside the form.
+                Color.clear
+                    .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+                        wide = size.width > size.height * 1.15
+                        tall = size.height > 480
+                    }
+                    .ignoresSafeArea(.keyboard)
             }
             .background(Color(.systemGroupedBackground))
             .navigationBarTitleDisplayMode(.inline)
