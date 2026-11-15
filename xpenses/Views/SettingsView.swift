@@ -12,6 +12,7 @@ struct SettingsView: View {
     @AppStorage("colorScheme", store: .shared) private var scheme = AppColorScheme.automatic
     @AppStorage("example", store: .shared) private var hasExamples = false
     @AppStorage("voice.locale", store: .shared) private var voiceLocale = ""
+    @AppStorage("keypadLayout", store: .shared) private var keypadLayout = KeypadLayout.calculator
     @Environment(\.library) private var library
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
@@ -140,6 +141,11 @@ struct SettingsView: View {
                         ForEach(AppColorScheme.allCases) { Text($0.title).tag($0) }
                     } label: {
                         row("Theme", symbol: "circle.lefthalf.filled", color: .brandPurple) { EmptyView() }
+                    }
+                    Picker(selection: $keypadLayout) {
+                        ForEach(KeypadLayout.allCases) { Text(verbatim: $0.title).tag($0) }
+                    } label: {
+                        row("Keypad", symbol: "circle.grid.3x3.fill", color: .brandOrange) { EmptyView() }
                     }
                     Button { openURL(URL(string: UIApplication.openSettingsURLString)!) } label: {
                         row("Language", symbol: "globe", color: Color(hex: 0x3B82F6)) { EmptyView() }

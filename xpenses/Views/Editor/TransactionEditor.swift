@@ -7,6 +7,7 @@ import SwiftUI
 struct TransactionEditor: View {
     enum AmountTarget { case amount, transfer }
 
+    @AppStorage("keypadLayout", store: .shared) private var keypadLayout = KeypadLayout.calculator
     @Environment(\.library) private var library
     @Environment(\.dismiss) private var dismiss
     @FocusState private var noteFocused: Bool
@@ -314,7 +315,7 @@ struct TransactionEditor: View {
     }
 
     private func keypad(keyHeight: CGFloat) -> some View {
-        Keypad(onKey: input, onDelete: deleteLast, onClear: clear, keyHeight: keyHeight)
+        Keypad(layout: keypadLayout, onKey: input, onDelete: deleteLast, onClear: clear, keyHeight: keyHeight)
     }
 
     @ViewBuilder private func categoryCells(_ categories: [Category]) -> some View {
@@ -576,20 +577,39 @@ enum Calculator {
 
 private typealias Editor = TransactionEditor
 
+// MARK: - KeypadLayout
+
+/// Which digits the keypad's top row holds: 7 8 9 like Calculator and computer keyboards, or 1 2 3 like the phone
+/// dialer and most banking apps.
+enum KeypadLayout: String, CaseIterable, Identifiable {
+    case calculator, phone
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .calculator: "7 8 9"
+        case .phone: "1 2 3"
+        }
+    }
+
+    fileprivate var rows: [[String]] {
+        let digits = [["7", "8", "9"], ["4", "5", "6"], ["1", "2", "3"]]
+        let ordered = self == .calculator ? digits : digits.reversed()
+        return zip(ordered, ["÷", "×", "−"]).map { $0 + [$1] } + [[".", "0", "⌫", "+"]]
+    }
+}
+
 // MARK: - Keypad
 
 private struct Keypad: View {
+    let layout: KeypadLayout
     let onKey: (String) -> Void
     let onDelete: () -> Void
     let onClear: () -> Void
     var keyHeight: CGFloat = 52
 
-    private let rows: [[String]] = [
-        ["7", "8", "9", "÷"],
-        ["4", "5", "6", "×"],
-        ["1", "2", "3", "−"],
-        [".", "0", "⌫", "+"],
-    ]
+    private var rows: [[String]] { layout.rows }
 
     var body: some View {
         Grid(horizontalSpacing: 8, verticalSpacing: 8) {
