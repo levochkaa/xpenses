@@ -1,11 +1,3 @@
-xpenses 2.0 je nová aplikácia pre iOS 26.
-
-• Nový dizajn s Liquid Glass a výraznejšími farbami
-• Pridávajte výdavky cez Siri, Akčné tlačidlo, Ovládacie centrum alebo widget
-• Napíšte „káva 2,50“ a xpenses doplní zvyšok
-• Dnešná útrata v živej aktivite
-• Mesačný rozpočet, nové grafy a export do CSV
-• Import zo ZenMoney alebo ľubovoľného súboru CSV zadarmo
-• Archivácia peňaženiek, ktoré už nepoužívate
-• Vyhľadávanie a úpravy sú teraz zadarmo
-• Zmazaná transakcia teraz vráti peniaze do peňaženky
+• Číselná klávesnica teraz začína 1 2 3 ako v telefóne. Chcete 7 8 9? Prepnite to v Nastaveniach
+• iPhone Duo: karty sa presunuli na bočnú lištu pod hodinami; podržaním zobrazíte ich názvy
+• iPhone Duo: písanie poznámky už neodsúva sumu nabok

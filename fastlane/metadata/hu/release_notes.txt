@@ -1,11 +1,3 @@
-Az xpenses 2.0 egy új app, amelyet az iOS 26-ra készítettünk.
-
-• Új dizájn Liquid Glass-szal és élénkebb színekkel
-• Kiadások Sirivel, a Műveletgombbal, a Vezérlőközpontból vagy widgetről
-• Írd be: „kávé 900”, és az xpenses kitölti a többit
-• A mai költés élő tevékenységként
-• Havi keret, új diagramok és CSV-export
-• Importálás a ZenMoneyból vagy bármely CSV-fájlból, ingyen
-• Archiváld a tárcákat, amelyeket már nem használsz
-• A keresés és a szerkesztés mostantól ingyenes
-• Egy tranzakció törlése mostantól visszaadja az összeget a tárcának
+• A számbillentyűzet mostantól 1 2 3-mal kezdődik, mint a telefonon. A 7 8 9-et szereted? Állítsd át a Beállításokban
+• iPhone Duo: a lapok az óra alatti oldalsávba kerültek; nyomd meg hosszan őket a nevükért
+• iPhone Duo: jegyzet írásakor az összeg már nem csúszik félre

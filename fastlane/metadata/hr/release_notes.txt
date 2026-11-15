@@ -1,11 +1,3 @@
-xpenses 2.0 nova je aplikacija izrađena za iOS 26.
-
-• Novi dizajn s Liquid Glassom i živopisnijim bojama
-• Dodajte troškove putem Siri, tipke Radnja, Kontrolnog centra ili widgeta
-• Upišite „kava 2,50“ i xpenses popunjava ostalo
-• Današnja potrošnja u aktivnosti uživo
-• Mjesečni budžet, novi grafikoni i izvoz u CSV
-• Uvoz iz ZenMoneyja ili bilo koje CSV datoteke, besplatno
-• Arhivirajte novčanike koje više ne koristite
-• Pretraživanje i uređivanje sada su besplatni
-• Brisanje transakcije sada vraća novac u novčanik
+• Brojčana tipkovnica sada počinje s 1 2 3, kao na telefonu. Više volite 7 8 9? Promijenite u Postavkama
+• iPhone Duo: kartice su premještene na bočnu traku ispod sata; zadržite ih da vidite nazive
+• iPhone Duo: pisanje bilješke više ne gura iznos u stranu

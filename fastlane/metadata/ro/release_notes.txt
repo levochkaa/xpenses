@@ -1,11 +1,3 @@
-xpenses 2.0 este o aplicație nouă, creată pentru iOS 26.
-
-• Design nou cu Liquid Glass și culori mai vii
-• Adaugă cheltuieli cu Siri, butonul Acțiune, Centrul de control sau un widget
-• Scrie „cafea 12” și xpenses completează restul
-• Cheltuielile de azi într-o activitate live
-• Buget lunar, grafice noi și export CSV
-• Import din ZenMoney sau din orice fișier CSV, gratuit
-• Arhivează portofelele pe care nu le mai folosești
-• Căutarea și editarea sunt acum gratuite
-• Ștergerea unei tranzacții returnează acum banii în portofel
+• Tastatura numerică începe acum cu 1 2 3, ca la telefon. Preferi 7 8 9? Schimbă din Configurări
+• iPhone Duo: filele se mută în banda laterală de sub ceas; ține-le apăsat ca să le vezi numele
+• iPhone Duo: scrierea unei notițe nu mai împinge suma într-o parte

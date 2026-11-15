@@ -1,11 +1,3 @@
-xpenses 2.0 ist eine neue App für iOS 26.
-
-• Neues Design mit Liquid Glass und kräftigen Farben
-• Ausgaben per Siri, Aktionstaste, Kontrollzentrum oder Widget erfassen
-• Tippe „Kaffee 3,50“ und xpenses füllt den Rest aus
-• Heutige Ausgaben als Live-Aktivität
-• Monatsbudget, neue Diagramme und CSV-Export
-• Import aus ZenMoney oder jeder CSV-Datei, kostenlos
-• Konten archivieren, die du nicht mehr nutzt
-• Suche und Bearbeiten sind jetzt kostenlos
-• Eine gelöschte Buchung gibt ihr Geld jetzt an das Konto zurück
+• Der Ziffernblock beginnt jetzt mit 1 2 3 wie beim Telefon. Lieber 7 8 9? In den Einstellungen umstellen
+• iPhone Duo: Die Tabs sitzen jetzt in der Seitenleiste unter der Uhr; gedrückt halten zeigt ihre Namen
+• iPhone Duo: Beim Tippen einer Notiz rückt der Betrag nicht mehr zur Seite

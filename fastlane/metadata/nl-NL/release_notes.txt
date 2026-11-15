@@ -1,11 +1,3 @@
-xpenses 2.0 is een nieuwe app, gemaakt voor iOS 26.
-
-• Nieuw ontwerp met Liquid Glass en fellere kleuren
-• Voeg uitgaven toe met Siri, de actieknop, het bedieningspaneel of een widget
-• Typ “koffie 3,50” en xpenses vult de rest in
-• De uitgaven van vandaag in een Live Activity
-• Maandbudget, nieuwe grafieken en CSV-export
-• Importeer uit ZenMoney of elk CSV-bestand, gratis
-• Archiveer portemonnees die je niet meer gebruikt
-• Zoeken en bewerken zijn nu gratis
-• Een verwijderde transactie zet het geld nu terug in de portemonnee
+• Het numerieke toetsenblok begint nu met 1 2 3, zoals de telefoon. Liever 7 8 9? Wijzig het in Instellingen
+• iPhone Duo: de tabbladen staan nu in de zijstrook onder de klok; houd ze vast om hun namen te zien
+• iPhone Duo: een notitie typen duwt het bedrag niet meer opzij

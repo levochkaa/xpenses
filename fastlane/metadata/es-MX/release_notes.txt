@@ -1,11 +1,3 @@
-xpenses 2.0 es una app nueva para iOS 26.
-
-• Nuevo diseño con Liquid Glass y colores vivos
-• Registra gastos con Siri, el botón de acción, el Centro de control o un widget
-• Escribe «café 45» y xpenses completa el resto
-• El gasto de hoy en una Actividad en vivo
-• Presupuesto mensual, nuevas gráficas y exportación a CSV
-• Importa desde ZenMoney o cualquier archivo CSV, gratis
-• Archiva las cuentas que ya no usas
-• Buscar y editar ahora es gratis
-• Al borrar una transacción, el dinero vuelve a la cuenta
+• El teclado numérico ahora empieza con 1 2 3, como el teléfono. ¿Prefieres 7 8 9? Cámbialo en Configuración
+• iPhone Duo: las pestañas pasan a la franja lateral debajo del reloj; mantenlas presionadas para ver sus nombres
+• iPhone Duo: escribir una nota ya no mueve el monto hacia un lado

@@ -1,11 +1,3 @@
-xpenses 2.0 est une nouvelle appli conçue pour iOS 26.
-
-• Nouveau design avec Liquid Glass et des couleurs plus vives
-• Ajoutez des dépenses avec Siri, le bouton Action, le centre de contrôle ou un widget
-• Tapez « café 3,25 » et xpenses remplit le reste
-• Les dépenses du jour dans une activité en direct
-• Budget mensuel, nouveaux graphiques et exportation CSV
-• Importation gratuite depuis ZenMoney ou tout fichier CSV
-• Archivez les portefeuilles que vous n’utilisez plus
-• La recherche et la modification sont maintenant gratuites
-• Supprimer une transaction remet maintenant l’argent dans le portefeuille
+• Le pavé numérique commence désormais par 1 2 3, comme le téléphone. Vous préférez 7 8 9? Changez-le dans les Réglages
+• iPhone Duo : les onglets passent dans la bande latérale sous l'horloge; maintenez-les pour voir leurs noms
+• iPhone Duo : saisir une note ne repousse plus le montant sur le côté

@@ -1,11 +1,3 @@
-xpenses 2.0 ialah app baharu yang dibina untuk iOS 26.
-
-• Reka bentuk baharu dengan Liquid Glass dan warna yang lebih terang
-• Tambah perbelanjaan dengan Siri, Butang Tindakan, Pusat Kawalan atau widget
-• Taip “kopi 6” dan xpenses mengisi selebihnya
-• Perbelanjaan hari ini dalam Aktiviti Langsung
-• Bajet bulanan, carta baharu dan eksport CSV
-• Import dari ZenMoney atau mana-mana fail CSV, percuma
-• Arkibkan dompet yang tidak lagi digunakan
-• Carian dan penyuntingan kini percuma
-• Memadam transaksi kini memulangkan wangnya ke dompet
+• Pad nombor kini bermula dengan 1 2 3, seperti telefon. Lebih suka 7 8 9? Tukar dalam Tetapan
+• iPhone Duo: tab beralih ke jalur sisi di bawah jam; tahan untuk melihat namanya
+• iPhone Duo: menaip nota tidak lagi menolak jumlah ke tepi

@@ -1,11 +1,3 @@
-xpenses 2.0 is a new app built for iOS 26.
-
-• New design with Liquid Glass and brighter colours
-• Add expenses with Siri, the Action Button, Control Centre or a widget
-• Type “coffee 4.5” and xpenses fills in the rest
-• Today’s spending in a Live Activity
-• Monthly budget, new charts and CSV export
-• Import from ZenMoney or any CSV file, free
-• Archive wallets you no longer use
-• Search and editing are now free
-• Deleting a transaction now returns its money to the wallet
+• The keypad now starts with 1 2 3, like the phone. Prefer 7 8 9? Switch it in Settings
+• iPhone Duo: the tabs move to the side strip under the clock; hold them to see their names
+• iPhone Duo: typing a note no longer pushes the amount aside
