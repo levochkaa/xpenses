@@ -491,6 +491,7 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
             accessoryView.bounds = CGRect(origin: .zero, size: frame.size)
             accessoryView.center = CGPoint(x: frame.midX, y: frame.midY)
             accessoryButton.frame = accessoryView.contentView.bounds
+            accessoryView.layer.cornerRadius = min(frame.width, frame.height) / 2
         }
         layoutCapsule()
         placeSelection(springDuration: nil)
@@ -673,7 +674,11 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         let capsule = held.map { $0.capsuleFrame.offsetBy(dx: resting.minX, dy: resting.minY) } ?? resting
         backgroundView.frame = capsule
         clipView.frame = backgroundView.contentView.bounds
-        clipView.layer.cornerRadius = min(capsule.width, capsule.height) / 2
+        // `.capsule()` alone lets the glass show square corners for a frame as a released hold springs back on
+        // the iPhone Duo; a radius set with each frame keeps it round, as ArtWorkout's picker does.
+        let radius = min(capsule.width, capsule.height) / 2
+        backgroundView.layer.cornerRadius = radius
+        clipView.layer.cornerRadius = radius
         stripView.frame = clipView.bounds
         selectedLabelsView.frame = stripView.bounds
         restingTintView.frame = selectedLabelsView.bounds

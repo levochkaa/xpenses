@@ -47,7 +47,7 @@ Who: one person logging their own spending several times a day, often away from 
 - RHYTHM 2: screens share the grouped-card system, with one break each (the ink balance card, the full-width chart).
 - Subcategories: picked as a row of capsule chips under the category grid once their category is chosen, in the category's color when selected. Totals roll up to the category; Analytics lists the subcategories under it.
 - Tab bar: four tabs in a glass capsule and a separate lime + the user can move left, centre or right.
-- Where the system stands its bar on the side (iPhone Duo, iOS 27.1 `verticalBarEdge`), the tabs stand in the strip it keeps for it as a column of icons, the lime + under them, at the bottom of the strip under the thumb. The system puts the toolbar buttons at the top of that strip; the column stands on their line, 6 pt inward of the strip's middle.
+- Where the system stands its bar on the side (iPhone Duo, iOS 27.1 `verticalBarEdge`), the tabs stand in the strip it keeps for it as a column of icons, the lime + under them, at the bottom of the strip under the thumb. The system puts the toolbar buttons at the top of that strip; the column stands on their line, 6 pt inward of the strip's middle, and the + keeps as far from the bottom of the screen as from its side. The glass capsule takes its corner radius with every frame, so a released hold never shows it square.
 
 ## Motion
 

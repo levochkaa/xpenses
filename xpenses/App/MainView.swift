@@ -147,17 +147,20 @@ private struct AppTabs<Overview: View, Transactions: View, Analytics: View, Sett
     }
 
     /// The column stands on the line of the system's toolbar buttons at the top of the strip the system keeps for
-    /// its bar: the middle of the strip without the system's margin at the screen edge. The safe area already keeps
-    /// the tabs' content out of that strip.
+    /// its bar: the middle of the strip without the system's margin at the screen edge. The + button at its foot
+    /// keeps as far from the bottom of the screen as from its side. The safe area already keeps the tabs' content
+    /// out of that strip.
     func sideTabBar(on edge: HorizontalEdge) -> some View {
         GeometryReader { proxy in
             let strip = edge == .leading ? proxy.safeAreaInsets.leading : proxy.safeAreaInsets.trailing
-            // Measured on the unfolded iPhone Duo (iOS 27.2): the toolbar buttons center 6 pt inward of the strip's
-            // middle.
+            // Measured on the iPhone Duo (iOS 27.2), folded and unfolded: the toolbar buttons center 6 pt inward of
+            // the strip's middle.
             let lane = max(strip - 12, SideTabBar.width)
+            let margin = max(0, strip - (lane + SideTabBar.width) / 2)
             SideTabBar(selection: $router.tab) { router.add() }
                 .frame(width: lane)
-                .padding(.bottom, 4)
+                // Into the bottom safe area, which on the Duo keeps the + higher above the bottom than from the side.
+                .offset(y: proxy.safeAreaInsets.bottom - margin)
                 .frame(
                     maxWidth: .infinity,
                     maxHeight: .infinity,
