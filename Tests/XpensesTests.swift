@@ -371,6 +371,13 @@ struct OfferTests {
         #expect(try context.fetchCount(FetchDescriptor<WalletTransaction>()) == 4)
         #expect(meal.categoryID != food.id)
         #expect(meal.comment == "")
+
+        // Update-only brings back nothing deleted since.
+        let taxi = try #require(try context.fetch(FetchDescriptor<WalletTransaction>()).first { $0.amount == 5.5 })
+        context.delete(taxi)
+        let again = try CSVImport.parse(Self.zen).apply(replace: false, updateOnly: true, context: context)
+        #expect(again.transactions == 0)
+        #expect(try context.fetchCount(FetchDescriptor<WalletTransaction>()) == 3)
     }
 
     @Test func readsOwnExport() throws {

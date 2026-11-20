@@ -270,7 +270,13 @@ struct CSVImport {
     /// deletes every transaction, wallet and category. Wallet balances add up the imported transactions.
     /// A row already in the app (same time, wallet, type and amount) is not added again; when the file gives it a
     /// subcategory, it moves there and the subcategory's name leaves its note, as an earlier import put it there.
-    @MainActor @discardableResult func apply(replace: Bool, context: ModelContext) -> Summary {
+    /// `updateOnly` adds nothing: no wallets, categories or transactions, only subcategories for transactions already
+    /// here. For giving an earlier import its subcategories without bringing back what was deleted since.
+    @MainActor @discardableResult func apply(
+        replace: Bool,
+        updateOnly: Bool = false,
+        context: ModelContext,
+    ) -> Summary {
         if replace {
             // Deleted in a context of their own, as `Ledger.removeExamples` explains.
             let other = ModelContext(context.container)
@@ -302,7 +308,7 @@ struct CSVImport {
             walletIDs[wallet.name.localized.lowercased()] = wallet
         }
         var newWallets = 0
-        for (name, code) in wallets where walletIDs[name.lowercased()] == nil {
+        for (name, code) in wallets where walletIDs[name.lowercased()] == nil && !updateOnly {
             let wallet = Wallet(
                 name: name,
                 currencyID: currency(code),
@@ -326,7 +332,7 @@ struct CSVImport {
         for category in existingCategories where !isSubcategory.contains(category.id) {
             categoryIDs[key(category.name.localized, category.type)] = category
         }
-        for (name, type) in categories where categoryIDs[key(name, type)] == nil {
+        for (name, type) in categories where categoryIDs[key(name, type)] == nil && !updateOnly {
             let icon = CategoryGuess.icon(for: name, type: type)
             let category = Category(
                 name: name,
@@ -368,7 +374,9 @@ struct CSVImport {
         }
         // Tests import into a context of their own and keep the links out of iCloud.
         if context === Persistence.context {
-            for (child, parent) in parents { Subcategories.shared.set(child, parent: parent) }
+            for (child, parent) in parents {
+                Subcategories.shared.set(child, parent: parent)
+            }
         }
 
         // Transactions already here, for rows a previous import of the same file added.
@@ -391,7 +399,8 @@ struct CSVImport {
             guard let wallet = walletIDs[row.wallet.lowercased()] else { continue }
             let to = row.toWallet.flatMap { walletIDs[$0.lowercased()] }
             let parent = row.category.flatMap { categoryIDs[key($0, row.type == .income ? .income : .expense)] }
-            let subcategory = parent.flatMap { parent in row.subcategory.flatMap { subcategoryIDs[subkey(parent, $0)] } }
+            let subcategory = parent
+                .flatMap { parent in row.subcategory.flatMap { subcategoryIDs[subkey(parent, $0)] } }
             let category = subcategory ?? parent
             let match = matchKey(row.date, wallet.id, row.type, row.amount)
             if var found = existing[match], !found.isEmpty {
@@ -407,6 +416,7 @@ struct CSVImport {
                 }
                 continue
             }
+            guard !updateOnly else { continue }
             added += 1
             context.insert(WalletTransaction(
                 timestamp: row.date,

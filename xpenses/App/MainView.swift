@@ -39,21 +39,8 @@ struct MainView: View {
         )
     }
 
-    /// Changes whenever something the widgets show changes.
-    private func fingerprint(_ library: Library) -> [Double] {
-        [
-            Double(transactions.count),
-            transactions.reduce(0) { $0 + $1.amount },
-            wallets.reduce(0) { $0 + $1.balance },
-            transactions.first?.timestamp.timeIntervalSince1970 ?? 0,
-            Double(library.rates.count),
-            budget.monthly ?? 0,
-            Double(library.parents.count),
-        ]
-    }
-
     var body: some View {
-        let library = self.library
+        let library = library
         // The tabs are built here and only shown by `AppTabs`, so switching tabs redraws the bar, not every tab
         // and not the library of everything.
         AppTabs(
@@ -113,6 +100,19 @@ struct MainView: View {
             AppSync.refresh()
             Task { await rates.refresh(base: library.general.code) }
         }
+    }
+
+    /// Changes whenever something the widgets show changes.
+    private func fingerprint(_ library: Library) -> [Double] {
+        [
+            Double(transactions.count),
+            transactions.reduce(0) { $0 + $1.amount },
+            wallets.reduce(0) { $0 + $1.balance },
+            transactions.first?.timestamp.timeIntervalSince1970 ?? 0,
+            Double(library.rates.count),
+            budget.monthly ?? 0,
+            Double(library.parents.count),
+        ]
     }
 }
 
@@ -209,7 +209,8 @@ fileprivate extension MainView {
         case "settings": router.tab = .settings
         default: break
         }
-        // `-importCSV zen.csv [-importReplace]`: imports a file from the app's Documents once, then deletes it.
+        // `-importCSV zen.csv [-importReplace | -importUpdateOnly]`: imports a file from the app's Documents once, then
+        // deletes it. `-importUpdateOnly` only moves transactions already here into the file's subcategories.
         if let name = info.argumentValue("-importCSV"),
            let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
         {
@@ -217,6 +218,7 @@ fileprivate extension MainView {
             if let text = try? String(contentsOf: url, encoding: .utf8), let file = try? CSVImport.parse(text) {
                 let summary = file.apply(
                     replace: info.arguments.contains("-importReplace"),
+                    updateOnly: info.arguments.contains("-importUpdateOnly"),
                     context: Persistence.context,
                 )
                 print("importCSV: \(summary)")
