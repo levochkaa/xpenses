@@ -24,6 +24,7 @@ struct MainView: View {
     @State private var store = Store.shared
     @State private var budget = Budget.shared
     @State private var archive = WalletArchive.shared
+    @State private var subcategories = Subcategories.shared
 
     private var library: Library {
         Library(
@@ -34,37 +35,34 @@ struct MainView: View {
             icons: icons,
             rates: rates.rates(base: Library.General.resolve(currencies).code),
             archived: archive.ids,
+            parents: subcategories.parents,
         )
     }
 
     /// Changes whenever something the widgets show changes.
-    private var fingerprint: [Double] {
+    private func fingerprint(_ library: Library) -> [Double] {
         [
             Double(transactions.count),
             transactions.reduce(0) { $0 + $1.amount },
             wallets.reduce(0) { $0 + $1.balance },
             transactions.first?.timestamp.timeIntervalSince1970 ?? 0,
-            Double(rates.rates(base: library.general.code).count),
+            Double(library.rates.count),
             budget.monthly ?? 0,
+            Double(library.parents.count),
         ]
     }
 
     var body: some View {
-        TabView(selection: $router.tab) {
-            Tab(value: AppTab.overview) { OverviewView().besideFloatingTabBar(standing: barEdge != nil) }
-            Tab(value: AppTab.transactions) { TransactionsView().besideFloatingTabBar(standing: barEdge != nil) }
-            Tab(value: AppTab.analytics) { AnalyticsView().besideFloatingTabBar(standing: barEdge != nil) }
-            Tab(value: AppTab.settings) { SettingsView().besideFloatingTabBar(standing: barEdge != nil) }
-        }
-        .overlay(alignment: .bottom) {
-            if barEdge == nil {
-                FloatingTabBar(selection: $router.tab) { router.add() }
-                    .ignoresSafeArea(.keyboard, edges: .bottom)
-            }
-        }
-        .overlay {
-            if let barEdge { sideTabBar(on: barEdge) }
-        }
+        let library = self.library
+        // The tabs are built here and only shown by `AppTabs`, so switching tabs redraws the bar, not every tab
+        // and not the library of everything.
+        AppTabs(
+            barEdge: barEdge,
+            overview: OverviewView().besideFloatingTabBar(standing: barEdge != nil),
+            transactions: TransactionsView().besideFloatingTabBar(standing: barEdge != nil),
+            analytics: AnalyticsView().besideFloatingTabBar(standing: barEdge != nil),
+            settings: SettingsView().besideFloatingTabBar(standing: barEdge != nil),
+        )
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .background(VerticalBarEdgeReader { barEdge = $0 })
         .sheet(item: $router.editor) { request in
@@ -95,7 +93,7 @@ struct MainView: View {
         .task(id: library.general.code) {
             await rates.refresh(base: library.general.code)
         }
-        .onChange(of: fingerprint) { AppSync.refresh() }
+        .onChange(of: fingerprint(library)) { AppSync.refresh() }
         .onChange(of: [wallets.count, transactions.count]) {
             if !Persistence.isDemo { ExampleData.cleanUpAfterSync(context: Persistence.context) }
         }
@@ -118,14 +116,47 @@ struct MainView: View {
     }
 }
 
-private extension MainView {
-    /// The column stands in the middle of the strip the system keeps for its bar, and the safe area already keeps
+// MARK: - AppTabs
+
+/// The four tabs and the tab bar. It alone reads the selected tab, so a switch redraws only this view.
+private struct AppTabs<Overview: View, Transactions: View, Analytics: View, Settings: View>: View {
+    @State private var router = Router.shared
+
+    let barEdge: HorizontalEdge?
+    let overview: Overview
+    let transactions: Transactions
+    let analytics: Analytics
+    let settings: Settings
+
+    var body: some View {
+        TabView(selection: $router.tab) {
+            Tab(value: AppTab.overview) { overview }
+            Tab(value: AppTab.transactions) { transactions }
+            Tab(value: AppTab.analytics) { analytics }
+            Tab(value: AppTab.settings) { settings }
+        }
+        .overlay(alignment: .bottom) {
+            if barEdge == nil {
+                FloatingTabBar(selection: $router.tab) { router.add() }
+                    .ignoresSafeArea(.keyboard, edges: .bottom)
+            }
+        }
+        .overlay {
+            if let barEdge { sideTabBar(on: barEdge) }
+        }
+    }
+
+    /// The column stands on the line of the system's toolbar buttons at the top of the strip the system keeps for
+    /// its bar: the middle of the strip without the system's margin at the screen edge. The safe area already keeps
     /// the tabs' content out of that strip.
     func sideTabBar(on edge: HorizontalEdge) -> some View {
         GeometryReader { proxy in
             let strip = edge == .leading ? proxy.safeAreaInsets.leading : proxy.safeAreaInsets.trailing
+            // Measured on the unfolded iPhone Duo (iOS 27.2): the toolbar buttons center 6 pt inward of the strip's
+            // middle.
+            let lane = max(strip - 12, SideTabBar.width)
             SideTabBar(selection: $router.tab) { router.add() }
-                .frame(width: max(strip, SideTabBar.width))
+                .frame(width: lane)
                 .padding(.bottom, 4)
                 .frame(
                     maxWidth: .infinity,
@@ -133,7 +164,7 @@ private extension MainView {
                     alignment: edge == .leading ? .bottomLeading : .bottomTrailing,
                 )
                 // Out of the safe area into the strip: a reader that ignores the safe area reports no insets.
-                .offset(x: edge == .leading ? -strip : strip)
+                .offset(x: edge == .leading ? -lane : lane)
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)
     }
