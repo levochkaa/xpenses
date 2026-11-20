@@ -765,3 +765,17 @@
 "Show archived (%lld)" = "Näytä arkistoidut (%lld)";
 "Unarchive" = "Palauta";
 "Keypad" = "Numeronäppäimistö";
+"Add subcategory" = "Lisää alaluokka";
+"Allow the microphone for xpenses in Settings." = "Salli xpensesille mikrofonin käyttö Asetuksissa.";
+"Couldn't listen" = "Kuuntelu ei onnistunut";
+"Delivery" = "Kotiinkuljetus";
+"Dictate" = "Sanele";
+"Free for %@, then %@ a month. Cancel anytime." = "%@ ilmaiseksi, sitten %@ kuukaudessa. Peru milloin tahansa.";
+"Free for %@, then %@ a year. Cancel anytime." = "%@ ilmaiseksi, sitten %@ vuodessa. Peru milloin tahansa.";
+"Moved into subcategories: %lld" = "Siirretty alaluokkiin: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Valitse se luokkansa alta, kun lisäät tapahtuman. Tapahtumat, joiden muistiinpano alkaa sen nimellä, siirtyvät siihen.";
+"Restaurants" = "Ravintolat";
+"Subcategories" = "Alaluokat";
+"Subcategory" = "Alaluokka";
+"Subscribe" = "Tilaa";
+"Try for %@" = "Kokeile hintaan %@";

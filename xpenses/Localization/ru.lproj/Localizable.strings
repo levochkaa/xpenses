@@ -767,3 +767,17 @@
 "Show archived (%lld)" = "Показать архивные (%lld)";
 "Unarchive" = "Из архива";
 "Keypad" = "Цифровая клавиатура";
+"Add subcategory" = "Добавить подкатегорию";
+"Allow the microphone for xpenses in Settings." = "Разрешите xpenses доступ к микрофону в Настройках.";
+"Couldn't listen" = "Не удалось слушать";
+"Delivery" = "Доставка";
+"Dictate" = "Диктовать";
+"Free for %@, then %@ a month. Cancel anytime." = "Бесплатно %@, затем %@ в месяц. Отменить можно в любой момент.";
+"Free for %@, then %@ a year. Cancel anytime." = "Бесплатно %@, затем %@ в год. Отменить можно в любой момент.";
+"Moved into subcategories: %lld" = "Перенесено в подкатегории: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Выбирайте её под категорией, когда добавляете транзакцию. Транзакции, заметка которых начинается с её названия, переходят в неё.";
+"Restaurants" = "Рестораны";
+"Subcategories" = "Подкатегории";
+"Subcategory" = "Подкатегория";
+"Subscribe" = "Подписаться";
+"Try for %@" = "Попробовать за %@";

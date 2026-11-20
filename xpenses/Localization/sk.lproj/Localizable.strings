@@ -763,3 +763,17 @@
 "Show archived (%lld)" = "Zobraziť archivované (%lld)";
 "Unarchive" = "Obnoviť";
 "Keypad" = "Číselná klávesnica";
+"Add subcategory" = "Pridať podkategóriu";
+"Allow the microphone for xpenses in Settings." = "Povoľte xpenses prístup k mikrofónu v Nastaveniach.";
+"Couldn't listen" = "Počúvanie zlyhalo";
+"Delivery" = "Rozvoz";
+"Dictate" = "Diktovať";
+"Free for %@, then %@ a month. Cancel anytime." = "Zadarmo %@, potom %@ mesačne. Kedykoľvek zrušíte.";
+"Free for %@, then %@ a year. Cancel anytime." = "Zadarmo %@, potom %@ ročne. Kedykoľvek zrušíte.";
+"Moved into subcategories: %lld" = "Presunuté do podkategórií: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Vyberte ju pod jej kategóriou, keď pridávate transakciu. Transakcie s poznámkou začínajúcou jej názvom sa do nej presunú.";
+"Restaurants" = "Reštaurácie";
+"Subcategories" = "Podkategórie";
+"Subcategory" = "Podkategória";
+"Subscribe" = "Predplatiť";
+"Try for %@" = "Vyskúšať za %@";

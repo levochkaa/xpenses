@@ -15,6 +15,7 @@ struct CSVImport {
         var wallet: String
         var currency: String
         var category: String?
+        var subcategory: String?
         var toWallet: String?
         var toAmount: Double?
         var toCurrency: String?
@@ -25,6 +26,8 @@ struct CSVImport {
         let transactions: Int
         let wallets: Int
         let categories: Int
+        /// Transactions already in the app that the file put into a subcategory.
+        var updated = 0
     }
 
     enum Failure: Error {
@@ -72,8 +75,28 @@ struct CSVImport {
             .map { (String($0.key.split(separator: "\u{1}", maxSplits: 1)[1]), $0.value.0) }
     }
 
+    /// Subcategory names with their parent and type, in the order they first appear.
+    var subcategories: [(name: String, parent: String, type: CategoryType)] {
+        var seen = Set<String>()
+        var list = [(name: String, parent: String, type: CategoryType)]()
+        for row in rows {
+            guard let parent = row.category, let name = row.subcategory, row.type != .transfer else { continue }
+            let type: CategoryType = row.type == .income ? .income : .expense
+            guard seen.insert("\(type.rawValue)\u{1}\(parent.lowercased())\u{1}\(name.lowercased())").inserted
+            else { continue }
+            list.append((name, parent, type))
+        }
+        return list
+    }
+
     var summary: Summary {
-        Summary(transactions: rows.count, wallets: wallets.count, categories: categories.count)
+        Summary(transactions: rows.count, wallets: wallets.count, categories: categories.count + subcategories.count)
+    }
+
+    /// "food / groceries" → ("food", "groceries"); a name without a slash has no subcategory.
+    static func categoryPath(_ text: String) -> (category: String?, subcategory: String?) {
+        let parts = text.split(separator: "/").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        return (parts.first, parts.count > 1 ? parts[1] : nil)
     }
 
     // MARK: Reading
@@ -153,7 +176,7 @@ struct CSVImport {
 
     /// A ZenMoney row: an expense spends from the outcome account, an income comes to the income account, and a
     /// row with both amounts in different accounts is a transfer. Categories are tags like "food / groceries";
-    /// the first tag's parent becomes the category and its child goes to the note.
+    /// the first tag's parent becomes the category and its child the subcategory.
     private static func zenMoney(_ fields: [String: String]) -> Row? {
         let outcome = number(fields["outcome"]) ?? 0
         let income = number(fields["income"]) ?? 0
@@ -164,12 +187,10 @@ struct CSVImport {
         guard let date = zenDate(fields["date"], created: fields["createddate"]) else { return nil }
 
         let tag = (fields["categoryname"] ?? "").split(separator: ",").first.map(String.init) ?? ""
-        let parts = tag.split(separator: "/").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        let path = categoryPath(tag)
         let comment = (fields["comment"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         let payee = (fields["payee"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        let note = (parts.dropFirst() + [comment.isEmpty ? payee : comment])
-            .filter { !$0.isEmpty }
-            .joined(separator: " · ")
+        let note = comment.isEmpty ? payee : comment
 
         if outcome > 0, income > 0, from != to, !from.isEmpty, !to.isEmpty {
             return Row(
@@ -180,13 +201,13 @@ struct CSVImport {
         if outcome > 0, !from.isEmpty {
             return Row(
                 date: date, type: .expense, amount: outcome - (from == to ? income : 0), wallet: from,
-                currency: fromCurrency, category: parts.first, note: note,
+                currency: fromCurrency, category: path.category, subcategory: path.subcategory, note: note,
             )
         }
         if income > 0, !to.isEmpty {
             return Row(
-                date: date, type: .income, amount: income, wallet: to, currency: toCurrency, category: parts.first,
-                note: note,
+                date: date, type: .income, amount: income, wallet: to, currency: toCurrency, category: path.category,
+                subcategory: path.subcategory, note: note,
             )
         }
         return nil
@@ -199,7 +220,7 @@ struct CSVImport {
               let wallet = fields["wallet"], !wallet.isEmpty,
               let date = date(fields["date"])
         else { return nil }
-        let category = fields["category"].flatMap { $0.isEmpty ? nil : $0 }
+        let path = categoryPath(fields["category"] ?? "")
         let toWallet = fields["to wallet"].flatMap { $0.isEmpty ? nil : $0 }
         return Row(
             date: date,
@@ -207,7 +228,8 @@ struct CSVImport {
             amount: amount,
             wallet: wallet,
             currency: (fields["currency"] ?? "usd").lowercased(),
-            category: type == .transfer ? nil : category,
+            category: type == .transfer ? nil : path.category,
+            subcategory: type == .transfer ? nil : path.subcategory,
             toWallet: type == .transfer ? toWallet : nil,
             toAmount: type == .transfer ? number(fields["to amount"]) ?? amount : nil,
             note: fields["note"] ?? "",
@@ -246,6 +268,8 @@ struct CSVImport {
 
     /// Adds the file's transactions, with the wallets, categories and currencies they need. `replace` first
     /// deletes every transaction, wallet and category. Wallet balances add up the imported transactions.
+    /// A row already in the app (same time, wallet, type and amount) is not added again; when the file gives it a
+    /// subcategory, it moves there and the subcategory's name leaves its note, as an earlier import put it there.
     @MainActor @discardableResult func apply(replace: Bool, context: ModelContext) -> Summary {
         if replace {
             // Deleted in a context of their own, as `Ledger.removeExamples` explains.
@@ -296,10 +320,12 @@ struct CSVImport {
         var existingCategories = (try? context.fetch(FetchDescriptor<Category>())) ?? []
         var categoryIDs = [String: Category]()
         func key(_ name: String, _ type: CategoryType) -> String { "\(type.rawValue):\(name.lowercased())" }
-        for category in existingCategories {
+        var newCategories = 0
+        var parents = replace ? [:] : Subcategories.shared.parents
+        let isSubcategory = Set(parents.keys)
+        for category in existingCategories where !isSubcategory.contains(category.id) {
             categoryIDs[key(category.name.localized, category.type)] = category
         }
-        var newCategories = 0
         for (name, type) in categories where categoryIDs[key(name, type)] == nil {
             let icon = CategoryGuess.icon(for: name, type: type)
             let category = Category(
@@ -315,10 +341,73 @@ struct CSVImport {
             newCategories += 1
         }
 
+        var subcategoryIDs = [String: Category]()
+        func subkey(_ parent: Category, _ name: String) -> String { "\(parent.id):\(name.lowercased())" }
+        for category in existingCategories {
+            if let parentID = parents[category.id],
+               let parent = existingCategories.first(where: { $0.id == parentID })
+            {
+                subcategoryIDs[subkey(parent, category.name.localized)] = category
+            }
+        }
+        for (name, parentName, type) in subcategories {
+            guard let parent = categoryIDs[key(parentName, type)], subcategoryIDs[subkey(parent, name)] == nil
+            else { continue }
+            let subcategory = Category(
+                name: name,
+                icon: parent.icon,
+                color: parent.color,
+                type: type,
+                order: parents.values.count(where: { $0 == parent.id }),
+            )
+            context.insert(subcategory)
+            existingCategories.append(subcategory)
+            subcategoryIDs[subkey(parent, name)] = subcategory
+            parents[subcategory.id] = parent.id
+            newCategories += 1
+        }
+        // Tests import into a context of their own and keep the links out of iCloud.
+        if context === Persistence.context {
+            for (child, parent) in parents { Subcategories.shared.set(child, parent: parent) }
+        }
+
+        // Transactions already here, for rows a previous import of the same file added.
+        var existing = [String: [WalletTransaction]]()
+        func matchKey(_ date: Date, _ wallet: Wallet.ID, _ type: TransactionType, _ amount: Double) -> String {
+            "\(Int(date.timeIntervalSince1970.rounded())):\(wallet):\(type.rawValue):\(Int((amount * 100).rounded()))"
+        }
+        if !replace {
+            for transaction in (try? context.fetch(FetchDescriptor<WalletTransaction>())) ?? [] {
+                existing[
+                    matchKey(transaction.timestamp, transaction.walletID, transaction.type, transaction.amount),
+                    default: [],
+                ].append(transaction)
+            }
+        }
+        var added = 0
+        var updated = 0
+
         for row in rows {
             guard let wallet = walletIDs[row.wallet.lowercased()] else { continue }
             let to = row.toWallet.flatMap { walletIDs[$0.lowercased()] }
-            let category = row.category.flatMap { categoryIDs[key($0, row.type == .income ? .income : .expense)] }
+            let parent = row.category.flatMap { categoryIDs[key($0, row.type == .income ? .income : .expense)] }
+            let subcategory = parent.flatMap { parent in row.subcategory.flatMap { subcategoryIDs[subkey(parent, $0)] } }
+            let category = subcategory ?? parent
+            let match = matchKey(row.date, wallet.id, row.type, row.amount)
+            if var found = existing[match], !found.isEmpty {
+                let transaction = found.removeFirst()
+                existing[match] = found
+                if let subcategory, let parent, transaction.categoryID == parent.id {
+                    transaction.categoryID = subcategory.id
+                    transaction.comment = Subcategories.remainder(
+                        of: transaction.comment,
+                        naming: subcategory.name.localized,
+                    ) ?? transaction.comment
+                    updated += 1
+                }
+                continue
+            }
+            added += 1
             context.insert(WalletTransaction(
                 timestamp: row.date,
                 comment: row.note,
@@ -346,7 +435,7 @@ struct CSVImport {
         let asked = UserDefaults.shared.integer(forKey: "reviewAskedAt")
         UserDefaults.shared.set(max(asked, [5, 25, 100].last { count >= $0 } ?? 0), forKey: "reviewAskedAt")
         Ledger.commit(context)
-        return Summary(transactions: rows.count, wallets: newWallets, categories: newCategories)
+        return Summary(transactions: added, wallets: newWallets, categories: newCategories, updated: updated)
     }
 }
 

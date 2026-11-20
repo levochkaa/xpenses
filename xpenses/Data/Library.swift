@@ -31,6 +31,8 @@ struct Library {
     var rates = [String: Double]()
     /// Archived wallets: still in `wallets`, so their history and balances count, but not offered for new entries.
     var archived = Set<Wallet.ID>()
+    /// Subcategory → parent (`Subcategories`). A link to a missing category is ignored.
+    var parents = [Category.ID: Category.ID]()
 
     private(set) var walletByID = [Wallet.ID: Wallet]()
     private(set) var categoryByID = [Category.ID: Category]()
@@ -63,6 +65,7 @@ struct Library {
         icons: [DynamicWalletIcon],
         rates: [String: Double],
         archived: Set<Wallet.ID> = [],
+        parents: [Category.ID: Category.ID] = [:],
     ) {
         self.wallets = wallets
         self.categories = categories
@@ -75,6 +78,8 @@ struct Library {
         self.categoryByID = Dictionary(categories.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         self.currencyByID = Dictionary(currencies.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         self.iconByID = Dictionary(icons.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let categoryByID = categoryByID
+        self.parents = parents.filter { categoryByID[$0.key] != nil && categoryByID[$0.value] != nil }
     }
 
     /// Fetches everything directly, for intents and the widget snapshot, which run outside views.
@@ -97,6 +102,7 @@ struct Library {
             icons: icons,
             rates: Rates.shared.rates(base: general.code),
             archived: WalletArchive.stored,
+            parents: Subcategories.stored,
         )
     }
 
@@ -108,6 +114,35 @@ struct Library {
     func icon(of wallet: Wallet?) -> DynamicWalletIcon? { wallet?.iconID.flatMap { iconByID[$0] } }
 
     func code(of wallet: Wallet?) -> String { currency(of: wallet)?.currencyCode ?? general.code }
+
+    // MARK: - Subcategories
+
+    /// Categories that are not a subcategory of another, in their order.
+    var topCategories: [Category] { categories.filter { parents[$0.id] == nil } }
+
+    func parent(of id: Category.ID?) -> Category? { id.flatMap { parents[$0] }.flatMap { categoryByID[$0] } }
+
+    func subcategories(of id: Category.ID?) -> [Category] {
+        guard let id else { return [] }
+        return categories.filter { parents[$0.id] == id }
+    }
+
+    /// The top-level category a transaction counts toward: a subcategory's parent, else the category itself.
+    func topID(_ id: Category.ID?) -> Category.ID? { id.flatMap { parents[$0] } ?? id }
+
+    /// "Eating out · Coffee" for a subcategory, the name for a top-level category.
+    func categoryName(_ id: Category.ID?) -> String? {
+        guard let category = category(id) else { return nil }
+        guard let parent = parent(of: id) else { return category.name.localized }
+        return "\(parent.name.localized) · \(category.name.localized)"
+    }
+
+    /// "Eating out / Coffee" for a subcategory, as ZenMoney writes it, so an export imports back the same way.
+    func categoryPath(_ id: Category.ID?) -> String {
+        guard let category = category(id) else { return "" }
+        guard let parent = parent(of: id) else { return category.name.localized }
+        return "\(parent.name.localized) / \(category.name.localized)"
+    }
 
     // MARK: - Conversion
 
@@ -182,7 +217,7 @@ struct Library {
             return "\(from) → \(to)"
         case .expense,
              .income:
-            return category(transaction.categoryID)?.name.localized ?? String(localized: "No category")
+            return categoryName(transaction.categoryID) ?? String(localized: "No category")
         }
     }
 }

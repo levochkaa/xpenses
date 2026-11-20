@@ -760,3 +760,17 @@
 "Show archived (%lld)" = "आर्काइव दिखाएँ (%lld)";
 "Unarchive" = "आर्काइव से निकालें";
 "Keypad" = "नंबर पैड";
+"Add subcategory" = "उपश्रेणी जोड़ें";
+"Allow the microphone for xpenses in Settings." = "सेटिंग्ज़ में xpenses को माइक्रोफ़ोन की अनुमति दें।";
+"Couldn't listen" = "सुन नहीं सका";
+"Delivery" = "डिलीवरी";
+"Dictate" = "डिक्टेट करें";
+"Free for %@, then %@ a month. Cancel anytime." = "%@ मुफ़्त, फिर %@ प्रति माह। कभी भी रद्द करें।";
+"Free for %@, then %@ a year. Cancel anytime." = "%@ मुफ़्त, फिर %@ प्रति वर्ष। कभी भी रद्द करें।";
+"Moved into subcategories: %lld" = "उपश्रेणियों में ले जाए गए: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "लेन-देन जोड़ते समय इसे इसकी श्रेणी के नीचे चुनें। जिन लेन-देन का नोट इसके नाम से शुरू होता है, वे इसमें चले जाते हैं।";
+"Restaurants" = "रेस्टोरेंट";
+"Subcategories" = "उपश्रेणियाँ";
+"Subcategory" = "उपश्रेणी";
+"Subscribe" = "सब्सक्राइब करें";
+"Try for %@" = "%@ में आज़माएँ";

@@ -765,3 +765,17 @@
 "Show archived (%lld)" = "顯示已封存（%lld）";
 "Unarchive" = "取消封存";
 "Keypad" = "數字鍵盤";
+"Add subcategory" = "新增子類別";
+"Allow the microphone for xpenses in Settings." = "請在「設定」中允許 xpenses 使用麥克風。";
+"Couldn't listen" = "無法聆聽";
+"Delivery" = "外送";
+"Dictate" = "聽寫";
+"Free for %@, then %@ a month. Cancel anytime." = "免費 %@，之後每月 %@。可隨時取消。";
+"Free for %@, then %@ a year. Cancel anytime." = "免費 %@，之後每年 %@。可隨時取消。";
+"Moved into subcategories: %lld" = "已移入子類別：%lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "新增交易時在其類別下選擇。備註以其名稱開頭的交易會移入其中。";
+"Restaurants" = "餐廳";
+"Subcategories" = "子類別";
+"Subcategory" = "子類別";
+"Subscribe" = "訂閱";
+"Try for %@" = "以 %@ 試用";

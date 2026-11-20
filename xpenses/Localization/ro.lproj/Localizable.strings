@@ -763,3 +763,17 @@
 "Show archived (%lld)" = "Arată arhivate (%lld)";
 "Unarchive" = "Dezarhivează";
 "Keypad" = "Tastatură numerică";
+"Add subcategory" = "Adaugă subcategorie";
+"Allow the microphone for xpenses in Settings." = "Permite accesul la microfon pentru xpenses în Configurări.";
+"Couldn't listen" = "Nu s-a putut asculta";
+"Delivery" = "Livrare";
+"Dictate" = "Dictează";
+"Free for %@, then %@ a month. Cancel anytime." = "Gratuit %@, apoi %@ pe lună. Anulezi oricând.";
+"Free for %@, then %@ a year. Cancel anytime." = "Gratuit %@, apoi %@ pe an. Anulezi oricând.";
+"Moved into subcategories: %lld" = "Mutate în subcategorii: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Alege-o sub categoria ei când adaugi o tranzacție. Tranzacțiile cu o notă care începe cu numele ei trec în ea.";
+"Restaurants" = "Restaurante";
+"Subcategories" = "Subcategorii";
+"Subcategory" = "Subcategorie";
+"Subscribe" = "Abonează-te";
+"Try for %@" = "Încearcă pentru %@";

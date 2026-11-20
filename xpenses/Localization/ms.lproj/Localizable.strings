@@ -755,3 +755,17 @@
 "Show archived (%lld)" = "Tunjukkan arkib (%lld)";
 "Unarchive" = "Nyaharkib";
 "Keypad" = "Pad nombor";
+"Add subcategory" = "Tambah subkategori";
+"Allow the microphone for xpenses in Settings." = "Benarkan xpenses menggunakan mikrofon dalam Seting.";
+"Couldn't listen" = "Tidak dapat mendengar";
+"Delivery" = "Penghantaran";
+"Dictate" = "Imla";
+"Free for %@, then %@ a month. Cancel anytime." = "Percuma %@, kemudian %@ sebulan. Batalkan bila-bila masa.";
+"Free for %@, then %@ a year. Cancel anytime." = "Percuma %@, kemudian %@ setahun. Batalkan bila-bila masa.";
+"Moved into subcategories: %lld" = "Dipindahkan ke subkategori: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Pilih di bawah kategorinya semasa menambah transaksi. Transaksi dengan nota yang bermula dengan namanya berpindah ke situ.";
+"Restaurants" = "Restoran";
+"Subcategories" = "Subkategori";
+"Subcategory" = "Subkategori";
+"Subscribe" = "Langgan";
+"Try for %@" = "Cuba dengan %@";

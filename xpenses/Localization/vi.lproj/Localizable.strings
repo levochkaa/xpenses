@@ -764,3 +764,17 @@
 "Show archived (%lld)" = "Hiện ví đã lưu trữ (%lld)";
 "Unarchive" = "Bỏ lưu trữ";
 "Keypad" = "Bàn phím số";
+"Add subcategory" = "Thêm danh mục con";
+"Allow the microphone for xpenses in Settings." = "Hãy cho phép xpenses dùng micrô trong Cài đặt.";
+"Couldn't listen" = "Không thể nghe";
+"Delivery" = "Giao hàng";
+"Dictate" = "Đọc chính tả";
+"Free for %@, then %@ a month. Cancel anytime." = "Miễn phí %@, sau đó %@ mỗi tháng. Hủy bất cứ lúc nào.";
+"Free for %@, then %@ a year. Cancel anytime." = "Miễn phí %@, sau đó %@ mỗi năm. Hủy bất cứ lúc nào.";
+"Moved into subcategories: %lld" = "Đã chuyển vào danh mục con: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Chọn nó dưới danh mục của nó khi thêm giao dịch. Giao dịch có ghi chú bắt đầu bằng tên của nó sẽ chuyển vào đó.";
+"Restaurants" = "Nhà hàng";
+"Subcategories" = "Danh mục con";
+"Subcategory" = "Danh mục con";
+"Subscribe" = "Đăng ký";
+"Try for %@" = "Dùng thử với %@";

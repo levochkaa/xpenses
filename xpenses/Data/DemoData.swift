@@ -21,6 +21,20 @@ import SwiftUI
         return [DynamicCurrency].default.first(where: { $0.id == code }) ?? .usd
     }
 
+    private static let subcategoryNames: [LocalizedStringResource] = ["Coffee", "Restaurants", "Delivery"]
+
+    /// Coffee, restaurants and delivery under Eating out.
+    static var subcategories: [UUID: UUID] {
+        guard let parent = UUID(uuidString: "00000000-0000-0000-0000-000000000004") else { return [:] }
+        var parents = [UUID: UUID]()
+        for index in subcategoryNames.indices {
+            if let id = UUID(uuidString: String(format: "00000000-0000-0000-0000-0000000001%02d", index)) {
+                parents[id] = parent
+            }
+        }
+        return parents
+    }
+
     static func insert(into context: ModelContext) {
         let currencies = [DynamicCurrency].default
         let general = general
@@ -34,6 +48,18 @@ import SwiftUI
 
         let categories = [Category].default
         categories.forEach(context.insert)
+        let eatingOut = categories[4]
+        let subcategories = subcategoryNames.enumerated().map { index, name in
+            Category(
+                id: String(format: "00000000-0000-0000-0000-0000000001%02d", index),
+                name: String(localized: name),
+                icon: eatingOut.icon,
+                color: eatingOut.color,
+                type: eatingOut.type,
+                order: index,
+            )
+        }
+        subcategories.forEach(context.insert)
         let k = scale[general.id] ?? 1
 
         let main = Wallet(
@@ -112,6 +138,7 @@ import SwiftUI
             (38, 12, 3, 66.3, "Supermarket", main),
             (41, 14, 5, 120, "Jacket", main),
         ]
+        let coffee = String(localized: "Coffee")
         for (days, hour, index, usd, comment, wallet) in items {
             let date = calendar.date(
                 bySettingHour: hour, minute: (days * 7) % 60, second: 0,
@@ -123,7 +150,7 @@ import SwiftUI
             context.insert(WalletTransaction(
                 timestamp: min(date, .now),
                 comment: String(localized: comment),
-                categoryID: category(index),
+                categoryID: index == 4 && String(localized: comment) == coffee ? subcategories[0].id : category(index),
                 walletID: wallet.id,
                 transferWalletID: nil,
                 amount: amount,

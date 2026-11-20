@@ -760,3 +760,17 @@
 "Show archived (%lld)" = "הצגת הארכיון (%lld)";
 "Unarchive" = "הוצאה מהארכיון";
 "Keypad" = "מקלדת ספרות";
+"Add subcategory" = "הוספת תת־קטגוריה";
+"Allow the microphone for xpenses in Settings." = "יש לאפשר ל־xpenses גישה למיקרופון בהגדרות.";
+"Couldn't listen" = "לא ניתן היה להאזין";
+"Delivery" = "משלוחים";
+"Dictate" = "הכתבה";
+"Free for %@, then %@ a month. Cancel anytime." = "חינם למשך %@, ואז %@ לחודש. אפשר לבטל בכל עת.";
+"Free for %@, then %@ a year. Cancel anytime." = "חינם למשך %@, ואז %@ לשנה. אפשר לבטל בכל עת.";
+"Moved into subcategories: %lld" = "הועברו לתת־קטגוריות: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "בחרו אותה מתחת לקטגוריה שלה כשמוסיפים עסקה. עסקאות שההערה שלהן מתחילה בשמה עוברות אליה.";
+"Restaurants" = "מסעדות";
+"Subcategories" = "תת־קטגוריות";
+"Subcategory" = "תת־קטגוריה";
+"Subscribe" = "הרשמה למינוי";
+"Try for %@" = "לנסות ב־%@";

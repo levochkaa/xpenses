@@ -759,3 +759,17 @@
 "Show archived (%lld)" = "Vis arkiverte (%lld)";
 "Unarchive" = "Gjenopprett";
 "Keypad" = "Talltastatur";
+"Add subcategory" = "Legg til underkategori";
+"Allow the microphone for xpenses in Settings." = "Gi xpenses tilgang til mikrofonen i Innstillinger.";
+"Couldn't listen" = "Kunne ikke lytte";
+"Delivery" = "Levering";
+"Dictate" = "Dikter";
+"Free for %@, then %@ a month. Cancel anytime." = "Gratis i %@, deretter %@ per måned. Avslutt når som helst.";
+"Free for %@, then %@ a year. Cancel anytime." = "Gratis i %@, deretter %@ per år. Avslutt når som helst.";
+"Moved into subcategories: %lld" = "Flyttet til underkategorier: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Velg den under kategorien når du legger til en transaksjon. Transaksjoner med et notat som starter med navnet, flyttes dit.";
+"Restaurants" = "Restauranter";
+"Subcategories" = "Underkategorier";
+"Subcategory" = "Underkategori";
+"Subscribe" = "Abonner";
+"Try for %@" = "Prøv for %@";

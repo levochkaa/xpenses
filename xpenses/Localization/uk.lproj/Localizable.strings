@@ -751,3 +751,17 @@
 "Show archived (%lld)" = "Показати архівні (%lld)";
 "Unarchive" = "З архіву";
 "Keypad" = "Цифрова клавіатура";
+"Add subcategory" = "Додати підкатегорію";
+"Allow the microphone for xpenses in Settings." = "Дозвольте xpenses доступ до мікрофона в Параметрах.";
+"Couldn't listen" = "Не вдалося слухати";
+"Delivery" = "Доставка";
+"Dictate" = "Диктувати";
+"Free for %@, then %@ a month. Cancel anytime." = "Безкоштовно %@, потім %@ на місяць. Скасувати можна будь-коли.";
+"Free for %@, then %@ a year. Cancel anytime." = "Безкоштовно %@, потім %@ на рік. Скасувати можна будь-коли.";
+"Moved into subcategories: %lld" = "Перенесено в підкатегорії: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Обирайте її під категорією, коли додаєте транзакцію. Транзакції, нотатка яких починається з її назви, переходять у неї.";
+"Restaurants" = "Ресторани";
+"Subcategories" = "Підкатегорії";
+"Subcategory" = "Підкатегорія";
+"Subscribe" = "Підписатися";
+"Try for %@" = "Спробувати за %@";

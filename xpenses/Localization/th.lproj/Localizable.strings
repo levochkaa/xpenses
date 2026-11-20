@@ -758,3 +758,17 @@
 "Show archived (%lld)" = "แสดงที่เก็บถาวร (%lld)";
 "Unarchive" = "เลิกเก็บถาวร";
 "Keypad" = "แป้นตัวเลข";
+"Add subcategory" = "เพิ่มหมวดหมู่ย่อย";
+"Allow the microphone for xpenses in Settings." = "อนุญาตให้ xpenses ใช้ไมโครโฟนในการตั้งค่า";
+"Couldn't listen" = "ฟังไม่ได้";
+"Delivery" = "เดลิเวอรี";
+"Dictate" = "ป้อนตามคำบอก";
+"Free for %@, then %@ a month. Cancel anytime." = "ฟรี %@ จากนั้น %@ ต่อเดือน ยกเลิกได้ทุกเมื่อ";
+"Free for %@, then %@ a year. Cancel anytime." = "ฟรี %@ จากนั้น %@ ต่อปี ยกเลิกได้ทุกเมื่อ";
+"Moved into subcategories: %lld" = "ย้ายไปหมวดหมู่ย่อยแล้ว: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "เลือกได้ใต้หมวดหมู่ของมันเมื่อเพิ่มรายการ รายการที่โน้ตขึ้นต้นด้วยชื่อนี้จะย้ายเข้าไป";
+"Restaurants" = "ร้านอาหาร";
+"Subcategories" = "หมวดหมู่ย่อย";
+"Subcategory" = "หมวดหมู่ย่อย";
+"Subscribe" = "สมัครสมาชิก";
+"Try for %@" = "ลองใช้ในราคา %@";

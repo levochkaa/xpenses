@@ -941,3 +941,17 @@
 "Show archived (%lld)" = "Toon gearchiveerde (%lld)";
 "Unarchive" = "Dearchiveer";
 "Keypad" = "Numeriek toetsenblok";
+"Add subcategory" = "Subcategorie toevoegen";
+"Allow the microphone for xpenses in Settings." = "Geef xpenses toegang tot de microfoon in Instellingen.";
+"Couldn't listen" = "Luisteren lukte niet";
+"Delivery" = "Bezorging";
+"Dictate" = "Dicteren";
+"Free for %@, then %@ a month. Cancel anytime." = "%@ gratis, daarna %@ per maand. Altijd opzegbaar.";
+"Free for %@, then %@ a year. Cancel anytime." = "%@ gratis, daarna %@ per jaar. Altijd opzegbaar.";
+"Moved into subcategories: %lld" = "Naar subcategorieën verplaatst: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Kies hem onder zijn categorie als je een transactie toevoegt. Transacties met een notitie die met zijn naam begint, gaan erin.";
+"Restaurants" = "Restaurants";
+"Subcategories" = "Subcategorieën";
+"Subcategory" = "Subcategorie";
+"Subscribe" = "Abonneren";
+"Try for %@" = "Probeer voor %@";

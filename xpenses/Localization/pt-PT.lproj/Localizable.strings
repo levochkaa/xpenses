@@ -763,3 +763,17 @@
 "Show archived (%lld)" = "Mostrar arquivadas (%lld)";
 "Unarchive" = "Desarquivar";
 "Keypad" = "Teclado numérico";
+"Add subcategory" = "Adicionar subcategoria";
+"Allow the microphone for xpenses in Settings." = "Permita o acesso ao microfone para o xpenses nas Definições.";
+"Couldn't listen" = "Não foi possível ouvir";
+"Delivery" = "Entregas";
+"Dictate" = "Ditar";
+"Free for %@, then %@ a month. Cancel anytime." = "Grátis durante %@, depois %@ por mês. Cancele quando quiser.";
+"Free for %@, then %@ a year. Cancel anytime." = "Grátis durante %@, depois %@ por ano. Cancele quando quiser.";
+"Moved into subcategories: %lld" = "Movidas para subcategorias: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Escolha-a sob a categoria ao adicionar uma transação. As transações com uma nota que começa pelo nome dela passam para ela.";
+"Restaurants" = "Restaurantes";
+"Subcategories" = "Subcategorias";
+"Subcategory" = "Subcategoria";
+"Subscribe" = "Subscrever";
+"Try for %@" = "Experimente por %@";

@@ -72,14 +72,15 @@ struct TransactionEditor: View {
 
     // MARK: Categories
 
-    /// Categories of the current type, most used in the last 90 days first.
+    /// Top-level categories of the current type, most used in the last 90 days first. A subcategory's use counts
+    /// for its parent.
     private var sortedCategories: [Category] {
         let since = Date.now.addingTimeInterval(-90 * 86400)
         var uses = [Category.ID: Int]()
         for transaction in library.transactions where transaction.timestamp > since {
-            if let id = transaction.categoryID { uses[id, default: 0] += 1 }
+            if let id = library.topID(transaction.categoryID) { uses[id, default: 0] += 1 }
         }
-        return library.categories
+        return library.topCategories
             .filter { $0.type.rawValue == type.rawValue }
             .enumerated()
             .sorted { lhs, rhs in
@@ -249,14 +250,14 @@ struct TransactionEditor: View {
     }
 
     /// Up to eight categories fit as a grid; more scroll sideways in two rows, so the date and
-    /// note stay in reach above the keypad.
+    /// note stay in reach above the keypad. The chosen category's subcategories follow under it.
     @ViewBuilder private var categoryGrid: some View {
         let categories = sortedCategories
-        Group {
+        VStack(alignment: .leading, spacing: 12) {
             if categories.count > 7 {
                 ScrollView(.horizontal) {
                     LazyHGrid(
-                        rows: [GridItem(.fixed(78), spacing: 10), GridItem(.fixed(78), spacing: 10)],
+                        rows: [GridItem(.fixed(84), spacing: 6), GridItem(.fixed(84), spacing: 6)],
                         spacing: 8,
                     ) {
                         categoryCells(categories)
@@ -269,9 +270,42 @@ struct TransactionEditor: View {
                     categoryCells(categories)
                 }
             }
+            subcategoryChips
         }
         .card(padding: 14)
         .sensoryFeedback(.selection, trigger: categoryID)
+    }
+
+    /// The chosen category's subcategories. A transaction saved with one counts toward the category too.
+    @ViewBuilder private var subcategoryChips: some View {
+        let parentID = library.topID(categoryID)
+        let subcategories = library.subcategories(of: parentID)
+        if let parentID, !subcategories.isEmpty, let parent = library.category(parentID) {
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(subcategories) { subcategory in
+                        let selected = subcategory.id == categoryID
+                        Button {
+                            withAnimation(.snappy) { categoryID = selected ? parentID : subcategory.id }
+                        } label: {
+                            Text(subcategory.name.localized)
+                                .font(.subheadline.weight(selected ? .semibold : .medium))
+                                .foregroundStyle(selected ? Color.white : .primary)
+                                .padding(.horizontal, 14)
+                                .frame(height: 34)
+                                .background(
+                                    selected ? AnyShapeStyle(parent.color) : AnyShapeStyle(Color(.tertiarySystemFill)),
+                                    in: .capsule,
+                                )
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                    }
+                }
+            }
+            .scrollIndicators(.hidden)
+            .transition(.opacity)
+        }
     }
 
     // MARK: Details
@@ -319,20 +353,20 @@ struct TransactionEditor: View {
     }
 
     @ViewBuilder private func categoryCells(_ categories: [Category]) -> some View {
+        let chosen = library.topID(categoryID)
         ForEach(categories) { category in
-            let selected = category.id == categoryID
+            let selected = category.id == chosen
             Button {
                 withAnimation(.snappy) { categoryID = selected ? nil : category.id }
             } label: {
                 VStack(spacing: 6) {
                     CategoryTile(category: category, size: 50)
+                        .padding(5)
                         .overlay {
-                            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                .stroke(category.color, lineWidth: selected ? 3 : 0)
-                                .padding(-5)
+                            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                .strokeBorder(category.color, lineWidth: selected ? 3 : 0)
                         }
-                        .scaleEffect(selected ? 1.04 : 1)
-                        .opacity(categoryID == nil || selected ? 1 : 0.45)
+                        .opacity(chosen == nil || selected ? 1 : 0.45)
                     Text(category.name.localized)
                         .font(.caption.weight(selected ? .bold : .medium))
                         .foregroundStyle(selected ? .primary : .secondary)
@@ -340,7 +374,6 @@ struct TransactionEditor: View {
                         .minimumScaleFactor(0.8)
                 }
                 .frame(width: 76)
-                .padding(.top, 5)
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(selected ? .isSelected : [])
@@ -354,12 +387,12 @@ struct TransactionEditor: View {
                     .overlay {
                         Image(systemName: "plus").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
                     }
+                    .padding(5)
                 Text("New")
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
             }
             .frame(width: 76)
-            .padding(.top, 5)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("Add category"))

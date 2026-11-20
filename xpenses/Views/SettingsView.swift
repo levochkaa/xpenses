@@ -85,7 +85,7 @@ struct SettingsView: View {
                     }
                     NavigationLink { CategoriesView() } label: {
                         row("Categories", symbol: "square.grid.2x2.fill", color: .brandOrange) {
-                            Text("\(library.categories.count)").foregroundStyle(.secondary)
+                            Text("\(library.topCategories.count)").foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -197,7 +197,7 @@ struct SettingsView: View {
                     Button { redeem = true } label: {
                         row("Redeem code", symbol: "giftcard.fill", color: .brandOrange) { EmptyView() }
                     }
-                    Button { Task { try? await AppStore.sync() } } label: {
+                    Button { Task { await store.restore() } } label: {
                         row("Restore purchases", symbol: "arrow.clockwise", color: .gray) { EmptyView() }
                     }
                 }
@@ -246,8 +246,11 @@ struct SettingsView: View {
                         title: Text("Couldn't read this file"),
                         message: Text("Use a CSV exported from xpenses or ZenMoney."),
                     )
-                case .imported(let count):
-                    Alert(title: Text("Imported transactions: \(count)"))
+                case .imported(let count, let updated):
+                    Alert(
+                        title: Text("Imported transactions: \(count)"),
+                        message: updated > 0 ? Text("Moved into subcategories: \(updated)") : nil,
+                    )
                 }
             }
             .onAppear { budgetText = budget.monthly.map { TransactionEditor.plain($0) } ?? "" }
@@ -287,7 +290,7 @@ struct SettingsView: View {
         guard let file = pendingImport else { return }
         pendingImport = nil
         let summary = file.apply(replace: replace, context: Persistence.context)
-        importResult = .imported(summary.transactions)
+        importResult = .imported(summary.transactions, updated: summary.updated)
     }
 
     private func mail() {
@@ -354,7 +357,7 @@ struct CSVExport: Transferable {
                 transaction.type.rawValue,
                 TransactionEditor.plain(transaction.amount),
                 library.code(of: wallet),
-                transaction.type == .transfer ? "" : (library.category(transaction.categoryID)?.name.localized ?? ""),
+                transaction.type == .transfer ? "" : library.categoryPath(transaction.categoryID),
                 wallet?.name.localized ?? "",
                 to?.name.localized ?? "",
                 transaction.type == .transfer ? TransactionEditor.plain(transaction.transferAmount ?? 0) : "",
@@ -370,12 +373,12 @@ struct CSVExport: Transferable {
 // MARK: - ImportResult
 
 private enum ImportResult: Identifiable {
-    case imported(Int)
+    case imported(Int, updated: Int)
     case failed
 
     var id: String {
         switch self {
-        case .imported(let count): "imported\(count)"
+        case .imported(let count, let updated): "imported\(count)-\(updated)"
         case .failed: "failed"
         }
     }

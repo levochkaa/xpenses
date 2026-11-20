@@ -35,6 +35,11 @@ import UIKit
         }
     }
 
+    struct Dictation: Equatable {
+        let id = UUID()
+        let text: String
+    }
+
     static let shared = VoiceEntryController()
 
     /// Stops after this much silence once speech was heard.
@@ -71,11 +76,19 @@ import UIKit
 
     private(set) var state = State.idle
 
+    /// What was heard so far.
+    private(set) var transcript = ""
+    /// Listening for the overview's text field: no Live Activity, and the phrase goes to the field, not straight to
+    /// the ledger.
+    private(set) var dictating = false
+    /// The phrase the last dictation ended with; the field takes it.
+    private(set) var dictated: Dictation?
+
     private let engine = AVAudioEngine()
     private let meter = LevelMeter()
     private let log = Logger(subsystem: "com.levochkaa.xpenses", category: "voice")
     private var backend: (any SpeechBackend)?
-    private var transcript = ""
+
     private var isFinal = false
     private var levels = [Double]()
     private var startedAt = Date.now
@@ -146,7 +159,7 @@ import UIKit
         await endActivities()
 
         startedAt = .now
-        if let reason = startActivity(ContentState(phase: .listening, startedAt: startedAt)), !foreground {
+        if !dictating, let reason = startActivity(ContentState(phase: .listening, startedAt: startedAt)), !foreground {
             throw Failure.noLiveActivity(reason)
         }
 
@@ -224,6 +237,8 @@ import UIKit
         levels = []
         heardSpeech = false
         lastSpeech = .now
+        // The silence limits count from here: a permission prompt on the way may have taken a while.
+        startedAt = .now
         state = .listening
         meterTask = Task { await watch() }
     }
@@ -246,7 +261,20 @@ import UIKit
         }
     }
 
+    /// Starts listening for the overview's text field.
+    func dictate() async throws {
+        guard state == .idle else { return }
+        dictating = true
+        do {
+            try await start()
+        } catch {
+            dictating = false
+            throw error
+        }
+    }
+
     func cancel() async {
+        dictating = false
         meterTask?.cancel()
         meterTask = nil
         teardownAudio()
@@ -312,6 +340,7 @@ import UIKit
             if now.timeIntervalSince(startedAt) > Self.maxDuration { return await stop() }
             if !heardSpeech, now.timeIntervalSince(startedAt) > Self.noSpeech {
                 teardownAudio()
+                dictating = false
                 state = .idle
                 await finish(ContentState(
                     phase: .failed,
@@ -329,6 +358,11 @@ import UIKit
         teardownAudio()
         let phrase = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
         defer { state = .idle }
+        if dictating {
+            dictating = false
+            dictated = Dictation(text: phrase)
+            return
+        }
         guard !phrase.isEmpty else {
             await finish(ContentState(
                 phase: .failed,

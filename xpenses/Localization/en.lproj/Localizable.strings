@@ -767,3 +767,17 @@
 "Show archived (%lld)" = "Show archived (%lld)";
 "Unarchive" = "Unarchive";
 "Keypad" = "Keypad";
+"Add subcategory" = "Add subcategory";
+"Allow the microphone for xpenses in Settings." = "Allow the microphone for xpenses in Settings.";
+"Couldn't listen" = "Couldn't listen";
+"Delivery" = "Delivery";
+"Dictate" = "Dictate";
+"Free for %@, then %@ a month. Cancel anytime." = "Free for %@, then %@ a month. Cancel anytime.";
+"Free for %@, then %@ a year. Cancel anytime." = "Free for %@, then %@ a year. Cancel anytime.";
+"Moved into subcategories: %lld" = "Moved into subcategories: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it.";
+"Restaurants" = "Restaurants";
+"Subcategories" = "Subcategories";
+"Subcategory" = "Subcategory";
+"Subscribe" = "Subscribe";
+"Try for %@" = "Try for %@";

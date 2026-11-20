@@ -765,3 +765,17 @@
 "Show archived (%lld)" = "Pokaži arhivirane (%lld)";
 "Unarchive" = "Obnovi";
 "Keypad" = "Številska tipkovnica";
+"Add subcategory" = "Dodaj podkategorijo";
+"Allow the microphone for xpenses in Settings." = "Dovolite xpenses dostop do mikrofona v Nastavitvah.";
+"Couldn't listen" = "Poslušanje ni uspelo";
+"Delivery" = "Dostava";
+"Dictate" = "Nareki";
+"Free for %@, then %@ a month. Cancel anytime." = "Brezplačno %@, nato %@ na mesec. Prekličete kadar koli.";
+"Free for %@, then %@ a year. Cancel anytime." = "Brezplačno %@, nato %@ na leto. Prekličete kadar koli.";
+"Moved into subcategories: %lld" = "Premaknjeno v podkategorije: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Izberite jo pod njeno kategorijo, ko dodajate transakcijo. Transakcije z opombo, ki se začne z njenim imenom, se premaknejo vanjo.";
+"Restaurants" = "Restavracije";
+"Subcategories" = "Podkategorije";
+"Subcategory" = "Podkategorija";
+"Subscribe" = "Naroči se";
+"Try for %@" = "Preizkusi za %@";

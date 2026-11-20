@@ -756,3 +756,17 @@
 "Show archived (%lld)" = "Archiváltak mutatása (%lld)";
 "Unarchive" = "Visszaállítás";
 "Keypad" = "Számbillentyűzet";
+"Add subcategory" = "Alkategória hozzáadása";
+"Allow the microphone for xpenses in Settings." = "Engedélyezd a mikrofont az xpenses számára a Beállításokban.";
+"Couldn't listen" = "Nem sikerült hallgatni";
+"Delivery" = "Házhozszállítás";
+"Dictate" = "Diktálás";
+"Free for %@, then %@ a month. Cancel anytime." = "%@ ingyen, utána havi %@. Bármikor lemondható.";
+"Free for %@, then %@ a year. Cancel anytime." = "%@ ingyen, utána évi %@. Bármikor lemondható.";
+"Moved into subcategories: %lld" = "Alkategóriákba áthelyezve: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Tranzakció hozzáadásakor a kategóriája alatt választhatod. Azok a tranzakciók, amelyek megjegyzése a nevével kezdődik, átkerülnek bele.";
+"Restaurants" = "Éttermek";
+"Subcategories" = "Alkategóriák";
+"Subcategory" = "Alkategória";
+"Subscribe" = "Előfizetés";
+"Try for %@" = "Kipróbálás: %@";

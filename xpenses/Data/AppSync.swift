@@ -34,7 +34,7 @@ import WidgetKit
 
         var byCategory = [Category.ID?: Double]()
         for transaction in month where transaction.type == .expense {
-            byCategory[transaction.categoryID, default: 0] += library.toGeneral(
+            byCategory[library.topID(transaction.categoryID), default: 0] += library.toGeneral(
                 transaction.amount,
                 wallet: library.wallet(transaction.walletID),
             ) ?? 0

@@ -19,7 +19,7 @@ import FoundationModels
         @Guide(description: "Exactly one category name copied from the list in the instructions, or an empty string")
         var category: String
         @Guide(
-            description: "What the money was for in one to four words, in the language of the phrase. Empty if nothing beyond the amount",
+            description: "Usually empty. Only details the phrase gives beyond the amount, the currency and the category, such as a shop or a person, in the language of the phrase",
         ) var note: String
     }
 
@@ -228,18 +228,22 @@ import FoundationModels
             if draft.amount <= 0, generated.amount > 0 { draft.amount = generated.amount }
             if generated.isIncome { draft.type = .income }
             let pool = library.categories.filter { $0.type.rawValue == draft.type.rawValue }
-            if let category = pool
-                .first(where: {
-                    $0.name.localized.lowercased() == generated.category.lowercased() || $0.name
-                        .lowercased() == generated
-                        .category
-                        .lowercased()
-                })
-            {
+            let picked = generated.category.lowercased()
+            // The model may only refine the category: a subcategory of the one the words named, or any when the
+            // words named none.
+            if let category = pool.first(where: {
+                ($0.name.localized.lowercased() == picked || $0.name.lowercased() == picked
+                    || library.categoryName($0.id)?.lowercased() == picked)
+                    && (draft.categoryID == nil || library.parent(of: $0.id)?.id == draft.categoryID)
+            }) {
                 draft.categoryID = category.id
             }
+            // A note only when the phrase says more than the amount and the category.
             let note = generated.note.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !note.isEmpty { draft.comment = note.prefix(1).uppercased() + note.dropFirst() }
+            let named = library.categoryName(draft.categoryID)?.lowercased() ?? ""
+            if !draft.comment.isEmpty, !note.isEmpty, !named.contains(note.lowercased()) {
+                draft.comment = note.prefix(1).uppercased() + note.dropFirst()
+            }
         }
         guard draft.amount > 0 else { return nil }
         return Result(draft: draft, usedModel: usedModel)
@@ -289,44 +293,70 @@ import FoundationModels
         }
         if draft.walletID == nil { draft.walletID = library.defaultWallet?.id }
 
-        // Category: its own name first, then synonyms.
+        // Category: a subcategory's name first, as it says more, then a category's name, then synonyms.
         let pool = library.categories.filter { $0.type.rawValue == draft.type.rawValue }
-        func mentions(_ phrase: String) -> Bool {
-            if phrase.contains(" ") {
-                lower.contains(phrase)
-            } else {
-                words.contains(phrase) || words.contains { $0.hasPrefix(phrase) && phrase.count >= 4 }
-            }
+        let subcategories = pool.filter { library.parent(of: $0.id) != nil }
+        let top = pool.filter { library.parent(of: $0.id) == nil }
+        func names(_ category: Category) -> [String] {
+            Array(Set([category.name.localized.lowercased(), category.name.lowercased()]))
         }
-        if let category = pool
-            .first(where: { mentions($0.name.localized.lowercased()) || mentions($0.name.lowercased()) })
-            ?? pool.first(where: { (synonyms[$0.name] ?? []).contains(where: mentions) })
+        func mentions(_ phrase: String) -> Bool {
+            phrase.contains(" ") ? lower.contains(phrase) : words.contains { matches($0, phrase) }
+        }
+        var spoken = [String]()
+        if let category = subcategories.first(where: { names($0).contains(where: mentions) })
+            ?? top.first(where: { names($0).contains(where: mentions) })
+            ?? top.first(where: { (synonyms[$0.name] ?? []).contains(where: mentions) })
         {
             draft.categoryID = category.id
+            for named in [category] + [library.parent(of: category.id)].compactMap(\.self) {
+                spoken += names(named)
+            }
         }
 
-        // Note: what is left without the amount and currency.
+        // Note: what is left without the amount, the currency and the category's own name. "40 food" is 40 in Food
+        // with no note; "coffee 4.5" keeps "Coffee", which says more than Eating out.
         for word in currencyWords {
             remainder = remainder.replacing(word, with: " ")
+        }
+        for phrase in spoken where phrase.contains(" ") {
+            remainder = remainder.replacing(phrase, with: " ")
         }
         let note = remainder
             .replacing("+", with: " ")
             .split(whereSeparator: \.isWhitespace)
+            .filter { token in
+                let word = token.lowercased().filter { $0.isLetter || $0 == "-" }
+                return !spoken.contains { !$0.contains(" ") && matches(word, $0) }
+            }
             .joined(separator: " ")
             .trimmingCharacters(in: .punctuationCharacters.union(.whitespaces))
-        if !note.isEmpty {
+        if !note.isEmpty, note.contains(where: \.isLetter) {
             draft.comment = note.prefix(1).uppercased() + note.dropFirst()
         }
         return draft
     }
 
+    /// A word names a category in another form: «продуктов» for «продукты», «еду» for «еда», "coffees" for
+    /// "coffee".
+    static func matches(_ word: String, _ phrase: String) -> Bool {
+        guard !word.isEmpty, !phrase.isEmpty else { return false }
+        if word == phrase { return true }
+        if phrase.count >= 4, word.hasPrefix(phrase) { return true }
+        let stem = phrase.dropLast()
+        guard stem.count >= 2, word.hasPrefix(stem), phrase.allSatisfy(\.isLetter) else { return false }
+        return phrase.count >= 4
+            ? word.count <= phrase.count + 2
+            : word.count <= phrase.count + 1
+    }
+
     private static func model(_ text: String, library: Library) async -> Generated? {
         guard modelAvailable else { return nil }
-        let names = library.categories.map(\.name.localized).joined(separator: ", ")
+        let names = library.categories.compactMap { library.categoryName($0.id) }.joined(separator: ", ")
         let session = LanguageModelSession(instructions: """
         You read a short note a person wrote about money they spent or received and fill in a transaction.
         Categories: \(names).
-        Pick the category that fits best. Keep the note short.
+        Pick the category that fits best; "Food · Groceries" is the subcategory Groceries of Food. Most phrases need no note.
         """)
         do {
             return try await session.respond(to: text, generating: Generated.self).content

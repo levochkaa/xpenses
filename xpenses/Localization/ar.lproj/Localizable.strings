@@ -767,3 +767,17 @@
 "Show archived (%lld)" = "عرض المؤرشفة (%lld)";
 "Unarchive" = "إلغاء الأرشفة";
 "Keypad" = "لوحة الأرقام";
+"Add subcategory" = "إضافة فئة فرعية";
+"Allow the microphone for xpenses in Settings." = "اسمح لـ xpenses باستخدام الميكروفون في الإعدادات.";
+"Couldn't listen" = "تعذّر الاستماع";
+"Delivery" = "التوصيل";
+"Dictate" = "إملاء";
+"Free for %@, then %@ a month. Cancel anytime." = "مجانًا لمدة %@، ثم %@ شهريًا. يمكنك الإلغاء في أي وقت.";
+"Free for %@, then %@ a year. Cancel anytime." = "مجانًا لمدة %@، ثم %@ سنويًا. يمكنك الإلغاء في أي وقت.";
+"Moved into subcategories: %lld" = "نُقلت إلى فئات فرعية: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "اخترها تحت فئتها عند إضافة معاملة. تنتقل إليها المعاملات التي تبدأ ملاحظتها باسمها.";
+"Restaurants" = "مطاعم";
+"Subcategories" = "الفئات الفرعية";
+"Subcategory" = "فئة فرعية";
+"Subscribe" = "اشترك";
+"Try for %@" = "جرّب مقابل %@";

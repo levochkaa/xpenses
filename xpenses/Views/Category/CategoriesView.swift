@@ -11,7 +11,7 @@ struct CategoriesView: View {
     @State private var edit: Category?
     @State private var add = false
 
-    private var categories: [Category] { library.categories.filter { $0.type == type } }
+    private var categories: [Category] { library.topCategories.filter { $0.type == type } }
 
     var body: some View {
         List {
@@ -29,12 +29,29 @@ struct CategoriesView: View {
                     Button { edit = category } label: {
                         HStack(spacing: 12) {
                             CategoryTile(category: category, size: 36)
-                            Text(category.name.localized).foregroundStyle(.primary)
+                            VStack(alignment: .leading, spacing: 1) {
+                                // Color, not the hierarchical style: in a button that resolves to the tint.
+                                Text(category.name.localized).foregroundStyle(Color.primary)
+                                let subcategories = library.subcategories(of: category.id)
+                                if !subcategories.isEmpty {
+                                    Text(subcategories.map(\.name.localized).formatted(.list(
+                                        type: .and,
+                                        width: .narrow,
+                                    )))
+                                    .font(.subheadline)
+                                    .foregroundStyle(Color.secondary)
+                                    .lineLimit(1)
+                                }
+                            }
                             Spacer()
                         }
                     }
                     .swipeActions {
                         Button("Delete", systemImage: "trash", role: .destructive) {
+                            for subcategory in library.subcategories(of: category.id) {
+                                Subcategories.shared.set(subcategory.id, parent: nil)
+                                Persistence.context.delete(subcategory)
+                            }
                             Persistence.context.delete(category)
                             Ledger.commit()
                         }
@@ -65,6 +82,13 @@ struct CategoriesView: View {
 // MARK: - CategoryEditor
 
 struct CategoryEditor: View {
+    /// A subcategory being edited: an existing one has its record.
+    struct SubcategoryDraft: Identifiable, Equatable {
+        let id = UUID()
+        var category: Category?
+        var name: String
+    }
+
     static let palette: [Color] = [
         Color(hex: 0x5B4BFF), Color(hex: 0x8B5CF6), Color(hex: 0xD946EF), Color(hex: 0xFF4F9A), Color(hex: 0xFF5B6B),
         Color(hex: 0xFF7A1A),
@@ -76,12 +100,25 @@ struct CategoryEditor: View {
     @Environment(\.library) private var library
     @Environment(\.dismiss) private var dismiss
     @FocusState private var nameFocused
+    @FocusState private var focusedSubcategory: SubcategoryDraft.ID?
     @State private var name: String
     @State private var icon: CategoryIcon
     @State private var color: Color
     @State private var type: CategoryType
+    @State private var subcategories: [SubcategoryDraft]?
 
     let category: Category?
+
+    private var drafts: Binding<[SubcategoryDraft]> {
+        Binding(
+            get: {
+                subcategories ?? library.subcategories(of: category?.id).map {
+                    SubcategoryDraft(category: $0, name: $0.name.localized)
+                }
+            },
+            set: { subcategories = $0 },
+        )
+    }
 
     init(category: Category?, type: CategoryType) {
         self.category = category
@@ -111,6 +148,31 @@ struct CategoryEditor: View {
                         Text("Income").tag(CategoryType.income)
                     }
                     .pickerStyle(.segmented)
+                }
+                if library.parent(of: category?.id) == nil {
+                    Section {
+                        ForEach(drafts) { $draft in
+                            HStack(spacing: 12) {
+                                SymbolTile(symbol: icon.filledImage, color: color, size: 28)
+                                TextField("Subcategory", text: $draft.name)
+                                    .focused($focusedSubcategory, equals: draft.id)
+                                    .submitLabel(.done)
+                            }
+                        }
+                        .onDelete { drafts.wrappedValue.remove(atOffsets: $0) }
+                        .onMove { drafts.wrappedValue.move(fromOffsets: $0, toOffset: $1) }
+                        Button("Add subcategory", systemImage: "plus") {
+                            let draft = SubcategoryDraft(name: "")
+                            drafts.wrappedValue.append(draft)
+                            focusedSubcategory = draft.id
+                        }
+                    } header: {
+                        Text("Subcategories")
+                    } footer: {
+                        Text(
+                            "Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it.",
+                        )
+                    }
                 }
                 Section("Color") {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 12) {
@@ -163,21 +225,63 @@ struct CategoryEditor: View {
     }
 
     private func save() {
+        let context = Persistence.context
+        let saved: Category
         if let category {
             if category.name.localized != name { category.name = name }
             category.icon = icon
             category.colorComponents = color.components
             category.type = type
+            saved = category
         } else {
-            Persistence.context.insert(Category(
+            saved = Category(
                 name: name,
                 icon: icon,
                 color: color,
                 type: type,
-                order: (library.categories.map(\.order).max() ?? -1) + 1,
-            ))
+                order: (library.topCategories.map(\.order).max() ?? -1) + 1,
+            )
+            context.insert(saved)
         }
+        if library.parent(of: saved.id) == nil { save(drafts.wrappedValue, of: saved, context: context) }
         Ledger.commit()
         dismiss()
+    }
+
+    /// Subcategories look like their parent. A removed one gives its transactions back to the parent; a new one
+    /// takes the parent's transactions whose note starts with its name.
+    private func save(_ drafts: [SubcategoryDraft], of parent: Category, context: ModelContext) {
+        let kept = Set(drafts.compactMap(\.category?.id))
+        for old in library.subcategories(of: parent.id) where !kept.contains(old.id) {
+            let oldID: UUID? = old.id
+            let transactions = (try? context.fetch(FetchDescriptor<WalletTransaction>(
+                predicate: #Predicate { $0.categoryID == oldID },
+            ))) ?? []
+            for transaction in transactions {
+                transaction.categoryID = parent.id
+            }
+            Subcategories.shared.set(old.id, parent: nil)
+            context.delete(old)
+        }
+        var order = 0
+        for draft in drafts {
+            let name = draft.name.trimmingCharacters(in: .whitespaces)
+            guard !name.isEmpty else { continue }
+            let subcategory: Category
+            if let existing = draft.category {
+                if existing.name.localized != name { existing.name = name }
+                subcategory = existing
+            } else {
+                subcategory = Category(name: name, icon: parent.icon, color: parent.color, type: parent.type)
+                context.insert(subcategory)
+                Subcategories.shared.set(subcategory.id, parent: parent.id)
+                Subcategories.adopt(subcategory, parent: parent.id, context: context)
+            }
+            subcategory.icon = parent.icon
+            subcategory.colorComponents = parent.colorComponents
+            subcategory.type = parent.type
+            subcategory.order = order
+            order += 1
+        }
     }
 }

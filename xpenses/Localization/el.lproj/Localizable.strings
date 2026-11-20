@@ -760,3 +760,17 @@
 "Show archived (%lld)" = "Εμφάνιση αρχειοθετημένων (%lld)";
 "Unarchive" = "Επαναφορά";
 "Keypad" = "Αριθμητικό πληκτρολόγιο";
+"Add subcategory" = "Προσθήκη υποκατηγορίας";
+"Allow the microphone for xpenses in Settings." = "Επιτρέψτε στο xpenses την πρόσβαση στο μικρόφωνο στις Ρυθμίσεις.";
+"Couldn't listen" = "Δεν ήταν δυνατή η ακρόαση";
+"Delivery" = "Delivery";
+"Dictate" = "Υπαγόρευση";
+"Free for %@, then %@ a month. Cancel anytime." = "Δωρεάν για %@, μετά %@ τον μήνα. Ακυρώστε όποτε θέλετε.";
+"Free for %@, then %@ a year. Cancel anytime." = "Δωρεάν για %@, μετά %@ τον χρόνο. Ακυρώστε όποτε θέλετε.";
+"Moved into subcategories: %lld" = "Μεταφέρθηκαν σε υποκατηγορίες: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Επιλέξτε την κάτω από την κατηγορία της όταν προσθέτετε συναλλαγή. Οι συναλλαγές με σημείωση που αρχίζει με το όνομά της μεταφέρονται σε αυτήν.";
+"Restaurants" = "Εστιατόρια";
+"Subcategories" = "Υποκατηγορίες";
+"Subcategory" = "Υποκατηγορία";
+"Subscribe" = "Συνδρομή";
+"Try for %@" = "Δοκιμή για %@";

@@ -21,7 +21,7 @@ struct OverviewView: View {
     private var categoryTotals: [(Category?, Double)] {
         var totals = [Category.ID?: Double]()
         for transaction in month where transaction.type == .expense {
-            totals[transaction.categoryID, default: 0] += library.toGeneral(
+            totals[library.topID(transaction.categoryID), default: 0] += library.toGeneral(
                 transaction.amount,
                 wallet: library.wallet(transaction.walletID),
             ) ?? 0

@@ -758,3 +758,17 @@
 "Show archived (%lld)" = "Arşivlenenleri göster (%lld)";
 "Unarchive" = "Arşivden çıkar";
 "Keypad" = "Sayı tuş takımı";
+"Add subcategory" = "Alt kategori ekle";
+"Allow the microphone for xpenses in Settings." = "Ayarlar’da xpenses’in mikrofona erişmesine izin verin.";
+"Couldn't listen" = "Dinlenemedi";
+"Delivery" = "Paket servis";
+"Dictate" = "Dikte et";
+"Free for %@, then %@ a month. Cancel anytime." = "%@ ücretsiz, sonra ayda %@. İstediğiniz zaman iptal edin.";
+"Free for %@, then %@ a year. Cancel anytime." = "%@ ücretsiz, sonra yılda %@. İstediğiniz zaman iptal edin.";
+"Moved into subcategories: %lld" = "Alt kategorilere taşındı: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "İşlem eklerken kategorisinin altından seçin. Notu adıyla başlayan işlemler ona taşınır.";
+"Restaurants" = "Restoranlar";
+"Subcategories" = "Alt kategoriler";
+"Subcategory" = "Alt kategori";
+"Subscribe" = "Abone ol";
+"Try for %@" = "%@ ile dene";

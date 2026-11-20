@@ -19,9 +19,10 @@ struct CategoryEntity: AppEntity, Identifiable {
         DisplayRepresentation(title: "\(name)", image: .init(systemName: symbol))
     }
 
-    @MainActor init(_ category: Category) {
+    /// "Eating out · Coffee" for a subcategory.
+    @MainActor init(_ category: Category, library: Library) {
         self.id = category.id
-        self.name = category.name.localized
+        self.name = library.categoryName(category.id) ?? category.name.localized
         self.symbol = category.icon.filledImage
         self.isIncome = category.type == .income
     }
@@ -31,19 +32,21 @@ struct CategoryEntity: AppEntity, Identifiable {
 
 struct CategoryEntityQuery: EntityStringQuery {
     @MainActor func entities(for identifiers: [UUID]) -> [CategoryEntity] {
-        Library.fetch().categories.filter { identifiers.contains($0.id) }.map(CategoryEntity.init)
+        let library = Library.fetch()
+        return library.categories.filter { identifiers.contains($0.id) }.map { CategoryEntity($0, library: library) }
     }
 
     @MainActor func suggestedEntities() -> [CategoryEntity] {
-        Library.fetch().categories.map(CategoryEntity.init)
+        let library = Library.fetch()
+        return library.categories.map { CategoryEntity($0, library: library) }
     }
 
     @MainActor func entities(matching string: String) -> [CategoryEntity] {
         let query = string.lowercased()
-        return Library.fetch()
-            .categories
+        let library = Library.fetch()
+        return library.categories
             .filter { $0.name.localized.lowercased().contains(query) || $0.name.lowercased().contains(query) }
-            .map(CategoryEntity.init)
+            .map { CategoryEntity($0, library: library) }
     }
 }
 

@@ -25,7 +25,7 @@
 
 ## Data rules
 
-- The SwiftData models and `ModelConfiguration` must stay as in 1.x: changing them moves the store or the CloudKit schema and loses users' data. New settings go to iCloud key-value storage (`Budget`) or the App Group defaults.
+- The SwiftData models and `ModelConfiguration` must stay as in 1.x: changing them moves the store or the CloudKit schema and loses users' data. New settings go to iCloud key-value storage (`Budget`) or the App Group defaults. Subcategories are ordinary category records; the subcategory → parent links live in iCloud key-value storage (`Subcategories`), and `Library.topID` rolls a subcategory up to its parent for totals.
 - All balance changes go through `Ledger`. Widgets and Live Activities read `SpendingSnapshot` from the App Group, written by `AppSync`.
 - Everything runs on the device: CloudKit for sync, Foundation Models and on-device speech recognition. Only exchange rates come from the network.
 

@@ -765,3 +765,17 @@
 "Show archived (%lld)" = "Mostra les arxivades (%lld)";
 "Unarchive" = "Desarxiva";
 "Keypad" = "Teclat numèric";
+"Add subcategory" = "Afegeix una subcategoria";
+"Allow the microphone for xpenses in Settings." = "Permet l’accés al micròfon per a xpenses a Configuració.";
+"Couldn't listen" = "No s’ha pogut escoltar";
+"Delivery" = "Repartiment";
+"Dictate" = "Dictar";
+"Free for %@, then %@ a month. Cancel anytime." = "Gratis durant %@, després %@ al mes. Cancel·la quan vulguis.";
+"Free for %@, then %@ a year. Cancel anytime." = "Gratis durant %@, després %@ l’any. Cancel·la quan vulguis.";
+"Moved into subcategories: %lld" = "Mogudes a subcategories: %lld";
+"Pick one under its category when you add a transaction. Transactions with a note that starts with its name move into it." = "Tria-la sota la seva categoria quan afegeixis una transacció. Les transaccions amb una nota que comença pel seu nom hi passen.";
+"Restaurants" = "Restaurants";
+"Subcategories" = "Subcategories";
+"Subcategory" = "Subcategoria";
+"Subscribe" = "Subscriu-te";
+"Try for %@" = "Prova per %@";
