@@ -45,10 +45,12 @@ extension Color {
 enum Money {
     private static let isoCodes = Set(Locale.commonISOCurrencyCodes.map { $0.uppercased() })
     private static let fractionDigits = NSCache<NSString, NSNumber>()
+    private static let narrow = NSCache<NSString, NSNumber>()
 
-    /// Formats `amount` in a currency. ISO currencies use the locale's currency style ("$4.50", "1 200 ₽"),
-    /// crypto and custom ones get the number and their code ("0.25 BTC"): their symbols, like "$" for USDT, are
-    /// ambiguous.
+    /// Formats `amount` in a currency. ISO currencies use the locale's currency style ("$4.50", "1 200 ₽"), with
+    /// the currency's own sign where the locale writes its code: "₽1,200" and "₾40" in English. Dollars other than
+    /// the US one keep their letters ("CA$5"). Crypto and custom currencies get the number and their code
+    /// ("0.25 BTC"): their symbols, like "$" for USDT, are ambiguous. Whole amounts have no fraction ("$5").
     static func format(
         _ amount: Double,
         code: String,
@@ -63,6 +65,7 @@ enum Money {
         if isoCodes.contains(upper) {
             text = amount.formatted(
                 .currency(code: upper)
+                    .presentation(usesNarrowSymbol(upper) ? .narrow : .standard)
                     .precision(.fractionLength(digits))
                     .notation(compact && abs(amount) >= 10000 ? .compactName : .automatic),
             )
@@ -76,6 +79,17 @@ enum Money {
         }
         if sign, amount > 0 { text = "+" + text }
         return text
+    }
+
+    /// True when the locale writes the currency's code and the currency has a sign of its own that no dollar
+    /// shares: ₽, ₾, ₺, ₸, zł.
+    static func usesNarrowSymbol(_ code: String) -> Bool {
+        if let cached = narrow.object(forKey: code as NSString) { return cached.boolValue }
+        let standard = 1.0.formatted(.currency(code: code).presentation(.standard))
+        let short = 1.0.formatted(.currency(code: code).presentation(.narrow))
+        let result = standard.contains(code) && !short.contains(code) && !short.contains("$")
+        narrow.setObject(result as NSNumber, forKey: code as NSString)
+        return result
     }
 
     /// The fraction digits a currency is shown with: none for yen, won or forint.

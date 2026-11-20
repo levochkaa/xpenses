@@ -5,7 +5,6 @@ import SwiftUI
 
 struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.openURL) private var openURL
     @State private var store = Store.shared
     /// The lifetime offer is the default while it runs; after it, the annual plan.
     @State private var plan = Offer.endsAt == nil || Offer.isActive() ? Plan.lifetime : Plan.annual
@@ -13,6 +12,8 @@ struct PaywallView: View {
     @State private var failed = false
     /// The plans go beside the features when the sheet is wider than tall: the unfolded iPhone Duo and iPad.
     @State private var wide = false
+    /// Plans whose free trial this person can still take.
+    @State private var trialEligible = Set<Plan>()
 
     /// The feature that led here, shown first. Nil after onboarding.
     let feature: Feature?
@@ -24,11 +25,26 @@ struct PaywallView: View {
 
     private var terms: String {
         guard let product = store.products[plan] else { return " " }
-        return switch plan {
-        case .lifetime: String(localized: "One-time purchase: \(product.displayPrice)")
-        case .annual: String(localized: "Renews every year at \(product.displayPrice). Cancel anytime.")
-        case .monthly: String(localized: "Renews every month at \(product.displayPrice). Cancel anytime.")
+        let price = Self.price(product.price, product)
+        if let trial = trial(plan) {
+            let period = Self.period(trial.period)
+            return switch plan {
+            case .monthly: String(localized: "Free for \(period), then \(price) a month. Cancel anytime.")
+            default: String(localized: "Free for \(period), then \(price) a year. Cancel anytime.")
+            }
         }
+        return switch plan {
+        case .lifetime: String(localized: "One-time purchase: \(price)")
+        case .annual: String(localized: "Renews every year at \(price). Cancel anytime.")
+        case .monthly: String(localized: "Renews every month at \(price). Cancel anytime.")
+        }
+    }
+
+    /// "Try for $0" with a free trial, "Subscribe" for a subscription, "Continue" for the lifetime purchase.
+    private var buyTitle: String {
+        guard let product = store.products[plan] else { return String(localized: "Continue") }
+        if trial(plan) != nil { return String(localized: "Try for \(Self.price(0, product))") }
+        return plan == .lifetime ? String(localized: "Continue") : String(localized: "Subscribe")
     }
 
     /// What a year costs month by month, and the annual plan's saving on it.
@@ -71,6 +87,11 @@ struct PaywallView: View {
         .task {
             Offer.start()
             await store.loadProducts()
+            for (plan, product) in store.products
+                where await product.subscription?.isEligibleForIntroOffer == true
+            {
+                trialEligible.insert(plan)
+            }
         }
         .alert("Purchase didn't go through", isPresented: $failed) {
             Button("OK", role: .cancel) {}
@@ -135,7 +156,7 @@ struct PaywallView: View {
                         if purchasing {
                             ProgressView().tint(Color.brandFill)
                         } else {
-                            Text("Continue")
+                            Text(buyTitle)
                         }
                     }
                     .font(.title3.weight(.semibold))
@@ -153,17 +174,6 @@ struct PaywallView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.top, 10)
-
-                HStack(spacing: 18) {
-                    Button("Restore") { Task { await store.restore()
-                        if store.isSubscribed { dismiss() }
-                    } }
-                    Button("Terms") { openURL(.terms) }
-                    Button("Privacy") { openURL(.privacy) }
-                }
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(.secondary)
-                .padding(.top, 8)
             }
             .padding(.horizontal, 20)
             .padding(.top, 8)
@@ -208,7 +218,7 @@ struct PaywallView: View {
                     }
                     if item == .annual, !offer, let product, let saving = annualSaving {
                         HStack(spacing: 6) {
-                            Text(saving.twelveMonths, format: product.priceFormatStyle)
+                            Text(Self.price(saving.twelveMonths, product))
                                 .strikethrough()
                             Text(price(.annual, product))
                         }
@@ -219,13 +229,13 @@ struct PaywallView: View {
                 Spacer(minLength: 8)
                 VStack(alignment: .trailing, spacing: 6) {
                     if let product, item == .annual, !offer, annualSaving != nil {
-                        Text(String(localized: "\((product.price / 12).formatted(product.priceFormatStyle)) / month"))
+                        Text(String(localized: "\(Self.price(product.price / 12, product)) / month"))
                             .font(.headline.monospacedDigit())
                     } else if let product {
                         Text(price(item, product))
                             .font(.headline.monospacedDigit())
                         if item == .lifetime, offer {
-                            Text(Offer.original(of: product.price), format: product.priceFormatStyle)
+                            Text(Self.price(Offer.original(of: product.price), product))
                                 .font(.subheadline.monospacedDigit())
                                 .strikethrough()
                                 .foregroundStyle(.secondary)
@@ -253,6 +263,40 @@ struct PaywallView: View {
             .background(.white, in: .rect(cornerRadius: 5))
     }
 
+    /// A price in the store's currency, without ".00" when it is whole: "$25", "399 ₽", "$24.99".
+    static func price(_ value: Decimal, _ product: Product) -> String {
+        price(value, style: product.priceFormatStyle)
+    }
+
+    static func price(_ value: Decimal, style: Decimal.FormatStyle.Currency) -> String {
+        let amount = NSDecimalNumber(decimal: value).doubleValue
+        guard abs(amount - amount.rounded()) < 0.005 else { return value.formatted(style) }
+        return value.formatted(style.precision(.fractionLength(0)))
+    }
+
+    /// "3 days", "1 week".
+    static func period(_ period: Product.SubscriptionPeriod) -> String {
+        var components = DateComponents()
+        switch period.unit {
+        case .day: components.day = period.value
+        case .week: components.weekOfMonth = period.value
+        case .month: components.month = period.value
+        case .year: components.year = period.value
+        @unknown default: components.day = period.value
+        }
+        let formatter = DateComponentsFormatter()
+        formatter.unitsStyle = .full
+        return formatter.string(from: components) ?? "\(period.value)"
+    }
+
+    /// The plan's free trial, when it has one and this person has not used it.
+    private func trial(_ plan: Plan) -> Product.SubscriptionOffer? {
+        guard trialEligible.contains(plan),
+              let offer = store.products[plan]?.subscription?.introductoryOffer,
+              offer.paymentMode == .freeTrial else { return nil }
+        return offer
+    }
+
     /// The lifetime offer leads while it runs; after it, the plans go from monthly to lifetime with the annual
     /// plan in the middle.
     private func order(offer: Bool) -> [Plan] {
@@ -260,10 +304,11 @@ struct PaywallView: View {
     }
 
     private func price(_ item: Plan, _ product: Product) -> String {
-        switch item {
-        case .lifetime: product.displayPrice
-        case .annual: String(localized: "\(product.displayPrice) / year")
-        case .monthly: String(localized: "\(product.displayPrice) / month")
+        let price = Self.price(product.price, product)
+        return switch item {
+        case .lifetime: price
+        case .annual: String(localized: "\(price) / year")
+        case .monthly: String(localized: "\(price) / month")
         }
     }
 

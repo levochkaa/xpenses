@@ -2,6 +2,7 @@
 
 import Foundation
 import SwiftData
+import SwiftUI
 import Testing
 @testable import xpenses
 
@@ -79,8 +80,56 @@ struct CalculatorTests {
         #expect(category(cotton) == "Clothes")
     }
 
+    @Test func categoryNameIsNotANote() {
+        let food = QuickEntryParser.heuristic("40 groceries", library: library)
+        #expect(category(food) == "Groceries")
+        #expect(food?.comment == "")
+
+        let lunch = QuickEntryParser.heuristic("eating out 12 lunch with friends", library: library)
+        #expect(category(lunch) == "Eating out")
+        #expect(lunch?.comment == "Lunch with friends")
+    }
+
+    @Test func picksSubcategoryByNameAndForm() {
+        let food = xpenses.Category(name: "еда", icon: .forkKnife, color: .pink, type: .expense)
+        let groceries = xpenses.Category(name: "продукты", icon: .forkKnife, color: .pink, type: .expense)
+        let delivery = xpenses.Category(name: "доставка", icon: .forkKnife, color: .pink, type: .expense)
+        let library = Library(
+            wallets: library.wallets,
+            categories: [food, groceries, delivery],
+            transactions: [],
+            currencies: [.usd],
+            icons: [],
+            rates: [:],
+            parents: [groceries.id: food.id, delivery.id: food.id],
+        )
+        let plain = QuickEntryParser.heuristic("40 еда", library: library)
+        #expect(plain?.categoryID == food.id)
+        #expect(plain?.comment == "")
+
+        let sub = QuickEntryParser.heuristic("40 продуктов", library: library)
+        #expect(sub?.categoryID == groceries.id)
+        #expect(sub?.comment == "")
+
+        let both = QuickEntryParser.heuristic("еда доставку 25 из Spar", library: library)
+        #expect(both?.categoryID == delivery.id)
+        #expect(both?.comment == "Из spar")
+        #expect(library.topID(both?.categoryID) == food.id)
+    }
+
     private func category(_ draft: TransactionDraft?) -> String? {
         library.category(draft?.categoryID)?.name
+    }
+}
+
+// MARK: - SubcategoryTests
+
+struct SubcategoryTests {
+    @Test func takesTheNameOutOfANote() {
+        #expect(Subcategories.remainder(of: "продукты", naming: "Продукты") == "")
+        #expect(Subcategories.remainder(of: "продукты · Spar", naming: "продукты") == "Spar")
+        #expect(Subcategories.remainder(of: "продукты на неделю", naming: "продукты") == nil)
+        #expect(Subcategories.remainder(of: "доставка", naming: "продукты") == nil)
     }
 }
 
@@ -168,6 +217,29 @@ struct MoneyTests {
         #expect(Money.format(1250, code: "usdt", symbol: nil).contains("USDT"))
     }
 
+    @Test func dropsZeroFraction() {
+        #expect(!Money.format(25, code: "USD").contains("."))
+        #expect(Money.format(24.99, code: "USD").contains("24.99"))
+    }
+
+    @Test func usesTheCurrencySignWhereTheLocaleWritesTheCode() throws {
+        // Under en_US, the format of the test host: RUB and GEL have no symbol of their own there.
+        try #require(Locale.current.identifier.hasPrefix("en"))
+        #expect(Money.usesNarrowSymbol("RUB"))
+        #expect(Money.usesNarrowSymbol("GEL"))
+        #expect(!Money.usesNarrowSymbol("CAD"))
+        #expect(!Money.usesNarrowSymbol("USD"))
+    }
+
+    @Test func storePricesDropZeroFraction() throws {
+        let dollars = Decimal.FormatStyle.Currency(code: "USD", locale: Locale(identifier: "en_US"))
+        #expect(PaywallView.price(25, style: dollars) == "$25")
+        #expect(PaywallView.price(0, style: dollars) == "$0")
+        #expect(try PaywallView.price(#require(Decimal(string: "16.99")), style: dollars) == "$16.99")
+        let rubles = Decimal.FormatStyle.Currency(code: "RUB", locale: Locale(identifier: "ru_RU"))
+        #expect(PaywallView.price(3990, style: rubles) == "3\u{00A0}990\u{00A0}₽")
+    }
+
     @Test func addsPlusOnlyWhenAsked() {
         #expect(Money.format(5, code: "USD", sign: true).hasPrefix("+"))
         #expect(!Money.format(5, code: "USD").hasPrefix("+"))
@@ -243,7 +315,8 @@ struct OfferTests {
         #expect(file.rows.count == 4)
         #expect(file.rows[0].type == .expense)
         #expect(file.rows[0].category == "еда")
-        #expect(file.rows[0].note == "ресторан")
+        #expect(file.rows[0].subcategory == "ресторан")
+        #expect(file.rows[0].note == "")
         #expect(file.rows[1].note == "на работу; утром")
         #expect(file.rows[2].type == .income)
         #expect(file.rows[2].amount == 3000)
@@ -265,7 +338,7 @@ struct OfferTests {
         )
         let context = ModelContext(container)
         let summary = try CSVImport.parse(Self.zen).apply(replace: true, context: context)
-        #expect(summary == CSVImport.Summary(transactions: 4, wallets: 2, categories: 3))
+        #expect(summary == CSVImport.Summary(transactions: 4, wallets: 2, categories: 4))
         let wallets = try context.fetch(FetchDescriptor<Wallet>())
         #expect(wallets.first { $0.name == "Solo GEL" }?.balance == 2566 - 49 - 5.5)
         #expect(wallets.first { $0.name == "Solo USD" }?.balance == 2000)
@@ -273,6 +346,31 @@ struct OfferTests {
         #expect(try context.fetch(FetchDescriptor<xpenses.Category>())
             .first { $0.name == "транспорт" }?
             .icon == .carSide)
+    }
+
+    @Test func secondImportMovesNotesIntoSubcategories() throws {
+        let container = try ModelContainer(
+            for: Schema(Persistence.models),
+            configurations: ModelConfiguration(
+                isStoredInMemoryOnly: true,
+                groupContainer: .none,
+                cloudKitDatabase: .none,
+            ),
+        )
+        let context = ModelContext(container)
+        try CSVImport.parse(Self.zen).apply(replace: true, context: context)
+        // As the import before subcategories left it: the subcategory in the note, in the parent category.
+        let food = try #require(try context.fetch(FetchDescriptor<xpenses.Category>()).first { $0.name == "еда" })
+        let meal = try #require(try context.fetch(FetchDescriptor<WalletTransaction>()).first { $0.amount == 49 })
+        meal.categoryID = food.id
+        meal.comment = "ресторан"
+
+        let summary = try CSVImport.parse(Self.zen).apply(replace: false, context: context)
+        #expect(summary.transactions == 0)
+        #expect(summary.updated == 1)
+        #expect(try context.fetchCount(FetchDescriptor<WalletTransaction>()) == 4)
+        #expect(meal.categoryID != food.id)
+        #expect(meal.comment == "")
     }
 
     @Test func readsOwnExport() throws {
