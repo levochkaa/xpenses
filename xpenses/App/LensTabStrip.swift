@@ -332,9 +332,10 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     private let backgroundView: UIVisualEffectView = {
         let effect = UIGlassEffect(style: .regular)
         effect.isInteractive = true
-        let view = UIVisualEffectView(effect: effect)
-        view.cornerConfiguration = .capsule()
-        return view
+        // No `cornerConfiguration`: `.capsule()` takes its radius from the final bounds and overrides the layer's,
+        // so a release spring narrowing the capsule showed it with square corners. The layer's radius shapes the
+        // glass, as in Telegram's glass views.
+        return UIVisualEffectView(effect: effect)
     }()
 
     private let clipView = UIView()
@@ -679,8 +680,7 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         let capsule = held.map { $0.capsuleFrame.offsetBy(dx: resting.minX, dy: resting.minY) } ?? resting
         backgroundView.frame = capsule
         clipView.frame = backgroundView.contentView.bounds
-        // `.capsule()` alone lets the glass show square corners for a frame as a released hold springs back on
-        // the iPhone Duo; a radius set with each frame keeps it round, as ArtWorkout's picker does.
+        // The radius springs with the frame.
         let radius = min(capsule.width, capsule.height) / 2
         backgroundView.layer.cornerRadius = radius
         clipView.layer.cornerRadius = radius
