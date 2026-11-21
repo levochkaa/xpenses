@@ -126,16 +126,20 @@ struct SettingsView: View {
                     .onChange(of: liveActivity) { _, enabled in
                         AppSync.liveActivityEnabled = enabled
                     }
-                    ShortcutsLink()
-                        .shortcutsLinkStyle(.automaticOutline)
-                        .frame(maxWidth: .infinity)
-                        .listRowBackground(Color.clear)
                 } header: {
                     Text("Quick add")
                 } footer: {
-                    Text(
-                        "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”.",
-                    )
+                    // In the footer, not as a clear last row: that row took the section's rounded bottom corners
+                    // and left the toggle above it square.
+                    VStack(spacing: 16) {
+                        ShortcutsLink()
+                            .shortcutsLinkStyle(.automaticOutline)
+                            .frame(maxWidth: .infinity)
+                        Text(
+                            "Put “Expense by Voice” on the Action Button (Settings → Action Button → Shortcut → xpenses), press it and say “coffee 4.50”. Siri also knows “Log spending in xpenses”.",
+                        )
+                    }
+                    .padding(.top, 8)
                 }
 
                 Section("App") {
