@@ -773,11 +773,16 @@
 "Try for %@" = "Prova för %@";
 
 // App lock
-"Lock with %@" = "Lås med %@";
-"Lock with passcode" = "Lås med lösenkod";
+"Passcode lock" = "Lösenkodslås";
+"Change passcode" = "Ändra lösenkod";
 "Unlock with %@" = "Lås upp med %@";
-"Unlock with passcode" = "Lås upp med lösenkod";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses frågar efter lösenkoden när appen öppnas och förblir upplåst tills du stänger den.";
+"Enter passcode" = "Ange lösenkod";
+"Forgot passcode?" = "Glömt lösenkoden?";
+"Enter a new passcode" = "Ange en ny lösenkod";
+"Repeat the passcode" = "Upprepa lösenkoden";
+"The passcodes didn't match. Try again." = "Lösenkoderna matchade inte. Försök igen.";
+"Passcode" = "Lösenkod";
+"%lld of %lld" = "%lld av %lld";
+"Turn sections on or off and drag them to change the order." = "Slå på eller av avsnitt och dra dem för att ändra ordningen.";
 "Unlock xpenses" = "Lås upp xpenses";
-"Lock xpenses" = "Lås xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses ber dig låsa upp när den öppnas och förblir upplåst tills du stänger den.";
-"Set a passcode on your iPhone to lock xpenses." = "Ställ in en lösenkod på din iPhone för att låsa xpenses.";

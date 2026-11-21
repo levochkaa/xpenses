@@ -774,11 +774,16 @@
 "Try for %@" = "ลองใช้ในราคา %@";
 
 // App lock
-"Lock with %@" = "ล็อคด้วย %@";
-"Lock with passcode" = "ล็อคด้วยรหัส";
-"Unlock with %@" = "ปลดล็อคด้วย %@";
-"Unlock with passcode" = "ปลดล็อคด้วยรหัส";
+"Passcode lock" = "ล็อกด้วยรหัสผ่าน";
+"Change passcode" = "เปลี่ยนรหัสผ่าน";
+"Unlock with %@" = "ปลดล็อกด้วย %@";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses จะถามรหัสผ่านเมื่อเปิดแอป และจะปลดล็อกไว้จนกว่าคุณจะปิดแอป";
+"Enter passcode" = "ใส่รหัสผ่าน";
+"Forgot passcode?" = "ลืมรหัสผ่าน?";
+"Enter a new passcode" = "ใส่รหัสผ่านใหม่";
+"Repeat the passcode" = "ใส่รหัสผ่านอีกครั้ง";
+"The passcodes didn't match. Try again." = "รหัสผ่านไม่ตรงกัน ลองอีกครั้ง";
+"Passcode" = "รหัสผ่าน";
+"%lld of %lld" = "%lld จาก %lld";
+"Turn sections on or off and drag them to change the order." = "เปิดหรือปิดส่วนต่างๆ แล้วลากเพื่อเปลี่ยนลำดับ";
 "Unlock xpenses" = "ปลดล็อค xpenses";
-"Lock xpenses" = "ล็อค xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses จะขอให้ปลดล็อคเมื่อเปิดแอป และจะปลดล็อคอยู่จนกว่าคุณจะปิดแอป";
-"Set a passcode on your iPhone to lock xpenses." = "ตั้งรหัสบน iPhone ของคุณเพื่อล็อค xpenses";

@@ -779,11 +779,16 @@
 "Try for %@" = "Încearcă pentru %@";
 
 // App lock
-"Lock with %@" = "Blochează cu %@";
-"Lock with passcode" = "Blochează cu cod de acces";
-"Unlock with %@" = "Deblochează cu %@";
-"Unlock with passcode" = "Deblochează cu cod de acces";
+"Passcode lock" = "Blocare cu cod de acces";
+"Change passcode" = "Schimbă codul de acces";
+"Unlock with %@" = "Deblocare cu %@";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses cere codul de acces la deschidere și rămâne deblocată până o închizi.";
+"Enter passcode" = "Introdu codul de acces";
+"Forgot passcode?" = "Ai uitat codul de acces?";
+"Enter a new passcode" = "Introdu un cod de acces nou";
+"Repeat the passcode" = "Repetă codul de acces";
+"The passcodes didn't match. Try again." = "Codurile de acces nu coincid. Încearcă din nou.";
+"Passcode" = "Cod de acces";
+"%lld of %lld" = "%lld din %lld";
+"Turn sections on or off and drag them to change the order." = "Activează sau dezactivează secțiunile și trage-le pentru a le schimba ordinea.";
 "Unlock xpenses" = "Deblochează xpenses";
-"Lock xpenses" = "Blochează xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses cere deblocarea la deschidere și rămâne deblocată până o închizi.";
-"Set a passcode on your iPhone to lock xpenses." = "Configurează un cod de acces pe iPhone pentru a bloca xpenses.";

@@ -780,11 +780,16 @@
 "Try for %@" = "Dùng thử với %@";
 
 // App lock
-"Lock with %@" = "Khóa bằng %@";
-"Lock with passcode" = "Khóa bằng mật mã";
+"Passcode lock" = "Khóa bằng mật mã";
+"Change passcode" = "Đổi mật mã";
 "Unlock with %@" = "Mở khóa bằng %@";
-"Unlock with passcode" = "Mở khóa bằng mật mã";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses yêu cầu mật mã khi mở và giữ trạng thái mở khóa cho đến khi bạn đóng ứng dụng.";
+"Enter passcode" = "Nhập mật mã";
+"Forgot passcode?" = "Quên mật mã?";
+"Enter a new passcode" = "Nhập mật mã mới";
+"Repeat the passcode" = "Nhập lại mật mã";
+"The passcodes didn't match. Try again." = "Mật mã không khớp. Hãy thử lại.";
+"Passcode" = "Mật mã";
+"%lld of %lld" = "%lld trên %lld";
+"Turn sections on or off and drag them to change the order." = "Bật hoặc tắt các mục và kéo để đổi thứ tự.";
 "Unlock xpenses" = "Mở khóa xpenses";
-"Lock xpenses" = "Khóa xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses yêu cầu mở khóa khi mở và giữ trạng thái mở khóa cho đến khi bạn đóng ứng dụng.";
-"Set a passcode on your iPhone to lock xpenses." = "Đặt mật mã trên iPhone để khóa xpenses.";

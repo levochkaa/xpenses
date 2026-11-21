@@ -781,11 +781,16 @@
 "Try for %@" = "以 %@ 試用";
 
 // App lock
-"Lock with %@" = "使用 %@ 鎖定";
-"Lock with passcode" = "使用密碼鎖定";
+"Passcode lock" = "密碼鎖定";
+"Change passcode" = "更改密碼";
 "Unlock with %@" = "使用 %@ 解鎖";
-"Unlock with passcode" = "使用密碼解鎖";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "開啟 xpenses 時會要求輸入密碼，並在關閉前保持解鎖。";
+"Enter passcode" = "輸入密碼";
+"Forgot passcode?" = "忘記密碼？";
+"Enter a new passcode" = "輸入新密碼";
+"Repeat the passcode" = "再次輸入密碼";
+"The passcodes didn't match. Try again." = "兩次輸入的密碼不同，請再試一次。";
+"Passcode" = "密碼";
+"%lld of %lld" = "已輸入 %lld 位，共 %lld 位";
+"Turn sections on or off and drag them to change the order." = "開啟或關閉區塊，並拖移以調整順序。";
 "Unlock xpenses" = "解鎖 xpenses";
-"Lock xpenses" = "鎖定 xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "開啟 xpenses 時會要求解鎖，關閉前都會保持解鎖狀態。";
-"Set a passcode on your iPhone to lock xpenses." = "請在 iPhone 上設定密碼以鎖定 xpenses。";

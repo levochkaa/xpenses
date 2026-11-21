@@ -768,11 +768,16 @@
 "Try for %@" = "Coba seharga %@";
 
 // App lock
-"Lock with %@" = "Kunci dengan %@";
-"Lock with passcode" = "Kunci dengan kode sandi";
+"Passcode lock" = "Kunci kode sandi";
+"Change passcode" = "Ubah kode sandi";
 "Unlock with %@" = "Buka kunci dengan %@";
-"Unlock with passcode" = "Buka kunci dengan kode sandi";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses meminta kode sandi saat dibuka dan tetap terbuka hingga Anda menutupnya.";
+"Enter passcode" = "Masukkan kode sandi";
+"Forgot passcode?" = "Lupa kode sandi?";
+"Enter a new passcode" = "Masukkan kode sandi baru";
+"Repeat the passcode" = "Ulangi kode sandi";
+"The passcodes didn't match. Try again." = "Kode sandi tidak cocok. Coba lagi.";
+"Passcode" = "Kode sandi";
+"%lld of %lld" = "%lld dari %lld";
+"Turn sections on or off and drag them to change the order." = "Nyalakan atau matikan bagian dan seret untuk mengubah urutannya.";
 "Unlock xpenses" = "Buka kunci xpenses";
-"Lock xpenses" = "Kunci xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses meminta untuk membuka kunci saat dibuka dan tetap terbuka hingga Anda menutupnya.";
-"Set a passcode on your iPhone to lock xpenses." = "Atur kode sandi di iPhone Anda untuk mengunci xpenses.";

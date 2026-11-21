@@ -767,11 +767,16 @@
 "Try for %@" = "Спробувати за %@";
 
 // App lock
-"Lock with %@" = "Замкнути з %@";
-"Lock with passcode" = "Замкнути кодом допуску";
-"Unlock with %@" = "Відімкнути з %@";
-"Unlock with passcode" = "Відімкнути кодом допуску";
+"Passcode lock" = "Блокування кодом допуску";
+"Change passcode" = "Змінити код допуску";
+"Unlock with %@" = "Розблокування через %@";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses запитує код допуску під час відкриття й залишається розблокованим, доки ви не закриєте його.";
+"Enter passcode" = "Введіть код допуску";
+"Forgot passcode?" = "Забули код допуску?";
+"Enter a new passcode" = "Введіть новий код допуску";
+"Repeat the passcode" = "Повторіть код допуску";
+"The passcodes didn't match. Try again." = "Коди допуску не збігаються. Спробуйте ще раз.";
+"Passcode" = "Код допуску";
+"%lld of %lld" = "%lld з %lld";
+"Turn sections on or off and drag them to change the order." = "Вмикайте або вимикайте розділи та перетягуйте їх, щоб змінити порядок.";
 "Unlock xpenses" = "Відімкнути xpenses";
-"Lock xpenses" = "Замкнути xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses просить відімкнути доступ під час відкриття й залишається відімкненою, доки ви її не закриєте.";
-"Set a passcode on your iPhone to lock xpenses." = "Задайте код допуску на iPhone, щоб замикати xpenses.";

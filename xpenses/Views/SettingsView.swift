@@ -21,6 +21,7 @@ struct SettingsView: View {
     @State private var budget = Budget.shared
     @State private var router = Router.shared
     @State private var lock = AppLock.shared
+    @State private var settingPasscode = false
     @State private var liveActivity = AppSync.liveActivityEnabled
     @State private var voiceAllowed = VoiceEntryController.hasPermissions
     @State private var voiceLanguages = VoiceLanguages.recognizer
@@ -45,9 +46,6 @@ struct SettingsView: View {
             },
         )
     }
-
-    /// An iPhone without a passcode can't turn the lock on; a lock it already has can still be turned off.
-    private var canLock: Bool { lock.canLock || lock.isEnabled }
 
     private var importTitle: String {
         guard let summary = pendingImport?.summary else { return "" }
@@ -179,17 +177,29 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    let method = lock.method
-                    Toggle(isOn: .init(get: { lock.isEnabled }, set: { on in Task { await lock.setEnabled(on) } })) {
-                        row(method.lockTitle, symbol: method.symbol, color: .income) { EmptyView() }
+                    Toggle(isOn: .init(
+                        get: { lock.isEnabled },
+                        set: { on in if on { settingPasscode = true } else { lock.disable() } },
+                    )) {
+                        row("Passcode lock", symbol: "lock.fill", color: .income) { EmptyView() }
                     }
-                    .disabled(!canLock)
+                    if lock.isEnabled {
+                        Button { settingPasscode = true } label: {
+                            row("Change passcode", symbol: "circle.grid.3x3.fill", color: .gray) { EmptyView() }
+                        }
+                        if let biometry = lock.biometry {
+                            Toggle(isOn: .init(
+                                get: { lock.usesBiometrics },
+                                set: { on in Task { await lock.setUsesBiometrics(on) } },
+                            )) {
+                                row("Unlock with \(biometry.name)", symbol: biometry.symbol, color: .income) {
+                                    EmptyView()
+                                }
+                            }
+                        }
+                    }
                 } footer: {
-                    if canLock {
-                        Text("xpenses asks to unlock when it opens and stays unlocked until you close it.")
-                    } else {
-                        Text("Set a passcode on your iPhone to lock xpenses.")
-                    }
+                    Text("xpenses asks for the passcode when it opens and stays unlocked until you close it.")
                 }
 
                 Section {
@@ -231,6 +241,9 @@ struct SettingsView: View {
             .foregroundStyle(.primary)
             .navigationTitle("Settings")
             .sheet(item: $showPolicy) { Safari(url: $0).ignoresSafeArea() }
+            .sheet(isPresented: $settingPasscode) {
+                PasscodeSetup { lock.setPasscode($0) }
+            }
             .sheet(isPresented: $selectGeneral) {
                 SelectCurrencyView(selection: generalBinding)
             }

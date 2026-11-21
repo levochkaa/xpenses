@@ -781,11 +781,16 @@
 "Try for %@" = "Kokeile hintaan %@";
 
 // App lock
-"Lock with %@" = "Lukitse %@:llä";
-"Lock with passcode" = "Lukitse pääsykoodilla";
-"Unlock with %@" = "Avaa %@:llä";
-"Unlock with passcode" = "Avaa pääsykoodilla";
+"Passcode lock" = "Pääsykoodilukitus";
+"Change passcode" = "Vaihda pääsykoodi";
+"Unlock with %@" = "Avaa lukitus: %@";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses kysyy pääsykoodia avattaessa ja pysyy avattuna, kunnes suljet sen.";
+"Enter passcode" = "Syötä pääsykoodi";
+"Forgot passcode?" = "Unohditko pääsykoodin?";
+"Enter a new passcode" = "Syötä uusi pääsykoodi";
+"Repeat the passcode" = "Toista pääsykoodi";
+"The passcodes didn't match. Try again." = "Pääsykoodit eivät täsmänneet. Yritä uudelleen.";
+"Passcode" = "Pääsykoodi";
+"%lld of %lld" = "%lld / %lld";
+"Turn sections on or off and drag them to change the order." = "Ota osioita käyttöön tai pois käytöstä ja muuta niiden järjestystä vetämällä.";
 "Unlock xpenses" = "Avaa xpenses";
-"Lock xpenses" = "Lukitse xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses pyytää avaamaan lukituksen avattaessa ja pysyy avattuna, kunnes suljet sen.";
-"Set a passcode on your iPhone to lock xpenses." = "Lukitse xpenses asettamalla iPhoneen pääsykoodi.";

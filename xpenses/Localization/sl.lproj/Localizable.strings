@@ -781,11 +781,16 @@
 "Try for %@" = "Preizkusi za %@";
 
 // App lock
-"Lock with %@" = "Zakleni s funkcijo %@";
-"Lock with passcode" = "Zakleni z geslom";
-"Unlock with %@" = "Odkleni s funkcijo %@";
-"Unlock with passcode" = "Odkleni z geslom";
+"Passcode lock" = "Zaklepanje s kodo";
+"Change passcode" = "Spremeni kodo";
+"Unlock with %@" = "Odklepanje s funkcijo %@";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses ob odprtju zahteva kodo in ostane odklenjen, dokler ga ne zaprete.";
+"Enter passcode" = "Vnesite kodo";
+"Forgot passcode?" = "Ste pozabili kodo?";
+"Enter a new passcode" = "Vnesite novo kodo";
+"Repeat the passcode" = "Ponovite kodo";
+"The passcodes didn't match. Try again." = "Kodi se ne ujemata. Poskusite znova.";
+"Passcode" = "Koda";
+"%lld of %lld" = "%lld od %lld";
+"Turn sections on or off and drag them to change the order." = "Vklopite ali izklopite razdelke in jih povlecite, da spremenite vrstni red.";
 "Unlock xpenses" = "Odkleni xpenses";
-"Lock xpenses" = "Zakleni xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses ob odprtju zahteva odklepanje in ostane odklenjen, dokler ga ne zaprete.";
-"Set a passcode on your iPhone to lock xpenses." = "Nastavite geslo v iPhonu, če želite zakleniti xpenses.";

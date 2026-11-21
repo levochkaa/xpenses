@@ -776,11 +776,16 @@
 "Try for %@" = "Δοκιμή για %@";
 
 // App lock
-"Lock with %@" = "Κλείδωμα με %@";
-"Lock with passcode" = "Κλείδωμα με κωδικό";
+"Passcode lock" = "Κλείδωμα με κωδικό";
+"Change passcode" = "Αλλαγή κωδικού";
 "Unlock with %@" = "Ξεκλείδωμα με %@";
-"Unlock with passcode" = "Ξεκλείδωμα με κωδικό";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "Το xpenses ζητά τον κωδικό όταν ανοίγει και παραμένει ξεκλείδωτο μέχρι να το κλείσετε.";
+"Enter passcode" = "Εισαγωγή κωδικού";
+"Forgot passcode?" = "Ξεχάσατε τον κωδικό;";
+"Enter a new passcode" = "Εισαγάγετε νέο κωδικό";
+"Repeat the passcode" = "Επαναλάβετε τον κωδικό";
+"The passcodes didn't match. Try again." = "Οι κωδικοί δεν ταιριάζουν. Δοκιμάστε ξανά.";
+"Passcode" = "Κωδικός";
+"%lld of %lld" = "%lld από %lld";
+"Turn sections on or off and drag them to change the order." = "Ενεργοποιήστε ή απενεργοποιήστε ενότητες και σύρετέ τες για να αλλάξετε τη σειρά.";
 "Unlock xpenses" = "Ξεκλείδωμα του xpenses";
-"Lock xpenses" = "Κλείδωμα του xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "Το xpenses ζητά ξεκλείδωμα όταν ανοίγει και παραμένει ξεκλείδωτο μέχρι να το κλείσετε.";
-"Set a passcode on your iPhone to lock xpenses." = "Ορίστε κωδικό στο iPhone σας για να κλειδώσετε το xpenses.";

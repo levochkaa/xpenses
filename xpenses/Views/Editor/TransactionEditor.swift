@@ -690,7 +690,7 @@ private struct Keypad: View {
 // MARK: - KeyStyle
 
 /// Opaque keys, like the system keyboard's: the keypad is content, not the glass controls layer.
-private struct KeyStyle: ButtonStyle {
+struct KeyStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .background(

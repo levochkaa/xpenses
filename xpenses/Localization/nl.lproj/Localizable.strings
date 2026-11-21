@@ -957,11 +957,16 @@
 "Try for %@" = "Probeer voor %@";
 
 // App lock
-"Lock with %@" = "Vergrendel met %@";
-"Lock with passcode" = "Vergrendel met toegangscode";
+"Passcode lock" = "Toegangscodeslot";
+"Change passcode" = "Wijzig toegangscode";
 "Unlock with %@" = "Ontgrendel met %@";
-"Unlock with passcode" = "Ontgrendel met toegangscode";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses vraagt om de toegangscode bij het openen en blijft ontgrendeld totdat je de app sluit.";
+"Enter passcode" = "Voer toegangscode in";
+"Forgot passcode?" = "Toegangscode vergeten?";
+"Enter a new passcode" = "Voer een nieuwe toegangscode in";
+"Repeat the passcode" = "Herhaal de toegangscode";
+"The passcodes didn't match. Try again." = "De toegangscodes komen niet overeen. Probeer het opnieuw.";
+"Passcode" = "Toegangscode";
+"%lld of %lld" = "%lld van %lld";
+"Turn sections on or off and drag them to change the order." = "Schakel secties in of uit en sleep ze om de volgorde te wijzigen.";
 "Unlock xpenses" = "Ontgrendel xpenses";
-"Lock xpenses" = "Vergrendel xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses vraagt bij het openen om te ontgrendelen en blijft ontgrendeld tot je de app sluit.";
-"Set a passcode on your iPhone to lock xpenses." = "Stel een toegangscode in op je iPhone om xpenses te vergrendelen.";

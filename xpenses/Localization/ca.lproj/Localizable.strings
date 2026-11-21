@@ -781,11 +781,16 @@
 "Try for %@" = "Prova per %@";
 
 // App lock
-"Lock with %@" = "Bloqueja amb %@";
-"Lock with passcode" = "Bloqueja amb codi";
+"Passcode lock" = "Bloqueig amb codi";
+"Change passcode" = "Canvia el codi";
 "Unlock with %@" = "Desbloqueja amb %@";
-"Unlock with passcode" = "Desbloqueja amb codi";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses demana el codi en obrir-se i queda desbloquejada fins que la tanquis.";
+"Enter passcode" = "Introdueix el codi";
+"Forgot passcode?" = "Has oblidat el codi?";
+"Enter a new passcode" = "Introdueix un codi nou";
+"Repeat the passcode" = "Repeteix el codi";
+"The passcodes didn't match. Try again." = "Els codis no coincideixen. Torna-ho a provar.";
+"Passcode" = "Codi";
+"%lld of %lld" = "%lld de %lld";
+"Turn sections on or off and drag them to change the order." = "Activa o desactiva seccions i arrossega-les per canviar-ne l'ordre.";
 "Unlock xpenses" = "Desbloqueja xpenses";
-"Lock xpenses" = "Bloqueja xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses demana desbloquejar-se quan s'obre i es manté desbloquejada fins que la tanques.";
-"Set a passcode on your iPhone to lock xpenses." = "Defineix un codi a l'iPhone per bloquejar xpenses.";

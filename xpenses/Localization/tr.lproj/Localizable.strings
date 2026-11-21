@@ -774,11 +774,16 @@
 "Try for %@" = "%@ ile dene";
 
 // App lock
-"Lock with %@" = "%@ ile kilitle";
-"Lock with passcode" = "Parola ile kilitle";
+"Passcode lock" = "Parola kilidi";
+"Change passcode" = "Parolayı değiştir";
 "Unlock with %@" = "%@ ile kilidi aç";
-"Unlock with passcode" = "Parola ile kilidi aç";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses açıldığında parola ister ve siz kapatana kadar kilidi açık kalır.";
+"Enter passcode" = "Parolayı girin";
+"Forgot passcode?" = "Parolayı unuttunuz mu?";
+"Enter a new passcode" = "Yeni parola girin";
+"Repeat the passcode" = "Parolayı tekrar girin";
+"The passcodes didn't match. Try again." = "Parolalar eşleşmedi. Tekrar deneyin.";
+"Passcode" = "Parola";
+"%lld of %lld" = "%lld / %lld";
+"Turn sections on or off and drag them to change the order." = "Bölümleri açıp kapatın ve sırasını değiştirmek için sürükleyin.";
 "Unlock xpenses" = "xpenses kilidini aç";
-"Lock xpenses" = "xpenses'i kilitle";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses açıldığında kilidi açmanızı ister ve siz kapatana kadar kilidi açık kalır.";
-"Set a passcode on your iPhone to lock xpenses." = "xpenses'i kilitlemek için iPhone'unuzda bir parola ayarlayın.";

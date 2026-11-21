@@ -776,11 +776,16 @@
 "Try for %@" = "לנסות ב־%@";
 
 // App lock
-"Lock with %@" = "נעילה באמצעות %@";
-"Lock with passcode" = "נעילה באמצעות קוד גישה";
-"Unlock with %@" = "ביטול נעילה באמצעות %@";
-"Unlock with passcode" = "ביטול נעילה באמצעות קוד גישה";
+"Passcode lock" = "נעילה עם קוד גישה";
+"Change passcode" = "שינוי קוד גישה";
+"Unlock with %@" = "פתיחה באמצעות %@";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses מבקשת את קוד הגישה בעת הפתיחה ונשארת פתוחה עד לסגירתה.";
+"Enter passcode" = "הזנת קוד גישה";
+"Forgot passcode?" = "שכחת את קוד הגישה?";
+"Enter a new passcode" = "הזנת קוד גישה חדש";
+"Repeat the passcode" = "חזרה על קוד הגישה";
+"The passcodes didn't match. Try again." = "קודי הגישה לא תואמים. נסו שוב.";
+"Passcode" = "קוד גישה";
+"%lld of %lld" = "%lld מתוך %lld";
+"Turn sections on or off and drag them to change the order." = "ניתן להפעיל או לכבות מקטעים ולגרור אותם כדי לשנות את הסדר.";
 "Unlock xpenses" = "ביטול הנעילה של xpenses";
-"Lock xpenses" = "נעילת xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses מבקשת לבטל נעילה בפתיחה ונשארת פתוחה עד לסגירתה.";
-"Set a passcode on your iPhone to lock xpenses." = "יש להגדיר קוד גישה ב-iPhone כדי לנעול את xpenses.";

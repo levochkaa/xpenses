@@ -781,11 +781,16 @@
 "Try for %@" = "%@에 체험하기";
 
 // App lock
-"Lock with %@" = "%@로 잠금";
-"Lock with passcode" = "암호로 잠금";
+"Passcode lock" = "암호 잠금";
+"Change passcode" = "암호 변경";
 "Unlock with %@" = "%@로 잠금 해제";
-"Unlock with passcode" = "암호로 잠금 해제";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses를 열 때 암호를 요청하고, 닫을 때까지 잠금 해제 상태를 유지합니다.";
+"Enter passcode" = "암호 입력";
+"Forgot passcode?" = "암호를 잊으셨나요?";
+"Enter a new passcode" = "새 암호 입력";
+"Repeat the passcode" = "암호 다시 입력";
+"The passcodes didn't match. Try again." = "암호가 일치하지 않습니다. 다시 시도하세요.";
+"Passcode" = "암호";
+"%lld of %lld" = "%2$lld자리 중 %1$lld자리";
+"Turn sections on or off and drag them to change the order." = "섹션을 켜거나 끄고 드래그하여 순서를 변경하세요.";
 "Unlock xpenses" = "xpenses 잠금 해제";
-"Lock xpenses" = "xpenses 잠그기";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses를 열 때 잠금 해제를 요청하며, 앱을 닫을 때까지 잠금이 해제된 상태로 유지됩니다.";
-"Set a passcode on your iPhone to lock xpenses." = "xpenses를 잠그려면 iPhone에서 암호를 설정하세요.";

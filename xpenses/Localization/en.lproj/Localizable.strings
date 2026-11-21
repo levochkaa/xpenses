@@ -783,11 +783,16 @@
 "Try for %@" = "Try for %@";
 
 // App lock
-"Lock with %@" = "Lock with %@";
-"Lock with passcode" = "Lock with passcode";
+"Passcode lock" = "Passcode lock";
+"Change passcode" = "Change passcode";
 "Unlock with %@" = "Unlock with %@";
-"Unlock with passcode" = "Unlock with passcode";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses asks for the passcode when it opens and stays unlocked until you close it.";
+"Enter passcode" = "Enter passcode";
+"Forgot passcode?" = "Forgot passcode?";
+"Enter a new passcode" = "Enter a new passcode";
+"Repeat the passcode" = "Repeat the passcode";
+"The passcodes didn't match. Try again." = "The passcodes didn't match. Try again.";
+"Passcode" = "Passcode";
+"%lld of %lld" = "%lld of %lld";
+"Turn sections on or off and drag them to change the order." = "Turn sections on or off and drag them to change the order.";
 "Unlock xpenses" = "Unlock xpenses";
-"Lock xpenses" = "Lock xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses asks to unlock when it opens and stays unlocked until you close it.";
-"Set a passcode on your iPhone to lock xpenses." = "Set a passcode on your iPhone to lock xpenses.";

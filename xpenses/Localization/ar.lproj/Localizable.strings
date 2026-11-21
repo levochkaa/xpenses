@@ -783,11 +783,16 @@
 "Try for %@" = "جرّب مقابل %@";
 
 // App lock
-"Lock with %@" = "القفل باستخدام %@";
-"Lock with passcode" = "القفل برمز الدخول";
+"Passcode lock" = "قفل برمز الدخول";
+"Change passcode" = "تغيير رمز الدخول";
 "Unlock with %@" = "فتح القفل باستخدام %@";
-"Unlock with passcode" = "فتح القفل برمز الدخول";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "يطلب xpenses رمز الدخول عند فتحه، ويبقى مفتوحاً حتى تغلقه.";
+"Enter passcode" = "أدخل رمز الدخول";
+"Forgot passcode?" = "هل نسيت رمز الدخول؟";
+"Enter a new passcode" = "أدخل رمز دخول جديد";
+"Repeat the passcode" = "أعد إدخال رمز الدخول";
+"The passcodes didn't match. Try again." = "رمزا الدخول غير متطابقين. حاول مرة أخرى.";
+"Passcode" = "رمز الدخول";
+"%lld of %lld" = "%lld من %lld";
+"Turn sections on or off and drag them to change the order." = "فعّل الأقسام أو أوقفها واسحبها لتغيير الترتيب.";
 "Unlock xpenses" = "فتح قفل xpenses";
-"Lock xpenses" = "قفل xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "يطلب xpenses فتح القفل عند فتحه، ويبقى مفتوحًا حتى تغلقه.";
-"Set a passcode on your iPhone to lock xpenses." = "عيّن رمز دخول على iPhone لقفل xpenses.";

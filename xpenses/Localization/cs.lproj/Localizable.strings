@@ -776,11 +776,16 @@
 "Try for %@" = "Vyzkoušet za %@";
 
 // App lock
-"Lock with %@" = "Zamknout pomocí %@";
-"Lock with passcode" = "Zamknout kódem";
+"Passcode lock" = "Kódový zámek";
+"Change passcode" = "Změnit kód";
 "Unlock with %@" = "Odemknout pomocí %@";
-"Unlock with passcode" = "Odemknout kódem";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses při otevření požádá o kód a zůstane odemčená, dokud ji nezavřete.";
+"Enter passcode" = "Zadejte kód";
+"Forgot passcode?" = "Zapomněli jste kód?";
+"Enter a new passcode" = "Zadejte nový kód";
+"Repeat the passcode" = "Zadejte kód znovu";
+"The passcodes didn't match. Try again." = "Kódy se neshodují. Zkuste to znovu.";
+"Passcode" = "Kód";
+"%lld of %lld" = "%lld z %lld";
+"Turn sections on or off and drag them to change the order." = "Zapínejte nebo vypínejte sekce a přetažením změňte jejich pořadí.";
 "Unlock xpenses" = "Odemknout xpenses";
-"Lock xpenses" = "Zamknout xpenses";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "Aplikace xpenses při otevření požádá o odemknutí a zůstane odemčená, dokud ji nezavřete.";
-"Set a passcode on your iPhone to lock xpenses." = "Pro zamknutí xpenses si na iPhonu nastavte kód.";

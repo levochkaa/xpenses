@@ -772,11 +772,16 @@
 "Try for %@" = "Kipróbálás: %@";
 
 // App lock
-"Lock with %@" = "Zárolás %@ használatával";
-"Lock with passcode" = "Zárolás jelkóddal";
-"Unlock with %@" = "Feloldás %@ használatával";
-"Unlock with passcode" = "Feloldás jelkóddal";
+"Passcode lock" = "Jelkódzár";
+"Change passcode" = "Jelkód módosítása";
+"Unlock with %@" = "Feloldás %@ segítségével";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "Az xpenses megnyitáskor kéri a jelkódot, és a bezárásig feloldva marad.";
+"Enter passcode" = "Jelkód megadása";
+"Forgot passcode?" = "Elfelejtette a jelkódot?";
+"Enter a new passcode" = "Új jelkód megadása";
+"Repeat the passcode" = "Jelkód megismétlése";
+"The passcodes didn't match. Try again." = "A jelkódok nem egyeznek. Próbálja újra.";
+"Passcode" = "Jelkód";
+"%lld of %lld" = "%lld / %lld";
+"Turn sections on or off and drag them to change the order." = "Kapcsolja be vagy ki a szakaszokat, és húzással módosítsa a sorrendjüket.";
 "Unlock xpenses" = "Az xpenses feloldása";
-"Lock xpenses" = "Az xpenses zárolása";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "Az xpenses megnyitáskor feloldást kér, és a bezárásig feloldva marad.";
-"Set a passcode on your iPhone to lock xpenses." = "Állítson be jelkódot az iPhone-on az xpenses zárolásához.";

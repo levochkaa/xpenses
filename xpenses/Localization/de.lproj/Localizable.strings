@@ -770,11 +770,16 @@
 "Try for %@" = "Für %@ testen";
 
 // App lock
-"Lock with %@" = "Mit %@ sperren";
-"Lock with passcode" = "Mit Code sperren";
+"Passcode lock" = "Codesperre";
+"Change passcode" = "Code ändern";
 "Unlock with %@" = "Mit %@ entsperren";
-"Unlock with passcode" = "Mit Code entsperren";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpenses fragt beim Öffnen nach dem Code und bleibt entsperrt, bis du die App schließt.";
+"Enter passcode" = "Code eingeben";
+"Forgot passcode?" = "Code vergessen?";
+"Enter a new passcode" = "Neuen Code eingeben";
+"Repeat the passcode" = "Code wiederholen";
+"The passcodes didn't match. Try again." = "Die Codes stimmen nicht überein. Erneut versuchen.";
+"Passcode" = "Code";
+"%lld of %lld" = "%lld von %lld";
+"Turn sections on or off and drag them to change the order." = "Schalte Bereiche ein oder aus und ziehe sie, um die Reihenfolge zu ändern.";
 "Unlock xpenses" = "xpenses entsperren";
-"Lock xpenses" = "xpenses sperren";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses fragt beim Öffnen nach dem Entsperren und bleibt entsperrt, bis du die App schließt.";
-"Set a passcode on your iPhone to lock xpenses." = "Lege auf deinem iPhone einen Code fest, um xpenses zu sperren.";

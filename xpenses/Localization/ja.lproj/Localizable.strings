@@ -769,11 +769,16 @@
 "Try for %@" = "%@でお試し";
 
 // App lock
-"Lock with %@" = "%@でロック";
-"Lock with passcode" = "パスコードでロック";
+"Passcode lock" = "パスコードロック";
+"Change passcode" = "パスコードを変更";
 "Unlock with %@" = "%@でロック解除";
-"Unlock with passcode" = "パスコードでロック解除";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "xpensesを開くとパスコードの入力を求められます。閉じるまでロック解除されたままになります。";
+"Enter passcode" = "パスコードを入力";
+"Forgot passcode?" = "パスコードをお忘れですか?";
+"Enter a new passcode" = "新しいパスコードを入力";
+"Repeat the passcode" = "パスコードを再入力";
+"The passcodes didn't match. Try again." = "パスコードが一致しません。もう一度お試しください。";
+"Passcode" = "パスコード";
+"%lld of %lld" = "%2$lld桁中%1$lld桁";
+"Turn sections on or off and drag them to change the order." = "セクションのオン/オフを切り替えたり、ドラッグして並び替えたりできます。";
 "Unlock xpenses" = "xpensesのロックを解除";
-"Lock xpenses" = "xpensesをロック";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpensesを開くとロック解除を求められ、閉じるまで解除されたままになります。";
-"Set a passcode on your iPhone to lock xpenses." = "xpensesをロックするには、iPhoneでパスコードを設定してください。";

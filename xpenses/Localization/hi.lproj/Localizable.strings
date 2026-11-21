@@ -776,11 +776,16 @@
 "Try for %@" = "%@ में आज़माएँ";
 
 // App lock
-"Lock with %@" = "%@ से लॉक करें";
-"Lock with passcode" = "पासकोड से लॉक करें";
+"Passcode lock" = "पासकोड लॉक";
+"Change passcode" = "पासकोड बदलें";
 "Unlock with %@" = "%@ से अनलॉक करें";
-"Unlock with passcode" = "पासकोड से अनलॉक करें";
+"xpenses asks for the passcode when it opens and stays unlocked until you close it." = "खुलने पर xpenses पासकोड माँगता है और जब तक आप इसे बंद नहीं करते, यह अनलॉक रहता है।";
+"Enter passcode" = "पासकोड दर्ज करें";
+"Forgot passcode?" = "पासकोड भूल गए?";
+"Enter a new passcode" = "नया पासकोड दर्ज करें";
+"Repeat the passcode" = "पासकोड दोहराएँ";
+"The passcodes didn't match. Try again." = "पासकोड मेल नहीं खाए। फिर से कोशिश करें।";
+"Passcode" = "पासकोड";
+"%lld of %lld" = "%2$lld में से %1$lld";
+"Turn sections on or off and drag them to change the order." = "सेक्शन चालू या बंद करें और क्रम बदलने के लिए उन्हें ड्रैग करें।";
 "Unlock xpenses" = "xpenses अनलॉक करें";
-"Lock xpenses" = "xpenses लॉक करें";
-"xpenses asks to unlock when it opens and stays unlocked until you close it." = "खुलने पर xpenses अनलॉक करने के लिए कहता है और आपके बंद करने तक अनलॉक रहता है।";
-"Set a passcode on your iPhone to lock xpenses." = "xpenses को लॉक करने के लिए अपने iPhone पर पासकोड सेट करें।";
