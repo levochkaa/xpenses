@@ -263,9 +263,11 @@ struct PaywallView: View {
             .background(.white, in: .rect(cornerRadius: 5))
     }
 
-    /// A price in the store's currency, without ".00" when it is whole: "$25", "399 ₽", "$24.99".
+    /// A price in the store's currency, without ".00" when it is whole: "$25", "399 ₽", "$24.99". The currency's
+    /// own sign stands where the locale writes its code, as in `Money.format`: "₽349" in English, not "RUB 349".
     static func price(_ value: Decimal, _ product: Product) -> String {
-        price(value, style: product.priceFormatStyle)
+        let style = product.priceFormatStyle
+        return price(value, style: Money.usesNarrowSymbol(style.currencyCode) ? style.presentation(.narrow) : style)
     }
 
     static func price(_ value: Decimal, style: Decimal.FormatStyle.Currency) -> String {
