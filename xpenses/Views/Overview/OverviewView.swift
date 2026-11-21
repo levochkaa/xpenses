@@ -163,7 +163,10 @@ struct OverviewView: View {
                         .buttonStyle(.plain)
                     }
                 }
-                .card(padding: 14)
+                // The rows' own 10 pt make up the rest of 14 above and below, as at the sides.
+                .padding(.horizontal, 14)
+                .padding(.vertical, 4)
+                .card(padding: 0)
             }
         }
     }
