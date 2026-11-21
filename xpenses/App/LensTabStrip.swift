@@ -517,9 +517,11 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         label.adjustsFontSizeToFitWidth = true
         label.minimumScaleFactor = 0.7
         // The layer fades the title, and `alpha` stays 1: UIKit takes a new label's `alpha` from its layer's opacity
-        // and draws the text with it.
+        // and draws the text with it. Outside a hold the title is also hidden: UIKit sets the layer's opacity back
+        // from `alpha` when the strip comes back to a window.
         label.layer.opacity = 0
         label.alpha = 1
+        label.isHidden = true
         label.isAccessibilityElement = false
         // Clear by its layer alone, the title would still count as on screen; the tab buttons carry the titles.
         label.accessibilityElementsHidden = true
@@ -951,6 +953,9 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
             for view in driven.joined() {
                 view.layer.removeAllAnimations()
             }
+            for label in titleLabels + selectedTitleLabels {
+                label.isHidden = false
+            }
             lift()
             layoutCapsule()
             placeSelection(springDuration: Self.springDuration)
@@ -1051,6 +1056,14 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         holdLink = nil
         hold = nil
         // The titles fade first, on their own curve, as the system's do; the spring below leaves their opacity alone.
+        CATransaction.begin()
+        CATransaction.setCompletionBlock { [weak self] in
+            // A hold that started during the fade keeps its titles.
+            guard let self, hold == nil else { return }
+            for label in titleLabels + selectedTitleLabels {
+                label.isHidden = true
+            }
+        }
         for label in titleLabels + selectedTitleLabels {
             let fade = CABasicAnimation(keyPath: "opacity")
             fade.fromValue = label.layer.presentation()?.opacity ?? label.layer.opacity
@@ -1060,6 +1073,7 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
             label.layer.opacity = 0
             label.layer.add(fade, forKey: "fade")
         }
+        CATransaction.commit()
         UIView.animate(
             springDuration: Self.springDuration,
             bounce: 0,
