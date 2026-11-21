@@ -515,8 +515,13 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         label.textAlignment = .center
         label.adjustsFontSizeToFitWidth = true
         label.minimumScaleFactor = 0.7
-        label.alpha = 0
+        // The layer fades the title, and `alpha` stays 1: UIKit takes a new label's `alpha` from its layer's opacity
+        // and draws the text with it.
+        label.layer.opacity = 0
+        label.alpha = 1
         label.isAccessibilityElement = false
+        // Clear by its layer alone, the title would still count as on screen; the tab buttons carry the titles.
+        label.accessibilityElementsHidden = true
         container.addSubview(label)
         return label
     }
@@ -685,7 +690,7 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         labelsView.frame = stripView.bounds
 
         let itemScale = hold.map { 1 + (LensTabHold.liftedItemScale - 1) * $0.press.value } ?? 1
-        let titleAlpha = hold.map { min(1, max(0, $0.expand.value * 2.5)) } ?? 0
+        let titleAlpha = hold.map { Float(min(1, max(0, $0.expand.value * 2.5))) } ?? 0
         for (index, frame) in segmentFrames.enumerated() where buttons.indices.contains(index) {
             var center = CGPoint(x: frame.midX, y: frame.midY)
             var transform = CGAffineTransform.identity
@@ -705,8 +710,9 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
             for label in [titleLabels[index], selectedTitleLabels[index]] {
                 label.center = CGPoint(x: center.x, y: center.y + LensTabHold.titleOffset * itemScale)
                 label.transform = CGAffineTransform(scaleX: itemScale, y: itemScale)
-                // UIKit adds a second animation of the alpha to the first, so the release's fade stays its only one.
-                if label.alpha != titleAlpha { label.alpha = titleAlpha }
+                // By the layer: a label's `alpha` reached the screen only with the next layout pass, which the tab
+                // switch holds back, so the titles stood through the release's fade and then vanished.
+                if label.layer.opacity != titleAlpha { label.layer.opacity = titleAlpha }
             }
         }
     }
@@ -792,7 +798,13 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
 
     private func choose(_ index: Int) {
         select(index, animated: true)
-        onSelect?(index)
+        // The tab switch stalls the main thread. Reported at once, it ran before this pass committed its
+        // animations, so the lens and a released hold stood still through the stall and then jumped; committed
+        // first, they run in the render server while the new tab is built.
+        DispatchQueue.main.async { [weak self] in
+            CATransaction.flush()
+            self?.onSelect?(index)
+        }
     }
 
     private func lift() {
@@ -1038,15 +1050,15 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         holdLink?.invalidate()
         holdLink = nil
         hold = nil
-        // The titles fade first, on their own curve, as the system's do; the spring below leaves their alpha alone.
-        UIView.animate(
-            withDuration: Self.holdTitleFadeDuration,
-            delay: 0,
-            options: [.curveEaseInOut, .beginFromCurrentState, .allowUserInteraction],
-        ) {
-            for label in self.titleLabels + self.selectedTitleLabels {
-                label.alpha = 0
-            }
+        // The titles fade first, on their own curve, as the system's do; the spring below leaves their opacity alone.
+        for label in titleLabels + selectedTitleLabels {
+            let fade = CABasicAnimation(keyPath: "opacity")
+            fade.fromValue = label.layer.presentation()?.opacity ?? label.layer.opacity
+            fade.toValue = 0
+            fade.duration = Self.holdTitleFadeDuration
+            fade.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            label.layer.opacity = 0
+            label.layer.add(fade, forKey: "fade")
         }
         UIView.animate(
             springDuration: Self.springDuration,
@@ -1120,7 +1132,9 @@ private final class LensTabButton: UIButton {
     func setSelected(_ isSelected: Bool, animated: Bool) {
         accessibilityTraits = isSelected ? [.button, .selected] : .button
         guard self.isSelected != isSelected else { return }
-        guard animated else {
+        // Under a lens both states draw the same image, and a cross-dissolve of a moving tab leaves its old frame's
+        // image behind as a ghost while a released hold springs back.
+        guard animated, image(for: .normal) !== image(for: .selected) else {
             self.isSelected = isSelected
             return
         }
