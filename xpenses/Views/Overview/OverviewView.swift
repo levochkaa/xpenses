@@ -7,12 +7,15 @@ import SwiftUI
 // MARK: - OverviewView
 
 struct OverviewView: View {
+    @AppStorage(OverviewLayout.orderKey, store: .shared) private var storedOrder = ""
+    @AppStorage(OverviewLayout.hiddenKey, store: .shared) private var storedHidden = ""
     @Environment(\.library) private var library
     @State private var router = Router.shared
     @State private var budget = Budget.shared
     @State private var showWallets = false
     @State private var editWallet: Wallet?
     @State private var addWallet = false
+    @State private var editing = false
 
     private var month: [WalletTransaction] { library.transactions(in: .month()) }
     private var spent: Double { library.spent(month) }
@@ -33,12 +36,10 @@ struct OverviewView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 24) {
-                    BalanceCard(spent: spent, earned: earned)
-                    QuickEntryField()
-                    walletsSection
-                    WeekChart()
-                    topCategories
-                    recent
+                    let hidden = OverviewLayout.hidden(storedHidden)
+                    ForEach(OverviewLayout.order(storedOrder).filter { !hidden.contains($0) }) { section in
+                        self.section(section)
+                    }
                 }
                 .padding(.horizontal)
                 .padding(.bottom, 32)
@@ -47,12 +48,17 @@ struct OverviewView: View {
             .navigationTitle(Date.now.formatted(.dateTime.month(.wide)).sentenceCased)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
+                    Button("Edit", systemImage: "slider.horizontal.3") { editing = true }
+                }
+                ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                ToolbarItem(placement: .topBarTrailing) {
                     Button("Wallets", systemImage: "wallet.bifold") { showWallets = true }
                 }
             }
             .navigationDestination(isPresented: $showWallets) { WalletsView() }
             .sheet(item: $editWallet) { WalletEditor(wallet: $0) }
             .sheet(isPresented: $addWallet) { WalletEditor(wallet: nil) }
+            .sheet(isPresented: $editing) { OverviewEditor() }
         }
     }
 
@@ -161,14 +167,25 @@ struct OverviewView: View {
             }
         }
     }
+
+    @ViewBuilder private func section(_ section: OverviewSection) -> some View {
+        switch section {
+        case .balance: BalanceCard(spent: spent, earned: earned)
+        case .quickAdd: QuickEntryField()
+        case .wallets: walletsSection
+        case .week: WeekChart()
+        case .categories: topCategories
+        case .recent: recent
+        }
+    }
 }
 
 // MARK: - BalanceCard
 
 private struct BalanceCard: View {
+    @AppStorage("balanceHidden", store: .shared) private var hidden = false
     @Environment(\.library) private var library
     @State private var budget = Budget.shared
-    @AppStorage("balanceHidden", store: .shared) private var hidden = false
 
     let spent: Double
     let earned: Double
