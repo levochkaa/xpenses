@@ -768,3 +768,13 @@
 "Subcategory" = "Unterkategorie";
 "Subscribe" = "Abonnieren";
 "Try for %@" = "Für %@ testen";
+
+// App lock
+"Lock with %@" = "Mit %@ sperren";
+"Lock with passcode" = "Mit Code sperren";
+"Unlock with %@" = "Mit %@ entsperren";
+"Unlock with passcode" = "Mit Code entsperren";
+"Unlock xpenses" = "xpenses entsperren";
+"Lock xpenses" = "xpenses sperren";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses fragt beim Öffnen nach dem Entsperren und bleibt entsperrt, bis du die App schließt.";
+"Set a passcode on your iPhone to lock xpenses." = "Lege auf deinem iPhone einen Code fest, um xpenses zu sperren.";

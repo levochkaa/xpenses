@@ -774,3 +774,13 @@
 "Subcategory" = "Podkategorie";
 "Subscribe" = "Předplatit";
 "Try for %@" = "Vyzkoušet za %@";
+
+// App lock
+"Lock with %@" = "Zamknout pomocí %@";
+"Lock with passcode" = "Zamknout kódem";
+"Unlock with %@" = "Odemknout pomocí %@";
+"Unlock with passcode" = "Odemknout kódem";
+"Unlock xpenses" = "Odemknout xpenses";
+"Lock xpenses" = "Zamknout xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "Aplikace xpenses při otevření požádá o odemknutí a zůstane odemčená, dokud ji nezavřete.";
+"Set a passcode on your iPhone to lock xpenses." = "Pro zamknutí xpenses si na iPhonu nastavte kód.";

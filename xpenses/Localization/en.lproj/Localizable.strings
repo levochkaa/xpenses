@@ -781,3 +781,13 @@
 "Subcategory" = "Subcategory";
 "Subscribe" = "Subscribe";
 "Try for %@" = "Try for %@";
+
+// App lock
+"Lock with %@" = "Lock with %@";
+"Lock with passcode" = "Lock with passcode";
+"Unlock with %@" = "Unlock with %@";
+"Unlock with passcode" = "Unlock with passcode";
+"Unlock xpenses" = "Unlock xpenses";
+"Lock xpenses" = "Lock xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses asks to unlock when it opens and stays unlocked until you close it.";
+"Set a passcode on your iPhone to lock xpenses." = "Set a passcode on your iPhone to lock xpenses.";

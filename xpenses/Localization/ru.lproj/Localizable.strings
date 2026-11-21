@@ -781,3 +781,13 @@
 "Subcategory" = "Подкатегория";
 "Subscribe" = "Подписаться";
 "Try for %@" = "Попробовать за %@";
+
+// App lock
+"Lock with %@" = "Блокировать с %@";
+"Lock with passcode" = "Блокировать код-паролем";
+"Unlock with %@" = "Разблокировать с %@";
+"Unlock with passcode" = "Разблокировать код-паролем";
+"Unlock xpenses" = "Разблокировать xpenses";
+"Lock xpenses" = "Заблокировать xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses запрашивает разблокировку при открытии и остается разблокированным, пока вы его не закроете.";
+"Set a passcode on your iPhone to lock xpenses." = "Задайте код-пароль на iPhone, чтобы заблокировать xpenses.";

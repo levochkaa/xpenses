@@ -781,3 +781,13 @@
 "Subcategory" = "فئة فرعية";
 "Subscribe" = "اشترك";
 "Try for %@" = "جرّب مقابل %@";
+
+// App lock
+"Lock with %@" = "القفل باستخدام %@";
+"Lock with passcode" = "القفل برمز الدخول";
+"Unlock with %@" = "فتح القفل باستخدام %@";
+"Unlock with passcode" = "فتح القفل برمز الدخول";
+"Unlock xpenses" = "فتح قفل xpenses";
+"Lock xpenses" = "قفل xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "يطلب xpenses فتح القفل عند فتحه، ويبقى مفتوحًا حتى تغلقه.";
+"Set a passcode on your iPhone to lock xpenses." = "عيّن رمز دخول على iPhone لقفل xpenses.";

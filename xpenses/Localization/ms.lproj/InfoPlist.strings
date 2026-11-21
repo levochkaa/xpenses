@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses mendengar apabila anda menambah perbelanjaan dengan suara. Audio kekal pada iPhone anda.";
 "NSSpeechRecognitionUsageDescription" = "Hanya untuk bahasa yang tidak dapat dikenali sendiri oleh iPhone anda: pelayan Apple akan menukar pertuturan anda kepada teks.";
+"NSFaceIDUsageDescription" = "xpenses meminta Face ID apabila dibuka jika anda mengaktifkan kunci dalam Seting.";

@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "Az xpenses figyel, amikor hanggal adsz hozzá kiadást. A hang az iPhone-odon marad.";
 "NSSpeechRecognitionUsageDescription" = "Csak azokhoz a nyelvekhez, amelyeket az iPhone nem ismer fel magától: ilyenkor az Apple szerverei alakítják szöveggé, amit mondasz.";
+"NSFaceIDUsageDescription" = "Az xpenses megnyitáskor Face ID-t kér, ha bekapcsolja a zárolást a Beállításokban.";

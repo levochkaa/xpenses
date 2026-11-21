@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "يستمع xpenses عندما تضيف مصروفًا بالصوت. يبقى الصوت على iPhone الخاص بك.";
 "NSSpeechRecognitionUsageDescription" = "فقط للغات التي لا يستطيع iPhone التعرّف عليها بنفسه: عندها تحوّل خوادم Apple ما تقوله إلى نص.";
+"NSFaceIDUsageDescription" = "يطلب xpenses استخدام Face ID عند فتحه إذا شغّلت القفل في الإعدادات.";

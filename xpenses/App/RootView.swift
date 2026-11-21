@@ -8,6 +8,7 @@ import SwiftUI
 struct RootView: View {
     @AppStorage("firstLaunchViewShown", store: .shared) private var onboarded = false
     @AppStorage("colorScheme", store: .shared) private var scheme = AppColorScheme.automatic
+    @State private var lock = AppLock.shared
 
     var body: some View {
         ZStack {
@@ -22,13 +23,22 @@ struct RootView: View {
             #endif
         }
         .animation(.smooth(duration: 0.4), value: onboarded)
+        .animation(.smooth(duration: 0.4), value: lock.isLocked)
+        // Here and not in `MainView`, which a locked launch doesn't build: a widget's link opens its screen once
+        // the app is unlocked.
+        .onOpenURL { url in
+            if let link = DeepLink(url: url) { Router.shared.open(link) }
+        }
         .preferredColorScheme(scheme.colorScheme)
         .tint(.brand)
     }
 
     private var content: some View {
         ZStack {
-            if onboarded || Persistence.isDemo {
+            if lock.isLocked {
+                LockView()
+                    .transition(.opacity)
+            } else if onboarded || Persistence.isDemo {
                 MainView()
                     .transition(.opacity)
             } else {

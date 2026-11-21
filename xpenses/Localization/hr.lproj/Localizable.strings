@@ -777,3 +777,13 @@
 "Subcategory" = "Potkategorija";
 "Subscribe" = "Pretplati se";
 "Try for %@" = "Isprobaj za %@";
+
+// App lock
+"Lock with %@" = "Zaključaj uz %@";
+"Lock with passcode" = "Zaključaj šifrom";
+"Unlock with %@" = "Otključaj uz %@";
+"Unlock with passcode" = "Otključaj šifrom";
+"Unlock xpenses" = "Otključaj xpenses";
+"Lock xpenses" = "Zaključaj xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses traži otključavanje pri otvaranju i ostaje otključan dok ga ne zatvorite.";
+"Set a passcode on your iPhone to lock xpenses." = "Postavite šifru na iPhoneu da biste zaključali xpenses.";

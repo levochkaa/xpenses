@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses hört zu, wenn Sie eine Ausgabe per Sprache hinzufügen. Die Aufnahme bleibt auf Ihrem iPhone.";
 "NSSpeechRecognitionUsageDescription" = "Nur für Sprachen, die Ihr iPhone nicht selbst erkennt: Dann wandeln die Server von Apple das Gesagte in Text um.";
+"NSFaceIDUsageDescription" = "xpenses fragt beim Öffnen nach Face ID, wenn du die Sperre in den Einstellungen aktivierst.";

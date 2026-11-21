@@ -769,3 +769,13 @@
 "Subcategory" = "Subkategori";
 "Subscribe" = "Langgan";
 "Try for %@" = "Cuba dengan %@";
+
+// App lock
+"Lock with %@" = "Kunci dengan %@";
+"Lock with passcode" = "Kunci dengan kod laluan";
+"Unlock with %@" = "Buka kunci dengan %@";
+"Unlock with passcode" = "Buka kunci dengan kod laluan";
+"Unlock xpenses" = "Buka kunci xpenses";
+"Lock xpenses" = "Kunci xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses meminta untuk membuka kunci apabila dibuka dan kekal tidak dikunci sehingga anda menutupnya.";
+"Set a passcode on your iPhone to lock xpenses." = "Setkan kod laluan pada iPhone anda untuk mengunci xpenses.";

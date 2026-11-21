@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses t’escolta quan afegeixes una despesa per veu. L’àudio es queda al teu iPhone.";
 "NSSpeechRecognitionUsageDescription" = "Només per als idiomes que l’iPhone no pot reconèixer tot sol: llavors els servidors d’Apple converteixen el que dius en text.";
+"NSFaceIDUsageDescription" = "xpenses demana Face ID quan s'obre si actives el bloqueig a Configuració.";

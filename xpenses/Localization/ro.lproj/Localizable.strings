@@ -777,3 +777,13 @@
 "Subcategory" = "Subcategorie";
 "Subscribe" = "Abonează-te";
 "Try for %@" = "Încearcă pentru %@";
+
+// App lock
+"Lock with %@" = "Blochează cu %@";
+"Lock with passcode" = "Blochează cu cod de acces";
+"Unlock with %@" = "Deblochează cu %@";
+"Unlock with passcode" = "Deblochează cu cod de acces";
+"Unlock xpenses" = "Deblochează xpenses";
+"Lock xpenses" = "Blochează xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses cere deblocarea la deschidere și rămâne deblocată până o închizi.";
+"Set a passcode on your iPhone to lock xpenses." = "Configurează un cod de acces pe iPhone pentru a bloca xpenses.";

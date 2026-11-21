@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses는 음성으로 지출을 추가할 때 소리를 듣습니다. 오디오는 iPhone에만 남습니다.";
 "NSSpeechRecognitionUsageDescription" = "iPhone이 자체적으로 인식할 수 없는 언어에만 사용되며, 이 경우 Apple 서버가 말한 내용을 텍스트로 변환합니다.";
+"NSFaceIDUsageDescription" = "설정에서 잠금을 켜면 xpenses를 열 때 Face ID를 요청합니다.";

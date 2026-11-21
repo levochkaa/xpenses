@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "以語音新增支出時，xpenses會聆聽你的聲音。音訊只保留在你的iPhone上。";
 "NSSpeechRecognitionUsageDescription" = "僅用於 iPhone 無法自行辨識的語言：此時由 Apple 伺服器將你說的話轉換為文字。";
+"NSFaceIDUsageDescription" = "若你在「設定」中開啟鎖定，開啟 xpenses 時會要求使用 Face ID。";

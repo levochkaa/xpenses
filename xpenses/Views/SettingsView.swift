@@ -20,6 +20,7 @@ struct SettingsView: View {
     @State private var store = Store.shared
     @State private var budget = Budget.shared
     @State private var router = Router.shared
+    @State private var lock = AppLock.shared
     @State private var liveActivity = AppSync.liveActivityEnabled
     @State private var voiceAllowed = VoiceEntryController.hasPermissions
     @State private var voiceLanguages = VoiceLanguages.recognizer
@@ -44,6 +45,9 @@ struct SettingsView: View {
             },
         )
     }
+
+    /// An iPhone without a passcode can't turn the lock on; a lock it already has can still be turned off.
+    private var canLock: Bool { lock.canLock || lock.isEnabled }
 
     private var importTitle: String {
         guard let summary = pendingImport?.summary else { return "" }
@@ -171,6 +175,20 @@ struct SettingsView: View {
                             row("Remove example transactions", symbol: "wand.and.stars", color: .expense) { EmptyView()
                             }
                         }
+                    }
+                }
+
+                Section {
+                    let method = lock.method
+                    Toggle(isOn: .init(get: { lock.isEnabled }, set: { on in Task { await lock.setEnabled(on) } })) {
+                        row(method.lockTitle, symbol: method.symbol, color: .income) { EmptyView() }
+                    }
+                    .disabled(!canLock)
+                } footer: {
+                    if canLock {
+                        Text("xpenses asks to unlock when it opens and stays unlocked until you close it.")
+                    } else {
+                        Text("Set a passcode on your iPhone to lock xpenses.")
                     }
                 }
 

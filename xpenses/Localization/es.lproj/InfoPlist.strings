@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses te escucha cuando añades un gasto por voz. El audio se queda en tu iPhone.";
 "NSSpeechRecognitionUsageDescription" = "Solo para idiomas que tu iPhone no reconoce por sí solo: entonces los servidores de Apple convierten lo que dices en texto.";
+"NSFaceIDUsageDescription" = "xpenses pide Face ID al abrirse si activas el bloqueo en Ajustes.";

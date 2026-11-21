@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses, sesle gider eklediğinizde dinler. Ses iPhone’unuzda kalır.";
 "NSSpeechRecognitionUsageDescription" = "Yalnızca iPhone’un kendi başına tanıyamadığı diller için: bu durumda söylediklerinizi Apple’ın sunucuları metne çevirir.";
+"NSFaceIDUsageDescription" = "Ayarlar'da kilidi açarsanız xpenses açıldığında Face ID ister.";

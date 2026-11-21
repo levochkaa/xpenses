@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "जब आप आवाज़ से खर्च जोड़ते हैं, तब xpenses सुनता है। ऑडियो आपके iPhone पर ही रहता है।";
 "NSSpeechRecognitionUsageDescription" = "सिर्फ़ उन भाषाओं के लिए जिन्हें आपका iPhone खुद नहीं पहचान सकता: तब Apple के सर्वर आपकी बात को टेक्स्ट में बदलते हैं।";
+"NSFaceIDUsageDescription" = "अगर आप सेटिंग्ज़ में लॉक चालू करते हैं, तो खुलने पर xpenses Face ID माँगता है।";

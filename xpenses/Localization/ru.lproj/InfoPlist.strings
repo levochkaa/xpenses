@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses слушает, когда вы добавляете расход голосом. Запись остаётся на iPhone.";
 "NSSpeechRecognitionUsageDescription" = "Только для языков, которые iPhone не распознаёт сам: тогда речь в текст переводят серверы Apple.";
+"NSFaceIDUsageDescription" = "xpenses запрашивает Face ID при открытии, если вы включили блокировку в Настройках.";

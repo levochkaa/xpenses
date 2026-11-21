@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses sluša kad dodajete trošak glasom. Zvuk ostaje na vašem iPhoneu.";
 "NSSpeechRecognitionUsageDescription" = "Samo za jezike koje iPhone ne prepoznaje sam: tada Appleovi poslužitelji pretvaraju vaš govor u tekst.";
+"NSFaceIDUsageDescription" = "xpenses traži Face ID pri otvaranju ako uključite zaključavanje u Postavkama.";

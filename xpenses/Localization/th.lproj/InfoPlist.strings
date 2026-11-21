@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses จะฟังเสียงเมื่อคุณเพิ่มค่าใช้จ่ายด้วยเสียง เสียงจะอยู่ใน iPhone ของคุณเท่านั้น";
 "NSSpeechRecognitionUsageDescription" = "ใช้เฉพาะภาษาที่ iPhone จดจำเองไม่ได้ ซึ่งในกรณีนี้เซิร์ฟเวอร์ของ Apple จะแปลงสิ่งที่คุณพูดเป็นข้อความ";
+"NSFaceIDUsageDescription" = "xpenses จะขอใช้ Face ID เมื่อเปิดแอปหากคุณเปิดการล็อคในการตั้งค่า";

@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses מאזין כשאתה מוסיף הוצאה בקול. ההקלטה נשארת ב־iPhone שלך.";
 "NSSpeechRecognitionUsageDescription" = "רק לשפות שה‑iPhone לא מזהה בעצמו: אז השרתים של Apple הופכים את מה שאתה אומר לטקסט.";
+"NSFaceIDUsageDescription" = "xpenses מבקשת Face ID בפתיחה אם הנעילה מופעלת בהגדרות.";

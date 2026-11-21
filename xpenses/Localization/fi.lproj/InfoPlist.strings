@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses kuuntelee, kun lisäät kulun puheella. Ääni pysyy iPhonessasi.";
 "NSSpeechRecognitionUsageDescription" = "Vain kielille, joita iPhone ei tunnista itse: silloin Applen palvelimet muuttavat puheesi tekstiksi.";
+"NSFaceIDUsageDescription" = "xpenses pyytää Face ID:tä avattaessa, jos laitat lukituksen päälle Asetuksissa.";

@@ -767,3 +767,13 @@
 "Subcategory" = "サブカテゴリ";
 "Subscribe" = "登録する";
 "Try for %@" = "%@でお試し";
+
+// App lock
+"Lock with %@" = "%@でロック";
+"Lock with passcode" = "パスコードでロック";
+"Unlock with %@" = "%@でロック解除";
+"Unlock with passcode" = "パスコードでロック解除";
+"Unlock xpenses" = "xpensesのロックを解除";
+"Lock xpenses" = "xpensesをロック";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpensesを開くとロック解除を求められ、閉じるまで解除されたままになります。";
+"Set a passcode on your iPhone to lock xpenses." = "xpensesをロックするには、iPhoneでパスコードを設定してください。";

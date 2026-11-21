@@ -765,3 +765,13 @@
 "Subcategory" = "Підкатегорія";
 "Subscribe" = "Підписатися";
 "Try for %@" = "Спробувати за %@";
+
+// App lock
+"Lock with %@" = "Замкнути з %@";
+"Lock with passcode" = "Замкнути кодом допуску";
+"Unlock with %@" = "Відімкнути з %@";
+"Unlock with passcode" = "Відімкнути кодом допуску";
+"Unlock xpenses" = "Відімкнути xpenses";
+"Lock xpenses" = "Замкнути xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses просить відімкнути доступ під час відкриття й залишається відімкненою, доки ви її не закриєте.";
+"Set a passcode on your iPhone to lock xpenses." = "Задайте код допуску на iPhone, щоб замикати xpenses.";

@@ -779,3 +779,13 @@
 "Subcategory" = "Alaluokka";
 "Subscribe" = "Tilaa";
 "Try for %@" = "Kokeile hintaan %@";
+
+// App lock
+"Lock with %@" = "Lukitse %@:llä";
+"Lock with passcode" = "Lukitse pääsykoodilla";
+"Unlock with %@" = "Avaa %@:llä";
+"Unlock with passcode" = "Avaa pääsykoodilla";
+"Unlock xpenses" = "Avaa xpenses";
+"Lock xpenses" = "Lukitse xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses pyytää avaamaan lukituksen avattaessa ja pysyy avattuna, kunnes suljet sen.";
+"Set a passcode on your iPhone to lock xpenses." = "Lukitse xpenses asettamalla iPhoneen pääsykoodi.";

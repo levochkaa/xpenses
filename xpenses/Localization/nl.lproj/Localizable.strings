@@ -955,3 +955,13 @@
 "Subcategory" = "Subcategorie";
 "Subscribe" = "Abonneren";
 "Try for %@" = "Probeer voor %@";
+
+// App lock
+"Lock with %@" = "Vergrendel met %@";
+"Lock with passcode" = "Vergrendel met toegangscode";
+"Unlock with %@" = "Ontgrendel met %@";
+"Unlock with passcode" = "Ontgrendel met toegangscode";
+"Unlock xpenses" = "Ontgrendel xpenses";
+"Lock xpenses" = "Vergrendel xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses vraagt bij het openen om te ontgrendelen en blijft ontgrendeld tot je de app sluit.";
+"Set a passcode on your iPhone to lock xpenses." = "Stel een toegangscode in op je iPhone om xpenses te vergrendelen.";

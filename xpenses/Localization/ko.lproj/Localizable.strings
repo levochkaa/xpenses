@@ -779,3 +779,13 @@
 "Subcategory" = "하위 카테고리";
 "Subscribe" = "구독하기";
 "Try for %@" = "%@에 체험하기";
+
+// App lock
+"Lock with %@" = "%@로 잠금";
+"Lock with passcode" = "암호로 잠금";
+"Unlock with %@" = "%@로 잠금 해제";
+"Unlock with passcode" = "암호로 잠금 해제";
+"Unlock xpenses" = "xpenses 잠금 해제";
+"Lock xpenses" = "xpenses 잠그기";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses를 열 때 잠금 해제를 요청하며, 앱을 닫을 때까지 잠금이 해제된 상태로 유지됩니다.";
+"Set a passcode on your iPhone to lock xpenses." = "xpenses를 잠그려면 iPhone에서 암호를 설정하세요.";

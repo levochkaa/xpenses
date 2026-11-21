@@ -49,6 +49,8 @@ Who: one person logging their own spending several times a day, often away from 
 - Tab bar: four tabs in a glass capsule and a separate lime + the user can move left, centre or right.
 - Where the system stands its bar on the side (iPhone Duo, iOS 27.1 `verticalBarEdge`), the tabs stand in the strip it keeps for it as a column of icons, the lime + under them, at the bottom of the strip under the thumb. The system puts the toolbar buttons at the top of that strip; the column stands on their line, 6 pt inward of the strip's middle, and the + keeps as far from the bottom of the screen as from its side. The glass capsule takes its corner radius with every frame, so a released hold never shows it square.
 
+- App lock (optional, Settings): the lock screen repeats the launch screen, its background and icon in place, so a locked launch doesn't jump; one unlock button in fill ink at the bottom, since white on the dark theme's light ink reads poorly. It asks by itself on launch and on each return from the background while locked.
+
 ## Motion
 
 MOTION 1: system transitions, numeric text transitions on amounts, haptics on save and on category pick. No loops, no entrance animations. Reduce Motion is respected by the system transitions.

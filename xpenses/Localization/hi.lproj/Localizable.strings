@@ -774,3 +774,13 @@
 "Subcategory" = "उपश्रेणी";
 "Subscribe" = "सब्सक्राइब करें";
 "Try for %@" = "%@ में आज़माएँ";
+
+// App lock
+"Lock with %@" = "%@ से लॉक करें";
+"Lock with passcode" = "पासकोड से लॉक करें";
+"Unlock with %@" = "%@ से अनलॉक करें";
+"Unlock with passcode" = "पासकोड से अनलॉक करें";
+"Unlock xpenses" = "xpenses अनलॉक करें";
+"Lock xpenses" = "xpenses लॉक करें";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "खुलने पर xpenses अनलॉक करने के लिए कहता है और आपके बंद करने तक अनलॉक रहता है।";
+"Set a passcode on your iPhone to lock xpenses." = "xpenses को लॉक करने के लिए अपने iPhone पर पासकोड सेट करें।";

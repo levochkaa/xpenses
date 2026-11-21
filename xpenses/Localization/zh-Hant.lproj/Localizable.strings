@@ -779,3 +779,13 @@
 "Subcategory" = "子類別";
 "Subscribe" = "訂閱";
 "Try for %@" = "以 %@ 試用";
+
+// App lock
+"Lock with %@" = "使用 %@ 鎖定";
+"Lock with passcode" = "使用密碼鎖定";
+"Unlock with %@" = "使用 %@ 解鎖";
+"Unlock with passcode" = "使用密碼解鎖";
+"Unlock xpenses" = "解鎖 xpenses";
+"Lock xpenses" = "鎖定 xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "開啟 xpenses 時會要求解鎖，關閉前都會保持解鎖狀態。";
+"Set a passcode on your iPhone to lock xpenses." = "請在 iPhone 上設定密碼以鎖定 xpenses。";

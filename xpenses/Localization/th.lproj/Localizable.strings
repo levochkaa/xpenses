@@ -772,3 +772,13 @@
 "Subcategory" = "หมวดหมู่ย่อย";
 "Subscribe" = "สมัครสมาชิก";
 "Try for %@" = "ลองใช้ในราคา %@";
+
+// App lock
+"Lock with %@" = "ล็อคด้วย %@";
+"Lock with passcode" = "ล็อคด้วยรหัส";
+"Unlock with %@" = "ปลดล็อคด้วย %@";
+"Unlock with passcode" = "ปลดล็อคด้วยรหัส";
+"Unlock xpenses" = "ปลดล็อค xpenses";
+"Lock xpenses" = "ล็อค xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses จะขอให้ปลดล็อคเมื่อเปิดแอป และจะปลดล็อคอยู่จนกว่าคุณจะปิดแอป";
+"Set a passcode on your iPhone to lock xpenses." = "ตั้งรหัสบน iPhone ของคุณเพื่อล็อค xpenses";

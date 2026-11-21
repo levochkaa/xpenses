@@ -778,3 +778,13 @@
 "Subcategory" = "Danh mục con";
 "Subscribe" = "Đăng ký";
 "Try for %@" = "Dùng thử với %@";
+
+// App lock
+"Lock with %@" = "Khóa bằng %@";
+"Lock with passcode" = "Khóa bằng mật mã";
+"Unlock with %@" = "Mở khóa bằng %@";
+"Unlock with passcode" = "Mở khóa bằng mật mã";
+"Unlock xpenses" = "Mở khóa xpenses";
+"Lock xpenses" = "Khóa xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses yêu cầu mở khóa khi mở và giữ trạng thái mở khóa cho đến khi bạn đóng ứng dụng.";
+"Set a passcode on your iPhone to lock xpenses." = "Đặt mật mã trên iPhone để khóa xpenses.";

@@ -774,3 +774,13 @@
 "Subcategory" = "תת־קטגוריה";
 "Subscribe" = "הרשמה למינוי";
 "Try for %@" = "לנסות ב־%@";
+
+// App lock
+"Lock with %@" = "נעילה באמצעות %@";
+"Lock with passcode" = "נעילה באמצעות קוד גישה";
+"Unlock with %@" = "ביטול נעילה באמצעות %@";
+"Unlock with passcode" = "ביטול נעילה באמצעות קוד גישה";
+"Unlock xpenses" = "ביטול הנעילה של xpenses";
+"Lock xpenses" = "נעילת xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses מבקשת לבטל נעילה בפתיחה ונשארת פתוחה עד לסגירתה.";
+"Set a passcode on your iPhone to lock xpenses." = "יש להגדיר קוד גישה ב-iPhone כדי לנעול את xpenses.";

@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses lytter når du legger til en utgift med stemmen. Lyden blir på iPhonen din.";
 "NSSpeechRecognitionUsageDescription" = "Bare for språk iPhone ikke kan gjenkjenne selv: Da gjør Apples servere om det du sier, til tekst.";
+"NSFaceIDUsageDescription" = "xpenses ber om Face ID når den åpnes hvis du slår på låsen i Innstillinger.";

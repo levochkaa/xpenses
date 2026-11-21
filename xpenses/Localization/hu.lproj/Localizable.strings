@@ -770,3 +770,13 @@
 "Subcategory" = "Alkategória";
 "Subscribe" = "Előfizetés";
 "Try for %@" = "Kipróbálás: %@";
+
+// App lock
+"Lock with %@" = "Zárolás %@ használatával";
+"Lock with passcode" = "Zárolás jelkóddal";
+"Unlock with %@" = "Feloldás %@ használatával";
+"Unlock with passcode" = "Feloldás jelkóddal";
+"Unlock xpenses" = "Az xpenses feloldása";
+"Lock xpenses" = "Az xpenses zárolása";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "Az xpenses megnyitáskor feloldást kér, és a bezárásig feloldva marad.";
+"Set a passcode on your iPhone to lock xpenses." = "Állítson be jelkódot az iPhone-on az xpenses zárolásához.";

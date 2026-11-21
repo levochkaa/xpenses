@@ -2,3 +2,4 @@
 
 "NSMicrophoneUsageDescription" = "xpenses lắng nghe khi bạn thêm chi tiêu bằng giọng nói. Âm thanh chỉ ở trên iPhone của bạn.";
 "NSSpeechRecognitionUsageDescription" = "Chỉ dành cho những ngôn ngữ iPhone không tự nhận dạng được: khi đó máy chủ của Apple sẽ chuyển lời nói của bạn thành văn bản.";
+"NSFaceIDUsageDescription" = "xpenses yêu cầu Face ID khi mở ứng dụng nếu bạn bật khóa trong Cài đặt.";

@@ -771,3 +771,13 @@
 "Subcategory" = "Underkategori";
 "Subscribe" = "Prenumerera";
 "Try for %@" = "Prova för %@";
+
+// App lock
+"Lock with %@" = "Lås med %@";
+"Lock with passcode" = "Lås med lösenkod";
+"Unlock with %@" = "Lås upp med %@";
+"Unlock with passcode" = "Lås upp med lösenkod";
+"Unlock xpenses" = "Lås upp xpenses";
+"Lock xpenses" = "Lås xpenses";
+"xpenses asks to unlock when it opens and stays unlocked until you close it." = "xpenses ber dig låsa upp när den öppnas och förblir upplåst tills du stänger den.";
+"Set a passcode on your iPhone to lock xpenses." = "Ställ in en lösenkod på din iPhone för att låsa xpenses.";

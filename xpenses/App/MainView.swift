@@ -66,9 +66,6 @@ struct MainView: View {
             PaywallView(feature: nil)
         }
         .environment(\.library, library)
-        .onOpenURL { url in
-            if let link = DeepLink(url: url) { router.open(link) }
-        }
         .task {
             if !Persistence.isDemo { Dedupe.run() }
             await VoiceEntryController.shared.endStaleActivities()
