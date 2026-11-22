@@ -189,13 +189,13 @@ struct PasscodeEntry<Accessory: View>: View {
     @State private var code = ""
     @State private var refusals = 0
 
-    private var keyHeight: CGFloat { compact ? 44 : 64 }
-
     let title: LocalizedStringResource
     var message: LocalizedStringResource?
     var compact = false
     let onComplete: (String) -> Bool
     @ViewBuilder var accessory: Accessory
+
+    private var keyHeight: CGFloat { compact ? 44 : 64 }
 
     var body: some View {
         let layout = compact
@@ -250,22 +250,23 @@ struct PasscodeEntry<Accessory: View>: View {
                 GridRow { ForEach(row, id: \.self) { digit($0) } }
             }
             GridRow {
-                accessory
+                // A cell even when the accessory is empty (no Face ID), or the 0 moves into its place.
+                Color.clear
                     .frame(maxWidth: .infinity)
                     .frame(height: keyHeight)
+                    .overlay { accessory }
                 digit("0")
                 Button {
                     code = String(code.dropLast())
                 } label: {
                     Image(systemName: "delete.left")
                         .font(.system(size: 24, weight: .medium))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(code.isEmpty ? .tertiary : .primary)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .contentShape(.rect)
                 }
                 .frame(height: keyHeight)
                 .accessibilityLabel(Text("Delete"))
-                .opacity(code.isEmpty ? 0 : 1)
                 .disabled(code.isEmpty)
             }
         }
