@@ -6,7 +6,8 @@ import SwiftUI
 
 /// A block of the Overview screen the user can hide and move.
 enum OverviewSection: String, CaseIterable, Identifiable {
-    case balance, quickAdd, wallets, week, categories, recent
+    /// In the default order.
+    case balance, quickAdd, recent, wallets, week, categories
 
     var id: String { rawValue }
 

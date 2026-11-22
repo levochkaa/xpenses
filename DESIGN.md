@@ -50,7 +50,7 @@ Who: one person logging their own spending several times a day, often away from 
 - Where the system stands its bar on the side (iPhone Duo, iOS 27.1 `verticalBarEdge`), the tabs stand in the strip it keeps for it as a column of icons, the lime + under them, at the bottom of the strip under the thumb. The system puts the toolbar buttons at the top of that strip; the column stands on their line, 6 pt inward of the strip's middle, and the + keeps as far from the bottom of the screen as from its side. The glass capsule takes its corner radius with every frame, so a released hold never shows it square.
 
 - App lock (optional, Settings): the app's own 4-digit passcode, Face ID or Touch ID asked first. The pad uses the editor's keys (solid, radius 18, rounded digits) and ink dots; a wrong code shakes the dots with an error haptic. The biometric button sits left of 0 and delete right of it, as on the system pad. "Forgot passcode?" falls back to the iPhone passcode. In landscape the title and dots stand beside the pad.
-- Overview: the user hides and reorders its sections (balance, quick add, wallets, last 7 days, top categories, recent) from the toolbar's edit button; sections a later version adds come in at the end, shown.
+- Overview: the user hides and reorders its sections (by default balance, quick add, recent, wallets, last 7 days, top categories) from the toolbar's edit button; sections a later version adds come in at the end, shown.
 
 ## Motion
 
