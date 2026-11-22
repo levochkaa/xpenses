@@ -26,3 +26,9 @@ fastlane/screenshot-sets/
 *.certSigningRequest
 selfIdentity.plist
 __pycache__/
+
+# Private: App Review contacts, App Store keywords and ASO research, another app's screenshots.
+fastlane/metadata/review_information/
+fastlane/metadata/*/keywords.txt
+docs/aso/
+docs/reference/money-flow/
