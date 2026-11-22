@@ -1,3 +1,6 @@
-• Siffertangentbordet börjar nu med 1 2 3, som telefonen. Föredrar du 7 8 9? Byt i Inställningar
-• iPhone Duo: flikarna flyttar till sidoremsan under klockan; håll på dem för att se namnen
-• iPhone Duo: när du skriver en anteckning knuffas beloppet inte längre åt sidan
+• Underkategorier: välj en som en bricka efter att du valt kategori. Summor, diagram och widgetar räknar in dem i huvudkategorin; ZenMoney-importer behåller dem (”mat / livsmedel”)
+• Lösenkodslås i Inställningar: lås upp med Face ID, Touch ID eller en 4-siffrig lösenkod vid start tills du stänger xpenses. Glömt den? Din iPhone-lösenkod öppnar appen
+• Översikt: tryck på Redigera i verktygsfältet för att välja sektioner och dra för att ändra ordning
+• Snabbtillägg: diktera i Översikt; att skriva ”40 mat” kopierar inte längre kategorin till anteckningen
+• Snabbare att byta flik
+• iPhone Duo: sidoflikarna flimrar inte längre fyrkantigt när du släpper

@@ -1,3 +1,6 @@
-• O teclado numérico agora começa com 1 2 3, como o telefone. Prefere 7 8 9? Mude em Ajustes
-• iPhone Duo: as abas passam para a faixa lateral abaixo do relógio; mantenha pressionado para ver os nomes
-• iPhone Duo: digitar uma nota não empurra mais o valor para o lado
+• Subcategorias: escolha uma etiqueta após selecionar a categoria. Totais, gráficos e widgets somam tudo na categoria principal; importações do ZenMoney mantêm a estrutura ("comida / mercado")
+• Bloqueio do app em Configurações: desbloqueie ao abrir com Face ID, Touch ID ou um código de 4 dígitos até fechar o xpenses. Esqueceu? O código do iPhone abre
+• Visão geral: toque em Editar na barra de ferramentas para escolher seções e arrastar para reordenar
+• Adição rápida: dite na Visão geral; digitar "40 comida" não copia mais a categoria para a nota
+• Trocar de aba está mais rápido
+• iPhone Duo: as abas laterais não piscam mais quadradas ao soltar

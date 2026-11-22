@@ -1,3 +1,6 @@
-• Klawiatura numeryczna zaczyna się teraz od 1 2 3, jak w telefonie. Wolisz 7 8 9? Zmień to w Ustawieniach
-• iPhone Duo: karty przeniosły się na boczny pasek pod zegarem; przytrzymaj je, by zobaczyć nazwy
-• iPhone Duo: pisanie notatki nie spycha już kwoty na bok
+• Podkategorie: wybierz jedną jako etykietę po wybraniu kategorii. Sumy, wykresy i widżety wliczają je do kategorii nadrzędnej; import z ZenMoney je zachowuje („jedzenie / zakupy”)
+• Blokada kodem w Ustawieniach: odblokuj za pomocą Face ID, Touch ID lub 4-cyfrowego kodu przy uruchomieniu, aż zamkniesz xpenses. Nie pamiętasz kodu? Otworzysz ją kodem iPhone’a
+• Przegląd: stuknij Edytuj na pasku narzędzi, aby wybrać sekcje i zmienić ich kolejność przeciąganiem
+• Szybkie dodawanie: dyktuj na ekranie Przegląd; wpisanie „40 jedzenie” nie kopiuje już kategorii do notatki
+• Przełączanie kart działa szybciej
+• iPhone Duo: boczne karty nie migają już jako kwadraty po puszczeniu

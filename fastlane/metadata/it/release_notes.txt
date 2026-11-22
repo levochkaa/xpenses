@@ -1,3 +1,6 @@
-• Il tastierino ora inizia con 1 2 3, come il telefono. Preferisci 7 8 9? Cambialo in Impostazioni
-• iPhone Duo: i pannelli passano nella striscia laterale sotto l'orologio; tienili premuti per vederne i nomi
-• iPhone Duo: scrivere una nota non sposta più l'importo di lato
+• Sottocategorie: scegline una come etichetta dopo aver selezionato una categoria. Totali, grafici e widget le includono nella categoria principale; le importazioni da ZenMoney le mantengono («cibo / spesa»)
+• Blocco con codice in Impostazioni: sblocca all'avvio con Face ID, Touch ID o un codice a 4 cifre finché non chiudi xpenses. L'hai dimenticato? Il codice dell'iPhone la sblocca
+• Panoramica: tocca Modifica nella barra degli strumenti per scegliere le sezioni e trascinarle per riordinarle
+• Aggiunta rapida: detta dalla Panoramica; scrivere «40 cibo» non copia più la categoria nella nota
+• Il passaggio tra i pannelli è più veloce
+• iPhone Duo: i pannelli laterali non diventano più quadrati per un attimo quando li rilasci

@@ -1,3 +1,6 @@
-• The keypad now starts with 1 2 3, like the phone. Prefer 7 8 9? Switch it in Settings
-• iPhone Duo: the tabs move to the side strip under the clock; hold them to see their names
-• iPhone Duo: typing a note no longer pushes the amount aside
+• Subcategories: pick one as a chip after choosing a category. Totals, charts, and widgets count them in the parent category; ZenMoney imports keep them ("food / groceries")
+• App lock in Settings: unlock with Face ID, Touch ID, or a 4-digit passcode on launch until you close xpenses. Forgot it? Your iPhone passcode opens it
+• Overview: tap Edit in the toolbar to pick sections and drag to reorder them
+• Quick add: dictate on Overview; typing "40 food" no longer copies the category into the note
+• Switching tabs is faster
+• iPhone Duo: side tabs no longer flicker square when you let go

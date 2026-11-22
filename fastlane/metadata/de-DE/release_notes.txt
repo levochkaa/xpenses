@@ -1,3 +1,6 @@
-• Der Ziffernblock beginnt jetzt mit 1 2 3 wie beim Telefon. Lieber 7 8 9? In den Einstellungen umstellen
-• iPhone Duo: Die Tabs sitzen jetzt in der Seitenleiste unter der Uhr; gedrückt halten zeigt ihre Namen
-• iPhone Duo: Beim Tippen einer Notiz rückt der Betrag nicht mehr zur Seite
+• Unterkategorien: Wähle nach der Kategorie eine als Chip aus. Summen, Diagramme und Widgets zählen sie zur Hauptkategorie; ZenMoney-Importe übernehmen sie („Essen / Lebensmittel“)
+• Codesperre in den Einstellungen: Entsperre xpenses beim Start mit Face ID, Touch ID oder einem 4-stelligen Code, bis du die App schließt. Vergessen? Dein iPhone-Code öffnet sie
+• Übersicht: Tippe in der Symbolleiste auf Bearbeiten, um Bereiche auszuwählen und per Ziehen neu anzuordnen
+• Schnell hinzufügen: In der Übersicht diktieren; „40 Essen“ kopiert die Kategorie nicht mehr in die Notiz
+• Der Wechsel zwischen Tabs ist schneller
+• iPhone Duo: Die Seiten-Tabs flackern beim Loslassen nicht mehr eckig auf

@@ -1,3 +1,6 @@
-• Bàn phím số giờ bắt đầu bằng 1 2 3, giống điện thoại. Thích 7 8 9 hơn? Đổi trong Cài đặt
-• iPhone Duo: các tab chuyển sang dải bên dưới đồng hồ; nhấn giữ để xem tên
-• iPhone Duo: gõ ghi chú không còn đẩy số tiền sang một bên
+• Danh mục con: chọn nhanh dạng thẻ sau khi chọn danh mục. Tổng, biểu đồ và tiện ích vẫn tính gộp vào danh mục cha; khi nhập từ ZenMoney vẫn giữ nguyên ("ăn uống / tạp hóa")
+• Khóa bằng mật mã trong Cài đặt: mở khóa bằng Face ID, Touch ID hoặc mã 4 chữ số khi mở ứng dụng cho đến lúc đóng xpenses. Quên mã? Dùng mật mã iPhone để mở
+• Tổng quan: nhấn Chỉnh sửa trên thanh công cụ để chọn mục hiển thị và kéo để sắp xếp lại
+• Thêm nhanh: đọc chính tả ngay trên Tổng quan; gõ "40 ăn uống" không còn sao chép tên danh mục vào ghi chú
+• Chuyển tab nhanh hơn
+• iPhone Duo: các tab bên cạnh không còn nháy vuông khi thả tay

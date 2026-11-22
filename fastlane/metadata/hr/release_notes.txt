@@ -1,3 +1,6 @@
-• Brojčana tipkovnica sada počinje s 1 2 3, kao na telefonu. Više volite 7 8 9? Promijenite u Postavkama
-• iPhone Duo: kartice su premještene na bočnu traku ispod sata; zadržite ih da vidite nazive
-• iPhone Duo: pisanje bilješke više ne gura iznos u stranu
+• Potkategorije: odaberite jednu kao oznaku nakon izbora kategorije. Zbrojevi, grafikoni i widgeti ubrajaju ih u nadređenu kategoriju; ZenMoney uvoz ih čuva („hrana / namirnice“)
+• Zaključavanje aplikacije u Postavkama: otključajte uz Face ID, Touch ID ili 4-znamenkastu šifru pri pokretanju dok ne zatvorite xpenses. Zaboravili ste je? Otvara se šifrom za iPhone
+• Pregled: dodirnite Uredi na alatnoj traci za odabir odjeljaka i povucite ih za promjenu redoslijeda
+• Brzo dodavanje: diktirajte na kartici Pregled; upisivanje „40 hrana“ više ne kopira kategoriju u bilješku
+• Prebacivanje kartica sada je brže
+• iPhone Duo: bočne kartice više ne zatrepere u obliku kvadrata kad ih pustite

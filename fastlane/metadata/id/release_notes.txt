@@ -1,3 +1,6 @@
-• Papan angka kini diawali 1 2 3, seperti di telepon. Lebih suka 7 8 9? Ubah di Pengaturan
-• iPhone Duo: tab pindah ke strip samping di bawah jam; tahan untuk melihat namanya
-• iPhone Duo: mengetik catatan tidak lagi menggeser jumlah ke samping
+• Subkategori: pilih sebagai chip setelah memilih kategori. Total, grafik, dan widget menghitungnya di kategori induk; impor ZenMoney mempertahankannya ("makanan / belanja")
+• Kunci aplikasi di Pengaturan: buka dengan Face ID, Touch ID, atau kode sandi 4 digit saat diluncurkan hingga Anda menutup xpenses. Lupa? Kode sandi iPhone Anda bisa membukanya
+• Ringkasan: ketuk Edit di bilah alat untuk memilih bagian dan seret untuk mengatur ulang urutannya
+• Tambah cepat: dikte di Ringkasan; mengetik "40 makanan" tidak lagi menyalin kategori ke catatan
+• Berpindah tab kini lebih cepat
+• iPhone Duo: tab samping tidak lagi berkedip menjadi kotak saat dilepas

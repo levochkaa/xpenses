@@ -1,3 +1,6 @@
-• Taltastaturet starter nu med 1 2 3 som på telefonen. Foretrækker du 7 8 9? Skift i Indstillinger
-• iPhone Duo: fanerne flytter til sidebjælken under uret; hold på dem for at se navnene
-• iPhone Duo: når du skriver en note, skubbes beløbet ikke længere til siden
+• Underkategorier: vælg en brik, når du har valgt en kategori. Totaler, diagrammer og widgets tæller dem med i hovedkategorien; ZenMoney-import bevarer dem (“mad / dagligvarer”)
+• Adgangskodelås i Indstillinger: lås op med Face ID, Touch ID eller en 4-cifret adgangskode ved start, indtil du lukker xpenses. Glemt den? Din iPhone-adgangskode låser op
+• Oversigt: tryk på Rediger i værktøjslinjen for at vælge sektioner og trække dem i den ønskede rækkefølge
+• Hurtig tilføjelse: dikter i Oversigt; skriver du “40 mad”, kopieres kategorien ikke længere ind i noten
+• Hurtigere skift mellem faner
+• iPhone Duo: sidefanerne blinker ikke længere firkantet, når du slipper

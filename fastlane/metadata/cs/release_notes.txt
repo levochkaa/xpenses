@@ -1,3 +1,6 @@
-• Číselná klávesnice teď začíná 1 2 3 jako v telefonu. Chcete 7 8 9? Přepněte to v Nastavení
-• iPhone Duo: karty se přesunuly na boční lištu pod hodinami; podržením zobrazíte jejich názvy
-• iPhone Duo: psaní poznámky už neodsouvá částku stranou
+• Podkategorie: po zvolení kategorie vyberte jednu jako štítek. Součty, grafy a widgety je započítávají do nadřazené kategorie; import ze ZenMoney je zachová („jídlo / potraviny“)
+• Kódový zámek v Nastavení: při spuštění odemkněte pomocí Face ID, Touch ID nebo 4místného kódu, dokud xpenses nezavřete. Zapomněli jste ho? Odemkne ho kód vašeho iPhonu
+• Přehled: klepněte na Upravit na liště, vyberte sekce a přetažením změňte jejich pořadí
+• Rychlé přidání: diktujte přímo na kartě Přehled; napsání „40 jídlo“ už nekopíruje kategorii do poznámky
+• Přepínání karet je rychlejší
+• iPhone Duo: boční karty už po puštění neproblikávají jako čtverec

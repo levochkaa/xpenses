@@ -1,3 +1,6 @@
-• Pad nombor kini bermula dengan 1 2 3, seperti telefon. Lebih suka 7 8 9? Tukar dalam Tetapan
-• iPhone Duo: tab beralih ke jalur sisi di bawah jam; tahan untuk melihat namanya
-• iPhone Duo: menaip nota tidak lagi menolak jumlah ke tepi
+• Subkategori: pilih satu sebagai cip selepas memilih kategori. Jumlah, carta dan widget mengiranya dalam kategori induk; import ZenMoney mengekalkannya ("makanan / barangan runcit")
+• Kunci aplikasi dalam Tetapan: buka kunci dengan Face ID, Touch ID atau kod laluan 4 digit semasa pelancaran sehingga anda menutup xpenses. Terlupa? Kod laluan iPhone anda boleh membukanya
+• Gambaran Keseluruhan: ketik Edit pada bar alat untuk memilih bahagian dan seret untuk menyusun semula
+• Tambah pantas: imlak pada Gambaran Keseluruhan; menaip "40 makanan" tidak lagi menyalin kategori ke dalam nota
+• Penukaran tab kini lebih pantas
+• iPhone Duo: tab sisi tidak lagi berkelip menjadi petak apabila anda melepaskannya

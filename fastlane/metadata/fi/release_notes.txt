@@ -1,3 +1,6 @@
-• Numeronäppäimistö alkaa nyt 1 2 3, kuten puhelimessa. Haluatko 7 8 9? Vaihda se asetuksista
-• iPhone Duo: välilehdet siirtyvät sivupalkkiin kellon alle; näet niiden nimet painamalla pitkään
-• iPhone Duo: muistiinpanon kirjoittaminen ei enää työnnä summaa sivuun
+• Alaluokat: valitse alaluokka painikkeena luokan valinnan jälkeen. Summat, kaaviot ja widgetit laskevat ne pääluokkaan; ZenMoney-tuonnit säilyttävät ne (”ruoka / ruokaostokset”)
+• Sovelluksen lukitus (Asetukset): avaa Face ID:llä, Touch ID:llä tai 4-numeroisella pääsykoodilla käynnistyksen yhteydessä, kunnes suljet xpenses-sovelluksen. Unohditko koodin? iPhonen pääsykoodi avaa sen
+• Yleiskatsaus: napauta työkalupalkista Muokkaa, valitse osiot ja järjestä ne vetämällä
+• Pikalisäys: sanele Yleiskatsaus-näkymässä; ”40 ruoka” ei enää kopioi luokkaa muistiinpanoon
+• Välilehtien vaihtaminen on nopeampaa
+• iPhone Duo: sivuvälilehdet eivät enää välähdä neliöinä, kun päästät irti

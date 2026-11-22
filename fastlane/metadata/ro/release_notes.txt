@@ -1,3 +1,6 @@
-• Tastatura numerică începe acum cu 1 2 3, ca la telefon. Preferi 7 8 9? Schimbă din Configurări
-• iPhone Duo: filele se mută în banda laterală de sub ceas; ține-le apăsat ca să le vezi numele
-• iPhone Duo: scrierea unei notițe nu mai împinge suma într-o parte
+• Subcategorii: selectează una ca etichetă după ce alegi categoria. Totalurile, graficele și widgeturile le includ în categoria principală; importurile din ZenMoney le păstrează („mâncare / cumpărături”)
+• Blocarea aplicației în Setări: deblochează cu Face ID, Touch ID sau un cod din 4 cifre la deschidere, până închizi xpenses. L-ai uitat? Codul de acces al iPhone-ului o deschide
+• Prezentare: apasă Editează în bara de instrumente ca să alegi secțiunile și trage-le pentru a le reordona
+• Adăugare rapidă: dictează din Prezentare; tastarea „40 mâncare” nu mai copiază categoria în notiță
+• Schimbarea filelor este mai rapidă
+• iPhone Duo: filele laterale nu mai clipesc pătrat când le dai drumul

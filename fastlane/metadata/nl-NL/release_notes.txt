@@ -1,3 +1,6 @@
-• Het numerieke toetsenblok begint nu met 1 2 3, zoals de telefoon. Liever 7 8 9? Wijzig het in Instellingen
-• iPhone Duo: de tabbladen staan nu in de zijstrook onder de klok; houd ze vast om hun namen te zien
-• iPhone Duo: een notitie typen duwt het bedrag niet meer opzij
+• Subcategorieën: kies er een als chip na het kiezen van een categorie. Totalen, grafieken en widgets tellen ze mee in de hoofdcategorie; ZenMoney-imports behouden ze (“eten / boodschappen”)
+• App-vergrendeling in Instellingen: ontgrendel bij het openen met Face ID, Touch ID of een 4-cijferige code totdat je xpenses sluit. Vergeten? Je iPhone-toegangscode opent de app
+• Overzicht: tik op Bewerken in de knoppenbalk om secties te kiezen en ze in de gewenste volgorde te slepen
+• Snel toevoegen: dicteer op Overzicht; “40 eten” typen kopieert de categorie niet meer naar de notitie
+• Sneller wisselen tussen tabbladen
+• iPhone Duo: de zijtabbladen knipperen niet meer vierkant wanneer je ze loslaat

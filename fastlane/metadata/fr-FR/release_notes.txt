@@ -1,3 +1,6 @@
-• Le pavé numérique commence désormais par 1 2 3, comme le téléphone. Vous préférez 7 8 9 ? Changez-le dans les Réglages
-• iPhone Duo : les onglets passent dans la bande latérale sous l'horloge ; maintenez-les pour voir leurs noms
-• iPhone Duo : saisir une note ne repousse plus le montant sur le côté
+• Sous-catégories : choisissez-en une en pastille après la catégorie. Totaux, graphiques et widgets les comptent dans la catégorie parente ; les imports ZenMoney les conservent (« alimentation / courses »)
+• Verrouillage par code dans Paramètres : déverrouillez avec Face ID, Touch ID ou un code à 4 chiffres à l'ouverture jusqu'à la fermeture d'xpenses. Oublié ? Le code de votre iPhone l'ouvre
+• Aperçu : touchez Modifier dans la barre d'outils pour choisir les sections et les réorganiser par glisser-déposer
+• Ajout rapide : dictez depuis Aperçu ; saisir « 40 courses » ne copie plus la catégorie dans la note
+• Le changement d'onglet est plus rapide
+• iPhone Duo : les onglets latéraux ne clignotent plus en carré quand vous relâchez

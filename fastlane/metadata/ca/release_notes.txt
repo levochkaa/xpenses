@@ -1,3 +1,6 @@
-• El teclat numèric ara comença amb 1 2 3, com el telèfon. Prefereixes 7 8 9? Canvia-ho a Configuració
-• iPhone Duo: les pestanyes passen a la franja lateral sota el rellotge; mantén-les premudes per veure'n els noms
-• iPhone Duo: escriure una nota ja no desplaça l'import a un costat
+• Subcategories: tria'n una en forma d'etiqueta després d'escollir una categoria. Els totals, els gràfics i els ginys les compten dins la categoria pare; les importacions de ZenMoney les conserven («menjar / queviures»)
+• Bloqueig amb codi a Configuració: desbloqueja amb Face ID, Touch ID o un codi de 4 dígits en obrir l'app fins que tanquis xpenses. L'has oblidat? El codi de l'iPhone l'obre
+• Resum: toca Editar a la barra d'eines per triar les seccions i arrossega-les per reordenar-les
+• Afegiment ràpid: dicta des de Resum; escriure «40 menjar» ja no copia la categoria a la nota
+• Canviar de pestanya ara és més ràpid
+• iPhone Duo: les pestanyes laterals ja no parpellegen en forma quadrada en deixar-les anar
