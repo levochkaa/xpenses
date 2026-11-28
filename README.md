@@ -1,4 +1,4 @@
-<div align="center"><img src="xpenses/Assets.xcassets/AppIcon.appiconset/icon.png" alt="xpenses icon" width="128"></div>
+<div align="center"><img src="docs/design/icon-readme.png" alt="xpenses icon" width="128"></div>
 
 # xpenses
 
