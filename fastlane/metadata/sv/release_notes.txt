@@ -1,6 +1,5 @@
-• Underkategorier: välj en som en bricka efter att du valt kategori. Summor, diagram och widgetar räknar in dem i huvudkategorin; ZenMoney-importer behåller dem (”mat / livsmedel”)
-• Lösenkodslås i Inställningar: lås upp med Face ID, Touch ID eller en 4-siffrig lösenkod vid start tills du stänger xpenses. Glömt den? Din iPhone-lösenkod öppnar appen
-• Översikt: tryck på Redigera i verktygsfältet för att välja sektioner och dra för att ändra ordning
-• Snabbtillägg: diktera i Översikt; att skriva ”40 mat” kopierar inte längre kategorin till anteckningen
-• Snabbare att byta flik
-• iPhone Duo: sidoflikarna flimrar inte längre fyrkantigt när du släpper
+• iCloud-synkning: åtgärdade serverfel vid synkning mellan iPhone och iPad. Inställningar har nu en iCloud-rad som visar synkstatus, senaste synkning och vad som behöver åtgärdas om den stoppar (iCloud avstängt för xpenses, fullt iCloud-utrymme eller ingen anslutning)
+• Kategoriikoner: 60 nya ikoner i väljaren, grupperade efter tema; CSV-import väljer passande ikoner utifrån kategorinamnen
+• CSV-export och -import: behåller plånbokssaldon, ikoner och färger för plånböcker och kategorier samt dina egna valutor, så att flytt via fil till en annan enhet ger samma saldon
+• Flikfält: glaslinsen rör sig mjukare, sträcks ut och följer ditt finger
+• Dela loggar: i Inställningar kan du skicka en logg över synk- och importfel (utan belopp eller namn) om något går fel; Skriv till utvecklaren bifogar den automatiskt när Mail är inställt

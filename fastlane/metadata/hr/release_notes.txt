@@ -1,6 +1,5 @@
-• Potkategorije: odaberite jednu kao oznaku nakon izbora kategorije. Zbrojevi, grafikoni i widgeti ubrajaju ih u nadređenu kategoriju; ZenMoney uvoz ih čuva („hrana / namirnice“)
-• Zaključavanje aplikacije u Postavkama: otključajte uz Face ID, Touch ID ili 4-znamenkastu šifru pri pokretanju dok ne zatvorite xpenses. Zaboravili ste je? Otvara se šifrom za iPhone
-• Pregled: dodirnite Uredi na alatnoj traci za odabir odjeljaka i povucite ih za promjenu redoslijeda
-• Brzo dodavanje: diktirajte na kartici Pregled; upisivanje „40 hrana“ više ne kopira kategoriju u bilješku
-• Prebacivanje kartica sada je brže
-• iPhone Duo: bočne kartice više ne zatrepere u obliku kvadrata kad ih pustite
+• iCloud sinkronizacija: ispravljene greške sinkronizacije na poslužitelju između uređaja iPhone i iPad. Postavke sada imaju redak iCloud sa statusom, vremenom zadnje sinkronizacije i što popraviti ako stane (iCloud isključen za xpenses, puna iCloud memorija ili nema veze)
+• Ikone kategorija: 60 novih ikona u izborniku, grupiranih po temama; CSV uvoz odabire odgovarajuće ikone prema nazivima kategorija
+• CSV izvoz i uvoz: čuvaju stanja novčanika, ikone i boje novčanika i kategorija te vlastite valute, pa prijenos podataka datotekom na drugi uređaj daje ista stanja
+• Traka kartica: staklena leća sada se kreće glađe, rasteže se i prati vaš prst
+• Dijeljenje zapisnika: u Postavkama pošaljite zapisnik grešaka sinkronizacije i uvoza (bez iznosa i naziva) kad nešto pođe po zlu; opcija Pišite razvojnom programeru prilaže ga automatski ako je Mail podešen

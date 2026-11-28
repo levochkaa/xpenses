@@ -1,6 +1,5 @@
-• Danh mục con: chọn nhanh dạng thẻ sau khi chọn danh mục. Tổng, biểu đồ và tiện ích vẫn tính gộp vào danh mục cha; khi nhập từ ZenMoney vẫn giữ nguyên ("ăn uống / tạp hóa")
-• Khóa bằng mật mã trong Cài đặt: mở khóa bằng Face ID, Touch ID hoặc mã 4 chữ số khi mở ứng dụng cho đến lúc đóng xpenses. Quên mã? Dùng mật mã iPhone để mở
-• Tổng quan: nhấn Chỉnh sửa trên thanh công cụ để chọn mục hiển thị và kéo để sắp xếp lại
-• Thêm nhanh: đọc chính tả ngay trên Tổng quan; gõ "40 ăn uống" không còn sao chép tên danh mục vào ghi chú
-• Chuyển tab nhanh hơn
-• iPhone Duo: các tab bên cạnh không còn nháy vuông khi thả tay
+• Đồng bộ iCloud: sửa lỗi đồng bộ phía máy chủ giữa iPhone và iPad. Cài đặt nay có mục iCloud hiển thị trạng thái, thời gian đồng bộ gần nhất và cách khắc phục khi ngừng đồng bộ (tắt iCloud cho xpenses, đầy dung lượng iCloud hoặc mất kết nối)
+• Biểu tượng danh mục: thêm 60 biểu tượng mới trong bảng chọn, phân nhóm theo chủ đề; khi nhập CSV sẽ tự chọn biểu tượng phù hợp theo tên danh mục
+• Xuất và nhập CSV: giữ nguyên số dư ví, biểu tượng và màu sắc của ví lẫn danh mục, cùng các loại tiền tệ bạn tự thêm để chuyển dữ liệu sang máy khác bằng tệp vẫn khớp số dư
+• Thanh tab: thấu kính thủy tinh di chuyển mượt hơn, co giãn và đi theo ngón tay
+• Chia sẻ nhật ký: trong Cài đặt, gửi nhật ký lỗi đồng bộ và nhập dữ liệu (không gồm số tiền hay tên) khi gặp sự cố; mục Viết thư cho nhà phát triển tự đính kèm tệp này nếu đã thiết lập Mail

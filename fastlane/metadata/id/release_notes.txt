@@ -1,6 +1,5 @@
-• Subkategori: pilih sebagai chip setelah memilih kategori. Total, grafik, dan widget menghitungnya di kategori induk; impor ZenMoney mempertahankannya ("makanan / belanja")
-• Kunci aplikasi di Pengaturan: buka dengan Face ID, Touch ID, atau kode sandi 4 digit saat diluncurkan hingga Anda menutup xpenses. Lupa? Kode sandi iPhone Anda bisa membukanya
-• Ringkasan: ketuk Edit di bilah alat untuk memilih bagian dan seret untuk mengatur ulang urutannya
-• Tambah cepat: dikte di Ringkasan; mengetik "40 makanan" tidak lagi menyalin kategori ke catatan
-• Berpindah tab kini lebih cepat
-• iPhone Duo: tab samping tidak lagi berkedip menjadi kotak saat dilepas
+• Sinkronisasi iCloud: memperbaiki gagal sinkronisasi sisi server antara iPhone dan iPad. Pengaturan kini punya baris iCloud dengan status, waktu sinkronisasi terakhir, dan cara mengatasi saat berhenti (iCloud nonaktif untuk xpenses, penyimpanan iCloud penuh, atau tanpa koneksi)
+• Ikon kategori: 60 ikon baru di pemilih, dikelompokkan per tema; impor CSV memilih ikon sesuai nama kategori
+• Ekspor dan impor CSV: mempertahankan saldo dompet, ikon dan warna dompet serta kategori, juga mata uang buatan Anda, agar pindah data lewat file ke perangkat lain memberi saldo yang sama
+• Bilah tab: lensa kaca bergerak lebih mulus, melentur, dan mengikuti jari Anda
+• Bagikan log: di Pengaturan, kirim log eror sinkronisasi dan impor (tanpa nominal atau nama) saat ada masalah; Tulis ke pengembang melampirkannya otomatis jika Mail sudah diatur

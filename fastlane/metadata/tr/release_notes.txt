@@ -1,6 +1,5 @@
-• Alt kategoriler: kategori seçtikten sonra alt kategoriyi etiket olarak seçin. Toplamlar, grafikler ve araç takımları bunları üst kategoriye dahil eder; ZenMoney içe aktarmaları bunları korur (“yemek / market”)
-• Ayarlar'da uygulama kilidi: açılışta Face ID, Touch ID veya 4 haneli parolayla kilidi açın, xpenses'i kapatana kadar açık kalsın. Unuttunuz mu? iPhone parolanızla açabilirsiniz
-• Genel Bakış: bölümleri seçmek için araç çubuğunda Düzenle'ye dokunun ve sıralamak için sürükleyin
-• Hızlı ekleme: Genel Bakış'ta sesli dikte kullanın; “40 yemek” yazmak artık kategoriyi nota kopyalamıyor
-• Sekmeler arasında geçiş artık daha hızlı
-• iPhone Duo: parmağınızı bıraktığınızda yan sekmeler artık kare şeklinde yanıp sönmüyor
+• iCloud eşzamanlama: iPhone ve iPad arasındaki sunucu taraflı eşzamanlama hataları düzeltildi. Ayarlar'daki yeni iCloud satırı durumu, son eşzamanlama zamanını ve durduğunda ne yapılacağını gösterir (xpenses için iCloud kapalı, iCloud alanı dolu veya bağlantı yok)
+• Kategori simgeleri: seçicide temaya göre gruplanmış 60 yeni simge; CSV içe aktarma kategori adlarına uygun simgeleri seçer
+• CSV dışa ve içe aktarma: cüzdan bakiyelerini, cüzdan ve kategori simgeleriyle renklerini ve kendi para birimlerinizi korur; verileri dosyayla başka aygıta taşıdığınızda bakiyeler aynı kalır
+• Sekme çubuğu: cam mercek daha akıcı hareket eder, esner ve parmağınızı izler
+• Günlükleri paylaş: sorun olduğunda Ayarlar'dan eşzamanlama ve içe aktarma hatalarının günlüğünü (tutar veya ad olmadan) gönderin; Mail kuruluysa Geliştiriciye yaz günlüğü otomatik ekler

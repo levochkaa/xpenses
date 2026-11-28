@@ -1,6 +1,5 @@
-• Podkategorie: wybierz jedną jako etykietę po wybraniu kategorii. Sumy, wykresy i widżety wliczają je do kategorii nadrzędnej; import z ZenMoney je zachowuje („jedzenie / zakupy”)
-• Blokada kodem w Ustawieniach: odblokuj za pomocą Face ID, Touch ID lub 4-cyfrowego kodu przy uruchomieniu, aż zamkniesz xpenses. Nie pamiętasz kodu? Otworzysz ją kodem iPhone’a
-• Przegląd: stuknij Edytuj na pasku narzędzi, aby wybrać sekcje i zmienić ich kolejność przeciąganiem
-• Szybkie dodawanie: dyktuj na ekranie Przegląd; wpisanie „40 jedzenie” nie kopiuje już kategorii do notatki
-• Przełączanie kart działa szybciej
-• iPhone Duo: boczne karty nie migają już jako kwadraty po puszczeniu
+• Synchronizacja iCloud: naprawiono błędy po stronie serwera między iPhone’em a iPadem. W Ustawieniach wiersz iCloud pokazuje status, czas ostatniej synchronizacji i co naprawić, gdy stanie (wyłączony iCloud dla xpenses, brak miejsca w iCloud lub brak połączenia)
+• Ikony kategorii: 60 nowych ikon do wyboru, pogrupowanych tematycznie; import CSV dobiera pasujące ikony z nazw kategorii
+• Eksport i import CSV: zachowują salda portfeli, ikony i kolory portfeli oraz kategorii i własne waluty, więc przeniesienie danych plikiem na inne urządzenie daje te same salda
+• Pasek kart: szklana soczewka porusza się płynniej, rozciąga się i podąża za palcem
+• Udostępnianie logów: w Ustawieniach wyślesz log błędów synchronizacji i importu (bez kwot i nazw), gdy coś zawiedzie; „Napisz do programisty” dołącza go automatycznie przy skonfigurowanym Mail

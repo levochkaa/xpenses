@@ -1,6 +1,5 @@
-• Alaluokat: valitse alaluokka painikkeena luokan valinnan jälkeen. Summat, kaaviot ja widgetit laskevat ne pääluokkaan; ZenMoney-tuonnit säilyttävät ne (”ruoka / ruokaostokset”)
-• Sovelluksen lukitus (Asetukset): avaa Face ID:llä, Touch ID:llä tai 4-numeroisella pääsykoodilla käynnistyksen yhteydessä, kunnes suljet xpenses-sovelluksen. Unohditko koodin? iPhonen pääsykoodi avaa sen
-• Yleiskatsaus: napauta työkalupalkista Muokkaa, valitse osiot ja järjestä ne vetämällä
-• Pikalisäys: sanele Yleiskatsaus-näkymässä; ”40 ruoka” ei enää kopioi luokkaa muistiinpanoon
-• Välilehtien vaihtaminen on nopeampaa
-• iPhone Duo: sivuvälilehdet eivät enää välähdä neliöinä, kun päästät irti
+• iCloud-synkronointi: korjattu palvelinpään synkronointivirheet iPhonen ja iPadin välillä. Asetusten uusi iCloud-rivi näyttää tilan, viimeisimmän synkronointiajan ja korjausohjeet virhetilanteissa (iCloud pois päältä xpenses-sovelluksessa, iCloud-tila täynnä tai ei yhteyttä)
+• Luokkien kuvakkeet: 60 uutta kuvaketta valitsimessa teemoittain; CSV-tuonti valitsee sopivat kuvakkeet luokkien nimistä
+• CSV-vienti ja -tuonti: säilyttää lompakoiden saldot, lompakoiden ja luokkien kuvakkeet ja värit sekä omat valuutat, jotta siirto toiseen laitteeseen tiedostona antaa samat saldot
+• Välilehtipalkki: lasilinssi liikkuu sulavammin, venyy ja seuraa sormeasi
+• Jaa lokit: lähetä Asetuksista loki synkronointi- ja tuontivirheistä (ilman summia tai nimiä) ongelmatilanteissa; Kirjoita kehittäjälle liittää sen automaattisesti, kun Mail on käytössä

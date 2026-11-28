@@ -1,6 +1,5 @@
-• Sous-catégories : choisissez-en une sous forme d'étiquette après avoir sélectionné une catégorie. Les totaux, graphiques et widgets les incluent dans la catégorie parente; les importations ZenMoney les conservent (« nourriture / épicerie »)
-• Verrouillage par code dans Paramètres : déverrouillez avec Face ID, Touch ID ou un code à 4 chiffres au lancement jusqu'à la fermeture de xpenses. Oublié? Le code de votre iPhone l'ouvre
-• Aperçu : touchez Modifier dans la barre d'outils pour choisir les sections et faites-les glisser pour les réorganiser
-• Ajout rapide : dictez depuis Aperçu; saisir « 40 nourriture » ne copie plus la catégorie dans la note
-• Le changement d'onglet est plus rapide
-• iPhone Duo : les onglets latéraux ne clignotent plus en carré lorsque vous les relâchez
+• Synchronisation iCloud : correction d'échecs côté serveur entre iPhone et iPad. Paramètres a une ligne iCloud avec l'état, la dernière heure de synchro et quoi corriger si elle s'arrête (iCloud désactivé pour xpenses, stockage iCloud plein ou hors ligne)
+• Icônes de catégories : 60 de plus dans le sélecteur, groupées par thème; l'importation CSV choisit des icônes selon les noms de catégories
+• Exportation et importation CSV : conservent soldes, icônes et couleurs des portefeuilles et catégories, et vos devises, pour obtenir les mêmes soldes par fichier sur un autre appareil
+• Barre d'onglets : la lentille en verre glisse plus fluidement, s'étire et suit votre doigt
+• Partager les journaux : dans Paramètres, envoyez un journal d'erreurs de synchro et d'importation (sans montants ni noms) en cas de problème; Écrire au développeur le joint si Mail est configuré

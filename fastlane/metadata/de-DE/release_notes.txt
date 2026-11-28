@@ -1,6 +1,5 @@
-• Unterkategorien: Wähle nach der Kategorie eine als Chip aus. Summen, Diagramme und Widgets zählen sie zur Hauptkategorie; ZenMoney-Importe übernehmen sie („Essen / Lebensmittel“)
-• Codesperre in den Einstellungen: Entsperre xpenses beim Start mit Face ID, Touch ID oder einem 4-stelligen Code, bis du die App schließt. Vergessen? Dein iPhone-Code öffnet sie
-• Übersicht: Tippe in der Symbolleiste auf Bearbeiten, um Bereiche auszuwählen und per Ziehen neu anzuordnen
-• Schnell hinzufügen: In der Übersicht diktieren; „40 Essen“ kopiert die Kategorie nicht mehr in die Notiz
-• Der Wechsel zwischen Tabs ist schneller
-• iPhone Duo: Die Seiten-Tabs flackern beim Loslassen nicht mehr eckig auf
+• iCloud-Sync: Serverseitige Sync-Fehler zwischen iPhone und iPad behoben. In den Einstellungen zeigt eine iCloud-Zeile Sync-Status, letzten Sync und Lösungen bei Stopp (iCloud für xpenses aus, iCloud-Speicher voll, keine Verbindung)
+• Kategorie-Symbole: 60 weitere Symbole in der Auswahl, nach Themen gruppiert; der CSV-Import wählt passende Symbole anhand der Kategorienamen
+• CSV-Export und -Import: Behalten Kontostände, Symbole und Farben von Konten und Kategorien sowie eigene Währungen bei, sodass der Datenwechsel per Datei auf ein anderes Gerät dieselben Salden ergibt
+• Tab-Leiste: Die Glaslinse bewegt sich flüssiger, dehnt sich und folgt deinem Finger
+• Protokolle teilen: Sende in den Einstellungen bei Problemen ein Protokoll zu Sync- und Importfehlern (ohne Beträge oder Namen); „An den Entwickler schreiben“ hängt es automatisch an, wenn Mail eingerichtet ist

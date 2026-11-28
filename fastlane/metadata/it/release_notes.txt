@@ -1,6 +1,5 @@
-• Sottocategorie: scegline una come etichetta dopo aver selezionato una categoria. Totali, grafici e widget le includono nella categoria principale; le importazioni da ZenMoney le mantengono («cibo / spesa»)
-• Blocco con codice in Impostazioni: sblocca all'avvio con Face ID, Touch ID o un codice a 4 cifre finché non chiudi xpenses. L'hai dimenticato? Il codice dell'iPhone la sblocca
-• Panoramica: tocca Modifica nella barra degli strumenti per scegliere le sezioni e trascinarle per riordinarle
-• Aggiunta rapida: detta dalla Panoramica; scrivere «40 cibo» non copia più la categoria nella nota
-• Il passaggio tra i pannelli è più veloce
-• iPhone Duo: i pannelli laterali non diventano più quadrati per un attimo quando li rilasci
+• Sincronizzazione iCloud: risolti gli errori lato server tra iPhone e iPad. In Impostazioni c'è ora la voce iCloud con stato, ultima sincronizzazione e cosa fare se si ferma (iCloud disattivato per xpenses, spazio iCloud esaurito o nessuna connessione)
+• Icone categorie: 60 nuove icone nel selettore, raggruppate per tema; l'importazione CSV sceglie icone adatte dai nomi delle categorie
+• Esportazione e importazione CSV: mantengono saldi, icone e colori di portafogli e categorie e le tue valute, così spostando i dati via file su un altro dispositivo hai gli stessi saldi
+• Barra dei pannelli: la lente in vetro si muove in modo più fluido, si allunga e segue il dito
+• Condividi log: in Impostazioni invia un log degli errori di sincronizzazione e importazione (senza importi né nomi) se qualcosa va storto; Scrivi allo sviluppatore lo allega in automatico se Mail è configurata

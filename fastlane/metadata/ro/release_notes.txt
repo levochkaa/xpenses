@@ -1,6 +1,5 @@
-• Subcategorii: selectează una ca etichetă după ce alegi categoria. Totalurile, graficele și widgeturile le includ în categoria principală; importurile din ZenMoney le păstrează („mâncare / cumpărături”)
-• Blocarea aplicației în Setări: deblochează cu Face ID, Touch ID sau un cod din 4 cifre la deschidere, până închizi xpenses. L-ai uitat? Codul de acces al iPhone-ului o deschide
-• Prezentare: apasă Editează în bara de instrumente ca să alegi secțiunile și trage-le pentru a le reordona
-• Adăugare rapidă: dictează din Prezentare; tastarea „40 mâncare” nu mai copiază categoria în notiță
-• Schimbarea filelor este mai rapidă
-• iPhone Duo: filele laterale nu mai clipesc pătrat când le dai drumul
+• Sincronizare iCloud: am reparat erorile de pe server între iPhone și iPad. Setări are acum un rând iCloud cu starea, ultima sincronizare și ce să repari când se oprește (iCloud oprit pentru xpenses, stocare iCloud plină sau fără conexiune)
+• Pictograme categorii: încă 60 de pictograme grupate pe teme; importul CSV alege pictograme potrivite după numele categoriei
+• Export și import CSV: păstrează soldurile, pictogramele și culorile portofelelor și categoriilor și monedele proprii, deci mutarea datelor prin fișier pe alt dispozitiv dă aceleași solduri
+• Bara de file: lentila de sticlă se mișcă mai fluid, se întinde și îți urmărește degetul
+• Trimite jurnale: în Setări, trimite un jurnal cu erori de sincronizare și import (fără sume sau nume) când ceva nu merge; „Scrie dezvoltatorului” îl atașează automat când Mail e configurat

@@ -1,6 +1,5 @@
-• Underkategorier: velg en brikke etter at du har valgt kategori. Summer, grafer og widgeter regner dem inn i hovedkategorien; ZenMoney-import beholder dem («mat / dagligvarer»)
-• Kodelås i Innstillinger: lås opp med Face ID, Touch ID eller en 4-sifret kode ved oppstart til du lukker xpenses. Glemt koden? iPhone-koden din åpner appen
-• Oversikt: trykk på Rediger i verktøylinjen for å velge seksjoner og dra for å endre rekkefølgen
-• Rask registrering: dikter på Oversikt; å skrive «40 mat» kopierer ikke lenger kategorien inn i notatet
-• Raskere bytte mellom faner
-• iPhone Duo: sidefanene blinker ikke lenger firkantede når du slipper dem
+• iCloud-synkronisering: rettet serverfeil ved synkronisering mellom iPhone og iPad. Innstillinger har nå en iCloud-rad som viser status, siste synkronisering og hva du må fikse hvis den stopper (iCloud slått av for xpenses, full iCloud-lagring eller ingen tilkobling)
+• Kategoriikoner: 60 nye ikoner i velgeren, gruppert etter tema; CSV-import velger passende ikoner ut fra kategorinavnene
+• CSV-eksport og -import: beholder lommeboksaldoer, ikoner og farger for lommebøker og kategorier samt egne valutaer, så flytting av data til en annen enhet via fil gir samme saldoer
+• Fanelinje: glasslinsen beveger seg jevnere, strekker seg og følger fingeren din
+• Del logger: i Innstillinger kan du sende en logg over synkroniserings- og importfeil (uten beløp eller navn) når noe går galt; Skriv til utvikleren legger den ved automatisk når Mail er satt opp

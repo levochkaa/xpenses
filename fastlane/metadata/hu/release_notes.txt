@@ -1,6 +1,5 @@
-• Alkategóriák: válassz egyet címkeként a kategória kiválasztása után. Az összegek, diagramok és widgetek a főkategóriához számolják őket; a ZenMoney-import megőrzi őket („étel / élelmiszer”)
-• Jelkódzár a Beállításokban: feloldás Face ID-val, Touch ID-val vagy 4 jegyű jelkóddal indításkor, amíg be nem zárod az xpenses-t. Elfelejtetted? Az iPhone-jelkódod feloldja
-• Áttekintés: koppints a Szerkesztés gombra az eszköztáron a szakaszok kiválasztásához, és húzd őket a sorrendjük módosításához
-• Gyors hozzáadás: diktálj az Áttekintés képernyőn; a „40 étel” beírása már nem másolja át a kategóriát a jegyzetbe
-• Gyorsabb a lapok közötti váltás
-• iPhone Duo: az oldalsó lapok már nem villannak négyzet alakúra elengedéskor
+• iCloud-szinkronizálás: javítottuk a szerveroldali hibákat iPhone és iPad között. A Beállításokban az új iCloud sor mutatja az állapotot, az utolsó szinkronizálás idejét, és a teendőt leálláskor (iCloud kikapcsolva az xpenses-nél, betelt iCloud-tárhely vagy nincs kapcsolat)
+• Kategóriaikonok: 60 új ikon a választóban, témánként csoportosítva; a CSV-import a kategórianevek alapján választ illő ikonokat
+• CSV-exportálás és -importálás: megőrzi a pénztárca-egyenlegeket, a pénztárca- és kategóriaikonokat, színeket és a saját pénznemeket, így fájlos átvitel után is azonosak az egyenlegek
+• Lapsáv: az üveglencse simábban mozog, nyúlik, és követi az ujjad
+• Naplók megosztása: a Beállításokban elküldheted a szinkronizálási és importálási hibák naplóját (összegek és nevek nélkül), ha hiba történik; az Írás a fejlesztőnek automatikusan csatolja, ha a Mail be van állítva

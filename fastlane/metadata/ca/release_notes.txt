@@ -1,6 +1,5 @@
-• Subcategories: tria'n una en forma d'etiqueta després d'escollir una categoria. Els totals, els gràfics i els ginys les compten dins la categoria pare; les importacions de ZenMoney les conserven («menjar / queviures»)
-• Bloqueig amb codi a Configuració: desbloqueja amb Face ID, Touch ID o un codi de 4 dígits en obrir l'app fins que tanquis xpenses. L'has oblidat? El codi de l'iPhone l'obre
-• Resum: toca Editar a la barra d'eines per triar les seccions i arrossega-les per reordenar-les
-• Afegiment ràpid: dicta des de Resum; escriure «40 menjar» ja no copia la categoria a la nota
-• Canviar de pestanya ara és més ràpid
-• iPhone Duo: les pestanyes laterals ja no parpellegen en forma quadrada en deixar-les anar
+• Sincronització amb iCloud: corregits errors al servidor entre iPhone i iPad. Configuració ara té una fila d'iCloud amb l'estat, l'última sincronització i què resoldre si s'atura (iCloud desactivat per a xpenses, espai d'iCloud ple o sense connexió)
+• Icones de categoria: 60 icones més al selector, agrupades per tema; la importació CSV tria icones segons el nom de la categoria
+• Exportació i importació CSV: conserven saldos, icones i colors de moneders i categories, i les teves monedes, perquè passar dades per fitxer a un altre dispositiu mantingui els saldos
+• Barra de pestanyes: la lent de vidre es mou amb més suavitat, s'estira i segueix el dit
+• Compartir registres: a Configuració, envia un registre d'errors de sincronització i importació (sense imports ni noms) si alguna cosa falla; Escriure al desenvolupador l'adjunta sol si Mail està configurat

@@ -1,6 +1,5 @@
-• Podkategorie: po zvolení kategorie vyberte jednu jako štítek. Součty, grafy a widgety je započítávají do nadřazené kategorie; import ze ZenMoney je zachová („jídlo / potraviny“)
-• Kódový zámek v Nastavení: při spuštění odemkněte pomocí Face ID, Touch ID nebo 4místného kódu, dokud xpenses nezavřete. Zapomněli jste ho? Odemkne ho kód vašeho iPhonu
-• Přehled: klepněte na Upravit na liště, vyberte sekce a přetažením změňte jejich pořadí
-• Rychlé přidání: diktujte přímo na kartě Přehled; napsání „40 jídlo“ už nekopíruje kategorii do poznámky
-• Přepínání karet je rychlejší
-• iPhone Duo: boční karty už po puštění neproblikávají jako čtverec
+• Synchronizace přes iCloud: opraveny chyby synchronizace na straně serveru mezi zařízeními iPhone a iPad. V Nastavení přibyl řádek iCloud se stavem, časem poslední synchronizace i tím, co opravit, když se zastaví (iCloud vypnutý pro xpenses, plné úložiště iCloud nebo bez připojení)
+• Ikony kategorií: o 60 ikon víc ve výběru, rozdělených podle témat; import CSV vybere vhodné ikony podle názvů kategorií
+• Export a import CSV: zachovává zůstatky peněženek, ikony a barvy peněženek i kategorií a vaše vlastní měny, takže při přenosu dat souborem do jiného zařízení zůstanou zůstatky stejné
+• Lišta karet: skleněná čočka se pohybuje plynuleji, natahuje se a následuje váš prst
+• Sdílení záznamů: v Nastavení můžete při potížích odeslat záznam chyb synchronizace a importu (bez částek a názvů); Napsat vývojáři ho při nastaveném Mailu přiloží automaticky

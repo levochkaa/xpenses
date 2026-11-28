@@ -1,6 +1,5 @@
-• Subcategorias: escolha uma como etiqueta depois de selecionar uma categoria. Os totais, gráficos e widgets contam-nas na categoria principal; as importações do ZenMoney mantêm-nas («comida / mercearia»)
-• Bloqueio da app nas Definições: desbloqueie com Face ID, Touch ID ou um código de 4 dígitos ao abrir até fechar o xpenses. Esqueceu-se? O código do iPhone abre a app
-• Visão geral: toque em Editar na barra de ferramentas para escolher secções e arraste para as reordenar
-• Adição rápida: dite na Visão geral; escrever «40 comida» já não copia a categoria para a nota
-• Mudar de separador está mais rápido
-• iPhone Duo: os separadores laterais já não ficam quadrados por um instante ao largar
+• Sincronização iCloud: corrigidas falhas no servidor entre iPhone e iPad. As Definições têm agora uma linha iCloud com o estado, última sincronização e o que corrigir se parar (iCloud desativado no xpenses, armazenamento iCloud cheio ou sem ligação)
+• Ícones de categorias: mais 60 ícones no seletor, agrupados por tema; a importação CSV escolhe ícones pelos nomes das categorias
+• Exportação e importação CSV: mantêm saldos das carteiras, ícones e cores de carteiras e categorias e moedas próprias, mantendo os saldos ao transferir para outro dispositivo por ficheiro
+• Barra de separadores: a lente de vidro move-se com mais suavidade, estica-se e segue o dedo
+• Partilhar registos: nas Definições, envie erros de sincronização e importação (sem valores nem nomes) se algo falhar; Escrever ao programador anexa o registo automaticamente com o Mail configurado

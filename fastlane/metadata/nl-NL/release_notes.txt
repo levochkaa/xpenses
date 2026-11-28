@@ -1,6 +1,5 @@
-• Subcategorieën: kies er een als chip na het kiezen van een categorie. Totalen, grafieken en widgets tellen ze mee in de hoofdcategorie; ZenMoney-imports behouden ze (“eten / boodschappen”)
-• App-vergrendeling in Instellingen: ontgrendel bij het openen met Face ID, Touch ID of een 4-cijferige code totdat je xpenses sluit. Vergeten? Je iPhone-toegangscode opent de app
-• Overzicht: tik op Bewerken in de knoppenbalk om secties te kiezen en ze in de gewenste volgorde te slepen
-• Snel toevoegen: dicteer op Overzicht; “40 eten” typen kopieert de categorie niet meer naar de notitie
-• Sneller wisselen tussen tabbladen
-• iPhone Duo: de zijtabbladen knipperen niet meer vierkant wanneer je ze loslaat
+• iCloud-synchronisatie: serverfouten tussen iPhone en iPad opgelost. Instellingen heeft nu een iCloud-rij met status, laatste synchronisatietijd en wat je moet oplossen als het stopt (iCloud uit voor xpenses, iCloud-opslag vol of geen verbinding)
+• Categorie-iconen: 60 extra iconen in de kiezer, gegroepeerd per thema; CSV-import kiest passende iconen op basis van categorienamen
+• CSV-export en -import: behoudt portemonneesaldo's, iconen en kleuren van portemonnees en categorieën en je eigen valuta's, zodat overzetten naar een ander apparaat via een bestand dezelfde saldo's geeft
+• Tabbalk: de glazen lens beweegt vloeiender, rekt mee en volgt je vinger
+• Logboeken delen: stuur in Instellingen een logboek van synchronisatie- en importfouten (zonder bedragen of namen) als er iets misgaat; Schrijf de ontwikkelaar voegt het automatisch bij als Mail is ingesteld
