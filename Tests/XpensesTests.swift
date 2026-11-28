@@ -428,6 +428,122 @@ struct OfferTests {
         #expect(file.rows[1].type == .transfer)
         #expect(file.rows[1].toWallet == "Cash")
     }
+
+    /// Balances typed into the wallet editor are not transactions; the wallet rows carry them, with the icons,
+    /// the custom currency and the categories' colours.
+    @Test func exportImportsBack() throws {
+        func container() throws -> ModelContainer {
+            try ModelContainer(
+                for: Schema(Persistence.models),
+                configurations: ModelConfiguration(
+                    isStoredInMemoryOnly: true,
+                    groupContainer: .none,
+                    cloudKitDatabase: .none,
+                ),
+            )
+        }
+        let source = try ModelContext(container())
+        let png = try #require(UIGraphicsImageRenderer(size: CGSize(width: 8, height: 8))
+            .image { context in
+                UIColor.systemTeal.setFill()
+                context.fill(CGRect(x: 0, y: 0, width: 8, height: 8))
+            }
+            .pngData())
+        let custom = DynamicWalletIcon(name: "Custom", imageData: png)
+        let ozon = DynamicWalletIcon.ozon
+        let points = DynamicCurrency("zzp", name: "Zoo points", currencyCode: "ZZP", symbol: "◎", abbreviation: nil)
+        let rub = DynamicCurrency.rub
+        let card = Wallet(
+            name: "Озон-Банк",
+            currencyID: "rub",
+            balance: 13334,
+            isDefault: false,
+            iconID: ozon.id,
+            order: 0,
+        )
+        let cash = Wallet(
+            name: "Cash, home",
+            currencyID: "rub",
+            balance: 1000,
+            isDefault: true,
+            iconID: custom.id,
+            order: 1,
+        )
+        let crypto = Wallet(name: "Phantom", currencyID: "zzp", balance: 2.5, isDefault: false, iconID: nil, order: 2)
+        let food = Category(name: "ПиццаФабрика", icon: .forkKnife, color: Color(hex: 0xEF4444), type: .expense)
+        let unused = Category(name: "Gifts", icon: .gift, color: Color(hex: 0x123456), type: .income)
+        for model: any PersistentModel in [custom, ozon, points, rub, card, cash, crypto, food, unused] {
+            source.insert(model)
+        }
+        source.insert(WalletTransaction(
+            timestamp: .now,
+            comment: "",
+            categoryID: food.id,
+            walletID: card.id,
+            transferWalletID: nil,
+            amount: 1010,
+            transferAmount: 0,
+            type: .expense,
+        ))
+        try source.save()
+
+        let csv = CSVExport(
+            library: Library.fetch(context: source),
+            archived: [crypto.id],
+            symbols: [food.id: CategorySymbol.coffee.rawValue],
+        ).csv
+        let file = try CSVImport.parse(csv)
+        #expect(file.rows.count == 1)
+        // A symbol beyond what the record stores travels in the file.
+        #expect(file.categoryInfo.first { $0.name == "ПиццаФабрика" }?.icon == .coffee)
+
+        let target = try ModelContext(container())
+        let summary = file.apply(replace: true, context: target)
+        #expect(summary.wallets == 3)
+        #expect(summary.categories == 2)
+        let wallets = try target.fetch(FetchDescriptor<Wallet>(sortBy: [SortDescriptor(\.order)]))
+        #expect(wallets.map(\.name) == ["Озон-Банк", "Cash, home", "Phantom"])
+        #expect(wallets.map(\.balance) == [13334, 1000, 2.5])
+        #expect(wallets.map(\.isDefault) == [false, true, false])
+        #expect(wallets[0].iconID == "ozon")
+        let icons = try target.fetch(FetchDescriptor<DynamicWalletIcon>())
+        #expect(icons.first { $0.id == wallets[1].iconID }?.imageData == png)
+        #expect(wallets[2].currencyID == "zzp")
+        let currencies = try target.fetch(FetchDescriptor<DynamicCurrency>())
+        #expect(currencies.map(\.id).sorted() == ["rub", "zzp"])
+        #expect(currencies.first { $0.id == "zzp" }?.symbol == "◎")
+        let categories = try target.fetch(FetchDescriptor<xpenses.Category>())
+        let pizza = try #require(categories.first { $0.name == "ПиццаФабрика" })
+        #expect(pizza.icon == CategorySymbol.coffee.stored)
+        #expect(pizza.colorComponents.hex == 0xEF4444)
+        #expect(categories.first { $0.name == "Gifts" }?.type == .income)
+
+        // A second import adds nothing and leaves the balances alone.
+        let again = try CSVImport.parse(csv).apply(replace: false, context: target)
+        #expect(again.transactions == 0)
+        #expect(again.wallets == 0)
+        #expect(try target.fetch(FetchDescriptor<Wallet>(sortBy: [SortDescriptor(\.order)])).map(\.balance)
+            == [13334, 1000, 2.5])
+    }
+
+    /// Older exports have no wallet rows: balances still add up the transactions.
+    @Test func oldExportStillAddsUpTransactions() throws {
+        let csv = """
+        Date,Type,Amount,Currency,Category,Wallet,To wallet,To amount,Note
+        2026-11-08T09:30:00Z,expense,4.5,USD,Coffee,Card,,,
+        2026-11-07T09:30:00Z,income,100,USD,Salary,Card,,,
+        """
+        let context = try ModelContext(ModelContainer(
+            for: Schema(Persistence.models),
+            configurations: ModelConfiguration(
+                isStoredInMemoryOnly: true,
+                groupContainer: .none,
+                cloudKitDatabase: .none,
+            ),
+        ))
+        try CSVImport.parse(csv).apply(replace: true, context: context)
+        #expect(try context.fetch(FetchDescriptor<Wallet>()).map(\.balance) == [95.5])
+    }
 }
 
 // MARK: - ExampleSyncTests

@@ -8,6 +8,50 @@ import SwiftUI
 /// Transactions read from a CSV file: xpenses' own export or a ZenMoney dump. Wallets, categories and currencies
 /// come from the file too. Free: switching from another app should not cost anything.
 struct CSVImport {
+    /// Types of xpenses' own rows that describe a wallet, a category or a custom currency rather than a transaction.
+    enum Kind {
+        static let wallet = "wallet"
+        static let category = "category"
+        static let currency = "currency"
+    }
+
+    /// Words in a wallet row's note.
+    enum Flag {
+        static let `default` = "default"
+        static let archived = "archived"
+    }
+
+    /// A wallet as the exporting device had it: the balance holds what no transaction explains, such as a starting
+    /// balance typed into the wallet editor.
+    struct WalletInfo: Equatable {
+        var name: String
+        var currency: String
+        var balance: Double
+        /// A built-in icon's name or a custom icon's PNG.
+        var icon: Icon?
+        var isDefault = false
+        var archived = false
+    }
+
+    enum Icon: Equatable {
+        case builtIn(String)
+        case custom(Data)
+    }
+
+    struct CategoryInfo: Equatable {
+        var name: String
+        var parent: String?
+        var type: CategoryType
+        var icon: CategorySymbol?
+        var color: Int?
+    }
+
+    struct CurrencyInfo: Equatable {
+        var code: String
+        var name: String
+        var symbol: String?
+    }
+
     struct Row: Equatable {
         var date: Date
         var type: TransactionType
@@ -40,8 +84,12 @@ struct CSVImport {
     private static let iso = ISO8601DateFormatter()
 
     let rows: [Row]
+    var walletInfo = [WalletInfo]()
+    var categoryInfo = [CategoryInfo]()
+    var currencyInfo = [CurrencyInfo]()
 
-    /// Wallet names with their currency codes, the most used first.
+    /// Wallet names with their currency codes: the file's wallet rows in their order, then the rest, the most used
+    /// first.
     var wallets: [(name: String, currency: String)] {
         var currencies = [String: String]()
         var uses = [String: Int]()
@@ -53,7 +101,9 @@ struct CSVImport {
                 uses[to, default: 0] += 1
             }
         }
-        return uses.keys
+        let listed = Set(walletInfo.map { $0.name.lowercased() })
+        return walletInfo.map { ($0.name, $0.currency) } + uses.keys
+            .filter { !listed.contains($0.lowercased()) }
             .sorted { uses[$0, default: 0] != uses[$1, default: 0]
                 ? uses[$0, default: 0] > uses[$1, default: 0]
                 : $0 < $1
@@ -70,7 +120,13 @@ struct CSVImport {
             let key = "\(type.rawValue)\u{1}\(name)"
             uses[key] = (type, (uses[key]?.1 ?? 0) + 1)
         }
-        return uses
+        let listed = categoryInfo.filter { $0.parent == nil }
+        let keys = Set(listed.map { "\($0.type.rawValue)\u{1}\($0.name.lowercased())" })
+        return listed.map { ($0.name, $0.type) } + uses
+            .filter { entry in
+                let parts = entry.key.split(separator: "\u{1}", maxSplits: 1)
+                return !keys.contains("\(parts[0])\u{1}\(parts[1].lowercased())")
+            }
             .sorted { $0.value.1 != $1.value.1 ? $0.value.1 > $1.value.1 : $0.key < $1.key }
             .map { (String($0.key.split(separator: "\u{1}", maxSplits: 1)[1]), $0.value.0) }
     }
@@ -79,6 +135,13 @@ struct CSVImport {
     var subcategories: [(name: String, parent: String, type: CategoryType)] {
         var seen = Set<String>()
         var list = [(name: String, parent: String, type: CategoryType)]()
+        for info in categoryInfo {
+            guard let parent = info.parent,
+                  seen.insert("\(info.type.rawValue)\u{1}\(parent.lowercased())\u{1}\(info.name.lowercased())")
+                    .inserted
+            else { continue }
+            list.append((info.name, parent, info.type))
+        }
         for row in rows {
             guard let parent = row.category, let name = row.subcategory, row.type != .transfer else { continue }
             let type: CategoryType = row.type == .income ? .income : .expense
@@ -112,16 +175,22 @@ struct CSVImport {
             throw Failure.empty
         }
         let body = table.dropFirst().filter { $0.contains { !$0.isEmpty } }
-        let rows: [Row]
+        let fields = body.map { Dictionary(zip(header, $0), uniquingKeysWith: { first, _ in first }) }
+        var file: CSVImport
         if header.contains("outcomeaccountname"), header.contains("incomeaccountname") {
-            rows = body.compactMap { zenMoney(Dictionary(zip(header, $0), uniquingKeysWith: { first, _ in first })) }
+            file = CSVImport(rows: fields.compactMap(zenMoney))
         } else if header.contains("type"), header.contains("amount"), header.contains("wallet") {
-            rows = body.compactMap { xpenses(Dictionary(zip(header, $0), uniquingKeysWith: { first, _ in first })) }
+            file = CSVImport(rows: fields.compactMap(xpenses))
+            for fields in fields {
+                file.readDescription(fields)
+            }
         } else {
             throw Failure.unknownFormat
         }
-        guard !rows.isEmpty else { throw Failure.empty }
-        return CSVImport(rows: rows)
+        guard !file.rows.isEmpty || !file.walletInfo.isEmpty || !file.categoryInfo.isEmpty else {
+            throw Failure.empty
+        }
+        return file
     }
 
     /// RFC 4180 records: quoted fields may hold separators, doubled quotes and line breaks.
@@ -172,6 +241,15 @@ struct CSVImport {
         return iso.date(from: text) ?? dayAndTime.date(from: text) ?? day.date(from: text).map {
             calendar.date(bySettingHour: 12, minute: 0, second: 0, of: $0) ?? $0
         }
+    }
+
+    private static func icon(_ text: String) -> Icon? {
+        guard !text.isEmpty else { return nil }
+        guard text.hasPrefix("data:") else { return .builtIn(text) }
+        guard let comma = text.firstIndex(of: ","),
+              let data = Data(base64Encoded: String(text[text.index(after: comma)...]))
+        else { return nil }
+        return .custom(data)
     }
 
     /// A ZenMoney row: an expense spends from the outcome account, an income comes to the income account, and a
@@ -267,7 +345,9 @@ struct CSVImport {
     // MARK: Writing
 
     /// Adds the file's transactions, with the wallets, categories and currencies they need. `replace` first
-    /// deletes every transaction, wallet and category. Wallet balances add up the imported transactions.
+    /// deletes every transaction, wallet and category. A new wallet takes the balance, icon and flags of the file's
+    /// wallet row when it has one, else adds up the imported transactions; an existing wallet adds them up.
+    /// New categories take the file's icon and colour.
     /// A row already in the app (same time, wallet, type and amount) is not added again; when the file gives it a
     /// subcategory, it moves there and the subcategory's name leaves its note, as an earlier import put it there.
     /// `updateOnly` adds nothing: no wallets, categories or transactions, only subcategories for transactions already
@@ -293,6 +373,18 @@ struct CSVImport {
             uniquingKeysWith: { first, _ in first },
         )
         var currencies = Set(((try? context.fetch(FetchDescriptor<DynamicCurrency>())) ?? []).map(\.id))
+        for info in currencyInfo where !updateOnly {
+            let id = info.code.lowercased()
+            guard !currencies.contains(id), defaults[id] == nil else { continue }
+            context.insert(DynamicCurrency(
+                id,
+                name: info.name,
+                currencyCode: info.code,
+                symbol: info.symbol,
+                abbreviation: nil,
+            ))
+            currencies.insert(id)
+        }
         func currency(_ code: String) -> String {
             let code = code.lowercased()
             if !currencies.contains(code), let known = defaults[code] {
@@ -308,19 +400,49 @@ struct CSVImport {
             walletIDs[wallet.name.localized.lowercased()] = wallet
         }
         var newWallets = 0
+        let info = Dictionary(walletInfo.map { ($0.name.lowercased(), $0) }, uniquingKeysWith: { first, _ in first })
+        let fileHasDefault = walletInfo.contains(where: \.isDefault)
+        var icons = (try? context.fetch(FetchDescriptor<DynamicWalletIcon>())) ?? []
+        func icon(_ icon: Icon?) -> DynamicWalletIcon.ID? {
+            switch icon {
+            case nil:
+                return nil
+            case .builtIn(let name):
+                if let found = icons.first(where: { $0.id == name || $0.imageName == name }) { return found.id }
+                guard let known = [DynamicWalletIcon].default.first(where: { $0.id == name }) else { return nil }
+                context.insert(known)
+                icons.append(known)
+                return known.id
+            case .custom(let data):
+                if let found = icons.first(where: { $0.imageData == data }) { return found.id }
+                guard UIImage(data: data) != nil else { return nil }
+                let custom = DynamicWalletIcon(name: String(localized: "Custom"), imageData: data)
+                context.insert(custom)
+                icons.append(custom)
+                return custom.id
+            }
+        }
+        var balances = [Wallet.ID: Double]()
+        var archive = [Wallet.ID]()
         for (name, code) in wallets where walletIDs[name.lowercased()] == nil && !updateOnly {
+            let described = info[name.lowercased()]
             let wallet = Wallet(
                 name: name,
                 currencyID: currency(code),
                 balance: 0,
-                isDefault: !existingWallets.contains(where: \.isDefault),
-                iconID: nil,
+                isDefault: !existingWallets.contains(where: \.isDefault)
+                    && (described?.isDefault ?? !fileHasDefault),
+                iconID: icon(described?.icon),
                 order: (existingWallets.map(\.order).max() ?? -1) + 1,
             )
             context.insert(wallet)
             existingWallets.append(wallet)
             walletIDs[name.lowercased()] = wallet
             newWallets += 1
+            if let described {
+                balances[wallet.id] = described.balance
+                if described.archived { archive.append(wallet.id) }
+            }
         }
 
         var existingCategories = (try? context.fetch(FetchDescriptor<Category>())) ?? []
@@ -333,12 +455,19 @@ struct CSVImport {
         for category in existingCategories where !isSubcategory.contains(category.id) {
             categoryIDs[key(category.name.localized, category.type)] = category
         }
+        func described(_ name: String, parent: String?, _ type: CategoryType) -> CategoryInfo? {
+            categoryInfo.first {
+                $0.type == type && $0.name.lowercased() == name.lowercased()
+                    && $0.parent?.lowercased() == parent?.lowercased()
+            }
+        }
         for (name, type) in categories where categoryIDs[key(name, type)] == nil && !updateOnly {
-            let symbol = CategoryGuess.symbol(for: name, type: type)
+            let described = described(name, parent: nil, type)
+            let symbol = described?.icon ?? CategoryGuess.symbol(for: name, type: type)
             let category = Category(
                 name: name,
                 icon: symbol.stored,
-                color: CategoryGuess.color(for: symbol),
+                color: described?.color.map { Color(hex: $0) } ?? CategoryGuess.color(for: symbol),
                 type: type,
                 order: (existingCategories.map(\.order).max() ?? -1) + 1,
             )
@@ -359,12 +488,17 @@ struct CSVImport {
             }
         }
         for (name, parentName, type) in subcategories {
-            guard let parent = categoryIDs[key(parentName, type)], subcategoryIDs[subkey(parent, name)] == nil
+            guard let parent = categoryIDs[key(parentName, type)], subcategoryIDs[subkey(parent, name)] == nil,
+                  !updateOnly || rows.contains(where: {
+                      $0.category?.lowercased() == parentName.lowercased() && $0.subcategory?.lowercased() == name
+                          .lowercased()
+                  })
             else { continue }
+            let described = described(name, parent: parentName, type)
             let subcategory = Category(
                 name: name,
-                icon: parent.icon,
-                color: parent.color,
+                icon: described?.icon?.stored ?? parent.icon,
+                color: described?.color.map { Color(hex: $0) } ?? parent.color,
                 type: type,
                 order: parents.values.count(where: { $0 == parent.id }),
             )
@@ -372,7 +506,11 @@ struct CSVImport {
             existingCategories.append(subcategory)
             subcategoryIDs[subkey(parent, name)] = subcategory
             parents[subcategory.id] = parent.id
-            symbols[subcategory.id] = symbols[parent.id] ?? CategorySymbols.shared.symbols[parent.id]
+            if let symbol = described?.icon {
+                if symbol != symbol.stored.symbol { symbols[subcategory.id] = symbol.rawValue }
+            } else {
+                symbols[subcategory.id] = symbols[parent.id] ?? CategorySymbols.shared.symbols[parent.id]
+            }
             newCategories += 1
         }
         // Tests import into a context of their own and keep the links out of iCloud.
@@ -441,7 +579,14 @@ struct CSVImport {
             }
         }
         for wallet in existingWallets {
+            if let balance = balances[wallet.id] { wallet.balance = balance }
             wallet.balance = (wallet.balance * 1e8).rounded() / 1e8
+        }
+        // Tests import into a context of their own and keep the archive out of iCloud.
+        if context === Persistence.context {
+            for id in archive {
+                WalletArchive.shared.set(id, archived: true)
+            }
         }
         // The rating prompt counts the user's transactions; imported ones were not added here.
         let count = (try? context.fetchCount(FetchDescriptor<WalletTransaction>(predicate: #Predicate { !$0.example })))
@@ -450,6 +595,49 @@ struct CSVImport {
         UserDefaults.shared.set(max(asked, [5, 25, 100].last { count >= $0 } ?? 0), forKey: "reviewAskedAt")
         Ledger.commit(context)
         return Summary(transactions: added, wallets: newWallets, categories: newCategories, updated: updated)
+    }
+
+    /// A wallet, category or currency row of xpenses' own export.
+    private mutating func readDescription(_ fields: [String: String]) {
+        let type = (fields["type"] ?? "").lowercased().split(separator: " ").map(String.init)
+        let icon = (fields["icon"] ?? "").trimmingCharacters(in: .whitespaces)
+        switch type.last {
+        case Kind.wallet:
+            guard let name = fields["wallet"], !name.isEmpty else { return }
+            let flags = Set((fields["note"] ?? "").lowercased().split(separator: " ").map(String.init))
+            walletInfo.append(WalletInfo(
+                name: name,
+                currency: (fields["currency"] ?? "usd").lowercased(),
+                balance: Self.number(fields["amount"]) ?? 0,
+                icon: Self.icon(icon),
+                isDefault: flags.contains(Flag.default),
+                archived: flags.contains(Flag.archived),
+            ))
+        case Kind.category:
+            let path = Self.categoryPath(fields["category"] ?? "")
+            guard let name = path.category, let kind = type.first.flatMap(CategoryType.init(rawValue:)) else {
+                return
+            }
+            let color = (fields["color"] ?? "").trimmingCharacters(in: .whitespaces)
+            categoryInfo.append(CategoryInfo(
+                name: path.subcategory ?? name,
+                parent: path.subcategory == nil ? nil : name,
+                type: kind,
+                icon: CategorySymbol(rawValue: icon),
+                color: color.hasPrefix("#") ? Int(color.dropFirst(), radix: 16) : nil,
+            ))
+        case Kind.currency:
+            let code = (fields["currency"] ?? "").trimmingCharacters(in: .whitespaces)
+            guard !code.isEmpty else { return }
+            let name = (fields["note"] ?? "").trimmingCharacters(in: .whitespaces)
+            currencyInfo.append(CurrencyInfo(
+                code: code.uppercased(),
+                name: name.isEmpty ? code.uppercased() : name,
+                symbol: icon.isEmpty ? nil : icon,
+            ))
+        default:
+            return
+        }
     }
 }
 

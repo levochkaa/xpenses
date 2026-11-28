@@ -361,50 +361,6 @@ private struct PlusBanner: View {
     }
 }
 
-// MARK: - CSVExport
-
-/// All transactions as CSV for the share sheet.
-struct CSVExport: Transferable {
-    static var transferRepresentation: some TransferRepresentation {
-        DataRepresentation(exportedContentType: .commaSeparatedText) { export in
-            Data(export.csv.utf8)
-        }
-        .suggestedFileName("xpenses.csv")
-    }
-
-    let library: Library
-
-    var csv: String {
-        func escape(_ value: String) -> String {
-            if value.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" }) {
-                "\"\(value.replacing("\"", with: "\"\""))\""
-            } else {
-                value
-            }
-        }
-        let formatter = ISO8601DateFormatter()
-        var lines = ["Date,Type,Amount,Currency,Category,Wallet,To wallet,To amount,Note"]
-        for transaction in library.transactions.reversed() {
-            let wallet = library.wallet(transaction.walletID)
-            let to = library.wallet(transaction.transferWalletID)
-            lines.append([
-                formatter.string(from: transaction.timestamp),
-                transaction.type.rawValue,
-                TransactionEditor.plain(transaction.amount),
-                library.code(of: wallet),
-                transaction.type == .transfer ? "" : library.categoryPath(transaction.categoryID),
-                wallet?.name.localized ?? "",
-                to?.name.localized ?? "",
-                transaction.type == .transfer ? TransactionEditor.plain(transaction.transferAmount ?? 0) : "",
-                transaction.comment,
-            ]
-                .map(escape)
-                .joined(separator: ","))
-        }
-        return lines.joined(separator: "\n")
-    }
-}
-
 // MARK: - ImportResult
 
 private enum ImportResult: Identifiable {
