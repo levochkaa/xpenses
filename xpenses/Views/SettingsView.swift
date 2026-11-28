@@ -346,7 +346,7 @@ struct SettingsView: View {
     /// With Mail set up, the letter goes with the logs attached; otherwise through `mailto:`, which
     /// can't attach them, so the logs have their own share row.
     private func mail() {
-        let recipient = "levochkaaa@icloud.com"
+        let recipient = "lev@xpenses.su"
         let subject = "xpenses \(Bundle.appVersion)"
         guard MFMailComposeViewController.canSendMail() else {
             let query = subject.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "xpenses"
