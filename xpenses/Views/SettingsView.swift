@@ -92,6 +92,8 @@ struct SettingsView: View {
                     }
                 }
 
+                CloudSyncSection()
+
                 Section {
                     Button {
                         Task {

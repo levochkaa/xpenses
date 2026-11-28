@@ -14,6 +14,7 @@ import SwiftUI
 
     init() {
         Store.shared.start()
+        CloudSync.shared.start()
         XpensesShortcuts.updateAppShortcutParameters()
     }
 }
