@@ -34,6 +34,7 @@ struct SettingsView: View {
     @State private var budgetText = ""
     @State private var selectGeneral = false
     @State private var mailDraft: MailDraft?
+    @State private var preparingMail = false
 
     private var generalBinding: Binding<DynamicCurrency?> {
         Binding(
@@ -212,8 +213,11 @@ struct SettingsView: View {
 
                 Section {
                     Button { mail() } label: {
-                        row("Write to the developer", symbol: "envelope.fill", color: .brand) { EmptyView() }
+                        row("Write to the developer", symbol: "envelope.fill", color: .brand) {
+                            if preparingMail { ProgressView() }
+                        }
                     }
+                    .disabled(preparingMail)
                 } footer: {
                     Text(
                         "I build xpenses on my own. If you have xpenses+ or are thinking about it and a feature is missing, write to me and I'll build it for you.",
@@ -221,8 +225,10 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    ShareLink(item: DiagnosticLogs(), preview: SharePreview(DiagnosticLogs.fileName)) {
-                        row("Share logs", symbol: "doc.text.magnifyingglass", color: .gray) { EmptyView() }
+                    ShareLogsButton { preparing in
+                        row("Share logs", symbol: "doc.text.magnifyingglass", color: .gray) {
+                            if preparing { ProgressView() }
+                        }
                     }
                 } footer: {
                     Text(
@@ -347,13 +353,15 @@ struct SettingsView: View {
     /// can't attach them, so the logs have their own share row.
     private func mail() {
         let recipient = "support@xpenses.su"
-        let subject = "xpenses \(Bundle.appVersion)"
+        let subject = String(localized: "xpenses: feedback or bug report")
         guard MFMailComposeViewController.canSendMail() else {
             let query = subject.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "xpenses"
             if let url = URL(string: "mailto:\(recipient)?subject=\(query)") { openURL(url) }
             return
         }
+        preparingMail = true
         Task {
+            defer { preparingMail = false }
             let logs = await DiagnosticLogs.text()
             mailDraft = MailDraft(
                 recipient: recipient,

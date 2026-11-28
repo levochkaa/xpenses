@@ -862,3 +862,4 @@
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "Az xpenses nem éri el az iCloudot, ezért adatai ezen az eszközön maradnak. Jelentkezzen be az iCloudba a Beállításokban, majd nyissa meg a Beállítások → az Ön neve → iCloud menüpontot, és kapcsolja be az xpenses alkalmazást az iCloudot használó appok listájában.";
 "Share logs" = "Naplók megosztása";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Ha a szinkronizálás vagy az importálás nem sikerül, küldd el a naplókat az üzeneteddel. Ezek az iCloud állapotát, a bejegyzések számát és a hibakódokat tartalmazzák, összegeket és neveket nem.";
+"xpenses: feedback or bug report" = "xpenses: visszajelzés vagy hibajelentés";

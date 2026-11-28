@@ -871,3 +871,4 @@
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "Aplikacija xpenses ne more vzpostaviti povezave s storitvijo iCloud, zato vaši podatki ostanejo v tej napravi. Vpišite se v iCloud v Nastavitvah, nato odprite Nastavitve → vaše ime → iCloud in na seznamu aplikacij, ki uporabljajo iCloud, vklopite xpenses.";
 "Share logs" = "Delite dnevnike";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Če pri sinhronizaciji ali uvozu pride do težav, sporočilu priložite dnevnike. Vsebujejo stanje iCloud, število zapisov in kode napak, brez zneskov ali imen.";
+"xpenses: feedback or bug report" = "xpenses: povratne informacije ali prijava napake";

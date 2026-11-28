@@ -866,3 +866,4 @@
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpenses 无法访问 iCloud，因此你的数据将保留在此设备上。请在“设置”中登录 iCloud，然后打开“设置”→ 你的姓名 →“iCloud”，在使用 iCloud 的 App 列表中开启 xpenses。";
 "Share logs" = "分享日志";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "如果同步或导入出错，请在消息中附上日志。其中包含 iCloud 状态、记录数量和错误代码，不包含金额或名称。";
+"xpenses: feedback or bug report" = "xpenses: 反馈或错误报告";

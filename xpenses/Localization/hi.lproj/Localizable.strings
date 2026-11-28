@@ -866,3 +866,4 @@
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpenses iCloud तक नहीं पहुँच पा रहा है, इसलिए आपका डेटा इसी डिवाइस पर रहेगा। सेटिंग्ज़ में iCloud में साइन इन करें, फिर सेटिंग्ज़ → आपका नाम → iCloud खोलें और iCloud का उपयोग करने वाले ऐप्स की सूची में xpenses को चालू करें।";
 "Share logs" = "लॉग शेयर करें";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "यदि सिंक या इम्पोर्ट में कोई समस्या आए, तो अपने संदेश के साथ लॉग भेजें। इनमें iCloud स्थिति, रिकॉर्ड की संख्या और त्रुटि कोड होते हैं, कोई राशि या नाम नहीं।";
+"xpenses: feedback or bug report" = "xpenses: फ़ीडबैक या बग रिपोर्ट";

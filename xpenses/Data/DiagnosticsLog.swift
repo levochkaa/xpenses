@@ -2,11 +2,9 @@
 
 import CloudKit
 import CoreData
-import CoreTransferable
 import OSLog
 import SwiftData
 import SwiftUI
-import UniformTypeIdentifiers
 
 // MARK: - DiagnosticsLog
 
@@ -82,17 +80,11 @@ final class DiagnosticsLog: @unchecked Sendable {
 
 /// The `.log` file a user shares or mails: the device, the iCloud state, how many records the store holds, the log,
 /// and this launch's sync messages from the system log.
-struct DiagnosticLogs: Transferable {
+enum DiagnosticLogs {
     static let fileName = "xpenses.log"
 
-    static var transferRepresentation: some TransferRepresentation {
-        // A file named `.log` but typed as plain text: typed `.log`, the share sheet drops Save to Files and most apps.
-        FileRepresentation(exportedContentType: .plainText) { _ in
-            let url = URL.temporaryDirectory.appending(path: fileName)
-            try await Data(text().utf8).write(to: url)
-            return SentTransferredFile(url)
-        }
-    }
+    /// When this launch started; the system log is read from here on. Set by `CloudSync.start()` at launch.
+    static let launched = Date.now
 
     private static var machine: String {
         var info = utsname()
@@ -100,15 +92,30 @@ struct DiagnosticLogs: Transferable {
         return withUnsafeBytes(of: &info.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
     }
 
+    /// The logs written to a temporary `xpenses.log`, for the share sheet.
+    @MainActor static func file() async -> URL? {
+        let url = URL.temporaryDirectory.appending(path: fileName)
+        let text = await text()
+        do {
+            try Data(text.utf8).write(to: url)
+            return url
+        } catch {
+            DiagnosticsLog.shared.record("Writing logs failed: \(DiagnosticsLog.describe(error))")
+            return nil
+        }
+    }
+
+    /// The app's state is read on the main actor; the log file and the system log, which takes seconds on a device,
+    /// are read off it, so the share sheet and the mail button don't freeze the app.
     @MainActor static func text() async -> String {
+        let started = Date.now
         let sync = CloudSync.shared
-        await sync.refresh()
         let context = Persistence.context
         func count<Model: PersistentModel>(_: Model.Type) -> String {
             (try? context.fetchCount(FetchDescriptor<Model>())).map(String.init) ?? "?"
         }
         let device = UIDevice.current
-        var lines = [
+        let header = [
             "xpenses \(Bundle.appVersion) (\(Bundle.buildVersion))",
             "\(device.systemName) \(device.systemVersion), \(machine), \(Locale.current.identifier)",
             "Generated: \(Date.now.formatted(.iso8601))",
@@ -120,26 +127,34 @@ struct DiagnosticLogs: Transferable {
                 + "categories \(count(Category.self)), currencies \(count(DynamicCurrency.self)), "
                 + "icons \(count(DynamicWalletIcon.self))",
             "Key-value store: \(NSUbiquitousKeyValueStore.default.dictionaryRepresentation.count) keys",
-            "",
-            "== Log ==",
-            DiagnosticsLog.shared.contents(),
-            "== System log, this launch ==",
         ]
-        lines += systemLog()
-        return lines.joined(separator: "\n")
+        let since = launched
+        let (log, system) = await Task.detached(priority: .userInitiated) {
+            (DiagnosticsLog.shared.contents(), systemLog(since: since))
+        }.value
+        DiagnosticsLog.shared.record(
+            "Logs built in \(Int(Date.now.timeIntervalSince(started) * 1000)) ms, \(system.count) system lines",
+        )
+        return (header + ["", "== Log ==", log, "== System log, this launch =="] + system).joined(separator: "\n")
     }
 
-    /// Core Data's CloudKit mirroring and CloudKit itself, from this process only: what iOS lets an app read.
-    private static func systemLog() -> [String] {
+    /// Core Data's CloudKit mirroring and CloudKit itself, from this process and this launch only: what iOS lets an
+    /// app read. The newest 1500 lines.
+    private nonisolated static func systemLog(since: Date) -> [String] {
         guard let store = try? OSLogStore(scope: .currentProcessIdentifier) else { return ["unavailable"] }
         let predicate = NSPredicate(
             format: "subsystem BEGINSWITH 'com.apple.coredata' OR subsystem BEGINSWITH 'com.apple.cloudkit' "
                 + "OR subsystem == 'com.levochkaa.xpenses'",
         )
-        guard let entries = try? store.getEntries(matching: predicate) else { return ["unavailable"] }
-        let lines = entries.compactMap { entry -> String? in
-            guard let entry = entry as? OSLogEntryLog else { return nil }
-            return "\(entry.date.formatted(.iso8601)) [\(entry.subsystem)/\(entry.category)] \(entry.composedMessage)"
+        guard let entries = try? store.getEntries(at: store.position(date: since), matching: predicate)
+        else { return ["unavailable"] }
+        var lines = [String]()
+        for case let entry as OSLogEntryLog in entries {
+            lines
+                .append(
+                    "\(entry.date.formatted(.iso8601)) [\(entry.subsystem)/\(entry.category)] \(entry.composedMessage)",
+                )
+            if lines.count > 3000 { lines.removeFirst(1500) }
         }
         return Array(lines.suffix(1500))
     }

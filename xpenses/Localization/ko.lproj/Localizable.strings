@@ -871,3 +871,4 @@
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpenses가 iCloud에 연결할 수 없어 데이터가 이 기기에만 저장됩니다. 설정에서 iCloud에 로그인한 다음, 설정 → 사용자 이름 → iCloud를 열어 iCloud를 사용하는 앱 목록에서 xpenses를 켜세요.";
 "Share logs" = "로그 공유";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "동기화나 가져오기에 문제가 생기면 메시지와 함께 로그를 보내주세요. iCloud 상태, 기록 수, 오류 코드만 포함되며 금액이나 이름은 들어있지 않습니다.";
+"xpenses: feedback or bug report" = "xpenses: 피드백 또는 버그 제보";

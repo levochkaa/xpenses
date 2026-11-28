@@ -870,3 +870,4 @@
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpenses không thể kết nối với iCloud nên dữ liệu của bạn sẽ chỉ lưu trên thiết bị này. Đăng nhập vào iCloud trong Cài đặt, sau đó mở Cài đặt → tên của bạn → iCloud và bật xpenses trong danh sách ứng dụng sử dụng iCloud.";
 "Share logs" = "Chia sẻ nhật ký";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Nếu đồng bộ hóa hoặc nhập dữ liệu gặp sự cố, hãy gửi nhật ký kèm theo tin nhắn của bạn. Nhật ký chứa trạng thái iCloud, số lượng bản ghi và mã lỗi, không có số tiền hay tên.";
+"xpenses: feedback or bug report" = "xpenses: phản hồi hoặc báo lỗi";

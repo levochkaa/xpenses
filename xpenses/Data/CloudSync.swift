@@ -156,6 +156,7 @@ import SwiftUI
 
     /// Starts listening before SwiftData's first sync events, from app launch.
     func start() {
+        _ = DiagnosticLogs.launched
         DiagnosticsLog.shared.record(
             "Launch xpenses \(Bundle.appVersion) (\(Bundle.buildVersion)), \(UIDevice.current.systemVersion)",
         )

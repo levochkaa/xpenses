@@ -860,3 +860,4 @@
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpenses kann iCloud nicht erreichen, daher bleiben deine Daten auf diesem Gerät. Melde dich in den Einstellungen bei iCloud an, öffne dann Einstellungen → dein Name → iCloud und aktiviere xpenses in der Liste der Apps, die iCloud verwenden.";
 "Share logs" = "Protokolle teilen";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Wenn Synchronisierung oder Import fehlschlagen, sende die Protokolle mit deiner Nachricht. Sie enthalten den iCloud-Status, die Anzahl der Einträge und Fehlercodes, keine Beträge oder Namen.";
+"xpenses: feedback or bug report" = "xpenses: Feedback oder Fehlerbericht";

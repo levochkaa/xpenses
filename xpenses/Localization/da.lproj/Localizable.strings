@@ -871,3 +871,4 @@
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpenses kan ikke oprette forbindelse til iCloud, så dine data forbliver på denne enhed. Log ind på iCloud i Indstillinger, åbn derefter Indstillinger → dit navn → iCloud og slå xpenses til på listen over apps, der bruger iCloud.";
 "Share logs" = "Del logfiler";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Hvis synkronisering eller import går galt, så send logfilerne med din besked. De indeholder iCloud-status, antal poster og fejlkoder, ingen beløb eller navne.";
+"xpenses: feedback or bug report" = "xpenses: feedback eller fejlrapport";

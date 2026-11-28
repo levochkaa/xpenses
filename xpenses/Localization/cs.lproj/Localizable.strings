@@ -866,3 +866,4 @@
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpenses se nemůže připojit k iCloudu, takže vaše data zůstávají na tomto zařízení. Přihlaste se k iCloudu v Nastavení, pak otevřete Nastavení → vaše jméno → iCloud a zapněte xpenses v seznamu aplikací používajících iCloud.";
 "Share logs" = "Sdílet logy";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Pokud se synchronizace nebo import nepovede, pošlete logy spolu se zprávou. Obsahují stav služby iCloud, počty záznamů a kódy chyb, žádné částky ani názvy.";
+"xpenses: feedback or bug report" = "xpenses: zpětná vazba nebo hlášení chyby";

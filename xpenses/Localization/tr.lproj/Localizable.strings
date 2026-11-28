@@ -864,3 +864,4 @@
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpenses iCloud'a ulaşamadığı için verileriniz bu aygıtta kalır. Ayarlar'da iCloud'a giriş yapın, ardından Ayarlar → adınız → iCloud bölümünü açıp iCloud'u kullanan uygulamalar listesinde xpenses seçeneğini açın.";
 "Share logs" = "Günlükleri paylaş";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Eşzamanlama veya içe aktarma sırasında bir sorun olursa günlükleri mesajınızla birlikte gönderin. Günlükler iCloud durumunu, kayıt sayılarını ve hata kodlarını içerir; tutar veya ad içermez.";
+"xpenses: feedback or bug report" = "xpenses: geri bildirim veya hata bildirimi";
