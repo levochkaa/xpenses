@@ -31,7 +31,7 @@ struct EditorRequest: Identifiable {
 
     func add(_ type: TransactionType = .expense, draft: TransactionDraft? = nil) {
         var draft = draft ?? TransactionDraft(type: type)
-        if draft.walletID == nil { draft.walletID = Library.fetch().defaultWallet?.id }
+        if draft.walletID == nil { draft.walletID = Library.defaultWalletID() }
         editor = EditorRequest(transaction: nil, draft: draft)
     }
 

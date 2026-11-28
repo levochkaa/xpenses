@@ -28,16 +28,18 @@ struct MainView: View {
     @State private var categorySymbols = CategorySymbols.shared
 
     private var library: Library {
-        Library(
+        let general = Library.General.resolve(currencies)
+        return Library(
             wallets: wallets,
             categories: categories,
             transactions: transactions,
             currencies: currencies,
             icons: icons,
-            rates: rates.rates(base: Library.General.resolve(currencies).code),
+            rates: rates.rates(base: general.code),
             archived: archive.ids,
             parents: subcategories.parents,
             symbols: categorySymbols.symbols,
+            general: general,
         )
     }
 
@@ -83,10 +85,12 @@ struct MainView: View {
         .onChange(of: [wallets.count, transactions.count]) {
             if !Persistence.isDemo { ExampleData.cleanUpAfterSync(context: Persistence.context) }
         }
-        .onChange(of: transactions.count(where: { !$0.example })) { _, count in
-            // Asks for a rating after the 5th, 25th and 100th real transaction, never on first launch.
-            guard !Persistence.isDemo, let milestone = [5, 25, 100].last(where: { count >= $0 }),
-                  milestone > reviewAskedAt else { return }
+        .onChange(of: transactions.count) {
+            // Asks for a rating after the 5th, 25th and 100th real transaction, never on first launch. Counted here
+            // and not in the body, which runs far more often than the count changes.
+            guard !Persistence.isDemo, reviewAskedAt < 100 else { return }
+            let count = transactions.count(where: { !$0.example })
+            guard let milestone = [5, 25, 100].last(where: { count >= $0 }), milestone > reviewAskedAt else { return }
             reviewAskedAt = milestone
             Task {
                 try? await Task.sleep(for: .seconds(1.5))
@@ -101,11 +105,12 @@ struct MainView: View {
         }
     }
 
-    /// Changes whenever something the widgets show changes.
+    /// Changes whenever something the widgets show changes, such as a change synced from another device. Every
+    /// amount a transaction adds, edits or removes moves a wallet's balance, so the balances stand in for a pass over
+    /// all transactions, which this body can't afford.
     private func fingerprint(_ library: Library) -> [Double] {
         [
             Double(transactions.count),
-            transactions.reduce(0) { $0 + $1.amount },
             wallets.reduce(0) { $0 + $1.balance },
             transactions.first?.timestamp.timeIntervalSince1970 ?? 0,
             Double(library.rates.count),

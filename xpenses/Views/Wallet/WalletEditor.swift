@@ -38,8 +38,12 @@ struct WalletEditor: View {
                         Spacer()
                         WalletTile(wallet: wallet, size: 72)
                             .overlay {
-                                if let image = library.icons.first(where: { $0.id == iconID })?.optionalImage {
-                                    image.resizable()
+                                if let image = library.icons
+                                    .first(where: { $0.id == iconID })
+                                    .flatMap(WalletIconImages.image)
+                                {
+                                    Image(uiImage: image)
+                                        .resizable()
                                         .scaledToFill()
                                         .frame(width: 72, height: 72)
                                         .clipShape(.rect(cornerRadius: 22, style: .continuous))
@@ -161,7 +165,8 @@ struct WalletIconPicker: View {
             .buttonStyle(.plain)
             ForEach(library.icons) { icon in
                 Button { selection = icon.id } label: {
-                    icon.image
+                    (WalletIconImages.image(icon).map(Image.init(uiImage:))
+                        ?? Image(systemName: "exclamationmark.triangle"))
                         .resizable()
                         .scaledToFill()
                         .frame(width: 48, height: 48)

@@ -19,6 +19,9 @@ struct TransactionsView: View {
         }
     }
 
+    /// Days shown before the list asks for more. Building every day of a long history at once froze the tab.
+    private static let page = 45
+
     @AppStorage("example", store: .shared) private var hasExamples = false
     @Environment(\.library) private var library
     @State private var router = Router.shared
@@ -26,24 +29,18 @@ struct TransactionsView: View {
     @State private var filter = Filter.all
     @State private var walletFilter: Wallet.ID?
 
-    private var filtered: [WalletTransaction] {
-        let query = query.lowercased().trimmingCharacters(in: .whitespaces)
-        return library.transactions.filter { transaction in
-            if filter != .all, transaction.type.rawValue != filter.rawValue { return false }
-            if let walletFilter, transaction.walletID != walletFilter,
-               transaction.transferWalletID != walletFilter { return false }
-            guard !query.isEmpty else { return true }
-            let wallet = library.wallet(transaction.walletID)
-            return transaction.comment.lowercased().contains(query)
-                || library.title(transaction).lowercased().contains(query)
-                || (wallet?.name.localized.lowercased().contains(query) ?? false)
-                || Editor.plain(transaction.amount).contains(query)
-        }
-    }
+    @State private var dayLimit = Self.page
 
-    private var days: [(Date, [WalletTransaction])] {
-        Dictionary(grouping: filtered, by: { calendar.startOfDay(for: $0.timestamp) })
-            .sorted { $0.key > $1.key }
+    /// Every day when nothing filters the list; else the days of the transactions that match.
+    private var days: [Library.Day] {
+        let query = query.lowercased().trimmingCharacters(in: .whitespaces)
+        guard filter != .all || walletFilter != nil || !query.isEmpty else { return library.days }
+        let texts = query.isEmpty ? [] : library.searchTexts
+        return library.days { index, entry in
+            if filter != .all, entry.type.rawValue != filter.rawValue { return false }
+            if let walletFilter, entry.walletID != walletFilter, entry.transferWalletID != walletFilter { return false }
+            return query.isEmpty || texts[index].contains(query)
+        }
     }
 
     var body: some View {
@@ -63,6 +60,12 @@ struct TransactionsView: View {
                 }
             }
             .navigationTitle("Transactions")
+            .onChange(of: query) { dayLimit = Self.page }
+            .onChange(of: filter) { dayLimit = Self.page }
+            .onChange(of: walletFilter) { dayLimit = Self.page }
+            .onChange(of: library.archived) {
+                if let walletFilter, library.archived.contains(walletFilter) { self.walletFilter = nil }
+            }
             .searchable(text: $query, prompt: "Search transactions")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -72,7 +75,14 @@ struct TransactionsView: View {
                         }
                         Picker("Wallet", selection: $walletFilter) {
                             Text("All wallets").tag(Wallet.ID?.none)
-                            ForEach(library.wallets) { Text($0.name.localized).tag(Optional($0.id)) }
+                            ForEach(library.activeWallets) { wallet in
+                                Label {
+                                    Text(wallet.name.localized)
+                                } icon: {
+                                    Image(menuIconOf: wallet, library: library)
+                                }
+                                .tag(Optional(wallet.id))
+                            }
                         }
                     } label: {
                         Label(
@@ -88,7 +98,8 @@ struct TransactionsView: View {
     }
 
     private var list: some View {
-        List {
+        let days = days
+        return List {
             if hasExamples, query.isEmpty, !Persistence.isDemo {
                 Section {
                     HStack(spacing: 12) {
@@ -107,13 +118,13 @@ struct TransactionsView: View {
                     }
                 }
             }
-            if filtered.isEmpty {
+            if days.isEmpty {
                 ContentUnavailableView.search(text: query)
                     .listRowBackground(Color.clear)
             }
-            ForEach(days, id: \.0) { day, transactions in
+            ForEach(days.prefix(dayLimit)) { day in
                 Section {
-                    ForEach(transactions) { transaction in
+                    ForEach(day.transactions) { transaction in
                         Button { router.edit(transaction) } label: {
                             TransactionRow(transaction: transaction)
                         }
@@ -147,16 +158,23 @@ struct TransactionsView: View {
                     }
                 } header: {
                     HStack {
-                        Text(dayTitle(day))
+                        Text(dayTitle(day.date))
                         Spacer()
-                        let net = transactions.reduce(0) { $0 + library.signedGeneral($1) }
-                        Text(library.money(net, sign: true))
+                        Text(library.money(day.net, sign: true))
                             .monospacedDigit()
-                            .foregroundStyle(net > 0 ? Color.income : .secondary)
+                            .foregroundStyle(day.net > 0 ? Color.income : .secondary)
                     }
                     .font(.subheadline.weight(.semibold))
                     .textCase(nil)
                 }
+            }
+            if days.count > dayLimit {
+                // Shown as the list nears its end: the next page of days.
+                ProgressView()
+                    .frame(maxWidth: .infinity)
+                    .listRowBackground(Color.clear)
+                    .onAppear { dayLimit += Self.page }
+                    .id(dayLimit)
             }
         }
         .listStyle(.insetGrouped)
@@ -172,5 +190,3 @@ struct TransactionsView: View {
             .sentenceCased
     }
 }
-
-private typealias Editor = TransactionEditor

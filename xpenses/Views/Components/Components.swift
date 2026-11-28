@@ -67,36 +67,99 @@ struct WalletTile: View {
     let wallet: Wallet?
     var size: CGFloat = 40
 
-    private var isCrypto: Bool {
-        guard let code = library.currency(of: wallet)?.currencyCode.uppercased() else { return false }
-        return !Locale.commonISOCurrencyCodes.contains(code)
+    private var color: Color {
+        let palette: [Color] = [.brand, .income, .brandOrange, .brandPurple, .brandPink, Color(hex: 0x3B82F6)]
+        if Self.isCrypto(wallet, library: library) { return .brandOrange }
+        return palette[(wallet?.order ?? 0) % palette.count]
     }
 
-    private var symbol: String {
-        if isCrypto { return "bitcoinsign" }
+    var body: some View {
+        if let image = library.icon(of: wallet).flatMap(WalletIconImages.image) {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFill()
+                .frame(width: size, height: size)
+                .clipShape(.rect(cornerRadius: size * 0.3, style: .continuous))
+        } else {
+            SymbolTile(symbol: Self.symbol(of: wallet, library: library), color: color, size: size)
+        }
+    }
+
+    /// The symbol for a wallet without an icon of its own.
+    static func symbol(of wallet: Wallet?, library: Library) -> String {
+        if isCrypto(wallet, library: library) { return "bitcoinsign" }
         let name = wallet?.name.lowercased() ?? ""
         if name.contains("cash") || name.contains("налич") { return "banknote.fill" }
         if name.contains("sav") || name.contains("накоп") || name.contains("копил") { return "building.columns.fill" }
         return "creditcard.fill"
     }
 
-    private var color: Color {
-        let palette: [Color] = [.brand, .income, .brandOrange, .brandPurple, .brandPink, Color(hex: 0x3B82F6)]
-        if isCrypto { return .brandOrange }
-        return palette[(wallet?.order ?? 0) % palette.count]
+    private static func isCrypto(_ wallet: Wallet?, library: Library) -> Bool {
+        guard let code = library.currency(of: wallet)?.currencyCode.uppercased() else { return false }
+        return !Locale.commonISOCurrencyCodes.contains(code)
     }
+}
 
-    var body: some View {
-        if let image = library.icon(of: wallet)?.optionalImage {
-            image
-                .resizable()
-                .scaledToFill()
-                .frame(width: size, height: size)
-                .clipShape(.rect(cornerRadius: size * 0.3, style: .continuous))
+// MARK: - Wallet menu icon
+
+@MainActor extension Image {
+    /// A wallet's icon in a menu, which shows only a plain image: its own icon rounded like the tile, else the
+    /// tile's symbol.
+    init(menuIconOf wallet: Wallet, library: Library) {
+        if let image = library.icon(of: wallet).flatMap(WalletIconImages.menuImage) {
+            self.init(uiImage: image)
         } else {
-            SymbolTile(symbol: symbol, color: color, size: size)
+            self.init(systemName: WalletTile.symbol(of: wallet, library: library))
         }
     }
+}
+
+// MARK: - WalletIconImages
+
+/// Decoded wallet icons. The record keeps PNG data, and decoding it on every redraw of every tile made lists slow.
+@MainActor enum WalletIconImages {
+    private static var decoded = [String: UIImage]()
+    private static var menu = [String: UIImage]()
+
+    static func image(_ icon: DynamicWalletIcon) -> UIImage? {
+        guard let data = icon.imageData else { return nil }
+        let key = key(icon, data: data)
+        if let image = decoded[key] { return image }
+        guard let image = UIImage(data: data) else { return nil }
+        decoded[key] = image
+        return image
+    }
+
+    /// 24 pt with the tile's rounded corners, the size a menu shows its images at.
+    static func menuImage(_ icon: DynamicWalletIcon) -> UIImage? {
+        guard let data = icon.imageData else { return nil }
+        let key = key(icon, data: data)
+        if let image = menu[key] { return image }
+        guard let source = image(icon) else { return nil }
+        let side: CGFloat = 24
+        let rect = CGRect(x: 0, y: 0, width: side, height: side)
+        let image = UIGraphicsImageRenderer(size: rect.size)
+            .image { _ in
+                UIBezierPath(roundedRect: rect, cornerRadius: side * 0.3).addClip()
+                let scale = max(side / source.size.width, side / source.size.height)
+                let size = CGSize(width: source.size.width * scale, height: source.size.height * scale)
+                source.draw(in: CGRect(
+                    x: (side - size.width) / 2,
+                    y: (side - size.height) / 2,
+                    width: size.width,
+                    height: size.height,
+                ))
+            }
+            .withRenderingMode(.alwaysOriginal)
+        menu[key] = image
+        return image
+    }
+
+    /// Changes with the image: the id stays when a custom icon's picture is replaced.
+    private static func key(
+        _ icon: DynamicWalletIcon,
+        data: Data,
+    ) -> String { "\(icon.id)#\(data.count)#\(data.suffix(256).hashValue)" }
 }
 
 // MARK: - CardBackground
@@ -164,7 +227,7 @@ struct TransactionRow: View {
         var parts = [String]()
         if !transaction.comment.isEmpty { parts.append(library.title(transaction)) }
         if transaction.type != .transfer, let wallet = library.wallet(transaction.walletID) {
-            parts.append(wallet.name.localized)
+            parts.append(library.name(of: wallet) ?? "")
         }
         if showsDate { parts.append(transaction.timestamp.formatted(.dateTime.day().month(.abbreviated))) }
         if parts.isEmpty { parts.append(transaction.timestamp.formatted(date: .omitted, time: .shortened)) }
@@ -203,20 +266,43 @@ struct TransactionRow: View {
                 }
             }
             Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(library.amountText(transaction))
-                    .font(.body.weight(.semibold))
-                    .monospacedDigit()
-                    .foregroundStyle(transaction.type == .income ? Color.income : .primary)
-                if let converted {
-                    Text(converted)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
-                }
+            if transaction.type == .transfer {
+                transferAmounts
+            } else {
+                amounts
             }
         }
         .contentShape(.rect)
+    }
+
+    private var amounts: some View {
+        VStack(alignment: .trailing, spacing: 2) {
+            Text(library.amountText(transaction))
+                .font(.body.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(transaction.type == .income ? Color.income : .primary)
+            if let converted {
+                Text(converted)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+        }
+    }
+
+    /// What reached the receiving wallet on top, what left the sending one under it, each in its wallet's currency.
+    private var transferAmounts: some View {
+        VStack(alignment: .trailing, spacing: 2) {
+            Text(library.money(
+                transaction.transferAmount ?? transaction.amount,
+                wallet: library.wallet(transaction.transferWalletID),
+            ))
+            .foregroundStyle(.primary)
+            Text(library.money(-transaction.amount, wallet: library.wallet(transaction.walletID)))
+                .foregroundStyle(.secondary)
+        }
+        .font(.body.weight(.semibold))
+        .monospacedDigit()
     }
 }
 

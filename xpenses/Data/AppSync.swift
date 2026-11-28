@@ -8,6 +8,8 @@ import WidgetKit
 
 /// Pushes the current totals to widgets and the Live Activity after every change.
 @MainActor enum AppSync {
+    private static var scheduled = false
+
     static var liveActivityEnabled: Bool {
         get { UserDefaults.shared.bool(forKey: "liveActivity.enabled") }
         set {
@@ -16,15 +18,21 @@ import WidgetKit
         }
     }
 
+    /// Refreshes once the current change is through: a save and the views it updates both ask, and each refresh
+    /// fetches from the store, so asks in one turn of the main run loop make one refresh.
     static func refresh() {
-        let library = Library.fetch()
-        let snapshot = makeSnapshot(library)
-        if !Persistence.isPreview {
-            snapshot.save()
-            WidgetCenter.shared.reloadAllTimelines()
-            ControlCenter.shared.reloadAllControls()
+        guard !scheduled else { return }
+        scheduled = true
+        Task { @MainActor in
+            scheduled = false
+            refreshNow()
         }
-        Task { await startOrUpdateActivity(snapshot: snapshot) }
+    }
+
+    /// Only what the snapshot shows: this month, the last seven days and the five latest.
+    static func snapshotLibrary(now: Date = .now) -> Library {
+        let week = calendar.date(byAdding: .day, value: -7, to: calendar.startOfDay(for: now)) ?? now
+        return Library.fetch(since: min(DateInterval.month(now).start, week))
     }
 
     static func makeSnapshot(_ library: Library, now: Date = .now) -> SpendingSnapshot {
@@ -90,7 +98,7 @@ import WidgetKit
 
     static func startOrUpdateActivity(snapshot: SpendingSnapshot? = nil) async {
         guard liveActivityEnabled, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
-        let snapshot = snapshot ?? makeSnapshot(Library.fetch())
+        let snapshot = snapshot ?? makeSnapshot(snapshotLibrary())
         let state = contentState(snapshot)
         let endOfDay = DateInterval.day().end
         let content = ActivityContent(state: state, staleDate: endOfDay)
@@ -125,6 +133,16 @@ import WidgetKit
         for activity in Activity<TodayActivityAttributes>.activities {
             await activity.end(nil, dismissalPolicy: .immediate)
         }
+    }
+
+    private static func refreshNow() {
+        let snapshot = makeSnapshot(snapshotLibrary())
+        if !Persistence.isPreview {
+            snapshot.save()
+            WidgetCenter.shared.reloadAllTimelines()
+            ControlCenter.shared.reloadAllControls()
+        }
+        Task { await startOrUpdateActivity(snapshot: snapshot) }
     }
 
     // MARK: - Live Activity

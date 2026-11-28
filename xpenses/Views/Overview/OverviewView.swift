@@ -18,27 +18,15 @@ struct OverviewView: View {
     @State private var editing = false
 
     private var month: [WalletTransaction] { library.transactions(in: .month()) }
-    private var spent: Double { library.spent(month) }
-    private var earned: Double { library.earned(month) }
-
-    private var categoryTotals: [(Category?, Double)] {
-        var totals = [Category.ID?: Double]()
-        for transaction in month where transaction.type == .expense {
-            totals[library.topID(transaction.categoryID), default: 0] += library.toGeneral(
-                transaction.amount,
-                wallet: library.wallet(transaction.walletID),
-            ) ?? 0
-        }
-        return totals.map { (library.category($0.key), $0.value) }.sorted { $0.1 > $1.1 }
-    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 24) {
                     let hidden = OverviewLayout.hidden(storedHidden)
+                    let month = month
                     ForEach(OverviewLayout.order(storedOrder).filter { !hidden.contains($0) }) { section in
-                        self.section(section)
+                        self.section(section, month: month)
                     }
                 }
                 .padding(.horizontal)
@@ -94,40 +82,6 @@ struct OverviewView: View {
         }
     }
 
-    // MARK: Categories
-
-    @ViewBuilder private var topCategories: some View {
-        let totals = categoryTotals
-        if !totals.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
-                SectionTitle(title: "Top categories", action: "Analytics") { router.tab = .analytics }
-                VStack(spacing: 14) {
-                    ForEach(totals.prefix(4), id: \.0?.id) { category, amount in
-                        HStack(spacing: 12) {
-                            CategoryTile(category: category, size: 38)
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack {
-                                    Text(category?.name.localized ?? String(localized: "No category"))
-                                        .font(.subheadline.weight(.semibold))
-                                    Spacer()
-                                    Text(library.money(amount))
-                                        .font(.subheadline.weight(.semibold))
-                                        .monospacedDigit()
-                                }
-                                ProgressBar(
-                                    value: amount / max(totals.first?.1 ?? 1, 1),
-                                    color: category?.color ?? .gray,
-                                    height: 6,
-                                )
-                            }
-                        }
-                    }
-                }
-                .card()
-            }
-        }
-    }
-
     // MARK: Recent
 
     private var recent: some View {
@@ -171,15 +125,60 @@ struct OverviewView: View {
         }
     }
 
-    @ViewBuilder private func section(_ section: OverviewSection) -> some View {
+    // MARK: Categories
+
+    @ViewBuilder private func topCategories(_ month: [WalletTransaction]) -> some View {
+        let totals = categoryTotals(month)
+        if !totals.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                SectionTitle(title: "Top categories", action: "Analytics") { router.tab = .analytics }
+                VStack(spacing: 14) {
+                    ForEach(totals.prefix(4), id: \.0?.id) { category, amount in
+                        HStack(spacing: 12) {
+                            CategoryTile(category: category, size: 38)
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack {
+                                    Text(category?.name.localized ?? String(localized: "No category"))
+                                        .font(.subheadline.weight(.semibold))
+                                    Spacer()
+                                    Text(library.money(amount))
+                                        .font(.subheadline.weight(.semibold))
+                                        .monospacedDigit()
+                                }
+                                ProgressBar(
+                                    value: amount / max(totals.first?.1 ?? 1, 1),
+                                    color: category?.color ?? .gray,
+                                    height: 6,
+                                )
+                            }
+                        }
+                    }
+                }
+                .card()
+            }
+        }
+    }
+
+    @ViewBuilder private func section(_ section: OverviewSection, month: [WalletTransaction]) -> some View {
         switch section {
-        case .balance: BalanceCard(spent: spent, earned: earned)
+        case .balance: BalanceCard(spent: library.spent(month), earned: library.earned(month))
         case .quickAdd: QuickEntryField()
         case .wallets: walletsSection
         case .week: WeekChart()
-        case .categories: topCategories
+        case .categories: topCategories(month)
         case .recent: recent
         }
+    }
+
+    private func categoryTotals(_ month: [WalletTransaction]) -> [(Category?, Double)] {
+        var totals = [Category.ID?: Double]()
+        for transaction in month where transaction.type == .expense {
+            totals[library.topID(transaction.categoryID), default: 0] += library.toGeneral(
+                transaction.amount,
+                wallet: library.wallet(transaction.walletID),
+            ) ?? 0
+        }
+        return totals.map { (library.category($0.key), $0.value) }.sorted { $0.1 > $1.1 }
     }
 }
 

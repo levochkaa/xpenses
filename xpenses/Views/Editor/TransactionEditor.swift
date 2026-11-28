@@ -75,11 +75,7 @@ struct TransactionEditor: View {
     /// Top-level categories of the current type, most used in the last 90 days first. A subcategory's use counts
     /// for its parent.
     private var sortedCategories: [Category] {
-        let since = Date.now.addingTimeInterval(-90 * 86400)
-        var uses = [Category.ID: Int]()
-        for transaction in library.transactions where transaction.timestamp > since {
-            if let id = library.topID(transaction.categoryID) { uses[id, default: 0] += 1 }
-        }
+        let uses = library.recentCategoryUses
         return library.topCategories
             .filter { $0.type.rawValue == type.rawValue }
             .enumerated()
@@ -462,7 +458,7 @@ struct TransactionEditor: View {
                         Text(wallet.name.localized)
                         Text(library.money(wallet.balance, wallet: wallet))
                     } icon: {
-                        Image(systemName: "creditcard")
+                        Image(menuIconOf: wallet, library: library)
                     }
                     .tag(Optional(wallet.id))
                 }

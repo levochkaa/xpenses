@@ -25,32 +25,9 @@ struct AnalyticsView: View {
         library.transactions(in: interval).filter { $0.type.rawValue == kind.rawValue }
     }
 
-    /// Totals by top-level category; a subcategory counts toward its parent and is listed under it.
-    private var slices: [Slice] {
-        var totals = [Category.ID?: Double]()
-        var parts = [Category.ID: [Category.ID: Double]]()
-        for transaction in transactions {
-            let amount = library.toGeneral(transaction.amount, wallet: library.wallet(transaction.walletID)) ?? 0
-            let top = library.topID(transaction.categoryID)
-            totals[top, default: 0] += amount
-            if let top, let id = transaction.categoryID { parts[top, default: [:]][id, default: 0] += amount }
-        }
-        return totals.map { id, amount in
-            var slice = Slice(category: library.category(id), amount: amount)
-            if let id, let split = parts[id], split.keys.contains(where: { $0 != id }) {
-                slice.parts = split
-                    .map { ($0.key == id ? nil : library.category($0.key), $0.value) }
-                    .filter { $0.1 > 0 }
-                    .sorted { $0.1 > $1.1 }
-            }
-            return slice
-        }
-        .filter { $0.amount > 0 }
-        .sorted { $0.amount > $1.amount }
-    }
-
     var body: some View {
-        let slices = slices
+        let transactions = transactions
+        let slices = slices(transactions)
         let total = slices.reduce(0) { $0 + $1.amount }
         NavigationStack {
             ScrollView {
@@ -71,8 +48,8 @@ struct AnalyticsView: View {
                         .frame(minHeight: 320)
                     } else {
                         donut(slices, total: total)
-                        stats(total: total)
-                        dailyChart
+                        stats(transactions, total: total)
+                        dailyChart(transactions)
                         breakdown(slices, total: total)
                     }
                 }
@@ -110,7 +87,14 @@ struct AnalyticsView: View {
 
     // MARK: Daily
 
-    private var dailyChart: some View {
+    private func dailyChart(_ transactions: [WalletTransaction]) -> some View {
+        var sums = [Date: Double]()
+        for transaction in transactions {
+            sums[calendar.startOfDay(for: transaction.timestamp), default: 0] += library.toGeneral(
+                transaction.amount,
+                wallet: library.wallet(transaction.walletID),
+            ) ?? 0
+        }
         let range = calendar.range(of: .day, in: .month, for: month) ?? 1..<31
         let days: [(Date, Double)] = range.compactMap { day in
             guard let date = calendar.date(bySetting: .day, value: day, of: month), date <= .now || !calendar.isDate(
@@ -118,10 +102,7 @@ struct AnalyticsView: View {
                 equalTo: .now,
                 toGranularity: .month,
             ) else { return nil }
-            let sum = transactions
-                .filter { calendar.isDate($0.timestamp, inSameDayAs: date) }
-                .reduce(0) { $0 + (library.toGeneral($1.amount, wallet: library.wallet($1.walletID)) ?? 0) }
-            return (date, sum)
+            return (date, sums[calendar.startOfDay(for: date)] ?? 0)
         }
         let average = days.isEmpty ? 0 : days.reduce(0) { $0 + $1.1 } / Double(days.count)
         return VStack(alignment: .leading, spacing: 12) {
@@ -206,7 +187,7 @@ struct AnalyticsView: View {
 
     // MARK: Stats
 
-    private func stats(total: Double) -> some View {
+    private func stats(_ transactions: [WalletTransaction], total: Double) -> some View {
         let days: Int = {
             if calendar.isDate(month, equalTo: .now, toGranularity: .month) {
                 return calendar.component(.day, from: .now)
@@ -289,6 +270,30 @@ struct AnalyticsView: View {
             }
             .card()
         }
+    }
+
+    /// Totals by top-level category; a subcategory counts toward its parent and is listed under it.
+    private func slices(_ transactions: [WalletTransaction]) -> [Slice] {
+        var totals = [Category.ID?: Double]()
+        var parts = [Category.ID: [Category.ID: Double]]()
+        for transaction in transactions {
+            let amount = library.toGeneral(transaction.amount, wallet: library.wallet(transaction.walletID)) ?? 0
+            let top = library.topID(transaction.categoryID)
+            totals[top, default: 0] += amount
+            if let top, let id = transaction.categoryID { parts[top, default: [:]][id, default: 0] += amount }
+        }
+        return totals.map { id, amount in
+            var slice = Slice(category: library.category(id), amount: amount)
+            if let id, let split = parts[id], split.keys.contains(where: { $0 != id }) {
+                slice.parts = split
+                    .map { ($0.key == id ? nil : library.category($0.key), $0.value) }
+                    .filter { $0.1 > 0 }
+                    .sorted { $0.1 > $1.1 }
+            }
+            return slice
+        }
+        .filter { $0.amount > 0 }
+        .sorted { $0.amount > $1.amount }
     }
 
     private func shift(_ months: Int) {
