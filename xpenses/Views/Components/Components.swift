@@ -26,12 +26,14 @@ struct SymbolTile: View {
 // MARK: - CategoryTile
 
 struct CategoryTile: View {
+    @Environment(\.library) private var library
+
     let category: Category?
     var size: CGFloat = 40
 
     var body: some View {
         if let category {
-            SymbolTile(symbol: category.icon.filledImage, color: category.color.opacity(1), size: size)
+            SymbolTile(symbol: library.symbol(of: category).filledImage, color: category.color.opacity(1), size: size)
         } else {
             SymbolTile(symbol: "questionmark", color: .gray, size: size)
         }

@@ -46,7 +46,7 @@ import WidgetKit
                 let category = library.category(id)
                 return SpendingSnapshot.CategoryTotal(
                     name: category?.name.localized ?? String(localized: "No category"),
-                    symbol: category?.icon.filledImage ?? "questionmark",
+                    symbol: category.map { library.symbol(of: $0).filledImage } ?? "questionmark",
                     colorHex: category?.colorComponents.hex ?? 0x8E8E93,
                     amount: amount,
                 )
@@ -59,7 +59,7 @@ import WidgetKit
                 title: transaction.comment.isEmpty ? library.title(transaction) : transaction.comment,
                 symbol: transaction.type == .transfer
                     ? "arrow.left.arrow.right"
-                    : (category?.icon.filledImage ?? "questionmark"),
+                    : (category.map { library.symbol(of: $0).filledImage } ?? "questionmark"),
                 colorHex: transaction.type == .transfer ? 0x5B4BFF : (category?.colorComponents.hex ?? 0x8E8E93),
                 amount: library.signedGeneral(transaction),
                 date: transaction.timestamp,

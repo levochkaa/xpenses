@@ -48,10 +48,12 @@ struct CategoriesView: View {
                     }
                     .swipeActions {
                         Button("Delete", systemImage: "trash", role: .destructive) {
-                            for subcategory in library.subcategories(of: category.id) {
+                            let subcategories = library.subcategories(of: category.id)
+                            for subcategory in subcategories {
                                 Subcategories.shared.set(subcategory.id, parent: nil)
                                 Persistence.context.delete(subcategory)
                             }
+                            CategorySymbols.shared.update([:], removing: ([category] + subcategories).map(\.id))
                             Persistence.context.delete(category)
                             Ledger.commit()
                         }
@@ -102,7 +104,7 @@ struct CategoryEditor: View {
     @FocusState private var nameFocused
     @FocusState private var focusedSubcategory: SubcategoryDraft.ID?
     @State private var name: String
-    @State private var icon: CategoryIcon
+    @State private var icon: CategorySymbol
     @State private var color: Color
     @State private var type: CategoryType
     @State private var subcategories: [SubcategoryDraft]?
@@ -123,7 +125,9 @@ struct CategoryEditor: View {
     init(category: Category?, type: CategoryType) {
         self.category = category
         _name = State(initialValue: category?.name.localized ?? "")
-        _icon = State(initialValue: category?.icon ?? .basket)
+        _icon = State(initialValue: category.map {
+            CategorySymbol.of($0.icon, saved: CategorySymbols.shared.symbols[$0.id])
+        } ?? .basket)
         _color = State(initialValue: category?.color ?? Self.palette[0])
         _type = State(initialValue: category?.type ?? type)
     }
@@ -196,13 +200,16 @@ struct CategoryEditor: View {
                 }
                 Section("Icon") {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 12) {
-                        ForEach(CategoryIcon.allCases) { item in
+                        ForEach(CategorySymbol.allCases) { item in
                             SymbolTile(
                                 symbol: item.filledImage,
                                 color: item == icon ? color : Color(.tertiaryLabel),
                                 size: 42,
                             )
                             .onTapGesture { icon = item }
+                            .accessibilityElement()
+                            .accessibilityLabel(Text(item.name))
+                            .accessibilityAddTraits(item == icon ? [.isButton, .isSelected] : .isButton)
                         }
                     }
                     .padding(.vertical, 4)
@@ -229,19 +236,20 @@ struct CategoryEditor: View {
         let saved: Category
         if let category {
             if category.name.localized != name { category.name = name }
-            category.icon = icon
+            CategorySymbols.shared.set(icon, for: category)
             category.colorComponents = color.components
             category.type = type
             saved = category
         } else {
             saved = Category(
                 name: name,
-                icon: icon,
+                icon: icon.stored,
                 color: color,
                 type: type,
                 order: (library.topCategories.map(\.order).max() ?? -1) + 1,
             )
             context.insert(saved)
+            CategorySymbols.shared.set(icon, for: saved)
         }
         if library.parent(of: saved.id) == nil { save(drafts.wrappedValue, of: saved, context: context) }
         Ledger.commit()
@@ -277,7 +285,7 @@ struct CategoryEditor: View {
                 Subcategories.shared.set(subcategory.id, parent: parent.id)
                 Subcategories.adopt(subcategory, parent: parent.id, context: context)
             }
-            subcategory.icon = parent.icon
+            CategorySymbols.shared.set(icon, for: subcategory)
             subcategory.colorComponents = parent.colorComponents
             subcategory.type = parent.type
             subcategory.order = order

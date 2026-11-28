@@ -122,6 +122,42 @@ struct CalculatorTests {
     }
 }
 
+// MARK: - CategorySymbolTests
+
+struct CategorySymbolTests {
+    @Test func everyStoredIconIsOffered() {
+        for icon in CategoryIcon.allCases {
+            #expect(icon.symbol.rawValue == icon.rawValue)
+            #expect(icon.symbol.stored == icon)
+        }
+    }
+
+    @Test func everySymbolExists() {
+        for symbol in CategorySymbol.allCases {
+            #expect(UIImage(systemName: symbol.filledImage) != nil, "\(symbol.filledImage)")
+        }
+    }
+
+    /// The saved symbol shows only while the record keeps its fallback: an older version that picks another icon
+    /// changes only the record.
+    @Test func recordWinsOverAStaleSymbol() {
+        #expect(CategorySymbol.of(.forkKnife, saved: "coffee") == .coffee)
+        #expect(CategorySymbol.of(.basket, saved: "coffee") == .basket)
+        #expect(CategorySymbol.of(.forkKnife, saved: "fromAFutureVersion") == .forkKnife)
+        #expect(CategorySymbol.of(.forkKnife, saved: nil) == .forkKnife)
+    }
+
+    @Test func importGuessesNewerSymbols() {
+        #expect(CategoryGuess.symbol(for: "Кофе", type: .expense) == .coffee)
+        #expect(CategoryGuess.symbol(for: "Taxi", type: .expense) == .carSide)
+        #expect(CategoryGuess.symbol(for: "Bank fees", type: .expense) == .bank)
+        #expect(CategoryGuess.symbol(for: "Credit card", type: .expense) == .creditcard)
+        #expect(CategoryGuess.symbol(for: "Билеты в кино", type: .expense) == .film)
+        #expect(CategoryGuess.symbol(for: "Барбершоп", type: .expense) == .scissors)
+        #expect(CategoryGuess.symbol(for: "Что-то", type: .income) == .banknote)
+    }
+}
+
 // MARK: - SubcategoryTests
 
 struct SubcategoryTests {

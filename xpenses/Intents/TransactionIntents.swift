@@ -179,7 +179,7 @@ struct SpendingSummaryIntent: AppIntent {
         let dialog: IntentDialog = "Added \(amountText): \(title)."
         return .result(dialog: dialog, view: TransactionSnippet(
             title: title,
-            symbol: category?.icon.filledImage ?? "questionmark",
+            symbol: category.map { updated.symbol(of: $0).filledImage } ?? "questionmark",
             color: category?.color ?? .gray,
             amount: amountText,
             snapshot: AppSync.makeSnapshot(updated),

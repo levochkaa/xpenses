@@ -23,7 +23,7 @@ struct CategoryEntity: AppEntity, Identifiable {
     @MainActor init(_ category: Category, library: Library) {
         self.id = category.id
         self.name = library.categoryName(category.id) ?? category.name.localized
-        self.symbol = category.icon.filledImage
+        self.symbol = library.symbol(of: category).filledImage
         self.isIncome = category.type == .income
     }
 }

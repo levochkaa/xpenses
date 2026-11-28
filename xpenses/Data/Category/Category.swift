@@ -14,12 +14,6 @@ extension Category {
             opacity: colorComponents.opacity,
         )
     }
-    
-    func filtered(query: String) -> Bool {
-        name.localized.lowercased().contains(query)
-            || icon.filtered(query: query)
-            || type.name.localized.lowercased().contains(query)
-    }
 }
 
 // MARK: - Category1

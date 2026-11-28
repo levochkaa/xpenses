@@ -328,22 +328,24 @@ struct CSVImport {
         func key(_ name: String, _ type: CategoryType) -> String { "\(type.rawValue):\(name.lowercased())" }
         var newCategories = 0
         var parents = replace ? [:] : Subcategories.shared.parents
+        var symbols = [Category.ID: String]()
         let isSubcategory = Set(parents.keys)
         for category in existingCategories where !isSubcategory.contains(category.id) {
             categoryIDs[key(category.name.localized, category.type)] = category
         }
         for (name, type) in categories where categoryIDs[key(name, type)] == nil && !updateOnly {
-            let icon = CategoryGuess.icon(for: name, type: type)
+            let symbol = CategoryGuess.symbol(for: name, type: type)
             let category = Category(
                 name: name,
-                icon: icon,
-                color: CategoryGuess.color(for: icon),
+                icon: symbol.stored,
+                color: CategoryGuess.color(for: symbol),
                 type: type,
                 order: (existingCategories.map(\.order).max() ?? -1) + 1,
             )
             context.insert(category)
             existingCategories.append(category)
             categoryIDs[key(name, type)] = category
+            if symbol != symbol.stored.symbol { symbols[category.id] = symbol.rawValue }
             newCategories += 1
         }
 
@@ -370,6 +372,7 @@ struct CSVImport {
             existingCategories.append(subcategory)
             subcategoryIDs[subkey(parent, name)] = subcategory
             parents[subcategory.id] = parent.id
+            symbols[subcategory.id] = symbols[parent.id] ?? CategorySymbols.shared.symbols[parent.id]
             newCategories += 1
         }
         // Tests import into a context of their own and keep the links out of iCloud.
@@ -377,6 +380,7 @@ struct CSVImport {
             for (child, parent) in parents {
                 Subcategories.shared.set(child, parent: parent)
             }
+            CategorySymbols.shared.update(symbols)
         }
 
         // Transactions already here, for rows a previous import of the same file added.
@@ -451,36 +455,69 @@ struct CSVImport {
 
 // MARK: - CategoryGuess
 
-/// An icon and a colour for an imported category, from words in its name in English or Russian.
+/// An icon and a colour for an imported category, from words in its name in English or Russian. The first match
+/// wins, so the narrower list comes first: "coffee" before the "fee" of bank fees, "card" before "car", "booking"
+/// before "book", "taxi" before "tax", "кино" before "билет".
 enum CategoryGuess {
-    private static let words: [(CategoryIcon, [String])] = [
+    private static let words: [(CategorySymbol, [String])] = [
         (.basket, ["продукт", "grocer", "супермаркет", "supermarket"]),
+        (.coffee, ["кофе", "coffee", "кофейн"]),
         (.forkKnife, ["еда", "food", "ресторан", "restaurant", "кафе", "cafe", "доставк", "delivery", "обед", "lunch"]),
-        (.bus, ["метро", "metro", "автобус", "bus"]),
-        (.carSide, ["транспорт", "transport", "такси", "taxi", "авто", "car", "бензин", "fuel"]),
-        (.creditcard, ["подписк", "subscri"]),
-        (.pill, ["аптек", "pharm", "врач", "doctor", "здоров", "health", "психолог", "массаж", "medic"]),
+        (.tram, ["метро", "metro", "трамва", "tram"]),
+        (.train, ["поезд", "train", "электрич", "railway"]),
+        (.bus, ["автобус", "bus"]),
+        (.fuel, ["бензин", "fuel", "заправк", "petrol"]),
+        (.parking, ["парковк", "parking"]),
+        (.bicycle, ["велосип", "bike", "bicycle"]),
+        (.scooter, ["самокат", "scooter", "кикшер"]),
+        (.creditcard, ["подписк", "subscri", "card"]),
+        (.carSide, ["транспорт", "transport", "такси", "taxi", "авто", "car"]),
+        (.pill, ["аптек", "pharm", "лекарств"]),
+        (.firstAid, ["врач", "doctor", "здоров", "health", "психолог", "массаж", "medic", "клиник", "clinic"]),
+        (.scissors, ["красот", "beauty", "салон", "salon", "парикмах", "hair", "стрижк", "барбер", "barber"]),
         (.tshirt, ["вещи", "одежд", "cloth", "shop"]),
         (.wineglass, ["алкогол", "alcohol", "бар", "bar", "вино", "wine"]),
+        (.cake, ["праздн", "party", "день рожд", "birthday", "celebrat"]),
         (.gift, ["подар", "gift"]),
-        (.airplane, ["билет", "ticket", "авиа", "flight", "отель", "hotel", "travel", "путешеств"]),
-        (.house, ["квартир", "аренд", "rent", "home", "дом", "коммунал", "util"]),
-        (.gamecontroller, ["игр", "game", "развлеч", "entertain", "кино", "cinema"]),
+        (.film, ["кино", "cinema", "movie", "фильм"]),
+        (.music, ["музык", "music", "концерт", "concert"]),
+        (.bed, ["отель", "hotel", "гостиниц", "booking", "airbnb"]),
+        (.beach, ["отпуск", "vacation", "holiday"]),
+        (.airplane, ["билет", "ticket", "авиа", "flight", "travel", "путешеств"]),
+        (.bolt, ["коммунал", "util", "электр", "electric"]),
+        (.drop, ["вода", "water"]),
+        (.wrench, ["ремонт", "repair"]),
+        (.sofa, ["мебел", "furnit"]),
+        (.house, ["квартир", "аренд", "rent", "home", "дом"]),
+        (.pawprint, ["питом", "pets", "ветерин", "veterin", "животн"]),
+        (.family, ["дети", "детск", "ребен", "kids", "child"]),
+        (.gamecontroller, ["игр", "game", "развлеч", "entertain"]),
+        (.book, ["книг", "book"]),
+        (.graduationcap, ["обучен", "educat", "курс", "course", "школ", "school", "универ"]),
+        (.laptop, ["техник", "electron", "гаджет", "gadget"]),
         (.dollarsign, ["зп", "зарплат", "salary", "доход"]),
-        (.percent, ["корректир", "adjust", "налог", "tax", "кэшбек", "cashback", "возврат", "refund"]),
-        (.banknote, ["авито", "продаж", "sale", "freelance", "фриланс"]),
-        (.flame, ["зал", "gym", "спорт", "sport"]),
-        (.simcard, ["связь", "телефон", "phone", "интернет", "internet", "обучен", "educat"]),
+        (.briefcase, ["фриланс", "freelance", "бизнес", "business"]),
+        (.chart, ["инвест", "invest", "дивиденд", "dividend"]),
+        (.bitcoinsign, ["крипт", "crypto", "bitcoin"]),
+        (.shield, ["страхов", "insur"]),
+        (.bank, ["налог", "tax", "банк", "bank", "комисс", "fee"]),
+        (.refund, ["возврат", "refund"]),
+        (.percent, ["корректир", "adjust", "кэшбек", "cashback", "процент", "interest"]),
+        (.banknote, ["авито", "продаж", "sale"]),
+        (.dumbbell, ["зал", "gym", "спорт", "sport", "фитнес", "fitness"]),
+        (.wifi, ["интернет", "internet"]),
+        (.simcard, ["связь", "телефон", "phone", "mobile"]),
     ]
 
-    static func icon(for name: String, type: CategoryType) -> CategoryIcon {
+    static func symbol(for name: String, type: CategoryType) -> CategorySymbol {
         let name = name.lowercased()
         return words.first { $0.1.contains { name.contains($0) } }?.0 ?? (type == .income ? .banknote : .creditcard)
     }
 
-    static func color(for icon: CategoryIcon) -> Color {
+    /// A newer symbol takes the colour of the icon it falls back to.
+    static func color(for symbol: CategorySymbol) -> Color {
         let hex =
-            switch icon {
+            switch symbol.stored {
             case .basket: 0xFF9F2E
             case .forkKnife: 0xFF4F9A
             case .bus,

@@ -25,6 +25,7 @@ struct MainView: View {
     @State private var budget = Budget.shared
     @State private var archive = WalletArchive.shared
     @State private var subcategories = Subcategories.shared
+    @State private var categorySymbols = CategorySymbols.shared
 
     private var library: Library {
         Library(
@@ -36,6 +37,7 @@ struct MainView: View {
             rates: rates.rates(base: Library.General.resolve(currencies).code),
             archived: archive.ids,
             parents: subcategories.parents,
+            symbols: categorySymbols.symbols,
         )
     }
 

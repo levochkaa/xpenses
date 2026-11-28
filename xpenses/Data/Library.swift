@@ -33,6 +33,8 @@ struct Library {
     var archived = Set<Wallet.ID>()
     /// Subcategory → parent (`Subcategories`). A link to a missing category is ignored.
     var parents = [Category.ID: Category.ID]()
+    /// Category → `CategorySymbol` raw value (`CategorySymbols`), for icons the record can't store.
+    var symbols = [Category.ID: String]()
 
     private(set) var walletByID = [Wallet.ID: Wallet]()
     private(set) var categoryByID = [Category.ID: Category]()
@@ -55,6 +57,11 @@ struct Library {
         wallets.reduce(0) { $0 + (toGeneral($1.balance, wallet: $1) ?? 0) }
     }
 
+    // MARK: - Subcategories
+
+    /// Categories that are not a subcategory of another, in their order.
+    var topCategories: [Category] { categories.filter { parents[$0.id] == nil } }
+
     init() {}
 
     init(
@@ -66,6 +73,7 @@ struct Library {
         rates: [String: Double],
         archived: Set<Wallet.ID> = [],
         parents: [Category.ID: Category.ID] = [:],
+        symbols: [Category.ID: String] = [:],
     ) {
         self.wallets = wallets
         self.categories = categories
@@ -74,6 +82,7 @@ struct Library {
         self.icons = icons
         self.rates = rates
         self.archived = archived
+        self.symbols = symbols
         self.walletByID = Dictionary(wallets.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         self.categoryByID = Dictionary(categories.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         self.currencyByID = Dictionary(currencies.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
@@ -103,6 +112,7 @@ struct Library {
             rates: Rates.shared.rates(base: general.code),
             archived: WalletArchive.stored,
             parents: Subcategories.stored,
+            symbols: CategorySymbols.stored,
         )
     }
 
@@ -112,13 +122,9 @@ struct Library {
     func category(_ id: Category.ID?) -> Category? { id.flatMap { categoryByID[$0] } }
     func currency(of wallet: Wallet?) -> DynamicCurrency? { wallet.flatMap { currencyByID[$0.currencyID] } }
     func icon(of wallet: Wallet?) -> DynamicWalletIcon? { wallet?.iconID.flatMap { iconByID[$0] } }
+    func symbol(of category: Category) -> CategorySymbol { .of(category.icon, saved: symbols[category.id]) }
 
     func code(of wallet: Wallet?) -> String { currency(of: wallet)?.currencyCode ?? general.code }
-
-    // MARK: - Subcategories
-
-    /// Categories that are not a subcategory of another, in their order.
-    var topCategories: [Category] { categories.filter { parents[$0.id] == nil } }
 
     func parent(of id: Category.ID?) -> Category? { id.flatMap { parents[$0] }.flatMap { categoryByID[$0] } }
 

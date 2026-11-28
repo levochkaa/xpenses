@@ -391,7 +391,7 @@ import UIKit
             transcript: phrase,
             title: transaction.comment.isEmpty ? updated.title(transaction) : transaction.comment,
             amount: updated.amountText(transaction),
-            symbol: category?.icon.filledImage ?? "checkmark",
+            symbol: category.map { updated.symbol(of: $0).filledImage } ?? "checkmark",
             colorHex: category?.colorComponents.hex ?? 0x5B4BFF,
             transactionID: transaction.id.uuidString,
         ))
