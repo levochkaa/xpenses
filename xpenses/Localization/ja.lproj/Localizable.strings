@@ -857,5 +857,5 @@
 "iCloud is restricted on this device by Screen Time or a device profile, so your data stays on this device." = "このデバイスではスクリーンタイムまたはデバイスプロファイルによりiCloudが制限されているため、データはこのデバイスにのみ保存されます。";
 "iCloud needs your attention: open Settings → your name and follow what it asks, such as confirming your password." = "iCloudの確認が必要です。「設定」→「自分の名前」を開き、パスワードの確認など画面の指示に従ってください。";
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpensesがiCloudに接続できないため、データはこのデバイスにのみ保存されます。「設定」でiCloudにサインインしてから、「設定」→「自分の名前」→「iCloud」を開き、iCloudを使用するアプリのリストでxpensesをオンにしてください。";
-"Share diagnostic report" = "診断レポートを共有";
-"If sync or import goes wrong, send this report with your message. It holds the iCloud status, record counts and error codes, no amounts or names." = "同期やインポートで問題が起きた場合は、メッセージと一緒にこのレポートを送信してください。iCloudの状態、レコード数、エラーコードが含まれ、金額や名前は含まれません。";
+"Share logs" = "ログを共有";
+"If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "同期やインポートに問題がある場合は、メッセージと一緒にログを送信してください。ログにはiCloudの状態、レコード数、エラーコードが含まれますが、金額や名前は含まれません。";

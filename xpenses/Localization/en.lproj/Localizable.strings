@@ -871,5 +871,5 @@
 "iCloud is restricted on this device by Screen Time or a device profile, so your data stays on this device." = "iCloud is restricted on this device by Screen Time or a device profile, so your data stays on this device.";
 "iCloud needs your attention: open Settings → your name and follow what it asks, such as confirming your password." = "iCloud needs your attention: open Settings → your name and follow what it asks, such as confirming your password.";
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud.";
-"Share diagnostic report" = "Share diagnostic report";
-"If sync or import goes wrong, send this report with your message. It holds the iCloud status, record counts and error codes, no amounts or names." = "If sync or import goes wrong, send this report with your message. It holds the iCloud status, record counts and error codes, no amounts or names.";
+"Share logs" = "Share logs";
+"If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names.";

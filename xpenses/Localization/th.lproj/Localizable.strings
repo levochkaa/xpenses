@@ -862,5 +862,5 @@
 "iCloud is restricted on this device by Screen Time or a device profile, so your data stays on this device." = "iCloud ถูกจำกัดบนอุปกรณ์นี้โดยเวลาหน้าจอหรือโปรไฟล์อุปกรณ์ ข้อมูลของคุณจึงเก็บไว้ในอุปกรณ์นี้";
 "iCloud needs your attention: open Settings → your name and follow what it asks, such as confirming your password." = "iCloud ต้องการให้คุณดำเนินการ: เปิด การตั้งค่า → ชื่อของคุณ แล้วทำตามคำแนะนำ เช่น ยืนยันรหัสผ่านของคุณ";
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpenses ไม่สามารถเชื่อมต่อ iCloud ได้ ข้อมูลของคุณจึงเก็บไว้ในอุปกรณ์นี้ ลงชื่อเข้าใช้ iCloud ในการตั้งค่า จากนั้นเปิด การตั้งค่า → ชื่อของคุณ → iCloud แล้วเปิดใช้งาน xpenses ในรายการแอปที่ใช้ iCloud";
-"Share diagnostic report" = "แชร์รายงานการวินิจฉัย";
-"If sync or import goes wrong, send this report with your message. It holds the iCloud status, record counts and error codes, no amounts or names." = "หากการซิงค์หรือการนำเข้ามีปัญหา ให้ส่งรายงานนี้พร้อมข้อความของคุณ รายงานนี้มีสถานะ iCloud จำนวนรายการ และรหัสข้อผิดพลาด ไม่มีจำนวนเงินหรือชื่อ";
+"Share logs" = "แชร์ล็อก";
+"If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "หากการซิงค์หรือการนำเข้ามีปัญหา ให้ส่งล็อกไปพร้อมข้อความของคุณ ในล็อกมีสถานะ iCloud จำนวนรายการ และรหัสข้อผิดพลาด ไม่มีจำนวนเงินหรือชื่อ";

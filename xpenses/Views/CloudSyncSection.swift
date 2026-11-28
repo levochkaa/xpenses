@@ -95,10 +95,10 @@ struct CloudSyncSection: View {
             }
             .accessibilityElement(children: .combine)
             if problem {
-                ShareLink(item: DiagnosticReport(), preview: SharePreview(DiagnosticReport.fileName)) {
+                ShareLink(item: DiagnosticLogs(), preview: SharePreview(DiagnosticLogs.fileName)) {
                     HStack(spacing: 12) {
                         SymbolTile(symbol: "doc.text.magnifyingglass", color: .gray, size: 30)
-                        Text("Share diagnostic report")
+                        Text("Share logs")
                             .foregroundStyle(.primary)
                     }
                 }

@@ -221,12 +221,12 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    ShareLink(item: DiagnosticReport(), preview: SharePreview(DiagnosticReport.fileName)) {
-                        row("Share diagnostic report", symbol: "doc.text.magnifyingglass", color: .gray) { EmptyView() }
+                    ShareLink(item: DiagnosticLogs(), preview: SharePreview(DiagnosticLogs.fileName)) {
+                        row("Share logs", symbol: "doc.text.magnifyingglass", color: .gray) { EmptyView() }
                     }
                 } footer: {
                     Text(
-                        "If sync or import goes wrong, send this report with your message. It holds the iCloud status, record counts and error codes, no amounts or names.",
+                        "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names.",
                     )
                 }
 
@@ -343,8 +343,8 @@ struct SettingsView: View {
         importResult = .imported(summary.transactions, updated: summary.updated)
     }
 
-    /// With Mail set up, the letter goes with the diagnostic report attached; otherwise through `mailto:`, which
-    /// can't attach it, so the report has its own share row.
+    /// With Mail set up, the letter goes with the logs attached; otherwise through `mailto:`, which
+    /// can't attach them, so the logs have their own share row.
     private func mail() {
         let recipient = "levochkaaa@icloud.com"
         let subject = "xpenses \(Bundle.appVersion)"
@@ -354,12 +354,12 @@ struct SettingsView: View {
             return
         }
         Task {
-            let report = await DiagnosticReport.text()
+            let logs = await DiagnosticLogs.text()
             mailDraft = MailDraft(
                 recipient: recipient,
                 subject: subject,
-                attachment: Data(report.utf8),
-                fileName: DiagnosticReport.fileName,
+                attachment: Data(logs.utf8),
+                fileName: DiagnosticLogs.fileName,
             )
         }
     }

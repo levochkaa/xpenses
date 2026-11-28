@@ -871,5 +871,5 @@
 "iCloud is restricted on this device by Screen Time or a device profile, so your data stays on this device." = "خدمة iCloud مقيّدة على هذا الجهاز بواسطة مدة استخدام الجهاز أو ملف تعريف للجهاز، لذا ستبقى بياناتك على هذا الجهاز.";
 "iCloud needs your attention: open Settings → your name and follow what it asks, such as confirming your password." = "يتطلب iCloud انتباهك: افتح الإعدادات → اسمك واتبع التعليمات المطلوبة، مثل تأكيد كلمة السر.";
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "لا يمكن لتطبيق xpenses الوصول إلى iCloud، لذا ستبقى بياناتك على هذا الجهاز. سجّل الدخول إلى iCloud في الإعدادات، ثم افتح الإعدادات → اسمك → iCloud وقم بتشغيل xpenses في قائمة التطبيقات التي تستخدم iCloud.";
-"Share diagnostic report" = "مشاركة تقرير التشخيص";
-"If sync or import goes wrong, send this report with your message. It holds the iCloud status, record counts and error codes, no amounts or names." = "إذا حدثت مشكلة في المزامنة أو الاستيراد، فأرسل هذا التقرير مع رسالتك. يتضمن حالة iCloud وعدد السجلات ورموز الأخطاء، دون أي مبالغ أو أسماء.";
+"Share logs" = "مشاركة السجلات";
+"If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "إذا حدثت مشكلة في المزامنة أو الاستيراد، أرسل السجلات مع رسالتك. تحتوي على حالة iCloud وعدد الإدخالات ورموز الأخطاء، دون أي مبالغ أو أسماء.";

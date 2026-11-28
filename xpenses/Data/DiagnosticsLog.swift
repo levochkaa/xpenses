@@ -10,7 +10,7 @@ import UniformTypeIdentifiers
 
 // MARK: - DiagnosticsLog
 
-/// A small log of what sync and import did, kept across launches, for the report a user sends from Settings. It
+/// A small log of what sync and import did, kept across launches, for the logs a user sends from Settings. It
 /// holds states, counts and error codes, never amounts, names or notes. The system log keeps only the current
 /// launch on iOS, so this file is what shows a failure from yesterday.
 final class DiagnosticsLog: @unchecked Sendable {
@@ -78,16 +78,20 @@ final class DiagnosticsLog: @unchecked Sendable {
     }
 }
 
-// MARK: - DiagnosticReport
+// MARK: - DiagnosticLogs
 
-/// The text file a user shares or mails: the device, the iCloud state, how many records the store holds, the log,
+/// The `.log` file a user shares or mails: the device, the iCloud state, how many records the store holds, the log,
 /// and this launch's sync messages from the system log.
-struct DiagnosticReport: Transferable {
-    static let fileName = "xpenses-report.txt"
+struct DiagnosticLogs: Transferable {
+    static let fileName = "xpenses.log"
 
     static var transferRepresentation: some TransferRepresentation {
-        DataRepresentation(exportedContentType: .plainText) { _ in await Data(text().utf8) }
-            .suggestedFileName(fileName)
+        // A file named `.log` but typed as plain text: typed `.log`, the share sheet drops Save to Files and most apps.
+        FileRepresentation(exportedContentType: .plainText) { _ in
+            let url = URL.temporaryDirectory.appending(path: fileName)
+            try await Data(text().utf8).write(to: url)
+            return SentTransferredFile(url)
+        }
     }
 
     private static var machine: String {
