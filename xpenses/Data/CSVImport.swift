@@ -594,6 +594,11 @@ struct CSVImport {
         let asked = UserDefaults.shared.integer(forKey: "reviewAskedAt")
         UserDefaults.shared.set(max(asked, [5, 25, 100].last { count >= $0 } ?? 0), forKey: "reviewAskedAt")
         Ledger.commit(context)
+        DiagnosticsLog.shared.record(
+            "CSV import \(replace ? "replace" : updateOnly ? "update" : "add"): \(rows.count) rows, "
+                + "\(walletInfo.count) wallet rows, \(categoryInfo.count) category rows; added \(added) transactions, "
+                + "\(newWallets) wallets, \(newCategories) categories, moved \(updated)",
+        )
         return Summary(transactions: added, wallets: newWallets, categories: newCategories, updated: updated)
     }
 

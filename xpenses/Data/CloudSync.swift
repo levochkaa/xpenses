@@ -69,13 +69,60 @@ import SwiftUI
             let finished = event.endDate
             let succeeded = event.succeeded
             let problem = event.error.map(Self.problem)
+            DiagnosticsLog.shared.record(Self.describe(event))
             MainActor.assumeIsolated {
                 CloudSync.shared.record(id: id, finished: finished, succeeded: succeeded, problem: problem)
             }
         }
         NotificationCenter.default.addObserver(forName: .CKAccountChanged, object: nil, queue: .main) { _ in
+            DiagnosticsLog.shared.record("iCloud account changed")
             Task { @MainActor in await CloudSync.shared.refresh() }
         }
+        NotificationCenter.default.addObserver(
+            forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
+            object: nil,
+            queue: nil,
+        ) { notification in
+            let reason = notification.userInfo?[NSUbiquitousKeyValueStoreChangeReasonKey] as? Int
+            let keys = notification.userInfo?[NSUbiquitousKeyValueStoreChangedKeysKey] as? [String] ?? []
+            let name =
+                switch reason {
+                case NSUbiquitousKeyValueStoreServerChange: "server change"
+                case NSUbiquitousKeyValueStoreInitialSyncChange: "initial sync"
+                case NSUbiquitousKeyValueStoreQuotaViolationChange: "quota violation"
+                case NSUbiquitousKeyValueStoreAccountChange: "account change"
+                default: "reason \(reason.map(String.init) ?? "none")"
+                }
+            DiagnosticsLog.shared.record("Key-value store: \(name), keys \(keys.sorted().joined(separator: ", "))")
+        }
+    }
+
+    nonisolated static func name(_ status: CKAccountStatus) -> String {
+        switch status {
+        case .available: "available"
+        case .noAccount: "no account"
+        case .restricted: "restricted"
+        case .temporarilyUnavailable: "temporarily unavailable"
+        case .couldNotDetermine: "could not determine"
+        @unknown default: "status \(status.rawValue)"
+        }
+    }
+
+    /// A sync event as one log line: its kind, start or end, and the error in full.
+    nonisolated static func describe(_ event: NSPersistentCloudKitContainer.Event) -> String {
+        let kind =
+            switch event.type {
+            case .setup: "setup"
+            case .import: "import"
+            case .export: "export"
+            @unknown default: "event \(event.type.rawValue)"
+            }
+        let id = event.identifier.uuidString.prefix(8)
+        guard event.endDate != nil else { return "Sync \(kind) \(id) started" }
+        guard event.succeeded else {
+            return "Sync \(kind) \(id) failed: \(event.error.map(DiagnosticsLog.describe) ?? "no error")"
+        }
+        return "Sync \(kind) \(id) succeeded"
     }
 
     /// A sync error as the row names it. A full iCloud comes as a partial failure whose items are over quota, and
@@ -109,13 +156,24 @@ import SwiftUI
 
     /// Starts listening before SwiftData's first sync events, from app launch.
     func start() {
+        DiagnosticsLog.shared.record(
+            "Launch xpenses \(Bundle.appVersion) (\(Bundle.buildVersion)), \(UIDevice.current.systemVersion)",
+        )
         Task { await refresh() }
     }
 
     func refresh() async {
         guard Self.isEnabled else { return }
-        account = try? await CKContainer(identifier: "iCloud.xpenses").accountStatus()
-        if account == nil { account = .couldNotDetermine }
+        let status: CKAccountStatus
+        do {
+            status = try await CKContainer(identifier: "iCloud.xpenses").accountStatus()
+        } catch {
+            status = .couldNotDetermine
+            DiagnosticsLog.shared.record("Account status failed: \(DiagnosticsLog.describe(error))")
+        }
+        // Compared after the wait: two refreshes at launch would otherwise both log the first status.
+        if status != account { DiagnosticsLog.shared.record("iCloud account: \(Self.name(status))") }
+        account = status
     }
 
     private func record(id: UUID, finished: Date?, succeeded: Bool, problem: State?) {

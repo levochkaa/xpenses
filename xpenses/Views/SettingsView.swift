@@ -1,6 +1,7 @@
 // SettingsView.swift
 
 import AppIntents
+import MessageUI
 import Speech
 import StoreKit
 import SwiftData
@@ -32,6 +33,7 @@ struct SettingsView: View {
     @State private var importResult: ImportResult?
     @State private var budgetText = ""
     @State private var selectGeneral = false
+    @State private var mailDraft: MailDraft?
 
     private var generalBinding: Binding<DynamicCurrency?> {
         Binding(
@@ -218,6 +220,16 @@ struct SettingsView: View {
                     )
                 }
 
+                Section {
+                    ShareLink(item: DiagnosticReport(), preview: SharePreview(DiagnosticReport.fileName)) {
+                        row("Share diagnostic report", symbol: "doc.text.magnifyingglass", color: .gray) { EmptyView() }
+                    }
+                } footer: {
+                    Text(
+                        "If sync or import goes wrong, send this report with your message. It holds the iCloud status, record counts and error codes, no amounts or names.",
+                    )
+                }
+
                 Section("Support") {
                     Button { requestReview() } label: {
                         row("Rate xpenses", symbol: "star.fill", color: .yellow) { EmptyView() }
@@ -247,6 +259,7 @@ struct SettingsView: View {
             .foregroundStyle(.primary)
             .navigationTitle("Settings")
             .sheet(item: $showPolicy) { Safari(url: $0).ignoresSafeArea() }
+            .sheet(item: $mailDraft) { MailComposer(draft: $0).ignoresSafeArea() }
             .sheet(isPresented: $settingPasscode) {
                 PasscodeSetup { lock.setPasscode($0) }
             }
@@ -330,9 +343,25 @@ struct SettingsView: View {
         importResult = .imported(summary.transactions, updated: summary.updated)
     }
 
+    /// With Mail set up, the letter goes with the diagnostic report attached; otherwise through `mailto:`, which
+    /// can't attach it, so the report has its own share row.
     private func mail() {
-        let subject = "xpenses \(Bundle.appVersion)".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "xpenses"
-        if let url = URL(string: "mailto:levochkaaa@icloud.com?subject=\(subject)") { openURL(url) }
+        let recipient = "levochkaaa@icloud.com"
+        let subject = "xpenses \(Bundle.appVersion)"
+        guard MFMailComposeViewController.canSendMail() else {
+            let query = subject.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "xpenses"
+            if let url = URL(string: "mailto:\(recipient)?subject=\(query)") { openURL(url) }
+            return
+        }
+        Task {
+            let report = await DiagnosticReport.text()
+            mailDraft = MailDraft(
+                recipient: recipient,
+                subject: subject,
+                attachment: Data(report.utf8),
+                fileName: DiagnosticReport.fileName,
+            )
+        }
     }
 }
 

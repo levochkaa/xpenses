@@ -16,7 +16,12 @@ struct CSVExport: Transferable {
 
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: .commaSeparatedText) { export in
-            Data(export.csv.utf8)
+            let csv = export.csv
+            DiagnosticsLog.shared.record(
+                "CSV export: \(export.library.transactions.count) transactions, \(export.library.wallets.count) wallets, "
+                    + "\(csv.utf8.count) bytes",
+            )
+            return Data(csv.utf8)
         }
         .suggestedFileName("xpenses.csv")
     }

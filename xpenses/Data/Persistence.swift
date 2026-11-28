@@ -55,6 +55,7 @@ enum Persistence {
             try context.save()
         } catch {
             print("save: \(error)")
+            DiagnosticsLog.shared.record("Save failed: \(DiagnosticsLog.describe(error))")
         }
     }
 }

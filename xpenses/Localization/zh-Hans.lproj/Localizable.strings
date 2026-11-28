@@ -864,3 +864,5 @@
 "iCloud is restricted on this device by Screen Time or a device profile, so your data stays on this device." = "此设备上的“屏幕使用时间”或设备描述文件限制了 iCloud，因此你的数据将保留在此设备上。";
 "iCloud needs your attention: open Settings → your name and follow what it asks, such as confirming your password." = "iCloud 需要你处理：请打开“设置”→ 你的姓名，并按提示操作，例如确认密码。";
 "xpenses can't reach iCloud, so your data stays on this device. Sign in to iCloud in Settings, then open Settings → your name → iCloud and turn on xpenses in the list of apps that use iCloud." = "xpenses 无法访问 iCloud，因此你的数据将保留在此设备上。请在“设置”中登录 iCloud，然后打开“设置”→ 你的姓名 →“iCloud”，在使用 iCloud 的 App 列表中开启 xpenses。";
+"Share diagnostic report" = "分享诊断报告";
+"If sync or import goes wrong, send this report with your message. It holds the iCloud status, record counts and error codes, no amounts or names." = "如果同步或导入出错，请随消息附上此报告。其中包含 iCloud 状态、记录数量和错误代码，不含金额或名称。";

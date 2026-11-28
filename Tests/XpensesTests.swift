@@ -1,5 +1,6 @@
 // XpensesTests.swift
 
+import CloudKit
 import Foundation
 import SwiftData
 import SwiftUI
@@ -588,5 +589,38 @@ struct OfferTests {
         #expect(try fresh.fetchCount(FetchDescriptor<WalletTransaction>(predicate: #Predicate { $0.example })) == 0)
         #expect(try fresh.fetch(FetchDescriptor<Wallet>()).map(\.name) == ["Tinkoff"])
         #expect(UserDefaults.shared.bool(forKey: "example") == false)
+    }
+}
+
+// MARK: - DiagnosticsLogTests
+
+struct DiagnosticsLogTests {
+    @Test func keepsTheNewestHalfPastTheLimit() {
+        let log = log(limit: 1000)
+        for index in 0..<100 {
+            log.record("line \(index)")
+        }
+        let text = log.contents()
+        #expect(text.utf8.count <= 1000)
+        #expect(text.hasSuffix("line 99\n"))
+        #expect(!text.contains("line 0\n"))
+        #expect(text.split(separator: "\n").allSatisfy { $0.contains(" line ") })
+    }
+
+    @Test func describesPartialFailureItems() {
+        let quota = CKError(.quotaExceeded)
+        let busy = CKError(.zoneBusy)
+        let error = CKError(.partialFailure, userInfo: [
+            CKPartialErrorsByItemIDKey: ["a": quota, "b": quota, "c": busy] as [AnyHashable: Error],
+        ])
+        let text = DiagnosticsLog.describe(error)
+        #expect(text.hasPrefix("\(CKErrorDomain) \(CKError.Code.partialFailure.rawValue):"))
+        #expect(text.contains("\(CKError.Code.quotaExceeded.rawValue)×2"))
+        #expect(text.contains("\(CKError.Code.zoneBusy.rawValue)×1"))
+        #expect(CloudSync.problem(error) == .storageFull)
+    }
+
+    private func log(limit: Int) -> DiagnosticsLog {
+        DiagnosticsLog(url: URL.temporaryDirectory.appending(path: "\(UUID()).log"), limit: limit)
     }
 }

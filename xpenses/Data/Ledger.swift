@@ -121,6 +121,7 @@ struct TransactionDraft: Equatable {
             try other.save()
         } catch {
             print("removeExamples: \(error)")
+            DiagnosticsLog.shared.record("Removing examples failed: \(DiagnosticsLog.describe(error))")
         }
         UserDefaults.shared.set(false, forKey: "example")
         if context === Persistence.context { AppSync.refresh() }
@@ -139,6 +140,7 @@ struct TransactionDraft: Equatable {
                 try context.save()
             } catch {
                 print("save: \(error)")
+                DiagnosticsLog.shared.record("Save failed: \(DiagnosticsLog.describe(error))")
             }
         }
         // Tests pass their own in-memory context; only the app's store feeds widgets.

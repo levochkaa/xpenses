@@ -94,6 +94,15 @@ struct CloudSyncSection: View {
                     .multilineTextAlignment(.trailing)
             }
             .accessibilityElement(children: .combine)
+            if problem {
+                ShareLink(item: DiagnosticReport(), preview: SharePreview(DiagnosticReport.fileName)) {
+                    HStack(spacing: 12) {
+                        SymbolTile(symbol: "doc.text.magnifyingglass", color: .gray, size: 30)
+                        Text("Share diagnostic report")
+                            .foregroundStyle(.primary)
+                    }
+                }
+            }
         } footer: {
             Text(advice)
         }
