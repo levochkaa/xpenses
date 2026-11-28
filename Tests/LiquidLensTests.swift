@@ -476,6 +476,104 @@ struct LiquidLensMotionPlanTests {
     }
 }
 
+// MARK: - LiquidLensHangTimeTests
+
+/// UIKit keeps a lens lifted for its hang time (0.22 s) after an unlift is asked for, so that a tap shows the lift;
+/// `LiquidLens` times it itself.
+@MainActor struct LiquidLensHangTimeTests {
+    @MainActor private final class Strip {
+        let container = UIView(frame: CGRect(x: 0, y: 0, width: 364, height: 34))
+        let liftedContent = UIView(frame: CGRect(x: 0, y: 0, width: 364, height: 34))
+        let content = UIView(frame: CGRect(x: 0, y: 0, width: 364, height: 34))
+        let liftedContainer = UIView(frame: CGRect(x: -100, y: -100, width: 564, height: 234))
+        let sleep = ManualSleep()
+        let lens: LiquidLens
+
+        init() throws {
+            liftedContainer.addSubview(container)
+            container.addSubview(liftedContent)
+            container.addSubview(content)
+            let sleep = sleep
+            self.lens = try #require(LiquidLens(
+                liftedContainer: liftedContainer,
+                liftedContent: liftedContent,
+                content: content,
+                sleep: { _ in await sleep.sleep() },
+            ))
+            lens.place(LiquidLensHangTimeTests.narrow, isLifted: false, springDuration: nil)
+        }
+
+        func awaitWaiting(_ count: Int) async {
+            for _ in 0..<200 where sleep.waitingCount < count {
+                await Task.yield()
+            }
+        }
+    }
+
+    private static let narrow = CGRect(x: 0, y: 0, width: 48, height: 34)
+    private static let wide = CGRect(x: 47, y: 0, width: 160, height: 34)
+    private static let outset = LiquidLens.liftedOutset
+
+    /// A tap lifts the lens and lowers it at once; the lens stays lifted until the hang time has passed.
+    @Test func anUnliftWaitsForTheHangTime() async throws {
+        let strip = try Strip()
+        strip.lens.place(Self.wide, isLifted: true, springDuration: 0.4)
+        strip.lens.place(Self.wide, isLifted: false, springDuration: 0.4)
+        await strip.awaitWaiting(1)
+        #expect(strip.sleep.waitingCount == 1)
+        #expect(strip.lens.view.bounds.size == CGSize(width: 160 + 2 * Self.outset, height: 34 + 2 * Self.outset))
+
+        strip.sleep.elapse()
+        for _ in 0..<200 where strip.lens.view.bounds.height != 34 {
+            await Task.yield()
+        }
+        #expect(strip.lens.view.bounds.size == Self.wide.size)
+    }
+
+    /// A tap while the last tap's hang time runs carries the lens across the strip again, so the hang time starts
+    /// over: the lens does not lower mid-move. Ported from ArtWorkout's `aLiftWithinTheHangTimeRestartsIt`.
+    @Test func aLiftWithinTheHangTimeRestartsIt() async throws {
+        let strip = try Strip()
+        strip.lens.place(Self.narrow, isLifted: true, springDuration: 0.4)
+        strip.lens.place(Self.narrow, isLifted: false, springDuration: 0.4)
+        await strip.awaitWaiting(1)
+        // The first tap's hang time passes while its unlift still waits.
+        try await Task.sleep(for: .milliseconds(250))
+
+        strip.lens.place(Self.wide, isLifted: true, springDuration: 0.4)
+        strip.lens.place(Self.wide, isLifted: false, springDuration: 0.4)
+        #expect(strip.lens.view.bounds.size == CGSize(width: 160 + 2 * Self.outset, height: 34 + 2 * Self.outset))
+        // The cancelled first unlift still waits beside the new one.
+        await strip.awaitWaiting(2)
+        #expect(strip.sleep.waitingCount == 2)
+
+        strip.sleep.elapse()
+        for _ in 0..<200 where strip.lens.view.bounds.height != 34 {
+            await Task.yield()
+        }
+        #expect(strip.lens.view.bounds.size == Self.wide.size)
+    }
+}
+
+// MARK: - ManualSleep
+
+/// Holds the lens lifted until the test lets its hang time pass.
+@MainActor private final class ManualSleep {
+    private var waiting = [UnsafeContinuation<Void, Never>]()
+
+    var waitingCount: Int { waiting.count }
+
+    func sleep() async {
+        await withUnsafeContinuation { waiting.append($0) }
+    }
+
+    func elapse() {
+        let resumed = waiting
+        waiting.removeAll()
+        resumed.forEach { $0.resume() }
+    }
+}
+
 // MARK: - Run
 
 private struct Run {

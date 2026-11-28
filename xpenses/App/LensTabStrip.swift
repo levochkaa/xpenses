@@ -351,6 +351,9 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
     private var segments = [Segment]()
     private var layout = Layout()
     private var selectedIndex: Int?
+    /// The last choice `choose` has yet to report. Until it arrives the owner still passes the previous selection,
+    /// which would spring the lens back before `onSelect` sends it forward again.
+    private var reportingIndex: Int?
     private var drag: Drag?
     private var hold: Hold?
     private var holdLink: CADisplayLink?
@@ -552,7 +555,9 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
         updateTitles()
         if isRebuilt { cancelDrag() }
         setNeedsLayout()
-        select(selectedIndex, animated: !isRebuilt && window != nil)
+        // A pending choice whose tab is gone falls back to the owner's selection, which `onSelect` will not move.
+        let keepsChoice = reportingIndex != nil && self.selectedIndex.map(segments.indices.contains) == true
+        select(keepsChoice ? self.selectedIndex : selectedIndex, animated: !isRebuilt && window != nil)
         if isAccessoryMoved {
             // The capsule makes room and the + button takes its new place in one spring.
             UIView.animate(
@@ -772,12 +777,15 @@ final class LensTabStripView: UIView, UIGestureRecognizerDelegate {
 
     private func choose(_ index: Int) {
         select(index, animated: true)
+        reportingIndex = index
         // The tab switch stalls the main thread. Reported at once, it ran before this pass committed its
         // animations, so the lens and a released hold stood still through the stall and then jumped; committed
         // first, they run in the render server while the new tab is built.
         DispatchQueue.main.async { [weak self] in
             CATransaction.flush()
-            self?.onSelect?(index)
+            guard let self else { return }
+            if reportingIndex == index { reportingIndex = nil }
+            onSelect?(index)
         }
     }
 

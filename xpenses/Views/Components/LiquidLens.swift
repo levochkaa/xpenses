@@ -73,6 +73,10 @@ import UIKit
     private var unlift: Task<Void, Never>?
     private var pendingUnliftSpring: TimeInterval?
     private var isFlexActive = false
+    /// Whether the lens flexes itself: only once UIKit's flex is switched off, so that two flexes never stack.
+    private var flexesItself = false
+    /// Waits out the rest of the hang time before an unlift.
+    private let sleep: (TimeInterval) async throws -> Void
     private var segment: LiquidLensPositionSegment?
     private var plan: LiquidLensMotionPlan?
     /// The lens's recent immediate positions (the finger's), newest last.
@@ -88,7 +92,12 @@ import UIKit
 
     // MARK: Internal
 
-    init?(liftedContainer: UIView, liftedContent: UIView, content: UIView) {
+    init?(
+        liftedContainer: UIView,
+        liftedContent: UIView,
+        content: UIView,
+        sleep: @escaping (TimeInterval) async throws -> Void = { try await Task.sleep(for: .seconds($0)) },
+    ) {
         guard let container = liftedContent.superview,
               content.superview === container,
               let lensClass = NSClassFromString(Self.className) as? UIView.Type,
@@ -97,6 +106,7 @@ import UIKit
               let view = Self.make(lensClass)
         else { return nil }
         self.view = view
+        self.sleep = sleep
         view.isUserInteractionEnabled = false
         view.layer.zPosition = 10
         container.insertSubview(view, aboveSubview: liftedContent)
@@ -129,6 +139,7 @@ import UIKit
            flex.responds(to: NSSelectorFromString("setPreferredFlexSources:"))
         {
             flex.setValue(0 as NSNumber, forKey: "preferredFlexSources")
+            self.flexesItself = true
         }
         view.alpha = 0
         punchout.alpha = 0
@@ -181,14 +192,15 @@ import UIKit
         }
         let wasHidden = self.frame == nil
         guard wasHidden || isLifted != self.isLifted || frame != self.frame else { return }
+        let isRelifted = isLifted && !self.isLifted
         self.frame = frame
         self.isLifted = isLifted
         guard wasHidden else {
-            update(springDuration: springDuration)
+            update(springDuration: springDuration, isRelifted: isRelifted)
             return
         }
         // A lens that shows up appears where it is asked to.
-        update(springDuration: nil)
+        update(springDuration: nil, isRelifted: isRelifted)
         animate(springDuration) {
             self.view.alpha = 1
             self.punchout.alpha = 1
@@ -199,13 +211,17 @@ import UIKit
         restingBackground.update(isDark: isDark)
     }
 
-    private func update(springDuration: TimeInterval?) {
+    /// `isRelifted`: lifted after an unlift was asked for, as by a tap while the last one's hang time runs.
+    private func update(springDuration: TimeInterval?, isRelifted: Bool) {
         if isLifted {
             cancelUnlift()
             if !isLensLifted {
                 setLensLifted(true, springDuration: springDuration)
                 return
             }
+            // The tap carries the lens across the strip again, so its hang time starts over; else the lens would
+            // lower mid-move. A drag's updates keep the lens lifted without restarting it.
+            if isRelifted { liftTime = CACurrentMediaTime() }
         } else if isLensLifted {
             // UIKit keeps a lens lifted for at least its hang time, so that a tap shows the lift. It is timed here
             // instead of by UIKit's own unlift timer, which would also hold back the lens's frame until it fires.
@@ -230,7 +246,7 @@ import UIKit
         var resetsMotion = false
         if isLifted {
             liftTime = CACurrentMediaTime()
-            if !isFlexActive {
+            if flexesItself, !isFlexActive {
                 isFlexActive = true
                 resetsMotion = true
             }
@@ -246,12 +262,14 @@ import UIKit
                 Selector,
                 Bool,
                 Bool,
-                (@convention(block) () -> Void)?,
+                @escaping @convention(block) () -> Void,
                 (@convention(block) () -> Void)?,
             ) -> Void
             let selector = NSSelectorFromString("setLifted:animated:alongsideAnimations:completion:")
             let setLifted = unsafeBitCast(view.method(for: selector), to: SetLifted.self)
-            setLifted(view, selector, isLifted, isAnimated, nil, completion)
+            // The size and position are animated here, but UIKit gets a block as UIKit's own callers pass: whether
+            // every version accepts none is not known.
+            setLifted(view, selector, isLifted, isAnimated, {}, completion)
         } else {
             // Already in that state (UIKit lowers a lens that leaves its window); UIKit would not call the completion.
             completion()
@@ -284,7 +302,8 @@ import UIKit
         guard unlift == nil else { return }
         unlift = Task { @MainActor [weak self] in
             // A frame later than the hang time, so that UIKit, which measures it from its own lift, lowers at once.
-            try? await Task.sleep(for: .seconds(delay + 1.0 / 120.0))
+            guard let sleep = self?.sleep else { return }
+            try? await sleep(delay + 1.0 / 120.0)
             guard let self, !Task.isCancelled else { return }
             unlift = nil
             let springDuration = pendingUnliftSpring
