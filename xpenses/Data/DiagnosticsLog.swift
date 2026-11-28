@@ -26,7 +26,7 @@ final class DiagnosticsLog: @unchecked Sendable {
     private let enabled: Bool
     private let queue = DispatchQueue(label: "xpenses.diagnostics")
 
-    init(url: URL, limit: Int = 512 * 1024, enabled: Bool = true) {
+    init(url: URL, limit: Int = 1024 * 1024, enabled: Bool = true) {
         self.url = url
         self.limit = limit
         self.enabled = enabled
