@@ -8,7 +8,7 @@
 - Simulators "xpenses 27" (iPhone 18 Pro Max, iOS 27.2) and "xpenses 26" (iPhone 17 Pro Max, iOS 26.5). Check on 27 first, then 26. Never open Simulator.app.
 - A build with warnings is not done. `./build.sh` prints the count; the full log is in `.build/logs/xcodebuild`.
 - Run SwiftFormat on every Swift file you touch: `swiftformat --config .swiftformat --cache ignore <files>`.
-- Launch arguments (Debug): `-demo` (made-up data in memory, the real store untouched), `-demoCurrency RUB`, `-tab analytics|transactions|settings`, `-openEditor "coffee 4.5"`, `-marketing lockscreen|homescreen|siri`, `-plus` (unlocks xpenses+), `-paywall` (opens the paywall), `-importCSV file [-importReplace]` and `-walletSetup file.json` (read once from the app's Documents, then deleted).
+- Launch arguments (Debug): `-demo` (made-up data in memory, the real store untouched), `-demoCurrency RUB`, `-demoHistory 5000` (that many more demo transactions, to catch slowdowns; profile a Release build), `-tab analytics|transactions|settings`, `-openEditor "coffee 4.5"`, `-marketing lockscreen|homescreen|siri`, `-plus` (unlocks xpenses+), `-paywall` (opens the paywall), `-importCSV file [-importReplace]` and `-walletSetup file.json` (read once from the app's Documents, then deleted).
 - App Store screenshots: `swift script/appstore/compose.swift script/appstore/sets.json <raw dir> <out dir>` frames 1320×2868 raw shots.
 - Localization: classic `.strings`, keys are English. After adding UI text run `python3 script/missing_strings.py` and fill every language.
 

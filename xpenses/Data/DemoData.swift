@@ -15,13 +15,13 @@ import SwiftUI
         "idr": 15800, "myr": 4.5, "huf": 360, "ron": 4.5, "sar": 3.75, "aed": 3.67, "twd": 32, "hkd": 7.8,
     ]
 
+    private static let subcategoryNames: [LocalizedStringResource] = ["Coffee", "Restaurants", "Delivery"]
+
     static var general: DynamicCurrency {
         let code = (ProcessInfo.processInfo.argumentValue("-demoCurrency") ?? Locale.current.currency?
             .identifier ?? "USD").lowercased()
         return [DynamicCurrency].default.first(where: { $0.id == code }) ?? .usd
     }
-
-    private static let subcategoryNames: [LocalizedStringResource] = ["Coffee", "Restaurants", "Delivery"]
 
     /// Coffee, restaurants and delivery under Eating out.
     static var subcategories: [UUID: UUID] {
@@ -168,7 +168,60 @@ import SwiftUI
             transferAmount: 200,
             type: .transfer,
         ))
+        if let count = ProcessInfo.processInfo.argumentValue("-demoHistory").flatMap(Int.init), count > 0 {
+            insertHistory(count, categories: categories + subcategories, wallets: [main, cash], scale: k, into: context)
+        }
         try? context.save()
+    }
+
+    /// `-demoHistory 5000`: that many more transactions, about five a day back from yesterday, to find what slows
+    /// down with a long history. The same seed gives the same history on every launch.
+    private static func insertHistory(
+        _ count: Int,
+        categories: [Category],
+        wallets: [Wallet],
+        scale k: Double,
+        into context: ModelContext,
+    ) {
+        let expenses = categories.filter { $0.type == .expense }
+        let incomes = categories.filter { $0.type == .income }
+        let notes = ["", "", "", "Coffee", "Lunch", "Supermarket", "Taxi", "Dinner", "Pharmacy", "Gift", "Books"]
+        var random = SeededRandom(seed: 42)
+        let start = calendar.startOfDay(for: .now)
+        for index in 0..<count {
+            let days = 1 + index / 5
+            let isIncome = index % 40 == 0
+            let category = isIncome ? incomes.randomElement(using: &random) : expenses.randomElement(using: &random)
+            let usd = isIncome
+                ? Double.random(in: 300...3200, using: &random)
+                : Double.random(in: 2...120, using: &random)
+            let seconds = Double.random(in: 7 * 3600...23 * 3600, using: &random)
+            context.insert(WalletTransaction(
+                timestamp: start.addingTimeInterval(-Double(days) * 86400 + seconds),
+                comment: isIncome ? "Salary" : notes.randomElement(using: &random) ?? "",
+                categoryID: category?.id,
+                walletID: (wallets.randomElement(using: &random) ?? wallets[0]).id,
+                transferWalletID: nil,
+                amount: (usd * k * 100).rounded() / 100,
+                transferAmount: 0,
+                type: isIncome ? .income : .expense,
+            ))
+        }
+    }
+}
+
+// MARK: - SeededRandom
+
+/// SplitMix64, so `-demoHistory` builds the same history on every launch.
+private struct SeededRandom: RandomNumberGenerator {
+    var seed: UInt64
+
+    mutating func next() -> UInt64 {
+        seed &+= 0x9E37_79B9_7F4A_7C15
+        var z = seed
+        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+        return z ^ (z >> 31)
     }
 }
 
