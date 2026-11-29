@@ -155,75 +155,59 @@ struct WalletDetailView: View {
 
 // MARK: - BalanceEditor
 
-/// Sets a wallet's balance. A change can go in as a correction, an income or expense of the difference that
-/// analytics counts, or straight onto the balance with nothing in the history.
+/// Sets a wallet's balance on the app's keypad. A change can go in as a correction, an income or expense of the
+/// difference that analytics counts, or straight onto the balance with nothing in the history.
 struct BalanceEditor: View {
     enum Mode { case correction, silent }
 
+    @AppStorage("keypadLayout", store: .shared) private var keypadLayout = KeypadLayout.phone
     @Environment(\.library) private var library
     @Environment(\.dismiss) private var dismiss
-    @FocusState private var focused
-    @State private var text: String
+    @State private var expression: String
+    /// The keypad types amounts only; a debt's balance gets its minus here.
+    @State private var negative: Bool
     @State private var mode = Mode.correction
 
     let wallet: Wallet
 
-    private var value: Double? {
-        Double(text.replacing(",", with: ".").replacing(" ", with: "").replacing("−", with: "-"))
+    private var value: Double {
+        let magnitude = Calculator.value(expression)
+        return negative ? -magnitude : magnitude
     }
 
     /// The change, rounded past what any currency shows so float noise is not a change.
     private var difference: Double {
-        guard let value else { return 0 }
-        return ((value - wallet.balance) * 1e8).rounded() / 1e8
+        ((value - wallet.balance) * 1e8).rounded() / 1e8
     }
 
     init(wallet: Wallet) {
         self.wallet = wallet
-        _text = State(initialValue: TransactionEditor.plain(wallet.balance))
+        _expression = State(initialValue: TransactionEditor.plain(abs(wallet.balance)))
+        _negative = State(initialValue: wallet.balance < 0)
     }
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    VStack(spacing: 8) {
-                        TextField("0", text: $text)
-                            .focused($focused)
-                            .keyboardType(.numbersAndPunctuation)
-                            .autocorrectionDisabled()
-                            .multilineTextAlignment(.center)
-                            .font(.system(size: 40, weight: .bold, design: .rounded))
-                            .monospacedDigit()
-                            .onSubmit(save)
-                        if difference != 0 {
-                            Text("Now \(library.money(wallet.balance, wallet: wallet))")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .monospacedDigit()
-                        }
+            VStack(spacing: 0) {
+                ScrollView {
+                    VStack(spacing: 20) {
+                        amount
+                        if difference != 0 { options }
                     }
-                    .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
+                    .padding(.horizontal)
+                    .padding(.top, 8)
+                    .padding(.bottom, 16)
+                    .animation(.snappy, value: difference == 0)
                 }
-                if difference != 0 {
-                    Section {
-                        let change = library.money(difference, wallet: wallet, sign: difference > 0)
-                        option(
-                            .correction,
-                            title: String(localized: "Add a correction of \(change)"),
-                            detail: difference > 0
-                                ? String(localized: "Analytics counts it as income.")
-                                : String(localized: "Analytics counts it as an expense."),
-                        )
-                        option(
-                            .silent,
-                            title: String(localized: "Save without a transaction"),
-                            detail: String(localized: "Analytics won't count the difference."),
-                        )
-                    }
-                }
+                Keypad(
+                    layout: keypadLayout,
+                    onKey: { expression = Calculator.append($0, to: expression) },
+                    onDelete: { if !expression.isEmpty { expression.removeLast() } },
+                    onClear: { expression = "" },
+                )
+                .background(.bar)
             }
+            .background(Color(.systemGroupedBackground))
             .navigationTitle("Balance")
             .navigationSubtitle(wallet.name.localized)
             .navigationBarTitleDisplayMode(.inline)
@@ -234,12 +218,77 @@ struct BalanceEditor: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save", systemImage: "checkmark", action: save)
                         .buttonStyle(.glassProminent)
-                        .disabled(value == nil)
+                        .disabled(expression.isEmpty)
                 }
             }
-            .onAppear { focused = true }
         }
-        .presentationDetents([.medium, .large])
+    }
+
+    private var amount: some View {
+        let currency = library.currency(of: wallet)
+        var shown = expression.isEmpty ? "0" : expression
+        if negative {
+            // The minus covers the whole sum: −(5000−180), not −5000−180.
+            shown = Calculator.hasOperation(expression) ? "−(\(shown))" : "−" + shown
+        }
+        return VStack(spacing: 6) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(shown)
+                    .font(.system(size: 54, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.4)
+                    .opacity(expression.isEmpty ? 0.35 : 1)
+                Text(currency?.symbol ?? currency?.currencyCode ?? "")
+                    .font(.system(size: 27, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.secondary)
+            }
+            if Calculator.hasOperation(expression) {
+                Text("= \(library.money(value, wallet: wallet))")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+            HStack(spacing: 10) {
+                Button {
+                    negative.toggle()
+                } label: {
+                    Image(systemName: "plus.forwardslash.minus")
+                        .font(.body.weight(.semibold))
+                        .frame(width: 22, height: 22)
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.circle)
+                .accessibilityLabel(Text("Change sign"))
+                Text("Now \(library.money(wallet.balance, wallet: wallet))")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 12)
+    }
+
+    private var options: some View {
+        let change = library.money(difference, wallet: wallet, sign: difference > 0)
+        return VStack(spacing: 0) {
+            option(
+                .correction,
+                title: String(localized: "Add a correction of \(change)"),
+                detail: difference > 0
+                    ? String(localized: "Analytics counts it as income.")
+                    : String(localized: "Analytics counts it as an expense."),
+            )
+            Divider().padding(.leading, 44)
+            option(
+                .silent,
+                title: String(localized: "Save without a transaction"),
+                detail: String(localized: "Analytics won't count the difference."),
+            )
+        }
+        .card(padding: 6)
     }
 
     private func option(_ mode: Mode, title: String, detail: String) -> some View {
@@ -258,6 +307,7 @@ struct BalanceEditor: View {
                 }
                 Spacer(minLength: 0)
             }
+            .padding(10)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -265,7 +315,7 @@ struct BalanceEditor: View {
     }
 
     private func save() {
-        guard let value else { return }
+        let value = value
         let difference = difference
         if difference != 0, mode == .correction {
             Ledger.add(TransactionDraft(

@@ -568,8 +568,13 @@ enum Calculator {
         return expression + key
     }
 
-    /// Evaluates "12+3.5×2" left to right with × and ÷ first.
+    /// Evaluates "12+3.5×2" left to right with × and ÷ first, as an amount: cents, never below zero.
     static func evaluate(_ expression: String) -> Double {
+        max((value(expression) * 100).rounded() / 100, 0)
+    }
+
+    /// The exact result, which a balance needs: it keeps a crypto wallet's decimals.
+    static func value(_ expression: String) -> Double {
         var numbers = [Double]()
         var ops = [Character]()
         var current = ""
@@ -600,7 +605,7 @@ enum Calculator {
         for (index, op) in termOps.enumerated() {
             result += op == "+" ? terms[index + 1] : -terms[index + 1]
         }
-        return max((result * 100).rounded() / 100, 0)
+        return result
     }
 }
 
@@ -631,7 +636,7 @@ enum KeypadLayout: String, CaseIterable, Identifiable {
 
 // MARK: - Keypad
 
-private struct Keypad: View {
+struct Keypad: View {
     let layout: KeypadLayout
     let onKey: (String) -> Void
     let onDelete: () -> Void
