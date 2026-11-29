@@ -164,7 +164,7 @@ struct BalanceEditor: View {
     @Environment(\.library) private var library
     @Environment(\.dismiss) private var dismiss
     @State private var expression: String
-    /// The keypad types amounts only; a debt's balance gets its minus here.
+    /// A debt's minus, typed with − before any digit: the keypad's expressions are amounts.
     @State private var negative: Bool
     @State private var mode = Mode.correction
 
@@ -201,9 +201,12 @@ struct BalanceEditor: View {
                 }
                 Keypad(
                     layout: keypadLayout,
-                    onKey: { expression = Calculator.append($0, to: expression) },
-                    onDelete: { if !expression.isEmpty { expression.removeLast() } },
-                    onClear: { expression = "" },
+                    onKey: input,
+                    onDelete: deleteLast,
+                    onClear: {
+                        expression = ""
+                        negative = false
+                    },
                 )
                 .background(.bar)
             }
@@ -250,25 +253,23 @@ struct BalanceEditor: View {
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
             }
-            HStack(spacing: 10) {
-                Button {
-                    negative.toggle()
-                } label: {
-                    Image(systemName: "plus.forwardslash.minus")
-                        .font(.body.weight(.semibold))
-                        .frame(width: 22, height: 22)
-                }
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.circle)
-                .accessibilityLabel(Text("Change sign"))
+            // Puts the current balance back after a change.
+            Button(action: restore) {
                 Text("Now \(library.money(wallet.balance, wallet: wallet))")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .font(.subheadline.weight(.semibold))
                     .monospacedDigit()
+                    .foregroundStyle(difference == 0 ? Color.secondary : Color.brand)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .contentShape(.rect)
             }
+            .buttonStyle(.plain)
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 12)
+        // Every key, as in the transaction editor; the digits roll instead of jumping.
+        .animation(.snappy, value: expression)
+        .animation(.snappy, value: negative)
     }
 
     private var options: some View {
@@ -312,6 +313,27 @@ struct BalanceEditor: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(self.mode == mode ? .isSelected : [])
+    }
+
+    private func input(_ key: String) {
+        if key == "−", expression.isEmpty {
+            negative = true
+        } else {
+            expression = Calculator.append(key, to: expression)
+        }
+    }
+
+    private func deleteLast() {
+        if !expression.isEmpty {
+            expression.removeLast()
+        } else {
+            negative = false
+        }
+    }
+
+    private func restore() {
+        expression = TransactionEditor.plain(abs(wallet.balance))
+        negative = wallet.balance < 0
     }
 
     private func save() {
