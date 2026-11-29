@@ -27,6 +27,14 @@ struct CalculatorTests {
         #expect(Calculator.append("−", to: "4+") == "4−")
         #expect(Calculator.append("5", to: "0") == "5")
     }
+
+    @Test func balanceKeepsSatoshis() {
+        #expect(TransactionEditor.plain(0.12345678) == "0.123457")
+        #expect(TransactionEditor.plain(0.12345678, digits: 8) == "0.12345678")
+        #expect(Calculator.append("9", to: "0.1234567", decimals: 8) == "0.12345679")
+        #expect(Calculator.append("9", to: "0.12345678", decimals: 8) == "0.12345678")
+        #expect(Calculator.value("0.12345678") == 0.12345678)
+    }
 }
 
 // MARK: - ParserTests
@@ -251,6 +259,7 @@ struct SubcategoryTests {
 struct MoneyTests {
     @Test func formatsCryptoWithCode() {
         #expect(Money.format(0.25, code: "BTC").hasSuffix("BTC"))
+        #expect(Money.format(0.12345678, code: "BTC").contains("0.12345678"))
         #expect(Money.format(1250, code: "usdt", symbol: nil).contains("USDT"))
     }
 

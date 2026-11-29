@@ -72,7 +72,7 @@ enum Money {
         } else {
             let number = amount.formatted(
                 .number
-                    .precision(.fractionLength(0...(compact ? 0 : 6)))
+                    .precision(.fractionLength(0...(compact ? 0 : 8)))
                     .notation(compact && abs(amount) >= 10000 ? .compactName : .automatic),
             )
             text = "\(number) \(upper)"

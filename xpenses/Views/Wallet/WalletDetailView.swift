@@ -160,6 +160,9 @@ struct WalletDetailView: View {
 struct BalanceEditor: View {
     enum Mode { case correction, silent }
 
+    /// Satoshis: the most a crypto wallet's balance needs.
+    private static let decimals = 8
+
     @AppStorage("keypadLayout", store: .shared) private var keypadLayout = KeypadLayout.phone
     @Environment(\.library) private var library
     @Environment(\.dismiss) private var dismiss
@@ -170,7 +173,14 @@ struct BalanceEditor: View {
 
     let wallet: Wallet
 
+    /// The balance as the keypad first shows it.
+    private var start: (expression: String, negative: Bool) {
+        (TransactionEditor.plain(abs(wallet.balance), digits: Self.decimals), wallet.balance < 0)
+    }
+
     private var value: Double {
+        // Untouched, or put back with Now: the balance itself, not its digits as shown.
+        if expression == start.expression, negative == start.negative { return wallet.balance }
         let magnitude = Calculator.value(expression)
         return negative ? -magnitude : magnitude
     }
@@ -182,7 +192,7 @@ struct BalanceEditor: View {
 
     init(wallet: Wallet) {
         self.wallet = wallet
-        _expression = State(initialValue: TransactionEditor.plain(abs(wallet.balance)))
+        _expression = State(initialValue: TransactionEditor.plain(abs(wallet.balance), digits: Self.decimals))
         _negative = State(initialValue: wallet.balance < 0)
     }
 
@@ -319,7 +329,7 @@ struct BalanceEditor: View {
         if key == "−", expression.isEmpty {
             negative = true
         } else {
-            expression = Calculator.append(key, to: expression)
+            expression = Calculator.append(key, to: expression, decimals: Self.decimals)
         }
     }
 
@@ -332,14 +342,15 @@ struct BalanceEditor: View {
     }
 
     private func restore() {
-        expression = TransactionEditor.plain(abs(wallet.balance))
-        negative = wallet.balance < 0
+        (expression, negative) = start
     }
 
     private func save() {
         let value = value
         let difference = difference
-        if difference != 0, mode == .correction {
+        // Nothing changed: the balance stays to its last digit.
+        guard difference != 0 else { return dismiss() }
+        if mode == .correction {
             Ledger.add(TransactionDraft(
                 type: difference > 0 ? .income : .expense,
                 amount: abs(difference),

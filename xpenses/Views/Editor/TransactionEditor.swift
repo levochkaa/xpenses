@@ -494,9 +494,10 @@ struct TransactionEditor: View {
         .buttonStyle(.plain)
     }
 
-    static func plain(_ value: Double) -> String {
+    /// The number as the keypad types it. A balance takes 8 digits, a satoshi's worth of a crypto wallet.
+    static func plain(_ value: Double, digits: Int = 6) -> String {
         value
-            .formatted(.number.precision(.fractionLength(0...6))
+            .formatted(.number.precision(.fractionLength(0...digits))
                 .grouping(.never)
                 .locale(Locale(identifier: "en_US_POSIX")))
     }
@@ -543,7 +544,8 @@ enum Calculator {
         expression.dropFirst().contains(where: { $0 == "+" || $0 == "−" || $0 == "×" || $0 == "÷" })
     }
 
-    static func append(_ key: String, to expression: String) -> String {
+    /// Adds a key to an expression. Amounts stop at cents, `decimals` lets a balance go further.
+    static func append(_ key: String, to expression: String, decimals: Int = 2) -> String {
         let operators: Set = ["+", "−", "×", "÷"]
         var expression = expression
         if key == "=" { return Editor.plain(evaluate(expression)) }
@@ -562,7 +564,7 @@ enum Calculator {
             return expression + (number.isEmpty ? "0." : ".")
         }
         if let dot = number.firstIndex(of: "."),
-           number.distance(from: dot, to: number.endIndex) > 2 { return expression }
+           number.distance(from: dot, to: number.endIndex) > decimals { return expression }
         if number == "0" { expression.removeLast() }
         if number.count >= 12 { return expression }
         return expression + key

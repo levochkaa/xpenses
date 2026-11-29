@@ -40,12 +40,14 @@ struct CSVExport: Transferable {
             lines.append(Self.line(
                 date: formatter.string(from: transaction.timestamp),
                 type: transaction.type.rawValue,
-                amount: TransactionEditor.plain(transaction.amount),
+                amount: TransactionEditor.plain(transaction.amount, digits: 8),
                 currency: library.code(of: wallet),
                 category: transaction.type == .transfer ? "" : library.categoryPath(transaction.categoryID),
                 wallet: wallet?.name.localized ?? "",
                 toWallet: to?.name.localized ?? "",
-                toAmount: transaction.type == .transfer ? TransactionEditor.plain(transaction.transferAmount ?? 0) : "",
+                toAmount: transaction.type == .transfer
+                    ? TransactionEditor.plain(transaction.transferAmount ?? 0, digits: 8)
+                    : "",
                 note: transaction.comment,
             ))
         }
@@ -70,7 +72,7 @@ struct CSVExport: Transferable {
             if archived.contains(wallet.id) { flags.append(CSVImport.Flag.archived) }
             lines.append(Self.line(
                 type: CSVImport.Kind.wallet,
-                amount: TransactionEditor.plain(wallet.balance),
+                amount: TransactionEditor.plain(wallet.balance, digits: 8),
                 currency: library.code(of: wallet),
                 wallet: wallet.name.localized,
                 note: flags.joined(separator: " "),
