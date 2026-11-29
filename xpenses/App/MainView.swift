@@ -232,8 +232,9 @@ fileprivate extension MainView {
                 try? FileManager.default.removeItem(at: url)
             }
         }
-        // `-walletSetup wallets.json` with {"balances": {"name": 12.5}, "archived": ["name"]}: sets balances and
-        // archives wallets by name once, then deletes the file. For moving a real setup over from another app.
+        // `-walletSetup wallets.json` with {"balances": {"name": 12.5}, "archived": ["name"], "icons": {"name": "bog"},
+        // "deleteIcons": ["uploaded icon id"]}: sets balances, archived wallets (all of them, when the key is there)
+        // and icons by wallet name once, deletes uploaded icons, then deletes the file. For moving a real setup over.
         if let name = info.argumentValue("-walletSetup"),
            let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
         {
@@ -242,11 +243,20 @@ fileprivate extension MainView {
                let setup = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
             {
                 let balances = setup["balances"] as? [String: Double] ?? [:]
-                let archived = Set((setup["archived"] as? [String] ?? []).map { $0.lowercased() })
+                let archived = setup["archived"].map { Set(($0 as? [String] ?? []).map { $0.lowercased() }) }
+                let icons = setup["icons"] as? [String: String] ?? [:]
                 for wallet in Library.fetch().wallets {
                     let key = wallet.name.localized
                     if let balance = balances[key] { wallet.balance = balance }
-                    WalletArchive.shared.set(wallet.id, archived: archived.contains(key.lowercased()))
+                    if let icon = icons[key] { wallet.iconID = icon }
+                    if let archived {
+                        WalletArchive.shared.set(wallet.id, archived: archived.contains(key.lowercased()))
+                    }
+                }
+                let deleted = Set(setup["deleteIcons"] as? [String] ?? [])
+                let stored = (try? Persistence.context.fetch(FetchDescriptor<DynamicWalletIcon>())) ?? []
+                for icon in stored where icon.imageName == nil && deleted.contains(icon.id) {
+                    Persistence.context.delete(icon)
                 }
                 Ledger.commit()
                 try? FileManager.default.removeItem(at: url)

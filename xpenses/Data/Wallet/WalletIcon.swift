@@ -24,6 +24,8 @@ enum WalletIcon: String, Codable {
     static var tonkeeper: DynamicWalletIcon { .init(name: "Tonkeeper", imageName: "tonkeeper") }
     static var sberbank: DynamicWalletIcon { .init(name: "Sberbank", imageName: "sberbank") }
     static var bybit: DynamicWalletIcon { .init(name: "Bybit", imageName: "bybit") }
+    static var bog: DynamicWalletIcon { .init(name: "Bank of Georgia", imageName: "bog") }
+    static var solo: DynamicWalletIcon { .init(name: "Solo", imageName: "solo") }
     
     var id = ""
     var name = ""
@@ -84,6 +86,8 @@ extension [DynamicWalletIcon] {
             .tonkeeper,
             .sberbank,
             .bybit,
+            .bog,
+            .solo,
         ]
     }
 }

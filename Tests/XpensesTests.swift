@@ -311,6 +311,34 @@ struct MoneyTests {
         #expect(wallets.map(\.name) == ["BoG"])
         #expect(try context.fetchCount(FetchDescriptor<DynamicCurrency>()) == 1)
     }
+
+    @Test func mergesUploadedCopiesAndAddsNewBuiltInIcons() throws {
+        let container = try ModelContainer(
+            for: Schema(Persistence.models),
+            configurations: ModelConfiguration(
+                isStoredInMemoryOnly: true,
+                groupContainer: .none,
+                cloudKitDatabase: .none,
+            ),
+        )
+        let context = ModelContext(container)
+        let png = Data([1, 2, 3])
+        let first = DynamicWalletIcon(name: "Lion", imageData: png)
+        let second = DynamicWalletIcon(name: "Lion", imageData: png)
+        let other = DynamicWalletIcon(name: "Cash", imageData: Data([4]))
+        [first, second, other, .tinkoff].forEach(context.insert)
+        let wallet = Wallet(name: "Solo", currencyID: "gel", balance: 0, isDefault: false, iconID: second.id)
+        context.insert(wallet)
+        try context.save()
+
+        Dedupe.run(context: context)
+
+        let icons = try context.fetch(FetchDescriptor<DynamicWalletIcon>())
+        #expect(icons.filter { $0.imageData == png }.map(\.id) == [second.id])
+        #expect(icons.contains { $0.id == other.id })
+        #expect(Set(icons.map(\.id)).isSuperset(of: [DynamicWalletIcon].default.map(\.id)))
+        #expect(wallet.iconID == second.id)
+    }
 }
 
 // MARK: - OfferTests
