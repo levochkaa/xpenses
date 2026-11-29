@@ -874,3 +874,11 @@
 "Share logs" = "Del logfiler";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Hvis synkronisering eller import går galt, så send logfilerne med din besked. De indeholder iCloud-status, antal poster og fejlkoder, ingen beløb eller navne.";
 "xpenses: feedback or bug report" = "xpenses: feedback eller fejlrapport";
+"Add a correction of %@" = "Tilføj en korrektion på %@";
+"Analytics counts it as an expense." = "Analyser tæller det som en udgift.";
+"Analytics counts it as income." = "Analyser tæller det som indkomst.";
+"Analytics won't count the difference." = "Analyser tæller ikke forskellen med.";
+"Balance correction" = "Saldokorrektion";
+"Edit balance" = "Rediger saldo";
+"Now %@" = "Nu %@";
+"Save without a transaction" = "Gem uden transaktion";

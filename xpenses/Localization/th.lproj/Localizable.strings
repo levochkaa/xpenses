@@ -867,3 +867,11 @@
 "Share logs" = "แชร์ล็อก";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "หากการซิงค์หรือการนำเข้ามีปัญหา ให้ส่งล็อกไปพร้อมข้อความของคุณ ในล็อกมีสถานะ iCloud จำนวนรายการ และรหัสข้อผิดพลาด ไม่มีจำนวนเงินหรือชื่อ";
 "xpenses: feedback or bug report" = "xpenses: ข้อเสนอแนะหรือแจ้งบั๊ก";
+"Add a correction of %@" = "เพิ่มรายการปรับยอด %@";
+"Analytics counts it as an expense." = "การวิเคราะห์จะนับเป็นค่าใช้จ่าย";
+"Analytics counts it as income." = "การวิเคราะห์จะนับเป็นรายได้";
+"Analytics won't count the difference." = "การวิเคราะห์จะไม่นับส่วนต่างนี้";
+"Balance correction" = "ปรับยอดคงเหลือ";
+"Edit balance" = "แก้ไขยอดคงเหลือ";
+"Now %@" = "ปัจจุบัน %@";
+"Save without a transaction" = "บันทึกโดยไม่สร้างรายการ";

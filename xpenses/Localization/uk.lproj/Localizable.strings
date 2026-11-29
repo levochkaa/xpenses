@@ -860,3 +860,11 @@
 "Share logs" = "Поділитися логами";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Якщо із синхронізацією або імпортом щось піде не так, надішліть логи разом із повідомленням. У них є статус iCloud, кількість записів і коди помилок — без сум і назв.";
 "xpenses: feedback or bug report" = "xpenses: відгук або повідомлення про помилку";
+"Add a correction of %@" = "Додати коригування на %@";
+"Analytics counts it as an expense." = "Аналітика врахує це як витрату.";
+"Analytics counts it as income." = "Аналітика врахує це як дохід.";
+"Analytics won't count the difference." = "Аналітика не врахує різницю.";
+"Balance correction" = "Коригування";
+"Edit balance" = "Редагувати баланс";
+"Now %@" = "Зараз %@";
+"Save without a transaction" = "Зберегти без транзакції";

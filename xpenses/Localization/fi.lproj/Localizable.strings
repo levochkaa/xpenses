@@ -874,3 +874,11 @@
 "Share logs" = "Jaa lokit";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Jos synkronointi tai tuonti epäonnistuu, lähetä lokit viestisi mukana. Ne sisältävät iCloud-tilan, tietueiden määrät ja virhekoodit, ei summia tai nimiä.";
 "xpenses: feedback or bug report" = "xpenses: palaute tai virheilmoitus";
+"Add a correction of %@" = "Lisää korjaus %@";
+"Analytics counts it as an expense." = "Analytiikka laskee sen kuluksi.";
+"Analytics counts it as income." = "Analytiikka laskee sen tuloksi.";
+"Analytics won't count the difference." = "Analytiikka ei laske erotusta.";
+"Balance correction" = "Saldon korjaus";
+"Edit balance" = "Muokkaa saldoa";
+"Now %@" = "Nyt %@";
+"Save without a transaction" = "Tallenna ilman tapahtumaa";

@@ -861,3 +861,11 @@
 "Share logs" = "Bagikan log";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Jika sinkronisasi atau impor bermasalah, kirim log bersama pesan Anda. Log berisi status iCloud, jumlah catatan, dan kode kesalahan, tanpa nominal atau nama.";
 "xpenses: feedback or bug report" = "xpenses: masukan atau laporan bug";
+"Add a correction of %@" = "Tambah koreksi %@";
+"Analytics counts it as an expense." = "Analitik menghitungnya sebagai pengeluaran.";
+"Analytics counts it as income." = "Analitik menghitungnya sebagai pemasukan.";
+"Analytics won't count the difference." = "Analitik tidak akan menghitung selisihnya.";
+"Balance correction" = "Koreksi saldo";
+"Edit balance" = "Edit saldo";
+"Now %@" = "Saat ini %@";
+"Save without a transaction" = "Simpan tanpa transaksi";

@@ -876,3 +876,11 @@
 "Share logs" = "Share logs";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names.";
 "xpenses: feedback or bug report" = "xpenses: feedback or bug report";
+"Add a correction of %@" = "Add a correction of %@";
+"Analytics counts it as an expense." = "Analytics counts it as an expense.";
+"Analytics counts it as income." = "Analytics counts it as income.";
+"Analytics won't count the difference." = "Analytics won't count the difference.";
+"Balance correction" = "Balance correction";
+"Edit balance" = "Edit balance";
+"Now %@" = "Now %@";
+"Save without a transaction" = "Save without a transaction";

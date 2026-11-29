@@ -869,3 +869,11 @@
 "Share logs" = "Sdílet logy";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Pokud se synchronizace nebo import nepovede, pošlete logy spolu se zprávou. Obsahují stav služby iCloud, počty záznamů a kódy chyb, žádné částky ani názvy.";
 "xpenses: feedback or bug report" = "xpenses: zpětná vazba nebo hlášení chyby";
+"Add a correction of %@" = "Přidat korekci %@";
+"Analytics counts it as an expense." = "Analytika to započítá jako výdaj.";
+"Analytics counts it as income." = "Analytika to započítá jako příjem.";
+"Analytics won't count the difference." = "Analytika rozdíl nezapočítá.";
+"Balance correction" = "Korekce zůstatku";
+"Edit balance" = "Upravit zůstatek";
+"Now %@" = "Nyní %@";
+"Save without a transaction" = "Uložit bez transakce";

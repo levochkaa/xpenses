@@ -867,3 +867,11 @@
 "Share logs" = "Compartilhar logs";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Se a sincronização ou a importação der errado, envie os logs junto com sua mensagem. Eles contêm o status do iCloud, a contagem de registros e os códigos de erro, sem valores nem nomes.";
 "xpenses: feedback or bug report" = "xpenses: feedback ou relato de bug";
+"Add a correction of %@" = "Adicionar ajuste de %@";
+"Analytics counts it as an expense." = "As análises contam como despesa.";
+"Analytics counts it as income." = "As análises contam como renda.";
+"Analytics won't count the difference." = "As análises não vão contar a diferença.";
+"Balance correction" = "Ajuste de saldo";
+"Edit balance" = "Editar saldo";
+"Now %@" = "Atual: %@";
+"Save without a transaction" = "Salvar sem transação";

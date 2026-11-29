@@ -125,40 +125,11 @@ struct TransactionsView: View {
             ForEach(days.prefix(dayLimit)) { day in
                 Section {
                     ForEach(day.transactions) { transaction in
-                        Button { router.edit(transaction) } label: {
-                            TransactionRow(transaction: transaction)
-                        }
-                        .buttonStyle(.plain)
-                        .swipeActions(edge: .trailing) {
-                            Button("Delete", systemImage: "trash", role: .destructive) {
-                                withAnimation { Ledger.delete([transaction]) }
-                            }
-                        }
-                        .swipeActions(edge: .leading) {
-                            Button("Duplicate", systemImage: "plus.square.on.square") {
-                                var draft = TransactionDraft(transaction)
-                                draft.timestamp = .now
-                                router.add(draft: draft)
-                            }
-                            .tint(.brand)
-                        }
-                        .contextMenu {
-                            Button("Edit", systemImage: "pencil") { router.edit(transaction) }
-                            Button("Duplicate", systemImage: "plus.square.on.square") {
-                                var draft = TransactionDraft(transaction)
-                                draft.timestamp = .now
-                                router.add(draft: draft)
-                            }
-                            Button("Delete", systemImage: "trash", role: .destructive) {
-                                withAnimation { Ledger.delete([transaction]) }
-                            }
-                            // The app's tint would otherwise colour the trash icon too.
-                            .tint(.red)
-                        }
+                        TransactionListItem(transaction: transaction)
                     }
                 } header: {
                     HStack {
-                        Text(dayTitle(day.date))
+                        Text(Self.dayTitle(day.date))
                         Spacer()
                         Text(library.money(day.net, sign: true))
                             .monospacedDigit()
@@ -180,7 +151,7 @@ struct TransactionsView: View {
         .listStyle(.insetGrouped)
     }
 
-    private func dayTitle(_ day: Date) -> String {
+    static func dayTitle(_ day: Date) -> String {
         if calendar.isDateInToday(day) { return String(localized: "Today") }
         if calendar.isDateInYesterday(day) { return String(localized: "Yesterday") }
         let sameYear = calendar.isDate(day, equalTo: .now, toGranularity: .year)
@@ -188,5 +159,45 @@ struct TransactionsView: View {
             ? .dateTime.weekday(.wide).day().month(.wide)
             : .dateTime.day().month(.wide).year())
             .sentenceCased
+    }
+}
+
+// MARK: - TransactionListItem
+
+/// A transaction in a list: tap to edit, swipe to delete or duplicate, the same in the menu.
+struct TransactionListItem: View {
+    @State private var router = Router.shared
+
+    let transaction: WalletTransaction
+
+    var body: some View {
+        Button { router.edit(transaction) } label: {
+            TransactionRow(transaction: transaction)
+        }
+        .buttonStyle(.plain)
+        .swipeActions(edge: .trailing) {
+            Button("Delete", systemImage: "trash", role: .destructive) {
+                withAnimation { Ledger.delete([transaction]) }
+            }
+        }
+        .swipeActions(edge: .leading) {
+            Button("Duplicate", systemImage: "plus.square.on.square", action: duplicate)
+                .tint(.brand)
+        }
+        .contextMenu {
+            Button("Edit", systemImage: "pencil") { router.edit(transaction) }
+            Button("Duplicate", systemImage: "plus.square.on.square", action: duplicate)
+            Button("Delete", systemImage: "trash", role: .destructive) {
+                withAnimation { Ledger.delete([transaction]) }
+            }
+            // The app's tint would otherwise colour the trash icon too.
+            .tint(.red)
+        }
+    }
+
+    private func duplicate() {
+        var draft = TransactionDraft(transaction)
+        draft.timestamp = .now
+        router.add(draft: draft)
     }
 }

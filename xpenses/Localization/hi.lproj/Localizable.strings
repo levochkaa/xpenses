@@ -869,3 +869,11 @@
 "Share logs" = "लॉग शेयर करें";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "यदि सिंक या इम्पोर्ट में कोई समस्या आए, तो अपने संदेश के साथ लॉग भेजें। इनमें iCloud स्थिति, रिकॉर्ड की संख्या और त्रुटि कोड होते हैं, कोई राशि या नाम नहीं।";
 "xpenses: feedback or bug report" = "xpenses: फ़ीडबैक या बग रिपोर्ट";
+"Add a correction of %@" = "%@ का सुधार जोड़ें";
+"Analytics counts it as an expense." = "विश्लेषण इसे खर्च के रूप में गिनता है।";
+"Analytics counts it as income." = "विश्लेषण इसे आय के रूप में गिनता है।";
+"Analytics won't count the difference." = "विश्लेषण अंतर को नहीं गिनेगा।";
+"Balance correction" = "शेष सुधार";
+"Edit balance" = "शेष संपादित करें";
+"Now %@" = "अभी %@";
+"Save without a transaction" = "लेनदेन के बिना सहेजें";

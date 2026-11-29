@@ -18,6 +18,7 @@ struct WalletEditor: View {
     @State private var iconID: DynamicWalletIcon.ID?
     @State private var selectCurrency = false
     @State private var confirmDelete = false
+    @State private var editingBalance = false
 
     let wallet: Wallet?
 
@@ -65,12 +66,25 @@ struct WalletEditor: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
-                    HStack {
-                        Text("Balance")
-                        TextField("0", text: $balance)
-                            .keyboardType(.numbersAndPunctuation)
-                            .multilineTextAlignment(.trailing)
-                            .monospacedDigit()
+                    if let wallet {
+                        // A change goes through the balance editor, which can record it as a correction.
+                        Button { editingBalance = true } label: {
+                            HStack {
+                                Text("Balance").foregroundStyle(.primary)
+                                Spacer()
+                                Text(library.money(wallet.balance, wallet: wallet))
+                                    .monospacedDigit()
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    } else {
+                        HStack {
+                            Text("Balance")
+                            TextField("0", text: $balance)
+                                .keyboardType(.numbersAndPunctuation)
+                                .multilineTextAlignment(.trailing)
+                                .monospacedDigit()
+                        }
                     }
                     Toggle("Default wallet", isOn: $isDefault)
                     if wallet != nil {
@@ -111,6 +125,9 @@ struct WalletEditor: View {
             .sheet(isPresented: $selectCurrency) {
                 SelectCurrencyView(selection: $currency)
             }
+            .sheet(isPresented: $editingBalance) {
+                if let wallet { BalanceEditor(wallet: wallet) }
+            }
             .onAppear {
                 currency = library.currency(of: wallet) ?? library.currencies.first(where: \.isGeneral) ?? library
                     .currencies
@@ -127,7 +144,6 @@ struct WalletEditor: View {
         if let wallet {
             if wallet.name.localized != name { wallet.name = name }
             wallet.currencyID = currency.id
-            wallet.balance = value
             wallet.isDefault = isDefault
             wallet.iconID = iconID
             WalletArchive.shared.set(wallet.id, archived: isArchived)

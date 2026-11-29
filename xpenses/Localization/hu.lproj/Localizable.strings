@@ -865,3 +865,11 @@
 "Share logs" = "Naplók megosztása";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Ha a szinkronizálás vagy az importálás nem sikerül, küldd el a naplókat az üzeneteddel. Ezek az iCloud állapotát, a bejegyzések számát és a hibakódokat tartalmazzák, összegeket és neveket nem.";
 "xpenses: feedback or bug report" = "xpenses: visszajelzés vagy hibajelentés";
+"Add a correction of %@" = "Korrekció hozzáadása: %@";
+"Analytics counts it as an expense." = "Az Elemzések kiadásként számolják.";
+"Analytics counts it as income." = "Az Elemzések bevételként számolják.";
+"Analytics won't count the difference." = "Az Elemzések nem számolják a különbséget.";
+"Balance correction" = "Egyenlegkorrekció";
+"Edit balance" = "Egyenleg szerkesztése";
+"Now %@" = "Jelenleg %@";
+"Save without a transaction" = "Mentés tranzakció nélkül";

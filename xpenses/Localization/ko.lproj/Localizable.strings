@@ -874,3 +874,11 @@
 "Share logs" = "로그 공유";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "동기화나 가져오기에 문제가 생기면 메시지와 함께 로그를 보내주세요. iCloud 상태, 기록 수, 오류 코드만 포함되며 금액이나 이름은 들어있지 않습니다.";
 "xpenses: feedback or bug report" = "xpenses: 피드백 또는 버그 제보";
+"Add a correction of %@" = "%@ 조정 내역 추가";
+"Analytics counts it as an expense." = "분석에 지출로 포함됩니다.";
+"Analytics counts it as income." = "분석에 수입으로 포함됩니다.";
+"Analytics won't count the difference." = "차액은 분석에 포함되지 않습니다.";
+"Balance correction" = "잔액 조정";
+"Edit balance" = "잔액 편집";
+"Now %@" = "현재 %@";
+"Save without a transaction" = "내역 없이 저장";

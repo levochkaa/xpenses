@@ -869,3 +869,11 @@
 "Share logs" = "分享日志";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "如果同步或导入出错，请在消息中附上日志。其中包含 iCloud 状态、记录数量和错误代码，不包含金额或名称。";
 "xpenses: feedback or bug report" = "xpenses: 反馈或错误报告";
+"Add a correction of %@" = "添加 %@ 的调整";
+"Analytics counts it as an expense." = "分析会将其计为支出。";
+"Analytics counts it as income." = "分析会将其计为收入。";
+"Analytics won't count the difference." = "分析不会计入差额。";
+"Balance correction" = "余额调整";
+"Edit balance" = "编辑余额";
+"Now %@" = "当前 %@";
+"Save without a transaction" = "仅存储，不添加交易";

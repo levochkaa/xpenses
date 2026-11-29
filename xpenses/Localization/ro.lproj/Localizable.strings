@@ -872,3 +872,11 @@
 "Share logs" = "Partajează jurnalele";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Dacă sincronizarea sau importul eșuează, trimite jurnalele cu mesajul tău. Conțin starea iCloud, numărul de înregistrări și codurile de eroare, fără sume sau nume.";
 "xpenses: feedback or bug report" = "xpenses: feedback sau raport de eroare";
+"Add a correction of %@" = "Adaugă o corecție de %@";
+"Analytics counts it as an expense." = "Analitice o includ ca cheltuială.";
+"Analytics counts it as income." = "Analitice o includ ca venit.";
+"Analytics won't count the difference." = "Analitice nu includ diferența.";
+"Balance correction" = "Corecție sold";
+"Edit balance" = "Editează soldul";
+"Now %@" = "Acum %@";
+"Save without a transaction" = "Salvează fără tranzacție";

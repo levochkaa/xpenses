@@ -13,7 +13,7 @@ struct OverviewView: View {
     @State private var router = Router.shared
     @State private var budget = Budget.shared
     @State private var showWallets = false
-    @State private var editWallet: Wallet?
+    @State private var openWallet: Wallet?
     @State private var addWallet = false
     @State private var editing = false
 
@@ -44,7 +44,7 @@ struct OverviewView: View {
                 }
             }
             .navigationDestination(isPresented: $showWallets) { WalletsView() }
-            .sheet(item: $editWallet) { WalletEditor(wallet: $0) }
+            .navigationDestination(item: $openWallet) { WalletDetailView(wallet: $0) }
             .sheet(isPresented: $addWallet) { WalletEditor(wallet: nil) }
             .sheet(isPresented: $editing) { OverviewEditor() }
         }
@@ -58,7 +58,7 @@ struct OverviewView: View {
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
                     ForEach(library.activeWallets) { wallet in
-                        Button { editWallet = wallet } label: { WalletCard(wallet: wallet) }
+                        Button { openWallet = wallet } label: { WalletCard(wallet: wallet) }
                             .buttonStyle(.plain)
                     }
                     Button {

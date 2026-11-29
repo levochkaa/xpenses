@@ -874,3 +874,11 @@
 "Share logs" = "Comparteix els registres";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Si la sincronització o la importació fallen, envia els registres amb el teu missatge. Contenen l’estat d’iCloud, el nombre d’entrades i els codis d’error, sense imports ni noms.";
 "xpenses: feedback or bug report" = "xpenses: comentaris o informe d'errors";
+"Add a correction of %@" = "Afegeix una correcció de %@";
+"Analytics counts it as an expense." = "L'anàlisi ho compta com a despesa.";
+"Analytics counts it as income." = "L'anàlisi ho compta com a ingrés.";
+"Analytics won't count the difference." = "L'anàlisi no comptarà la diferència.";
+"Balance correction" = "Correcció de balanç";
+"Edit balance" = "Editar balanç";
+"Now %@" = "Ara %@";
+"Save without a transaction" = "Desa sense transacció";

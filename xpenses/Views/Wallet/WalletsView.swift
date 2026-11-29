@@ -6,7 +6,6 @@ import SwiftUI
 struct WalletsView: View {
     @Environment(\.library) private var library
     @State private var router = Router.shared
-    @State private var editWallet: Wallet?
     @State private var addWallet = false
     @State private var deleteWallet: Wallet?
     @State private var showsArchived = false
@@ -120,7 +119,6 @@ struct WalletsView: View {
                 }
             }
         }
-        .sheet(item: $editWallet) { WalletEditor(wallet: $0) }
         .sheet(isPresented: $addWallet) { WalletEditor(wallet: nil) }
         .confirmationDialog(
             "Delete \(deleteWallet?.name.localized ?? "")?",
@@ -138,7 +136,7 @@ struct WalletsView: View {
 
     private func row(_ wallet: Wallet) -> some View {
         let isArchived = library.archived.contains(wallet.id)
-        return Button { editWallet = wallet } label: {
+        return NavigationLink { WalletDetailView(wallet: wallet) } label: {
             HStack(spacing: 12) {
                 WalletTile(wallet: wallet, size: 40)
                     .opacity(isArchived ? 0.5 : 1)
@@ -160,7 +158,6 @@ struct WalletsView: View {
             }
             .foregroundStyle(isArchived ? .secondary : .primary)
         }
-        .buttonStyle(.plain)
         .swipeActions {
             Button("Delete", systemImage: "trash", role: .destructive) { deleteWallet = wallet }
         }

@@ -873,3 +873,11 @@
 "Share logs" = "Chia sẻ nhật ký";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Nếu đồng bộ hóa hoặc nhập dữ liệu gặp sự cố, hãy gửi nhật ký kèm theo tin nhắn của bạn. Nhật ký chứa trạng thái iCloud, số lượng bản ghi và mã lỗi, không có số tiền hay tên.";
 "xpenses: feedback or bug report" = "xpenses: phản hồi hoặc báo lỗi";
+"Add a correction of %@" = "Thêm điều chỉnh %@";
+"Analytics counts it as an expense." = "Phân tích tính là chi tiêu.";
+"Analytics counts it as income." = "Phân tích tính là thu nhập.";
+"Analytics won't count the difference." = "Phân tích sẽ không tính phần chênh lệch.";
+"Balance correction" = "Điều chỉnh số dư";
+"Edit balance" = "Chỉnh sửa số dư";
+"Now %@" = "Hiện tại %@";
+"Save without a transaction" = "Lưu không tạo giao dịch";

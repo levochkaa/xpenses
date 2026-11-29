@@ -872,3 +872,11 @@
 "Share logs" = "Podijeli zapisnike";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Ako sinkronizacija ili uvoz ne uspiju, pošaljite zapisnike uz poruku. Sadrže status servisa iCloud, broj zapisa i kodove grešaka, bez iznosa i naziva.";
 "xpenses: feedback or bug report" = "xpenses: povratne informacije ili prijava greške";
+"Add a correction of %@" = "Dodaj korekciju od %@";
+"Analytics counts it as an expense." = "Analitika to računa kao trošak.";
+"Analytics counts it as income." = "Analitika to računa kao prihod.";
+"Analytics won't count the difference." = "Analitika neće računati razliku.";
+"Balance correction" = "Korekcija stanja";
+"Edit balance" = "Uredi stanje";
+"Now %@" = "Sada %@";
+"Save without a transaction" = "Spremi bez transakcije";

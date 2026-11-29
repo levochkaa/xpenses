@@ -862,3 +862,11 @@
 "Share logs" = "ログを共有";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "同期やインポートに問題がある場合は、メッセージと一緒にログを送信してください。ログにはiCloudの状態、レコード数、エラーコードが含まれますが、金額や名前は含まれません。";
 "xpenses: feedback or bug report" = "xpenses: フィードバック・バグ報告";
+"Add a correction of %@" = "%@の調整を追加";
+"Analytics counts it as an expense." = "分析では支出として集計されます。";
+"Analytics counts it as income." = "分析では収入として集計されます。";
+"Analytics won't count the difference." = "差額は分析に集計されません。";
+"Balance correction" = "残高調整";
+"Edit balance" = "残高を編集";
+"Now %@" = "現在 %@";
+"Save without a transaction" = "取引なしで保存";

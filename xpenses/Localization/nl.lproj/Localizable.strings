@@ -1050,3 +1050,11 @@
 "Share logs" = "Deel logboeken";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Als synchronisatie of importeren misgaat, stuur dan de logboeken mee met je bericht. Ze bevatten de iCloud-status, aantallen records en foutcodes, geen bedragen of namen.";
 "xpenses: feedback or bug report" = "xpenses: feedback of bugmelding";
+"Add a correction of %@" = "Voeg correctie van %@ toe";
+"Analytics counts it as an expense." = "Statistieken tellen dit mee als uitgave.";
+"Analytics counts it as income." = "Statistieken tellen dit mee als inkomen.";
+"Analytics won't count the difference." = "Statistieken tellen het verschil niet mee.";
+"Balance correction" = "Balanscorrectie";
+"Edit balance" = "Balans bewerken";
+"Now %@" = "Nu %@";
+"Save without a transaction" = "Bewaar zonder transactie";

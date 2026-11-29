@@ -867,3 +867,11 @@
 "Share logs" = "Günlükleri paylaş";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Eşzamanlama veya içe aktarma sırasında bir sorun olursa günlükleri mesajınızla birlikte gönderin. Günlükler iCloud durumunu, kayıt sayılarını ve hata kodlarını içerir; tutar veya ad içermez.";
 "xpenses: feedback or bug report" = "xpenses: geri bildirim veya hata bildirimi";
+"Add a correction of %@" = "%@ düzeltme ekle";
+"Analytics counts it as an expense." = "Analitik bunu gider olarak sayar.";
+"Analytics counts it as income." = "Analitik bunu gelir olarak sayar.";
+"Analytics won't count the difference." = "Analitik farkı saymaz.";
+"Balance correction" = "Bakiye düzeltmesi";
+"Edit balance" = "Bakiyeyi düzenle";
+"Now %@" = "Şu an %@";
+"Save without a transaction" = "İşlem olmadan kaydet";

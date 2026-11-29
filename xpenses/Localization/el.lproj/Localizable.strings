@@ -869,3 +869,11 @@
 "Share logs" = "Κοινοποίηση αρχείων καταγραφής";
 "If sync or import goes wrong, send the logs with your message. They hold the iCloud status, record counts and error codes, no amounts or names." = "Αν ο συγχρονισμός ή η εισαγωγή πάει στραβά, στείλε τα αρχεία καταγραφής με το μήνυμά σου. Περιέχουν την κατάσταση του iCloud, το πλήθος εγγραφών και κωδικούς σφαλμάτων, χωρίς ποσά ή ονόματα.";
 "xpenses: feedback or bug report" = "xpenses: σχόλια ή αναφορά σφάλματος";
+"Add a correction of %@" = "Προσθήκη διόρθωσης %@";
+"Analytics counts it as an expense." = "Οι Αναλύσεις το υπολογίζουν ως έξοδο.";
+"Analytics counts it as income." = "Οι Αναλύσεις το υπολογίζουν ως έσοδο.";
+"Analytics won't count the difference." = "Οι Αναλύσεις δεν θα υπολογίσουν τη διαφορά.";
+"Balance correction" = "Διόρθωση υπολοίπου";
+"Edit balance" = "Επεξεργασία υπολοίπου";
+"Now %@" = "Τώρα %@";
+"Save without a transaction" = "Αποθήκευση χωρίς συναλλαγή";
