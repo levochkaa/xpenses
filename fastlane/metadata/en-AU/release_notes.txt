@@ -1,3 +1,8 @@
+• Wallet page: tap a wallet to see its balance, this month's income and expenses, and its transactions by day; the gear opens the wallet's settings
+• Balance correction: tap the balance to set it on the app's keypad, then save the difference as a correction that analytics counts, or save without a transaction
+• Speed: switching tabs, search, and adding a transaction stay fast even with thousands of transactions
+• Transfers: the amount received shows on top, the amount sent below it with a minus
+• Wallet icons: Bank of Georgia and Solo added; your own icons now show in the wallet picker and filters; filters list only active wallets; duplicate uploaded icons are merged
 • iCloud sync: fixed server-side sync failures between iPhone and iPad. Settings now has an iCloud row showing sync status, last sync time, and what to fix when sync stops (iCloud turned off for xpenses, iCloud storage full, or no connection)
 • Category icons: 60 more icons in the picker, grouped by theme; CSV import picks fitting icons from category names
 • CSV export and import: keep wallet balances, wallet and category icons and colors, and your own currencies, so moving data to another device by file gives the same balances

@@ -1,3 +1,8 @@
+• Pagina portafoglio: tocca un portafoglio per vedere il saldo, le entrate e le spese del mese e le transazioni per giorno; l'icona dell'ingranaggio apre le impostazioni del portafoglio
+• Correzione saldo: tocca il saldo per impostarlo con il tastierino dell'app, poi salva la differenza come correzione inclusa nelle statistiche oppure salva senza creare una transazione
+• Velocità: il passaggio tra i pannelli, la ricerca e l'aggiunta di una transazione restano rapidi anche con migliaia di transazioni
+• Trasferimenti: l'importo ricevuto compare in alto, quello inviato sotto con il segno meno
+• Icone portafogli: aggiunte Bank of Georgia e Solo; le tue icone ora compaiono nel selettore dei portafogli e nei filtri; i filtri mostrano solo i portafogli attivi; le icone duplicate caricate vengono unite
 • Sincronizzazione iCloud: risolti gli errori lato server tra iPhone e iPad. In Impostazioni c'è ora la voce iCloud con stato, ultima sincronizzazione e cosa fare se si ferma (iCloud disattivato per xpenses, spazio iCloud esaurito o nessuna connessione)
 • Icone categorie: 60 nuove icone nel selettore, raggruppate per tema; l'importazione CSV sceglie icone adatte dai nomi delle categorie
 • Esportazione e importazione CSV: mantengono saldi, icone e colori di portafogli e categorie e le tue valute, così spostando i dati via file su un altro dispositivo hai gli stessi saldi

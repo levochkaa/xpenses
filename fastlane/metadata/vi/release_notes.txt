@@ -1,3 +1,8 @@
+• Trang ví: chạm vào một ví để xem số dư, thu chi tháng này và các giao dịch theo ngày; biểu tượng bánh răng mở cài đặt của ví
+• Điều chỉnh số dư: chạm vào số dư để nhập bằng bàn phím của ứng dụng, rồi lưu phần chênh lệch dưới dạng khoản điều chỉnh được tính vào phân tích, hoặc lưu mà không tạo giao dịch
+• Tốc độ: chuyển tab, tìm kiếm và thêm giao dịch vẫn mượt mà ngay cả khi có hàng nghìn giao dịch
+• Chuyển khoản: số tiền nhận được hiển thị ở trên, số tiền chuyển đi ở bên dưới kèm dấu trừ
+• Biểu tượng ví: thêm Bank of Georgia và Solo; biểu tượng tự tải lên nay hiển thị trong bảng chọn ví và bộ lọc; bộ lọc chỉ liệt kê các ví đang hoạt động; các biểu tượng tải lên bị trùng sẽ được gộp lại
 • Đồng bộ iCloud: sửa lỗi đồng bộ phía máy chủ giữa iPhone và iPad. Cài đặt nay có mục iCloud hiển thị trạng thái, thời gian đồng bộ gần nhất và cách khắc phục khi ngừng đồng bộ (tắt iCloud cho xpenses, đầy dung lượng iCloud hoặc mất kết nối)
 • Biểu tượng danh mục: thêm 60 biểu tượng mới trong bảng chọn, phân nhóm theo chủ đề; khi nhập CSV sẽ tự chọn biểu tượng phù hợp theo tên danh mục
 • Xuất và nhập CSV: giữ nguyên số dư ví, biểu tượng và màu sắc của ví lẫn danh mục, cùng các loại tiền tệ bạn tự thêm để chuyển dữ liệu sang máy khác bằng tệp vẫn khớp số dư

@@ -1,3 +1,8 @@
+• Page de portefeuille : touchez un portefeuille pour voir son solde, les revenus et dépenses du mois et ses transactions par jour ; la roue dentée ouvre les paramètres du portefeuille
+• Correction du solde : touchez le solde pour le saisir sur le clavier de l'app, puis enregistrez l'écart comme correction prise en compte dans les analyses, ou enregistrez sans transaction
+• Rapidité : changer d'onglet, rechercher et ajouter une transaction restent rapides même avec des milliers de transactions
+• Virements : le montant reçu s'affiche en haut, le montant envoyé en dessous avec un signe moins
+• Icônes de portefeuilles : ajout de Bank of Georgia et Solo ; vos propres icônes s'affichent désormais dans le sélecteur de portefeuille et les filtres ; les filtres n'affichent que les portefeuilles actifs ; les icônes importées en double sont fusionnées
 • Synchro iCloud : correction des échecs côté serveur entre iPhone et iPad. Paramètres inclut une ligne iCloud avec l'état, la dernière synchro et quoi corriger si elle s'arrête (iCloud désactivé pour xpenses, stockage iCloud plein ou pas de connexion)
 • Icônes de catégories : 60 icônes en plus, classées par thème ; l'import CSV choisit des icônes adaptées selon le nom des catégories
 • Export et import CSV : conservent soldes, icônes et couleurs des portefeuilles et catégories, et vos devises, pour retrouver les mêmes soldes par fichier sur un autre appareil

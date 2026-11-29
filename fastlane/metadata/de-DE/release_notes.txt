@@ -1,3 +1,8 @@
+• Kontoseite: Tippe auf ein Konto, um den Kontostand, die Einnahmen und Ausgaben dieses Monats sowie die Transaktionen nach Tag zu sehen; das Zahnrad öffnet die Kontoeinstellungen
+• Kontostand-Korrektur: Tippe auf den Kontostand, um ihn über das Ziffernfeld der App einzugeben, und speichere die Differenz als Korrektur, die in den Analysen zählt, oder speichere ohne Transaktion
+• Geschwindigkeit: Tab-Wechsel, Suche und das Hinzufügen von Transaktionen bleiben auch bei tausenden Transaktionen schnell
+• Umbuchungen: Der empfangene Betrag steht oben, der gesendete darunter mit einem Minus
+• Konto-Symbole: Bank of Georgia und Solo hinzugefügt; deine eigenen Symbole erscheinen jetzt in der Kontoauswahl und in Filtern; Filter zeigen nur aktive Konten; doppelt hochgeladene Symbole werden zusammengeführt
 • iCloud-Sync: Serverseitige Sync-Fehler zwischen iPhone und iPad behoben. In den Einstellungen zeigt eine iCloud-Zeile Sync-Status, letzten Sync und Lösungen bei Stopp (iCloud für xpenses aus, iCloud-Speicher voll, keine Verbindung)
 • Kategorie-Symbole: 60 weitere Symbole in der Auswahl, nach Themen gruppiert; der CSV-Import wählt passende Symbole anhand der Kategorienamen
 • CSV-Export und -Import: Behalten Kontostände, Symbole und Farben von Konten und Kategorien sowie eigene Währungen bei, sodass der Datenwechsel per Datei auf ein anderes Gerät dieselben Salden ergibt

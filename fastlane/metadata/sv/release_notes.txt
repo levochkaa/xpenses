@@ -1,3 +1,8 @@
+• Plånbokssida: tryck på en plånbok för att se dess saldo, månadens inkomster och utgifter samt transaktioner per dag; kugghjulet öppnar plånbokens inställningar
+• Saldokorrigering: tryck på saldot för att ange det på appens knappsats och spara skillnaden som en korrigering som räknas med i analysen, eller spara utan transaktion
+• Snabbhet: byte av flikar, sökning och att lägga till en transaktion går snabbt även med tusentals transaktioner
+• Överföringar: mottaget belopp visas överst, skickat belopp under med ett minustecken
+• Plånboksikoner: Bank of Georgia och Solo tillagda; dina egna ikoner visas nu i plånboksväljaren och i filter; filter listar bara aktiva plånböcker; dubbletter av uppladdade ikoner slås ihop
 • iCloud-synkning: åtgärdade serverfel vid synkning mellan iPhone och iPad. Inställningar har nu en iCloud-rad som visar synkstatus, senaste synkning och vad som behöver åtgärdas om den stoppar (iCloud avstängt för xpenses, fullt iCloud-utrymme eller ingen anslutning)
 • Kategoriikoner: 60 nya ikoner i väljaren, grupperade efter tema; CSV-import väljer passande ikoner utifrån kategorinamnen
 • CSV-export och -import: behåller plånbokssaldon, ikoner och färger för plånböcker och kategorier samt dina egna valutor, så att flytt via fil till en annan enhet ger samma saldon

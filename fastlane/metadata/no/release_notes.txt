@@ -1,3 +1,8 @@
+• Lommebokside: trykk på en lommebok for å se saldoen, denne månedens inntekter og utgifter og transaksjonene fordelt på dag; tannhjulet åpner innstillingene for lommeboken
+• Saldokorrigering: trykk på saldoen for å angi den med appens talltastatur, og lagre deretter forskjellen som en korrigering som regnes med i analysene, eller lagre uten transaksjon
+• Hastighet: bytte av faner, søk og oppretting av transaksjoner holder seg raskt selv med tusenvis av transaksjoner
+• Overføringer: mottatt beløp vises øverst, og sendt beløp vises under med minustegn
+• Lommebokikoner: Bank of Georgia og Solo er lagt til; dine egne ikoner vises nå i lommebokvelgeren og i filtre; filtre viser bare aktive lommebøker; dupliserte opplastede ikoner slås sammen
 • iCloud-synkronisering: rettet serverfeil ved synkronisering mellom iPhone og iPad. Innstillinger har nå en iCloud-rad som viser status, siste synkronisering og hva du må fikse hvis den stopper (iCloud slått av for xpenses, full iCloud-lagring eller ingen tilkobling)
 • Kategoriikoner: 60 nye ikoner i velgeren, gruppert etter tema; CSV-import velger passende ikoner ut fra kategorinavnene
 • CSV-eksport og -import: beholder lommeboksaldoer, ikoner og farger for lommebøker og kategorier samt egne valutaer, så flytting av data til en annen enhet via fil gir samme saldoer

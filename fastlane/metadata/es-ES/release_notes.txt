@@ -1,3 +1,8 @@
+• Página de cartera: toca una cartera para ver su saldo, los ingresos y gastos de este mes y sus movimientos por día; el engranaje abre los ajustes de la cartera
+• Corrección de saldo: toca el saldo para ajustarlo con el teclado de la app y guarda la diferencia como una corrección que cuenta en las estadísticas, o guárdalo sin crear un movimiento
+• Velocidad: cambiar de pestaña, buscar y añadir un movimiento siguen siendo rápidos incluso con miles de movimientos
+• Transferencias: el importe recibido aparece arriba y el enviado debajo con un signo menos
+• Iconos de carteras: añadidos Bank of Georgia y Solo; tus propios iconos ahora aparecen en el selector de carteras y en los filtros; los filtros muestran solo las carteras activas; los iconos subidos duplicados se fusionan
 • iCloud: corregidos fallos de sincronización del servidor entre iPhone y iPad. Configuraciones suma una fila de iCloud con estado, última sincronización y qué corregir si se detiene (iCloud desactivado en xpenses, espacio de iCloud lleno o sin conexión)
 • Iconos de categorías: 60 más en el selector, agrupados por tema; la importación CSV elige iconos según el nombre de cada categoría
 • Exportar e importar CSV: conservan saldos de carteras, iconos y colores de carteras y categorías, y tus divisas, para tener los mismos saldos al pasar datos por archivo a otro dispositivo

@@ -1,3 +1,8 @@
+• Página de billetera: toca una billetera para ver su saldo, los ingresos y gastos de este mes y sus transacciones por día; el engranaje abre la configuración de la billetera
+• Corrección de saldo: toca el saldo para ajustarlo con el teclado numérico de la app y guarda la diferencia como una corrección que las estadísticas cuentan, o guarda sin crear una transacción
+• Velocidad: cambiar de pestaña, buscar y agregar una transacción siguen siendo rápidos incluso con miles de transacciones
+• Transferencias: el monto recibido aparece arriba y el monto enviado debajo con un signo menos
+• Íconos de billetera: se agregaron Bank of Georgia y Solo; tus propios íconos ahora aparecen en el selector de billeteras y en los filtros; los filtros muestran solo billeteras activas; los íconos duplicados que subas se combinan
 • Sincronización con iCloud: corregimos fallos del servidor entre iPhone y iPad. Configuraciones suma una fila de iCloud con el estado, la última sincronización y qué corregir si se detiene (iCloud desactivado para xpenses, iCloud lleno o sin conexión)
 • Íconos de categoría: 60 más en el selector, agrupados por tema; al importar CSV se eligen según el nombre de la categoría
 • Exportar e importar CSV: conservan saldos, íconos y colores de billeteras y categorías, y tus monedas propias, para mantener los mismos saldos al pasar el archivo a otro dispositivo

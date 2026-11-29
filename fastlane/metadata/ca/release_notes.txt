@@ -1,3 +1,8 @@
+• Pàgina del moneder: toca un moneder per veure'n el saldo, els ingressos i les despeses d'aquest mes i les transaccions per dia; l'engranatge obre la configuració del moneder
+• Correcció de saldo: toca el saldo per definir-lo amb el teclat de l'app i desa la diferència com una correcció que l'analítica comptabilitza, o desa-ho sense transacció
+• Velocitat: canviar de pestanya, cercar i afegir una transacció continuen sent ràpids fins i tot amb milers de transaccions
+• Transferències: l'import rebut apareix a dalt i l'import enviat a sota amb un signe menys
+• Icones de moneder: s'han afegit Bank of Georgia i Solo; les teves icones ara apareixen al selector de moneders i als filtres; els filtres només mostren els moneders actius; les icones pujades duplicades es fusionen
 • Sincronització amb iCloud: corregits errors al servidor entre iPhone i iPad. Configuració ara té una fila d'iCloud amb l'estat, l'última sincronització i què resoldre si s'atura (iCloud desactivat per a xpenses, espai d'iCloud ple o sense connexió)
 • Icones de categoria: 60 icones més al selector, agrupades per tema; la importació CSV tria icones segons el nom de la categoria
 • Exportació i importació CSV: conserven saldos, icones i colors de moneders i categories, i les teves monedes, perquè passar dades per fitxer a un altre dispositiu mantingui els saldos

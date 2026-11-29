@@ -1,3 +1,8 @@
+• Lompakon sivu: napauta lompakkoa nähdäksesi sen saldon, tämän kuun tulot ja menot sekä tapahtumat päivittäin; rataskuvake avaa lompakon asetukset
+• Saldon korjaus: napauta saldoa asettaaksesi sen sovelluksen näppäimistöllä ja tallenna erotus korjauksena, jonka analytiikka huomioi, tai tallenna ilman tapahtumaa
+• Nopeus: välilehtien vaihto, haku ja tapahtuman lisääminen pysyvät nopeina myös tuhansilla tapahtumilla
+• Siirrot: vastaanotettu summa näkyy ylhäällä ja lähetetty summa sen alla miinusmerkillä
+• Lompakoiden kuvakkeet: Bank of Georgia ja Solo lisätty; omat kuvakkeesi näkyvät nyt lompakkovalitsimessa ja suodattimissa; suodattimet listaavat vain aktiiviset lompakot; päällekkäiset ladatut kuvakkeet yhdistetään
 • iCloud-synkronointi: korjattu palvelinpään synkronointivirheet iPhonen ja iPadin välillä. Asetusten uusi iCloud-rivi näyttää tilan, viimeisimmän synkronointiajan ja korjausohjeet virhetilanteissa (iCloud pois päältä xpenses-sovelluksessa, iCloud-tila täynnä tai ei yhteyttä)
 • Luokkien kuvakkeet: 60 uutta kuvaketta valitsimessa teemoittain; CSV-tuonti valitsee sopivat kuvakkeet luokkien nimistä
 • CSV-vienti ja -tuonti: säilyttää lompakoiden saldot, lompakoiden ja luokkien kuvakkeet ja värit sekä omat valuutat, jotta siirto toiseen laitteeseen tiedostona antaa samat saldot

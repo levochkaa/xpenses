@@ -1,3 +1,8 @@
+• Stránka peněženky: klepnutím na peněženku zobrazíte její zůstatek, příjmy a výdaje za tento měsíc a transakce po dnech; ozubené kolečko otevře nastavení peněženky
+• Úprava zůstatku: klepněte na zůstatek a zadejte ho na klávesnici aplikace, pak rozdíl uložte jako korekci započítanou do analytiky, nebo bez transakce
+• Rychlost: přepínání karet, vyhledávání i přidávání transakcí zůstávají rychlé i při tisících transakcí
+• Převody: přijatá částka se zobrazuje nahoře, odeslaná pod ní se znaménkem minus
+• Ikony peněženek: přidány ikony Bank of Georgia a Solo; vaše vlastní ikony se teď zobrazují ve výběru peněženek i ve filtrech; filtry ukazují jen aktivní peněženky; duplicitní nahrané ikony se sloučí
 • Synchronizace přes iCloud: opraveny chyby synchronizace na straně serveru mezi zařízeními iPhone a iPad. V Nastavení přibyl řádek iCloud se stavem, časem poslední synchronizace i tím, co opravit, když se zastaví (iCloud vypnutý pro xpenses, plné úložiště iCloud nebo bez připojení)
 • Ikony kategorií: o 60 ikon víc ve výběru, rozdělených podle témat; import CSV vybere vhodné ikony podle názvů kategorií
 • Export a import CSV: zachovává zůstatky peněženek, ikony a barvy peněženek i kategorií a vaše vlastní měny, takže při přenosu dat souborem do jiného zařízení zůstanou zůstatky stejné

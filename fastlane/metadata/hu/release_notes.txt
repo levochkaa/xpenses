@@ -1,3 +1,8 @@
+• Pénztárca oldal: koppints egy pénztárcára az egyenlege, az e havi bevételek és kiadások, valamint a napi tranzakciók megtekintéséhez; a fogaskerék ikon a pénztárca beállításait nyitja meg
+• Egyenlegkorrekció: koppints az egyenlegre, add meg az új értéket az alkalmazás billentyűzetén, majd mentsd a különbséget az elemzésekbe beleszámító korrekcióként, vagy mentsd tranzakció nélkül
+• Sebesség: a lapok közötti váltás, a keresés és az új tranzakció hozzáadása több ezer tranzakció mellett is gyors marad
+• Átutalások: a kapott összeg felül, az elküldött összeg alatta, mínusz előjellel jelenik meg
+• Pénztárcaikonok: bekerült a Bank of Georgia és a Solo; a saját ikonjaid mostantól megjelennek a pénztárcaválasztóban és a szűrőkben; a szűrők csak az aktív pénztárcákat listázzák; a duplikáltan feltöltött ikonokat az alkalmazás összevonja
 • iCloud-szinkronizálás: javítottuk a szerveroldali hibákat iPhone és iPad között. A Beállításokban az új iCloud sor mutatja az állapotot, az utolsó szinkronizálás idejét, és a teendőt leálláskor (iCloud kikapcsolva az xpenses-nél, betelt iCloud-tárhely vagy nincs kapcsolat)
 • Kategóriaikonok: 60 új ikon a választóban, témánként csoportosítva; a CSV-import a kategórianevek alapján választ illő ikonokat
 • CSV-exportálás és -importálás: megőrzi a pénztárca-egyenlegeket, a pénztárca- és kategóriaikonokat, színeket és a saját pénznemeket, így fájlos átvitel után is azonosak az egyenlegek

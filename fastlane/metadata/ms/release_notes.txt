@@ -1,3 +1,8 @@
+• Halaman dompet: ketik dompet untuk melihat baki, pendapatan dan perbelanjaan bulan ini, serta transaksi mengikut hari; ikon gear membuka tetapan dompet
+• Pembetulan baki: ketik baki untuk menetapkannya pada pad kekunci aplikasi, kemudian simpan perbezaan sebagai pembetulan yang dikira oleh analitik, atau simpan tanpa transaksi
+• Kelajuan: menukar tab, carian dan menambah transaksi kekal pantas walaupun terdapat ribuan transaksi
+• Pindahan: amaun yang diterima dipaparkan di atas, amaun yang dihantar di bawahnya dengan tanda tolak
+• Ikon dompet: Bank of Georgia dan Solo ditambah; ikon anda sendiri kini dipaparkan dalam pemilih dompet dan penapis; penapis hanya menyenaraikan dompet aktif; ikon pendua yang dimuat naik digabungkan
 • Penyegerakan iCloud: membaiki kegagalan penyegerakan pelayan antara iPhone dan iPad. Tetapan kini ada baris iCloud dengan status, masa penyegerakan terakhir dan cara membaikinya apabila terhenti (iCloud dimatikan untuk xpenses, storan iCloud penuh atau tiada sambungan)
 • Ikon kategori: 60 ikon tambahan dalam pemilih, dikumpul mengikut tema; import CSV memilih ikon sesuai daripada nama kategori
 • Eksport dan import CSV: mengekalkan baki dompet, ikon dan warna dompet serta kategori, dan mata wang anda sendiri, jadi memindahkan data ke peranti lain melalui fail memberi baki yang sama

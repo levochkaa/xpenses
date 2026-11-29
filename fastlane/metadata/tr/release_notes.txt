@@ -1,3 +1,8 @@
+• Cüzdan sayfası: bakiyesini, bu ayın gelir ve giderlerini ve gün gün işlemlerini görmek için bir cüzdana dokunun; dişli simgesi cüzdan ayarlarını açar
+• Bakiye düzeltme: uygulamanın tuş takımıyla ayarlamak için bakiyeye dokunun, ardından farkı analizlerin saydığı bir düzeltme olarak veya işlem eklemeden kaydedin
+• Hız: binlerce işlem varken bile sekme değiştirme, arama ve işlem ekleme hızlı kalır
+• Transferler: alınan tutar üstte, gönderilen tutar altında eksi işaretiyle görünür
+• Cüzdan simgeleri: Bank of Georgia ve Solo eklendi; kendi simgeleriniz artık cüzdan seçicide ve filtrelerde görünür; filtreler yalnızca etkin cüzdanları listeler; yinelenen yüklenmiş simgeler birleştirilir
 • iCloud eşzamanlama: iPhone ve iPad arasındaki sunucu taraflı eşzamanlama hataları düzeltildi. Ayarlar'daki yeni iCloud satırı durumu, son eşzamanlama zamanını ve durduğunda ne yapılacağını gösterir (xpenses için iCloud kapalı, iCloud alanı dolu veya bağlantı yok)
 • Kategori simgeleri: seçicide temaya göre gruplanmış 60 yeni simge; CSV içe aktarma kategori adlarına uygun simgeleri seçer
 • CSV dışa ve içe aktarma: cüzdan bakiyelerini, cüzdan ve kategori simgeleriyle renklerini ve kendi para birimlerinizi korur; verileri dosyayla başka aygıta taşıdığınızda bakiyeler aynı kalır

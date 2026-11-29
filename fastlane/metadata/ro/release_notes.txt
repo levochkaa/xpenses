@@ -1,3 +1,8 @@
+• Pagina portofelului: apasă pe un portofel pentru a vedea soldul, veniturile și cheltuielile din această lună și tranzacțiile pe zile; rotița deschide setările portofelului
+• Corectarea soldului: apasă pe sold pentru a-l introduce de pe tastatura aplicației, apoi salvează diferența ca o corecție inclusă în statistici sau salvează fără tranzacție
+• Viteză: schimbarea filelor, căutarea și adăugarea unei tranzacții rămân rapide chiar și cu mii de tranzacții
+• Transferuri: suma primită apare sus, iar suma trimisă dedesubt, cu minus
+• Pictograme portofele: am adăugat Bank of Georgia și Solo; propriile tale pictograme apar acum în selectorul de portofele și în filtre; filtrele afișează doar portofelele active; pictogramele încărcate duplicat sunt combinate
 • Sincronizare iCloud: am reparat erorile de pe server între iPhone și iPad. Setări are acum un rând iCloud cu starea, ultima sincronizare și ce să repari când se oprește (iCloud oprit pentru xpenses, stocare iCloud plină sau fără conexiune)
 • Pictograme categorii: încă 60 de pictograme grupate pe teme; importul CSV alege pictograme potrivite după numele categoriei
 • Export și import CSV: păstrează soldurile, pictogramele și culorile portofelelor și categoriilor și monedele proprii, deci mutarea datelor prin fișier pe alt dispozitiv dă aceleași solduri

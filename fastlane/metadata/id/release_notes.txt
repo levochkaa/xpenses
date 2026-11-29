@@ -1,3 +1,8 @@
+• Halaman dompet: ketuk dompet untuk melihat saldo, pemasukan dan pengeluaran bulan ini, serta transaksi per hari; ikon roda gigi membuka pengaturan dompet
+• Koreksi saldo: ketuk saldo untuk mengaturnya di papan tombol aplikasi, lalu simpan selisihnya sebagai koreksi yang dihitung di analitik, atau simpan tanpa transaksi
+• Kecepatan: berpindah tab, pencarian, dan menambah transaksi tetap cepat meski ada ribuan transaksi
+• Transfer: nominal yang diterima tampil di atas, nominal yang dikirim di bawahnya dengan tanda minus
+• Ikon dompet: Bank of Georgia dan Solo ditambahkan; ikon milik Anda kini tampil di pemilih dompet dan filter; filter hanya menampilkan dompet aktif; ikon duplikat yang diunggah digabungkan
 • Sinkronisasi iCloud: memperbaiki gagal sinkronisasi sisi server antara iPhone dan iPad. Pengaturan kini punya baris iCloud dengan status, waktu sinkronisasi terakhir, dan cara mengatasi saat berhenti (iCloud nonaktif untuk xpenses, penyimpanan iCloud penuh, atau tanpa koneksi)
 • Ikon kategori: 60 ikon baru di pemilih, dikelompokkan per tema; impor CSV memilih ikon sesuai nama kategori
 • Ekspor dan impor CSV: mempertahankan saldo dompet, ikon dan warna dompet serta kategori, juga mata uang buatan Anda, agar pindah data lewat file ke perangkat lain memberi saldo yang sama

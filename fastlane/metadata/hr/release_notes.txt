@@ -1,3 +1,8 @@
+• Stranica novčanika: dodirnite novčanik za prikaz stanja, prihoda i rashoda ovog mjeseca te transakcija po danima; zupčanik otvara postavke novčanika
+• Ispravak stanja: dodirnite stanje i unesite novo na tipkovnici aplikacije, zatim spremite razliku kao ispravak koji analitika uračunava ili spremite bez transakcije
+• Brzina: prebacivanje kartica, pretraživanje i dodavanje transakcija ostaju brzi čak i s tisućama transakcija
+• Prijenosi: primljeni iznos prikazuje se gore, a poslani ispod njega s minusom
+• Ikone novčanika: dodani su Bank of Georgia i Solo; vaše vlastite ikone sada se prikazuju u izborniku novčanika i filtrima; filtri prikazuju samo aktivne novčanike; duplikati prenesenih ikona se spajaju
 • iCloud sinkronizacija: ispravljene greške sinkronizacije na poslužitelju između uređaja iPhone i iPad. Postavke sada imaju redak iCloud sa statusom, vremenom zadnje sinkronizacije i što popraviti ako stane (iCloud isključen za xpenses, puna iCloud memorija ili nema veze)
 • Ikone kategorija: 60 novih ikona u izborniku, grupiranih po temama; CSV uvoz odabire odgovarajuće ikone prema nazivima kategorija
 • CSV izvoz i uvoz: čuvaju stanja novčanika, ikone i boje novčanika i kategorija te vlastite valute, pa prijenos podataka datotekom na drugi uređaj daje ista stanja

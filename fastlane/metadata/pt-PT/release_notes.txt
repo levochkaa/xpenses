@@ -1,3 +1,8 @@
+• Página da carteira: toque numa carteira para ver o saldo, as receitas e despesas deste mês e as transações por dia; a roda dentada abre as definições da carteira
+• Correção de saldo: toque no saldo para o definir no teclado da app e guarde a diferença como uma correção contabilizada na análise, ou guarde sem transação
+• Velocidade: mudar de separador, pesquisar e adicionar uma transação continuam rápidos mesmo com milhares de transações
+• Transferências: o valor recebido aparece em cima e o valor enviado por baixo com sinal menos
+• Ícones de carteiras: adicionados Bank of Georgia e Solo; os seus próprios ícones aparecem agora no seletor de carteiras e nos filtros; os filtros mostram apenas carteiras ativas; ícones carregados em duplicado são fundidos
 • Sincronização iCloud: corrigidas falhas no servidor entre iPhone e iPad. As Definições têm agora uma linha iCloud com o estado, última sincronização e o que corrigir se parar (iCloud desativado no xpenses, armazenamento iCloud cheio ou sem ligação)
 • Ícones de categorias: mais 60 ícones no seletor, agrupados por tema; a importação CSV escolhe ícones pelos nomes das categorias
 • Exportação e importação CSV: mantêm saldos das carteiras, ícones e cores de carteiras e categorias e moedas próprias, mantendo os saldos ao transferir para outro dispositivo por ficheiro

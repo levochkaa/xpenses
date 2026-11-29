@@ -1,3 +1,8 @@
+• Strona portfela: stuknij portfel, aby zobaczyć jego saldo, przychody i wydatki z tego miesiąca oraz transakcje według dni; ikona koła zębatego otwiera ustawienia portfela
+• Korekta salda: stuknij saldo, aby ustawić je na klawiaturze aplikacji, a następnie zapisz różnicę jako korektę wliczaną do analityki albo zapisz bez transakcji
+• Szybkość: przełączanie kart, wyszukiwanie i dodawanie transakcji działają szybko nawet przy tysiącach transakcji
+• Przelewy: kwota otrzymana wyświetla się na górze, a wysłana poniżej z minusem
+• Ikony portfeli: dodano Bank of Georgia i Solo; własne ikony wyświetlają się teraz przy wyborze portfela i w filtrach; filtry pokazują tylko aktywne portfele; duplikaty przesłanych ikon są łączone
 • Synchronizacja iCloud: naprawiono błędy po stronie serwera między iPhone’em a iPadem. W Ustawieniach wiersz iCloud pokazuje status, czas ostatniej synchronizacji i co naprawić, gdy stanie (wyłączony iCloud dla xpenses, brak miejsca w iCloud lub brak połączenia)
 • Ikony kategorii: 60 nowych ikon do wyboru, pogrupowanych tematycznie; import CSV dobiera pasujące ikony z nazw kategorii
 • Eksport i import CSV: zachowują salda portfeli, ikony i kolory portfeli oraz kategorii i własne waluty, więc przeniesienie danych plikiem na inne urządzenie daje te same salda

@@ -1,3 +1,8 @@
+• Tegnebogsside: tryk på en tegnebog for at se saldo, månedens indtægter og udgifter samt transaktioner pr. dag; tandhjulet åbner tegnebogens indstillinger
+• Saldokorrektion: tryk på saldoen for at indtaste den på appens tastatur, og gem forskellen som en korrektion, der tæller med i statistikken, eller gem uden en transaktion
+• Hastighed: skift mellem faner, søgning og tilføjelse af en transaktion forbliver hurtigt selv med tusindvis af transaktioner
+• Overførsler: det modtagne beløb vises øverst, og det sendte beløb vises nedenunder med et minus
+• Tegnebogsikoner: Bank of Georgia og Solo er tilføjet; dine egne ikoner vises nu i tegnebogsvælgeren og filtre; filtre viser kun aktive tegnebøger; dubletter af uploadede ikoner flettes sammen
 • iCloud-synkronisering: rettede synkroniseringsfejl på serversiden mellem iPhone og iPad. Indstillinger har nu en iCloud-række med status, seneste synkronisering og hjælp, hvis synkroniseringen stopper (iCloud slået fra for xpenses, fuld iCloud-lagring eller ingen forbindelse)
 • Kategoriikoner: 60 nye ikoner i vælgeren, opdelt efter tema; CSV-import vælger passende ikoner ud fra kategorinavne
 • CSV-eksport og -import: bevarer tegnebogssaldi, ikoner og farver for tegnebøger og kategorier samt dine egne valutaer, så flytning af data via fil til en anden enhed giver de samme saldi
