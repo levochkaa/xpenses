@@ -36,20 +36,24 @@ struct TransactionEditor: View {
     private var amount: Double { Calculator.evaluate(expression) }
     private var wallet: Wallet? { library.wallet(walletID) }
     private var transferWallet: Wallet? { library.wallet(transferWalletID) }
-    private var needsSecondAmount: Bool {
-        type == .transfer && transferWallet != nil && library.code(of: wallet).lowercased() != library
-            .code(of: transferWallet)
-            .lowercased()
+    /// A transfer takes two amounts: what left one wallet and what reached the other. They differ by a fee or a
+    /// bank's rate even when both wallets hold the same currency.
+    private var showsSecondAmount: Bool { type == .transfer && transferWallet != nil }
+    private var sameCurrency: Bool {
+        library.code(of: wallet).lowercased() == library.code(of: transferWallet).lowercased()
     }
 
+    /// Follows the first amount until it is typed by hand.
     private var transferAmount: Double {
-        guard needsSecondAmount else { return amount }
+        guard showsSecondAmount else { return amount }
         if transferEdited { return Calculator.evaluate(transferExpression) }
         return suggestedTransfer ?? 0
     }
 
-    /// The amount converted to the receiving wallet's currency with the cached rates.
+    /// The amount itself in the same currency, else converted to the receiving wallet's currency with the cached
+    /// rates.
     private var suggestedTransfer: Double? {
+        if sameCurrency { return amount }
         guard let general = library.toGeneral(amount, wallet: wallet) else { return nil }
         let code = library.code(of: transferWallet).lowercased()
         if code == library.general.code.lowercased() { return general }
@@ -179,6 +183,20 @@ struct TransactionEditor: View {
                 }
                 target = .amount
             }
+            .onChange(of: [library.code(of: wallet), library.code(of: transferWallet)]) {
+                // A received amount typed for one currency means nothing in another.
+                transferEdited = false
+                transferExpression = ""
+            }
+            .onAppear {
+                // A transfer saved with one amount on both sides keeps following the first until the second is
+                // typed.
+                if let transaction = request.transaction, transaction.type == .transfer, sameCurrency,
+                   (transaction.transferAmount ?? transaction.amount) == transaction.amount
+                {
+                    transferEdited = false
+                }
+            }
             .sheet(isPresented: $addCategory) {
                 CategoryEditor(category: nil, type: CategoryType(rawValue: type.rawValue) ?? .expense)
             }
@@ -207,7 +225,7 @@ struct TransactionEditor: View {
                 noteFocused = false
             }
 
-            if needsSecondAmount {
+            if showsSecondAmount {
                 Image(systemName: "arrow.down")
                     .font(.headline)
                     .foregroundStyle(.secondary)
@@ -438,7 +456,7 @@ struct TransactionEditor: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 4)
         .background {
-            if needsSecondAmount, active {
+            if showsSecondAmount, active {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(Color.brand.opacity(0.1))
             }
