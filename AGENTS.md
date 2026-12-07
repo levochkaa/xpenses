@@ -5,7 +5,7 @@
 ## Build and test
 
 - `./build.sh build` (default), `./build.sh run [--ios 26|27 | --simulator-id UDID | --device] [-- app args]`, `./build.sh test`, `./build.sh archive --archive-path PATH`. It runs XcodeGen; `xpenses.xcodeproj` is generated and not in git. Edit `project.yml`, never the project.
-- Simulators "xpenses 27" (iPhone 18 Pro Max, iOS 27.2) and "xpenses 26" (iPhone 17 Pro Max, iOS 26.5). Check on 27 first, then 26. Never open Simulator.app.
+- Simulators "xpenses 27" (iPhone 18 Pro Max, iOS 27.2) and "xpenses 26" (iPhone 17 Pro Max, iOS 26.5). Check on 27 first, then 26. Never open Simulator.app. Shut both down when the checks end (`device_close` with `shutdown`, or `xcrun simctl shutdown`); never leave them booted.
 - A build with warnings is not done. `./build.sh` prints the count; the full log is in `.build/logs/xcodebuild`.
 - Run SwiftFormat on every Swift file you touch: `swiftformat --config .swiftformat --cache ignore <files>`.
 - Launch arguments (Debug): `-demo` (made-up data in memory, the real store untouched), `-demoCurrency RUB`, `-demoHistory 5000` (that many more demo transactions, to catch slowdowns; profile a Release build), `-tab analytics|transactions|settings`, `-openEditor "coffee 4.5"`, `-marketing lockscreen|homescreen|siri`, `-plus` (unlocks xpenses+), `-paywall` (opens the paywall), `-importCSV file [-importReplace]` and `-walletSetup file.json` (read once from the app's Documents, then deleted).
