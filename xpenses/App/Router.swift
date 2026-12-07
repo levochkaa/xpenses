@@ -5,8 +5,17 @@ import SwiftUI
 
 // MARK: - AppTab
 
-enum AppTab: Hashable {
+enum AppTab: String, Hashable {
     case overview, transactions, analytics, settings
+
+    /// The tabs the app can open on, picked in Settings.
+    static let starts: [AppTab] = [.overview, .transactions]
+    static let startKey = "startTab"
+
+    static var start: AppTab {
+        UserDefaults.shared.string(forKey: startKey).flatMap(AppTab.init).flatMap { starts.contains($0) ? $0 : nil }
+            ?? .overview
+    }
 }
 
 // MARK: - EditorRequest
@@ -23,7 +32,7 @@ struct EditorRequest: Identifiable {
 @MainActor @Observable final class Router {
     static let shared = Router()
 
-    var tab = AppTab.overview
+    var tab = AppTab.start
     var editor: EditorRequest?
     var paywall: Feature?
 

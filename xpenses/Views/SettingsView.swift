@@ -14,6 +14,7 @@ struct SettingsView: View {
     @AppStorage("example", store: .shared) private var hasExamples = false
     @AppStorage("voice.locale", store: .shared) private var voiceLocale = ""
     @AppStorage("keypadLayout", store: .shared) private var keypadLayout = KeypadLayout.phone
+    @AppStorage(AppTab.startKey, store: .shared) private var startTab = AppTab.overview
     @Environment(\.library) private var library
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
@@ -157,6 +158,13 @@ struct SettingsView: View {
                         ForEach(KeypadLayout.allCases) { Text(verbatim: $0.title).tag($0) }
                     } label: {
                         row("Keypad", symbol: "circle.grid.3x3.fill", color: .brandOrange) { EmptyView() }
+                    }
+                    Picker(selection: $startTab) {
+                        ForEach(FloatingTabBar.tabs.filter { AppTab.starts.contains($0.0) }, id: \.0) { tab in
+                            Text(tab.1).tag(tab.0)
+                        }
+                    } label: {
+                        row("Start screen", symbol: "house.fill", color: .brand) { EmptyView() }
                     }
                     Button { openURL(URL(string: UIApplication.openSettingsURLString)!) } label: {
                         row("Language", symbol: "globe", color: Color(hex: 0x3B82F6)) { EmptyView() }
