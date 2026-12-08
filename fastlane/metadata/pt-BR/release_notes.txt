@@ -1,10 +1,2 @@
-• Página da carteira: toque em uma carteira para ver o saldo, as receitas e despesas deste mês e as transações por dia; a engrenagem abre as configurações da carteira
-• Correção de saldo: toque no saldo para defini-lo no teclado do app e salve a diferença como uma correção contabilizada nas análises, ou salve sem criar uma transação
-• Velocidade: alternar entre abas, buscar e adicionar uma transação continuam rápidos mesmo com milhares de transações
-• Transferências: o valor recebido aparece em cima e o valor enviado logo abaixo com sinal de menos
-• Ícones de carteiras: Bank of Georgia e Solo adicionados; seus próprios ícones agora aparecem no seletor de carteiras e nos filtros; os filtros listam apenas carteiras ativas; ícones enviados em duplicidade são mesclados
-• Sincronização do iCloud: corrigidas falhas no servidor entre iPhone e iPad. Em Configurações, o item iCloud mostra o status, a última sincronização e o que ajustar se parar (iCloud desativado no xpenses, espaço do iCloud cheio ou sem conexão)
-• Ícones de categorias: mais 60 ícones no seletor, agrupados por tema; a importação de CSV escolhe ícones adequados pelo nome da categoria
-• Exportação e importação de CSV: mantêm saldos das carteiras, ícones e cores de carteiras e categorias e suas próprias moedas, garantindo os mesmos saldos ao migrar por arquivo
-• Barra de abas: a lente de vidro se move com mais suavidade, estica e acompanha o dedo
-• Compartilhar registros: em Configurações, envie um registro de erros de sincronização e importação (sem valores nem nomes) se algo falhar; Escrever para o desenvolvedor anexa automaticamente se o Mail estiver configurado
+• Tela inicial: escolha em Configurações se o xpenses abre em Visão geral ou Transações
+• Transferências: o valor recebido agora pode ser diferente do valor enviado mesmo entre carteiras da mesma moeda, em caso de taxa ou bônus, e acompanha o valor enviado até você alterá-lo
