@@ -100,7 +100,7 @@
           "codeOffers": [],
           "displayPrice": "2.99",
           "familyShareable": true,
-          "groupNumber": 1,
+          "groupNumber": 2,
           "internalID": "D43701CD",
           "introductoryOffer": null,
           "localizations": [
@@ -158,7 +158,7 @@
           "codeOffers": [],
           "displayPrice": "16.99",
           "familyShareable": true,
-          "groupNumber": 1,
+          "groupNumber": 3,
           "internalID": "A1B2C3D4",
           "introductoryOffer": null,
           "localizations": [
@@ -185,7 +185,7 @@
           "codeOffers": [],
           "displayPrice": "3.99",
           "familyShareable": true,
-          "groupNumber": 1,
+          "groupNumber": 4,
           "internalID": "A1B2C3D5",
           "introductoryOffer": null,
           "localizations": [

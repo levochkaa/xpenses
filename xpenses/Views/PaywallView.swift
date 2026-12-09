@@ -4,10 +4,16 @@ import StoreKit
 import SwiftUI
 
 struct PaywallView: View {
+    private static var defaultPlan: Plan {
+        let plan = Offer.endsAt == nil || Offer.isActive() ? Plan.lifetime : Plan.annual
+        return Store.shared.subscription?.productID == plan.rawValue ? .lifetime : plan
+    }
+
     @Environment(\.dismiss) private var dismiss
     @State private var store = Store.shared
-    /// The lifetime offer is the default while it runs; after it, the annual plan.
-    @State private var plan = Offer.endsAt == nil || Offer.isActive() ? Plan.lifetime : Plan.annual
+    /// The lifetime offer is the default while it runs; after it, the annual plan. A subscriber starts on the
+    /// lifetime purchase when the default is the plan they already have.
+    @State private var plan = PaywallView.defaultPlan
     @State private var purchasing = false
     @State private var failed = false
     /// The plans go beside the features when the sheet is wider than tall: the unfolded iPhone Duo and iPad.
@@ -23,9 +29,15 @@ struct PaywallView: View {
         return [feature] + Feature.allCases.filter { $0 != feature }
     }
 
+    /// The subscription this person already pays for: the paywall then changes plans.
+    private var current: ActiveSubscription? { store.subscription }
+
     private var terms: String {
         guard let product = store.products[plan] else { return " " }
         let price = Self.price(product.price, product)
+        if let current {
+            return switchTerms(price: price, from: current)
+        }
         if let trial = trial(plan) {
             let period = Self.period(trial.period)
             return switch plan {
@@ -40,9 +52,11 @@ struct PaywallView: View {
         }
     }
 
-    /// "Try for $0" with a free trial, "Subscribe" for a subscription, "Continue" for the lifetime purchase.
+    /// "Try for $0" with a free trial, "Subscribe" for a subscription, "Continue" for the lifetime purchase,
+    /// "Change plan" for a subscriber's switch.
     private var buyTitle: String {
         guard let product = store.products[plan] else { return String(localized: "Continue") }
+        if current != nil, plan != .lifetime { return String(localized: "Change plan") }
         if trial(plan) != nil { return String(localized: "Try for \(Self.price(0, product))") }
         return plan == .lifetime ? String(localized: "Continue") : String(localized: "Subscribe")
     }
@@ -131,7 +145,7 @@ struct PaywallView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("xpenses+")
                     .font(.system(size: 34, weight: .heavy, design: .rounded))
-                Text("Unlock every feature")
+                Text(current == nil ? "Unlock every feature" : "Change your plan")
                     .font(.headline)
                     .opacity(0.85)
             }
@@ -166,7 +180,7 @@ struct PaywallView: View {
                 }
                 .buttonStyle(.glassProminent)
                 .tint(.white)
-                .disabled(purchasing || store.products[plan] == nil)
+                .disabled(purchasing || store.products[plan] == nil || isCurrent(plan))
                 .padding(.top, 14)
 
                 Text(terms)
@@ -189,6 +203,7 @@ struct PaywallView: View {
     private func row(_ item: Plan, offer: Bool) -> some View {
         let product = store.products[item]
         let selected = plan == item
+        let owned = isCurrent(item)
         return Button { plan = item } label: {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: selected ? "largecircle.fill.circle" : "circle")
@@ -203,6 +218,11 @@ struct PaywallView: View {
                         } else if item == .annual, !offer, let saving = annualSaving {
                             badge(saving.share)
                         }
+                    }
+                    if owned {
+                        Text(current?.productID == item.rawValue ? "Current plan" : "From the next renewal")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
                     if item == .lifetime, offer, let endsAt = Offer.endsAt {
                         HStack(spacing: 8) {
@@ -250,6 +270,7 @@ struct PaywallView: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .disabled(owned)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .sensoryFeedback(.selection, trigger: selected)
     }
@@ -291,9 +312,39 @@ struct PaywallView: View {
         return formatter.string(from: components) ?? "\(period.value)"
     }
 
+    /// What a subscriber reads before switching: when the new plan starts and that a lifetime purchase leaves the
+    /// subscription running.
+    private func switchTerms(price: String, from current: ActiveSubscription) -> String {
+        switch plan {
+        case .lifetime:
+            return String(
+                localized: "One-time purchase: \(price). Your subscription doesn't stop by itself: cancel it in Settings after the purchase.",
+            )
+        case .annual,
+             .monthly:
+            let renews = plan == .annual
+                ? String(localized: "Renews every year at \(price).")
+                : String(localized: "Renews every month at \(price).")
+            guard !plan.isUpgrade(from: current.productID), let date = current.expirationDate else {
+                return renews + " " +
+                    String(localized: "Starts now. Apple refunds the unused part of your current plan.")
+            }
+            return renews + " "
+                +
+                String(
+                    localized: "Starts on \(date.formatted(date: .long, time: .omitted)), when your current plan ends.",
+                )
+        }
+    }
+
+    /// The plan the subscription already is, or moves to at its next renewal: buying it again does nothing.
+    private func isCurrent(_ item: Plan) -> Bool {
+        current?.productID == item.rawValue || current?.renewsTo == item.rawValue
+    }
+
     /// The plan's free trial, when it has one and this person has not used it.
     private func trial(_ plan: Plan) -> Product.SubscriptionOffer? {
-        guard trialEligible.contains(plan),
+        guard current == nil, trialEligible.contains(plan),
               let offer = store.products[plan]?.subscription?.introductoryOffer,
               offer.paymentMode == .freeTrial else { return nil }
         return offer

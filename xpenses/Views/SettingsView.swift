@@ -36,6 +36,9 @@ struct SettingsView: View {
     @State private var selectGeneral = false
     @State private var mailDraft: MailDraft?
     @State private var preparingMail = false
+    @State private var changingPlan = false
+    @State private var managingSubscription = false
+    @State private var requestingRefund = false
 
     private var generalBinding: Binding<DynamicCurrency?> {
         Binding(
@@ -68,6 +71,8 @@ struct SettingsView: View {
                             .listRowInsets(EdgeInsets())
                             .listRowBackground(Color.clear)
                     }
+                } else if store.ownsLifetime || store.subscription != nil {
+                    plusSection
                 }
 
                 Section("Money") {
@@ -281,6 +286,11 @@ struct SettingsView: View {
                 SelectCurrencyView(selection: generalBinding)
             }
             .offerCodeRedemption(isPresented: $redeem)
+            .sheet(isPresented: $changingPlan) { PaywallView(feature: nil) }
+            .manageSubscriptionsSheet(isPresented: $managingSubscription)
+            .onChange(of: managingSubscription) { _, open in
+                if !open { Task { await store.refresh() } }
+            }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.commaSeparatedText, .plainText, .text]) {
                 result in
                 guard let url = try? result.get() else { return }
@@ -332,6 +342,67 @@ struct SettingsView: View {
                     }
                 }
             }
+        }
+    }
+
+    /// The plan this person has, a way to switch it, and, once a lifetime purchase sits on top of a subscription,
+    /// the way out of paying twice: cancel the subscription and ask Apple to refund its last payment.
+    private var plusSection: some View {
+        Section {
+            row("xpenses+", symbol: "plus", color: .brand) {
+                Text(store.ownsLifetime ? Plan.lifetime.title : store.subscription?.title ?? "xpenses+")
+                    .foregroundStyle(.secondary)
+            }
+            if let subscription = store.subscription {
+                if !store.ownsLifetime {
+                    Button { changingPlan = true } label: {
+                        row("Change plan", symbol: "arrow.up.arrow.down", color: .brandPurple) { EmptyView() }
+                    }
+                }
+                Button { managingSubscription = true } label: {
+                    if store.renewsOverLifetime {
+                        row("Cancel subscription", symbol: "xmark", color: .expense) { EmptyView() }
+                    } else {
+                        row("Manage subscription", symbol: "creditcard.fill", color: .gray) { EmptyView() }
+                    }
+                }
+                if store.ownsLifetime {
+                    Button { requestingRefund = true } label: {
+                        row("Request a refund", symbol: "arrow.uturn.backward", color: .income) { EmptyView() }
+                    }
+                    .refundRequestSheet(for: subscription.transactionID, isPresented: $requestingRefund) { _ in
+                        Task { await store.refresh() }
+                    }
+                }
+            }
+        } footer: {
+            plusFooter
+        }
+    }
+
+    @ViewBuilder private var plusFooter: some View {
+        let subscription = store.subscription
+        let date = subscription?.expirationDate?.formatted(date: .long, time: .omitted) ?? ""
+        if let subscription, store.ownsLifetime {
+            if subscription.willRenew {
+                Text(
+                    "You bought Lifetime, but your subscription still renews on \(date). Cancel it so you aren't charged again, and ask Apple to refund the last payment.",
+                )
+            } else {
+                Text(
+                    "You bought Lifetime. Your subscription ends on \(date); you can ask Apple to refund its last payment.",
+                )
+            }
+        } else if let subscription {
+            if let next = subscription.renewsTo {
+                Text("Moves to \(String(localized: Plan.title(of: next))) on \(date).")
+            } else if subscription.willRenew {
+                Text("Renews on \(date).")
+            } else {
+                Text("Ends on \(date).")
+            }
+        } else {
+            Text("Bought once, yours for good.")
         }
     }
 

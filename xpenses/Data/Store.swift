@@ -25,9 +25,18 @@ import SwiftUI
     /// Products the paywall sells, cheapest commitment last.
     private(set) var products = [Plan: Product]()
 
+    /// The lifetime purchase is owned.
+    private(set) var ownsLifetime = false
+    /// The subscription this person pays for, active now. Nil without one.
+    private(set) var subscription: ActiveSubscription?
+
     /// Every product that unlocks xpenses+, including the 1.x subscriptions people still pay for.
-    private let entitlementIDs = Set(["com.levochkaa.xpenses.plus.year", "com.levochkaa.xpenses.plus.month"])
-        .union(Plan.allCases.map(\.rawValue))
+    private let entitlementIDs = Set(Plan.legacy.keys).union(Plan.allCases.map(\.rawValue))
+
+    /// The subscription still renews on top of a lifetime purchase: it charges again for what is already owned.
+    var renewsOverLifetime: Bool {
+        ownsLifetime && subscription?.willRenew == true
+    }
 
     private init() {}
 
@@ -62,17 +71,64 @@ import SwiftUI
                 await refresh()
             }
         }
+        // Turning renewal off or switching plans in the App Store sends no transaction.
+        Task {
+            for await _ in Product.SubscriptionInfo.Status.updates {
+                await refresh()
+            }
+        }
         Task { await refresh() }
     }
 
     func refresh() async {
         var subscribed = false
+        var lifetime = false
+        var active: ActiveSubscription?
         for await result in Transaction.currentEntitlements {
-            guard case .verified(let transaction) = result, transaction.revocationDate == nil else { continue }
-            if entitlementIDs.contains(transaction.productID) { subscribed = true }
+            guard case .verified(let transaction) = result, transaction.revocationDate == nil,
+                  entitlementIDs.contains(transaction.productID) else { continue }
+            subscribed = true
+            if transaction.productID == Plan.lifetime.rawValue {
+                lifetime = true
+            } else if transaction.productType == .autoRenewable {
+                active = await ActiveSubscription(transaction)
+            }
         }
         isSubscribed = subscribed || Persistence.isDemo || Self.debugPlus
+        ownsLifetime = lifetime
+        subscription = active
         initialized = true
+    }
+}
+
+// MARK: - ActiveSubscription
+
+/// A subscription in force, as Settings and the paywall describe it.
+struct ActiveSubscription: Equatable {
+    let productID: String
+    /// The last payment: the one a refund request asks about.
+    let transactionID: UInt64
+    let expirationDate: Date?
+    let willRenew: Bool
+    /// The plan the next renewal moves to after a switch to a lower plan, nil when it stays the same.
+    let renewsTo: String?
+
+    var title: LocalizedStringResource {
+        Plan.title(of: productID)
+    }
+
+    init(_ transaction: StoreKit.Transaction) async {
+        self.productID = transaction.productID
+        self.transactionID = transaction.id
+        self.expirationDate = transaction.expirationDate
+        var willRenew = true
+        var renewsTo: String?
+        if let status = await transaction.subscriptionStatus, case .verified(let renewal) = status.renewalInfo {
+            willRenew = renewal.willAutoRenew
+            if let next = renewal.autoRenewPreference, next != transaction.productID { renewsTo = next }
+        }
+        self.willRenew = willRenew
+        self.renewsTo = renewsTo
     }
 }
 
@@ -84,6 +140,21 @@ enum Plan: String, CaseIterable, Identifiable {
     case annual = "com.levochkaa.xpenses.plus.annual"
     case monthly = "com.levochkaa.xpenses.plus.monthly"
 
+    /// The 1.x subscriptions, still renewing for people who bought them, and the plan each matches by period.
+    static let legacy: [String: Plan] = [
+        "com.levochkaa.xpenses.plus.year": .annual,
+        "com.levochkaa.xpenses.plus.month": .monthly,
+    ]
+
+    /// Subscriptions from the highest level in the App Store Connect group to the lowest. A switch up starts at
+    /// once and Apple refunds the unused part; a switch down starts at the next renewal.
+    private static let levels = [
+        "com.levochkaa.xpenses.plus.year",
+        "com.levochkaa.xpenses.plus.month",
+        Plan.annual.rawValue,
+        Plan.monthly.rawValue,
+    ]
+
     var id: String { rawValue }
 
     var title: LocalizedStringResource {
@@ -92,6 +163,18 @@ enum Plan: String, CaseIterable, Identifiable {
         case .annual: "Annual"
         case .monthly: "Monthly"
         }
+    }
+
+    static func title(of productID: String) -> LocalizedStringResource {
+        (Plan(rawValue: productID) ?? legacy[productID])?.title ?? "xpenses+"
+    }
+
+    /// Whether moving from the subscription `productID` to this plan takes effect at once.
+    func isUpgrade(from productID: String) -> Bool {
+        guard let from = Self.levels.firstIndex(of: productID), let to = Self.levels.firstIndex(of: rawValue) else {
+            return true
+        }
+        return to < from
     }
 }
 
