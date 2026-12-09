@@ -1,2 +1,2 @@
-• Tela inicial: escolha em Configurações se o xpenses abre em Visão geral ou Transações
-• Transferências: o valor recebido agora pode ser diferente do valor enviado mesmo entre carteiras da mesma moeda, em caso de taxa ou bônus, e acompanha o valor enviado até você alterá-lo
+• xpenses+ em Configurações: assinantes veem seu plano (Mensal, Anual, Vitalício), alternam entre mensal e anual, compram o Vitalício e gerenciam ou cancelam a assinatura
+• Vitalício com assinatura em renovação: Configurações mostra a assinatura com botões para cancelá-la e pedir à Apple o reembolso do último pagamento

@@ -1,2 +1,2 @@
-• Ekran startowy: wybierz w Ustawieniach, czy xpenses otwiera się na karcie Przegląd czy Transakcje
-• Przelewy: otrzymana kwota może teraz różnić się od wysłanej nawet między portfelami w tej samej walucie przy prowizji lub bonusie i zmienia się wraz z wysłaną, dopóki jej nie zmienisz
+• xpenses+ w Ustawieniach: subskrybenci widzą swój plan (Miesięcznie, Rocznie, Dożywotnio), mogą przełączać się między miesięcznym a rocznym, kupić plan Dożywotnio oraz zarządzać subskrypcją lub ją anulować
+• Plan Dożywotnio z odnawiającą się subskrypcją: Ustawienia pokazują ją z przyciskami do anulowania subskrypcji i poproszenia Apple o zwrot ostatniej płatności

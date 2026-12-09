@@ -1,2 +1,2 @@
-• Start screen: choose in Settings whether xpenses opens on Overview or Transactions
-• Transfers: the received amount can now differ from the sent amount even between same-currency wallets for a fee or bonus, and it follows the sent amount until you change it
+• xpenses+ in Settings: subscribers see their plan (Monthly, Annual, Lifetime), switch between monthly and annual, buy Lifetime, and manage or cancel it
+• Lifetime with a renewing subscription: Settings shows it with buttons to cancel the subscription and ask Apple to refund its last payment

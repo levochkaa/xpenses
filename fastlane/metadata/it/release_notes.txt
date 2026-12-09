@@ -1,2 +1,2 @@
-• Schermata iniziale: scegli in Impostazioni se xpenses si apre su Panoramica o Transazioni
-• Trasferimenti: l'importo ricevuto ora può differire da quello inviato anche tra portafogli nella stessa valuta per una commissione o un bonus, e segue l'importo inviato finché non lo modifichi
+• xpenses+ in Impostazioni: gli abbonati vedono il proprio piano (Mensile, Annuale, A vita), possono passare tra mensile e annuale, acquistare A vita e gestire o annullare l'abbonamento
+• A vita con un abbonamento che si rinnova: Impostazioni lo mostra con i pulsanti per annullare l'abbonamento e chiedere ad Apple il rimborso dell'ultimo pagamento

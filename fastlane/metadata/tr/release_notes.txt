@@ -1,2 +1,2 @@
-• Açılış ekranı: xpenses'in Genel Bakış ile mi yoksa İşlemler ile mi açılacağını Ayarlar'dan seçin
-• Transferler: alınan tutar artık aynı para birimindeki cüzdanlar arasında bile komisyon veya bonus için gönderilen tutardan farklı olabilir ve siz değiştirene kadar gönderilen tutarı takip eder
+• Ayarlar'da xpenses+: aboneler planlarını (Aylık, Yıllık, Ömür boyu) görebilir, aylık ve yıllık arasında geçiş yapabilir, Ömür boyu satın alabilir, aboneliklerini yönetebilir veya iptal edebilir
+• Yenilenen abonelikle birlikte Ömür boyu: Ayarlar bunu, aboneliği iptal etme ve son ödeme için Apple'dan para iadesi isteme düğmeleriyle gösterir

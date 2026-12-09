@@ -1,2 +1,2 @@
-• Startskärm: välj i Inställningar om xpenses ska öppnas på Översikt eller Transaktioner
-• Överföringar: det mottagna beloppet kan nu skilja sig från det skickade beloppet även mellan plånböcker i samma valuta för en avgift eller bonus, och det följer det skickade beloppet tills du ändrar det
+• xpenses+ i Inställningar: prenumeranter ser sin plan (Månadsvis, Årsvis, Livstid), kan byta mellan månadsvis och årsvis, köpa Livstid och hantera eller avsluta den
+• Livstid med en löpande prenumeration: Inställningar visar den med knappar för att avsluta prenumerationen och be Apple återbetala den senaste betalningen

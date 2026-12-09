@@ -1,2 +1,2 @@
-• Startscherm: kies in Instellingen of xpenses opent op Overzicht of Transacties
-• Overboekingen: het ontvangen bedrag kan nu afwijken van het verzonden bedrag, ook tussen portemonnees in dezelfde valuta voor kosten of een bonus, en volgt het verzonden bedrag tot je het aanpast
+• xpenses+ in Instellingen: abonnees zien hun plan (Maandelijks, Jaarlijks, Levenslang), wisselen tussen maandelijks en jaarlijks, kopen Levenslang en kunnen hun abonnement beheren of opzeggen
+• Levenslang met een doorlopend abonnement: Instellingen toont dit met knoppen om het abonnement op te zeggen en bij Apple terugbetaling van de laatste betaling aan te vragen

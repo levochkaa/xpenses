@@ -1,2 +1,2 @@
-• Pantalla de inicio: elige en Configuraciones si xpenses se abre en Resumen o en Transacciones
-• Transferencias: el monto recibido ahora puede ser distinto del monto enviado incluso entre billeteras de la misma moneda por una comisión o bonificación, y sigue al monto enviado hasta que lo cambies
+• xpenses+ en Configuraciones: los suscriptores ven su plan (Mensual, Anual, De por vida), cambian entre mensual y anual, compran el plan De por vida y lo administran o cancelan
+• De por vida con una suscripción que se renueva: Configuraciones la muestra con botones para cancelar la suscripción y solicitar a Apple el reembolso de su último pago

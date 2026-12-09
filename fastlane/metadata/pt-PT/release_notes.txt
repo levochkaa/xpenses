@@ -1,2 +1,2 @@
-• Ecrã inicial: escolha nas Definições se o xpenses abre em Visão geral ou Transações
-• Transferências: o valor recebido pode agora ser diferente do valor enviado mesmo entre carteiras da mesma moeda, para uma taxa ou bónus, e acompanha o valor enviado até o alterar
+• xpenses+ nas Definições: os subscritores veem o seu plano (Mensal, Anual, Vitalício), alternam entre mensal e anual, compram o Vitalício e gerem ou cancelam a subscrição
+• Vitalício com subscrição de renovação automática: as Definições mostram-no com botões para cancelar a subscrição e pedir à Apple o reembolso do último pagamento

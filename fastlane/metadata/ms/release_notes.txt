@@ -1,2 +1,2 @@
-• Skrin mula: pilih dalam Tetapan sama ada xpenses dibuka pada Gambaran Keseluruhan atau Transaksi
-• Pemindahan: jumlah yang diterima kini boleh berbeza daripada jumlah yang dihantar walaupun antara dompet dengan mata wang yang sama untuk caj atau bonus, dan ia mengikut jumlah yang dihantar sehingga anda mengubahnya
+• xpenses+ dalam Tetapan: pelanggan boleh melihat pelan mereka (Bulanan, Tahunan, Seumur hidup), bertukar antara bulanan dan tahunan, membeli Seumur hidup, serta mengurus atau membatalkannya
+• Seumur hidup dengan langganan yang diperbaharui: Tetapan memaparkannya dengan butang untuk membatalkan langganan dan meminta Apple memulangkan bayaran terakhirnya

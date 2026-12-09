@@ -1,2 +1,2 @@
-• Layar awal: pilih di Pengaturan apakah xpenses terbuka di Ringkasan atau Transaksi
-• Transfer: jumlah yang diterima kini bisa berbeda dari jumlah yang dikirim meski antardompet bermata uang sama untuk biaya atau bonus, dan mengikuti jumlah yang dikirim hingga diubah
+• xpenses+ di Pengaturan: pelanggan dapat melihat paketnya (Bulanan, Tahunan, Seumur hidup), beralih antara bulanan dan tahunan, membeli Seumur hidup, serta mengelola atau membatalkannya
+• Seumur hidup dengan langganan yang diperpanjang: Pengaturan menampilkannya dengan tombol untuk membatalkan langganan dan meminta Apple mengembalikan dana pembayaran terakhirnya

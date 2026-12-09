@@ -1,2 +1,2 @@
-• Startskærm: vælg i Indstillinger, om xpenses åbner på Oversigt eller Transaktioner
-• Overførsler: det modtagne beløb kan nu afvige fra det sendte, selv mellem tegnebøger i samme valuta, ved gebyr eller bonus, og det følger det sendte beløb, indtil du ændrer det
+• xpenses+ i Indstillinger: abonnenter kan se deres plan (Månedligt, Årligt, Livstid), skifte mellem månedligt og årligt, købe Livstid og administrere eller opsige abonnementet
+• Livstid med et abonnement, der fornyes: Indstillinger viser det med knapper til at opsige abonnementet og bede Apple om refusion af den seneste betaling

@@ -1,2 +1,2 @@
-• Màn hình khởi động: chọn trong Cài đặt để xpenses mở ở Tổng quan hoặc Giao dịch
-• Chuyển khoản: số tiền nhận giờ có thể khác số tiền gửi ngay cả giữa các ví cùng loại tiền khi có phí hoặc thưởng, và tự cập nhật theo số tiền gửi cho đến khi bạn thay đổi
+• xpenses+ trong Cài đặt: người đăng ký xem được gói của mình (Hằng tháng, Hằng năm, Trọn đời), đổi giữa gói hằng tháng và hằng năm, mua gói Trọn đời, và quản lý hoặc hủy gói
+• Gói Trọn đời kèm gói đăng ký đang gia hạn: Cài đặt hiển thị thông tin này cùng các nút để hủy gói đăng ký và yêu cầu Apple hoàn tiền cho lần thanh toán gần nhất

@@ -1,2 +1,2 @@
-• Startbildschirm: Wähle in den Einstellungen, ob xpenses mit der Übersicht oder den Transaktionen startet
-• Übertragungen: Der erhaltene Betrag kann jetzt auch zwischen Konten derselben Währung für eine Gebühr oder einen Bonus vom gesendeten Betrag abweichen und folgt dem gesendeten Betrag, bis du ihn änderst
+• xpenses+ in den Einstellungen: Abonnenten sehen ihren Tarif (Monatlich, Jährlich, Lebenslang), wechseln zwischen Monatlich und Jährlich, kaufen Lebenslang und verwalten oder kündigen ihr Abo
+• Lebenslang mit sich verlängerndem Abo: Die Einstellungen zeigen es mit Schaltflächen, um das Abo zu kündigen und bei Apple eine Rückerstattung der letzten Zahlung anzufordern

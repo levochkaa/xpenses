@@ -1,2 +1,2 @@
-• Úvodná obrazovka: v Nastaveniach vyberte, či sa xpenses otvorí na karte Prehľad alebo Transakcie
-• Prevody: prijatá suma sa teraz môže líšiť od odoslanej aj medzi peňaženkami v rovnakej mene pri poplatku alebo bonuse a kopíruje odoslanú sumu, kým ju nezmeníte
+• xpenses+ v Nastaveniach: predplatitelia vidia svoj plán (Mesačné, Ročné, Navždy), môžu prepínať medzi mesačným a ročným, kúpiť si Navždy a spravovať alebo zrušiť predplatné
+• Navždy s obnovujúcim sa predplatným: Nastavenia ho zobrazia s tlačidlami na zrušenie predplatného a požiadanie Apple o vrátenie peňazí za poslednú platbu

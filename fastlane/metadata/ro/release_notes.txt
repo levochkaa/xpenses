@@ -1,2 +1,2 @@
-• Ecran de pornire: alege din Setări dacă xpenses se deschide pe Prezentare sau Tranzacții
-• Transferuri: suma primită poate diferi acum de suma trimisă chiar și între portofele în aceeași monedă, pentru un comision sau un bonus, și urmărește suma trimisă până când o schimbi
+• xpenses+ în Setări: abonații își văd planul (Lunar, Anual, Pe viață), pot trece între lunar și anual, pot cumpăra Pe viață și își pot gestiona sau anula abonamentul
+• Pe viață cu un abonament care se reînnoiește: Setări îl afișează cu butoane pentru a anula abonamentul și a solicita Apple rambursarea ultimei plăți

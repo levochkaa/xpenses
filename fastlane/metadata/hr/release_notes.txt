@@ -1,2 +1,2 @@
-• Početni zaslon: odaberite u Postavkama otvara li se xpenses na Pregledu ili Transakcijama
-• Prijenosi: primljeni iznos sada se može razlikovati od poslanog čak i između novčanika u istoj valuti zbog naknade ili bonusa, a prati poslani iznos dok ga ne promijenite
+• xpenses+ u Postavkama: pretplatnici vide svoj plan (Mjesečno, Godišnje, Doživotno), mogu prelaziti između mjesečnog i godišnjeg plana, kupiti Doživotno te upravljati pretplatom ili je otkazati
+• Doživotno uz pretplatu koja se obnavlja: Postavke je prikazuju s gumbima za otkazivanje pretplate i traženje povrata novca od Applea za posljednje plaćanje

@@ -1,2 +1,2 @@
-• Écran de démarrage : choisissez dans Paramètres si xpenses s'ouvre sur Aperçu ou Transactions
-• Transferts : le montant reçu peut désormais différer du montant envoyé, même entre portefeuilles de même devise pour des frais ou un bonus, et il suit le montant envoyé tant que vous ne le modifiez pas
+• xpenses+ dans Paramètres : les abonnés voient leur forfait (Mensuel, Annuel, À vie), peuvent passer du forfait mensuel à l’annuel et inversement, acheter le forfait À vie, et gérer ou résilier leur abonnement
+• À vie avec un abonnement qui se renouvelle : Paramètres l’affiche avec des boutons pour résilier l’abonnement et demander à Apple le remboursement de son dernier paiement

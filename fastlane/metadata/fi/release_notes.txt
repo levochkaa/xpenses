@@ -1,2 +1,2 @@
-• Aloitusnäkymä: valitse Asetukset-valikossa, avautuuko xpenses Yleiskatsaus- vai Tapahtumat-näkymään
-• Siirrot: vastaanotettu summa voi nyt poiketa lähetetystä summasta myös saman valuutan lompakoiden välillä kulun tai bonuksen vuoksi, ja se seuraa lähetettyä summaa, kunnes muutat sitä
+• xpenses+ Asetukset-valikossa: tilaajat näkevät tilauksensa (Kuukausittain, Vuosittain, Elinikäinen), voivat vaihtaa kuukausi- ja vuositilauksen välillä, ostaa Elinikäinen-tilauksen sekä hallinnoida tai perua tilauksen
+• Elinikäinen ja uusiutuva tilaus: Asetukset-valikko näyttää sen sekä painikkeet tilauksen perumiseen ja hyvityksen pyytämiseen Applelta viimeisimmästä maksusta
