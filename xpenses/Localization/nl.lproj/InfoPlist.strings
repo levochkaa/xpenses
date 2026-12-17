@@ -1,5 +1,5 @@
 // Info.plist usage descriptions (project.yml).
 
-"NSMicrophoneUsageDescription" = "xpenses luistert als je een uitgave met je stem toevoegt. De audio blijft op je iPhone.";
-"NSSpeechRecognitionUsageDescription" = "Alleen voor talen die je iPhone niet zelf herkent: dan zetten de servers van Apple wat je zegt om in tekst.";
+"NSMicrophoneUsageDescription" = "xpenses luistert als je een uitgave met je stem toevoegt. De audio blijft op je apparaat.";
+"NSSpeechRecognitionUsageDescription" = "Alleen voor talen die je apparaat niet zelf herkent: dan zetten de servers van Apple wat je zegt om in tekst.";
 "NSFaceIDUsageDescription" = "xpenses vraagt om Face ID bij het openen als je de vergrendeling inschakelt in Instellingen.";

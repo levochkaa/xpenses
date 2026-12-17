@@ -1,5 +1,5 @@
 // Info.plist usage descriptions (project.yml).
 
-"NSMicrophoneUsageDescription" = "xpenses vous écoute quand vous ajoutez une dépense à la voix. L’audio reste sur votre iPhone.";
-"NSSpeechRecognitionUsageDescription" = "Uniquement pour les langues que votre iPhone ne reconnaît pas seul : les serveurs d’Apple transforment alors vos paroles en texte.";
+"NSMicrophoneUsageDescription" = "xpenses vous écoute quand vous ajoutez une dépense à la voix. L’audio reste sur votre appareil.";
+"NSSpeechRecognitionUsageDescription" = "Uniquement pour les langues que votre appareil ne reconnaît pas seul : les serveurs d’Apple transforment alors vos paroles en texte.";
 "NSFaceIDUsageDescription" = "xpenses demande Face ID à l'ouverture si vous activez le verrouillage dans Réglages.";

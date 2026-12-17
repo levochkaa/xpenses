@@ -44,9 +44,9 @@ targets:
         UISupportedInterfaceOrientations:
           [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UIBackgroundModes: [remote-notification, audio]
-        NSMicrophoneUsageDescription: xpenses listens when you add an expense by voice. The audio stays on your iPhone.
+        NSMicrophoneUsageDescription: xpenses listens when you add an expense by voice. The audio stays on your device.
         NSFaceIDUsageDescription: xpenses asks for Face ID when it opens if you turn on the lock in Settings.
-        NSSpeechRecognitionUsageDescription: Only for languages your iPhone can't recognize on its own; then Apple's servers turn what you say into text.
+        NSSpeechRecognitionUsageDescription: Only for languages your device can't recognize on its own; then Apple's servers turn what you say into text.
         NSSupportsLiveActivities: true
         CFBundleURLTypes:
           - CFBundleURLName: com.levochkaa.xpenses
@@ -62,7 +62,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.levochkaa.xpenses
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         DEVELOPMENT_ASSET_PATHS: "\"xpenses/Preview Assets.xcassets\""
@@ -91,7 +91,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.levochkaa.xpenses.widgets
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) WIDGET_EXTENSION
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
   xpensesTests:
@@ -103,7 +103,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.levochkaa.xpenses.tests
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
 schemes:
   xpenses:

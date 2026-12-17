@@ -19,9 +19,26 @@ struct QuickEntryField: View {
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Color.brand)
             TextField(
-                listening ? "Listening…" : "Type “coffee 4.5” or “taxi 12”",
+                listening ? "Listening…" : "Quick add",
                 text: listening ? .constant(voice.transcript) : $text,
+                prompt: Text(""),
             )
+            .overlay(alignment: .leading) {
+                if listening ? voice.transcript.isEmpty : text.isEmpty {
+                    ViewThatFits(in: .horizontal) {
+                        if listening {
+                            Text("Listening…")
+                        } else {
+                            Text("Type “coffee 4.5” or “taxi 12”")
+                            Text("Quick add")
+                        }
+                    }
+                    .lineLimit(1)
+                    .foregroundStyle(Color(uiColor: .placeholderText))
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                }
+            }
             .focused($focused)
             .submitLabel(.done)
             .onSubmit(submit)

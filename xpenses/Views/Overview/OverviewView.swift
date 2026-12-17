@@ -22,7 +22,7 @@ struct OverviewView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 24) {
+                LedgerColumns(spacing: 24) {
                     let hidden = OverviewLayout.hidden(storedHidden)
                     let month = month
                     ForEach(OverviewLayout.order(storedOrder).filter { !hidden.contains($0) }) { section in
@@ -78,7 +78,6 @@ struct OverviewView: View {
                 }
             }
             .scrollIndicators(.hidden)
-            .scrollClipDisabled()
         }
     }
 

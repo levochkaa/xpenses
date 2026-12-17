@@ -368,6 +368,8 @@ struct TransactionEditor: View {
 
     @ViewBuilder private func categoryCells(_ categories: [Category]) -> some View {
         let chosen = library.topID(categoryID)
+        let scrolling = categories.count > 7
+        let lines = wide && !scrolling ? 2 : 1
         ForEach(categories) { category in
             let selected = category.id == chosen
             Button {
@@ -384,10 +386,11 @@ struct TransactionEditor: View {
                     Text(category.name.localized)
                         .font(.caption.weight(selected ? .bold : .medium))
                         .foregroundStyle(selected ? .primary : .secondary)
-                        .lineLimit(1)
+                        .lineLimit(lines, reservesSpace: lines > 1)
                         .minimumScaleFactor(0.8)
+                        .multilineTextAlignment(.center)
                 }
-                .frame(width: 76)
+                .frame(width: scrolling ? 76 : nil)
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(selected ? .isSelected : [])
@@ -404,9 +407,10 @@ struct TransactionEditor: View {
                     .padding(5)
                 Text("New")
                     .font(.caption.weight(.medium))
+                    .lineLimit(lines, reservesSpace: lines > 1)
                     .foregroundStyle(.secondary)
             }
-            .frame(width: 76)
+            .frame(width: scrolling ? 76 : nil)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("Add category"))

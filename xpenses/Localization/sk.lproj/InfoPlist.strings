@@ -1,5 +1,5 @@
 // Info.plist usage descriptions (project.yml).
 
-"NSMicrophoneUsageDescription" = "xpenses počúva, keď pridávate výdavok hlasom. Zvuk zostáva vo vašom iPhone.";
-"NSSpeechRecognitionUsageDescription" = "Len pre jazyky, ktoré iPhone nerozpozná sám: vtedy vašu reč prevedú na text servery Apple.";
+"NSMicrophoneUsageDescription" = "xpenses počúva, keď pridávate výdavok hlasom. Zvuk zostáva vo vašom zariadení.";
+"NSSpeechRecognitionUsageDescription" = "Len pre jazyky, ktoré zariadenie nerozpozná samo: vtedy vašu reč prevedú na text servery Apple.";
 "NSFaceIDUsageDescription" = "xpenses po otvorení požiada o Face ID, ak v Nastaveniach zapnete zamknutie.";

@@ -32,12 +32,15 @@ struct AnalyticsView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
-                    monthSwitcher
-                    Picker("Type", selection: $kind.animation(.snappy)) {
-                        Text("Expenses").tag(CategoryType.expense)
-                        Text("Income").tag(CategoryType.income)
+                    LedgerColumns(spacing: 20) {
+                        monthSwitcher
+                        Picker("Type", selection: $kind.animation(.snappy)) {
+                            Text("Expenses").tag(CategoryType.expense)
+                            Text("Income").tag(CategoryType.income)
+                        }
+                        .pickerStyle(.segmented)
+                        .frame(minHeight: 44)
                     }
-                    .pickerStyle(.segmented)
 
                     if slices.isEmpty {
                         ContentUnavailableView(
@@ -47,10 +50,14 @@ struct AnalyticsView: View {
                         )
                         .frame(minHeight: 320)
                     } else {
-                        donut(slices, total: total)
-                        stats(transactions, total: total)
-                        dailyChart(transactions)
-                        breakdown(slices, total: total)
+                        LedgerColumns(spacing: 20) {
+                            VStack(spacing: 20) {
+                                donut(slices, total: total)
+                                stats(transactions, total: total)
+                                dailyChart(transactions)
+                            }
+                            breakdown(slices, total: total)
+                        }
                     }
                 }
                 .padding(.horizontal)

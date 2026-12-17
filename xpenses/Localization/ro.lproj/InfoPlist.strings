@@ -1,5 +1,5 @@
 // Info.plist usage descriptions (project.yml).
 
-"NSMicrophoneUsageDescription" = "xpenses ascultă când adaugi o cheltuială prin voce. Sunetul rămâne pe iPhone-ul tău.";
-"NSSpeechRecognitionUsageDescription" = "Doar pentru limbile pe care iPhone-ul nu le recunoaște singur: atunci serverele Apple transformă în text ce spui.";
+"NSMicrophoneUsageDescription" = "xpenses ascultă când adaugi o cheltuială prin voce. Sunetul rămâne pe dispozitivul tău.";
+"NSSpeechRecognitionUsageDescription" = "Doar pentru limbile pe care dispozitivul nu le recunoaște singur: atunci serverele Apple transformă în text ce spui.";
 "NSFaceIDUsageDescription" = "xpenses cere Face ID la deschidere dacă activezi blocarea în Configurări.";

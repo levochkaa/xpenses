@@ -1,5 +1,5 @@
 // Info.plist usage descriptions (project.yml).
 
-"NSMicrophoneUsageDescription" = "xpenses lytter, når du tilføjer en udgift med stemmen. Lyden bliver på din iPhone.";
-"NSSpeechRecognitionUsageDescription" = "Kun til sprog, som din iPhone ikke selv kan genkende: Så omdanner Apples servere det, du siger, til tekst.";
+"NSMicrophoneUsageDescription" = "xpenses lytter, når du tilføjer en udgift med stemmen. Lyden bliver på din enhed.";
+"NSSpeechRecognitionUsageDescription" = "Kun til sprog, som din enhed ikke selv kan genkende: Så omdanner Apples servere det, du siger, til tekst.";
 "NSFaceIDUsageDescription" = "xpenses beder om Face ID, når appen åbnes, hvis du slår låsen til i Indstillinger.";

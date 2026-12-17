@@ -16,6 +16,7 @@ struct MainView: View {
     @Query(sort: \WalletTransaction.timestamp, order: .reverse) private var transactions: [WalletTransaction]
     @Query private var currencies: [DynamicCurrency]
     @Query private var icons: [DynamicWalletIcon]
+    @State private var editorWidth: CGFloat?
 
     @State private var router = Router.shared
     /// Where the system stands its tab bar: the unfolded iPhone Duo. `nil` lays the tabs along the bottom.
@@ -56,8 +57,13 @@ struct MainView: View {
         )
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .background(VerticalBarEdgeReader { barEdge = $0 })
+        .onGeometryChange(for: CGFloat?.self) { proxy in
+            // Keep a margin around the sheet. An oversized proposal makes iPadOS switch to full screen.
+            proxy.size.width >= 800 && proxy.size.height >= 640 ? min(proxy.size.width - 80, 930) : nil
+        } action: { editorWidth = $0 }
         .sheet(item: $router.editor) { request in
             TransactionEditor(request: request)
+                .presentationSizing(EditorSizing(width: editorWidth))
                 .environment(\.library, library)
         }
         .sheet(item: $router.paywall) { feature in
@@ -117,6 +123,22 @@ struct MainView: View {
             budget.monthly ?? 0,
             Double(library.parents.count),
         ]
+    }
+}
+
+// MARK: - EditorSizing
+
+/// A regular window has room for the same side-by-side keypad and form as the unfolded Duo.
+/// The system constrains the proposal to the space available in the current window.
+private struct EditorSizing: PresentationSizing {
+    let width: CGFloat?
+
+    func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize {
+        if let width {
+            ProposedViewSize(width: width, height: min(width * 0.82, 690))
+        } else {
+            AutomaticPresentationSizing.automatic.proposedSize(for: root, context: context)
+        }
     }
 }
 

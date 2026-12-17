@@ -1,5 +1,5 @@
 // Info.plist usage descriptions (project.yml).
 
-"NSMicrophoneUsageDescription" = "xpenses t’escolta quan afegeixes una despesa per veu. L’àudio es queda al teu iPhone.";
-"NSSpeechRecognitionUsageDescription" = "Només per als idiomes que l’iPhone no pot reconèixer tot sol: llavors els servidors d’Apple converteixen el que dius en text.";
+"NSMicrophoneUsageDescription" = "xpenses t’escolta quan afegeixes una despesa per veu. L’àudio es queda al teu dispositiu.";
+"NSSpeechRecognitionUsageDescription" = "Només per als idiomes que el dispositiu no pot reconèixer tot sol: llavors els servidors d’Apple converteixen el que dius en text.";
 "NSFaceIDUsageDescription" = "xpenses demana Face ID quan s'obre si actives el bloqueig a Configuració.";

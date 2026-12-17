@@ -254,12 +254,14 @@ struct TransactionRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(primary)
                     .font(.body.weight(.semibold))
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
                 HStack(spacing: 6) {
                     Text(secondary)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
                     if let foreignCode {
                         CurrencyTag(code: foreignCode)
                     }

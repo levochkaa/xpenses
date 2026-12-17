@@ -1,5 +1,5 @@
 // Info.plist usage descriptions (project.yml).
 
-"NSMicrophoneUsageDescription" = "Το xpenses ακούει όταν προσθέτεις έξοδο με φωνή. Ο ήχος μένει στο iPhone σου.";
-"NSSpeechRecognitionUsageDescription" = "Μόνο για γλώσσες που το iPhone δεν αναγνωρίζει μόνο του: τότε οι διακομιστές της Apple μετατρέπουν ό,τι λες σε κείμενο.";
+"NSMicrophoneUsageDescription" = "Το xpenses ακούει όταν προσθέτεις έξοδο με φωνή. Ο ήχος μένει στη συσκευή σου.";
+"NSSpeechRecognitionUsageDescription" = "Μόνο για γλώσσες που η συσκευή δεν αναγνωρίζει μόνη της: τότε οι διακομιστές της Apple μετατρέπουν ό,τι λες σε κείμενο.";
 "NSFaceIDUsageDescription" = "Το xpenses ζητά Face ID όταν ανοίγει, αν ενεργοποιήσετε το κλείδωμα στις Ρυθμίσεις.";

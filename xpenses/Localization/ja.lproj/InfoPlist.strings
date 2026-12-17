@@ -1,5 +1,5 @@
 // Info.plist usage descriptions (project.yml).
 
-"NSMicrophoneUsageDescription" = "xpensesは音声で支出を追加するときに聞き取ります。音声はiPhoneの外に送信されません。";
-"NSSpeechRecognitionUsageDescription" = "iPhoneだけでは認識できない言語の場合のみ、Appleのサーバが話した内容をテキストに変換します。";
+"NSMicrophoneUsageDescription" = "xpensesは音声で支出を追加するときに聞き取ります。音声はデバイスの外に送信されません。";
+"NSSpeechRecognitionUsageDescription" = "デバイスだけでは認識できない言語の場合のみ、Appleのサーバが話した内容をテキストに変換します。";
 "NSFaceIDUsageDescription" = "設定でロックをオンにしている場合、xpensesを開くときにFace IDを求めます。";
