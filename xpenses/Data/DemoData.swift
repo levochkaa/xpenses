@@ -59,6 +59,12 @@ import SwiftUI
                 order: index,
             )
         }
+        // Short labels keep the demo category grid, Duo chips and transaction subtitles legible.
+        if Bundle.main.preferredLocalizations.first == "ru" {
+            eatingOut.name = "Кафе"
+            categories[6].name = "Досуг"
+            subcategories[1].name = String(localized: "Lunch")
+        }
         subcategories.forEach(context.insert)
         let k = scale[general.id] ?? 1
 

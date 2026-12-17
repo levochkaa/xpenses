@@ -1,31 +1,27 @@
-xpenses hızlı ve gizliliğe önem veren bir harcama takip uygulamasıdır. Bir alışverişi bir saniyede kaydedin, paranızın nereye gittiğini görün ve tüm cüzdanlarınızı, kartlarınızı ve kripto bakiyelerinizi tek yerde tutun.
+Aylık bütçenizi aşmadan bugün ne kadar harcayabilirsiniz? Bütçenizi belirleyin, xpenses her alışverişten sonra günlük limitinizi yeniden hesaplasın. Ana ekrandaki araç takımında bugünkü harcamalarınızı ve ay sonuna kadar kalan tutarı görün.
 
-UYGULAMAYI AÇMADAN HARCAMA EKLEYİN
-• Siri'ye “xpenses ile harcama kaydet” deyin, ardından “kahve 120”
-• Eylem düğmesinde, Denetim Merkezi'nde veya Kilitli Ekran'da “Gider Ekle”
-• “taksi 300” yazın, xpenses tutarı, kategoriyi ve notu doldursun
-• Bugünkü ve bu ayki harcamaları gösteren ana ekran ve Kilitli Ekran widget'ları
-• Canlı Etkinlik, günün toplamını Kilitli Ekran'da ve Dynamic Island'da gösterir
+Harcamalarınızı konuşarak veya yazarak kaydedin
+• Uygulamayı açmadan araç takımındaki mikrofona dokunun ve “kahve 90” deyin.
+• Siri’ye “xpenses ile harcama kaydet” deyip ne aldığınızı ve tutarını söyleyin.
+• Tek satıra “taksi 300” yazın. xpenses tutarı, kategoriyi ve notu doldurur.
+• Eylem düğmesine, Denetim Merkezi’ne veya Kilitli Ekran’a “Gider Ekle” kestirmesini ekleyin.
 
-PARANIZIN NEREYE GİTTİĞİNİ GÖRÜN
-• Herhangi bir ay için kategoriye göre harcamalar, net bir grafikle
-• Günlük harcama, ortalamalar ve en büyük harcamalarınız
-• Bugün için ne kadar kaldığını gösteren aylık bütçe
+Gelir ve giderlerinizi takip edin
+• Market, ulaşım ve diğer kategorilere ne kadar harcadığınızı görün. Kahve ve yemek siparişi gibi alt kategoriler oluşturun.
+• Günlük masraflarınızı karşılaştırın ve ayın en büyük harcamalarını bulun.
+• Canlı Etkinlik ile günlük toplamı Kilitli Ekran’da ve Dynamic Island’da görün.
 
-HER CÜZDAN, HER PARA BİRİMİ
-• Kartlar, nakit, birikim ve kripto cüzdanları
-• USDT, BTC ve TON dahil 300'den fazla para birimi, güncel kurlarla
-• Farklı para birimlerindeki cüzdanlar arasında transfer
-• Ana para biriminizde tek bir toplam
-• Artık kullanmadığınız cüzdanları arşivleyin
+Farklı para birimlerini tek yerde yönetin
+• Kartlarınızı, nakit paranızı, birikimlerinizi ve kripto varlıklarınızı ayrı cüzdanlarda takip edin.
+• Cüzdanlar arasında para aktarın ve toplam bakiyenizi seçtiğiniz para biriminde görün.
+• USDT, BTC ve TON dahil 300’den fazla para birimi arasından seçim yapın.
 
-GİZLİLİK EN BAŞTAN
-• Reklam yok, hesap yok, izleme yok
-• iCloud ile tüm cihazlarınızda eşzamanlama
-• ZenMoney'den veya herhangi bir uygulamadan CSV dosyasıyla ücretsiz geçiş
-• Her şeyi CSV olarak dışa aktarın
+Verileriniz
+• Reklam yok. Hesap açmanız gerekmez. xpenses sizi takip etmez.
+• Verilerinizi iCloud ile eşzamanlayın. Uygulamayı parola, Face ID veya Touch ID ile kilitleyin.
+• xpenses veya ZenMoney’den aldığınız CSV dosyalarını ücretsiz içe aktarın.
 
-xpenses+ sınırsız cüzdan, CSV dışa aktarma, özel cüzdan simgeleri ve özel para birimlerinin kilidini açar.
+xpenses+ ile sınırsız sayıda cüzdan ekleyebilir, cüzdan simgelerini özelleştirebilir, kendi para birimlerinizi oluşturabilir ve işlemlerinizi CSV dosyası olarak dışa aktarabilirsiniz.
 
 Koşullar: https://xpenses.su/terms
 Gizlilik: https://xpenses.su/privacy
