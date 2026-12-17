@@ -1,2 +1,1 @@
-• xpenses+ w Ustawieniach: subskrybenci widzą swój plan (Miesięcznie, Rocznie, Dożywotnio), mogą przełączać się między miesięcznym a rocznym, kupić plan Dożywotnio oraz zarządzać subskrypcją lub ją anulować
-• Plan Dożywotnio z odnawiającą się subskrypcją: Ustawienia pokazują ją z przyciskami do anulowania subskrypcji i poproszenia Apple o zwrot ostatniej płatności
+Teraz możesz korzystać z xpenses na iPadzie. W szerokim oknie obok salda zobaczysz wykres wydatków. Gdy dodajesz wydatek, klawiatura numeryczna pojawia się obok kategorii.

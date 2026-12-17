@@ -1,2 +1,1 @@
-• xpenses+ in Settings: subscribers see their plan (Monthly, Annual, Lifetime), switch between monthly and annual, buy Lifetime, and manage or cancel it
-• Lifetime with a renewing subscription: Settings shows it with buttons to cancel the subscription and ask Apple to refund its last payment
+xpenses now supports iPad. See your balance and spending side by side in a wide window. When you add an expense, the keypad sits next to your categories.

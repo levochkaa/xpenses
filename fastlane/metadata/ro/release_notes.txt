@@ -1,2 +1,1 @@
-• xpenses+ în Setări: abonații își văd planul (Lunar, Anual, Pe viață), pot trece între lunar și anual, pot cumpăra Pe viață și își pot gestiona sau anula abonamentul
-• Pe viață cu un abonament care se reînnoiește: Setări îl afișează cu butoane pentru a anula abonamentul și a solicita Apple rambursarea ultimei plăți
+Acum poți folosi xpenses pe iPad. Într-o fereastră largă, vezi soldul și graficul cheltuielilor unul lângă altul. Când adaugi o cheltuială, tastatura numerică apare lângă categorii.

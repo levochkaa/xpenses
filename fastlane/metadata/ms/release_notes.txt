@@ -1,2 +1,1 @@
-• xpenses+ dalam Tetapan: pelanggan boleh melihat pelan mereka (Bulanan, Tahunan, Seumur hidup), bertukar antara bulanan dan tahunan, membeli Seumur hidup, serta mengurus atau membatalkannya
-• Seumur hidup dengan langganan yang diperbaharui: Tetapan memaparkannya dengan butang untuk membatalkan langganan dan meminta Apple memulangkan bayaran terakhirnya
+xpenses kini tersedia pada iPad. Dalam tetingkap yang lebar, anda boleh melihat baki dan graf perbelanjaan bersebelahan. Apabila anda menambah perbelanjaan, pad kekunci angka muncul di sebelah kategori.

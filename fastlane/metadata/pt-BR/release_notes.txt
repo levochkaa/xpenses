@@ -1,2 +1,1 @@
-• xpenses+ em Configurações: assinantes veem seu plano (Mensal, Anual, Vitalício), alternam entre mensal e anual, compram o Vitalício e gerenciam ou cancelam a assinatura
-• Vitalício com assinatura em renovação: Configurações mostra a assinatura com botões para cancelá-la e pedir à Apple o reembolso do último pagamento
+Agora você pode usar o xpenses no iPad. Em uma janela ampla, veja o saldo e o gráfico de despesas lado a lado. Ao adicionar uma despesa, o teclado numérico aparece ao lado das categorias.

@@ -1,2 +1,1 @@
-• xpenses+ dans Paramètres : les abonnés voient leur forfait (Mensuel, Annuel, À vie), peuvent passer du forfait mensuel à l’annuel et inversement, acheter le forfait À vie, et gérer ou résilier leur abonnement
-• À vie avec un abonnement qui se renouvelle : Paramètres l’affiche avec des boutons pour résilier l’abonnement et demander à Apple le remboursement de son dernier paiement
+xpenses est maintenant disponible sur iPad. Dans une fenêtre large, votre solde et le graphique des dépenses s’affichent côte à côte. Quand vous ajoutez une dépense, le pavé numérique apparaît à côté des catégories.

@@ -1,2 +1,1 @@
-• Ayarlar'da xpenses+: aboneler planlarını (Aylık, Yıllık, Ömür boyu) görebilir, aylık ve yıllık arasında geçiş yapabilir, Ömür boyu satın alabilir, aboneliklerini yönetebilir veya iptal edebilir
-• Yenilenen abonelikle birlikte Ömür boyu: Ayarlar bunu, aboneliği iptal etme ve son ödeme için Apple'dan para iadesi isteme düğmeleriyle gösterir
+xpenses artık iPad’de. Geniş bir pencerede bakiyenizi ve harcama grafiğinizi yan yana görebilirsiniz. Gider eklerken sayı tuşları kategorilerin yanında görünür.

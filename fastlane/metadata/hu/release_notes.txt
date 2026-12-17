@@ -1,2 +1,1 @@
-• xpenses+ a Beállításokban: az előfizetők látják a csomagjukat (Havi, Éves, Örökös), válthatnak a havi és az éves között, megvásárolhatják az Örökös csomagot, illetve kezelhetik vagy lemondhatják az előfizetést
-• Örökös csomag megújuló előfizetéssel: a Beállításokban látható, gombokkal az előfizetés lemondásához és az utolsó befizetés visszatérítésének kéréséhez az Apple-től
+Az xpenses mostantól iPaden is elérhető. Széles ablakban egymás mellett láthatod az egyenlegedet és a kiadásaid grafikonját. Kiadás rögzítésekor a számbillentyűzet a kategóriák mellett jelenik meg.

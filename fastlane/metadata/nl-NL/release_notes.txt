@@ -1,2 +1,1 @@
-• xpenses+ in Instellingen: abonnees zien hun plan (Maandelijks, Jaarlijks, Levenslang), wisselen tussen maandelijks en jaarlijks, kopen Levenslang en kunnen hun abonnement beheren of opzeggen
-• Levenslang met een doorlopend abonnement: Instellingen toont dit met knoppen om het abonnement op te zeggen en bij Apple terugbetaling van de laatste betaling aan te vragen
+xpenses is er nu ook voor iPad. In een breed venster zie je je saldo en de grafiek van je uitgaven naast elkaar. Als je een uitgave toevoegt, verschijnt het numerieke toetsenbord naast de categorieën.

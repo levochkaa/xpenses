@@ -1,2 +1,1 @@
-• xpenses+ u Postavkama: pretplatnici vide svoj plan (Mjesečno, Godišnje, Doživotno), mogu prelaziti između mjesečnog i godišnjeg plana, kupiti Doživotno te upravljati pretplatom ili je otkazati
-• Doživotno uz pretplatu koja se obnavlja: Postavke je prikazuju s gumbima za otkazivanje pretplate i traženje povrata novca od Applea za posljednje plaćanje
+xpenses je sada dostupan i na iPadu. U širokom prozoru pregledajte stanje i grafikon troškova jedno uz drugo. Pri dodavanju troška brojčana tipkovnica prikazuje se pokraj kategorija.

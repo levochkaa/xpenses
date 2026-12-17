@@ -1,2 +1,1 @@
-• xpenses+ in Impostazioni: gli abbonati vedono il proprio piano (Mensile, Annuale, A vita), possono passare tra mensile e annuale, acquistare A vita e gestire o annullare l'abbonamento
-• A vita con un abbonamento che si rinnova: Impostazioni lo mostra con i pulsanti per annullare l'abbonamento e chiedere ad Apple il rimborso dell'ultimo pagamento
+Ora puoi usare xpenses su iPad. In una finestra ampia puoi vedere il saldo e il grafico delle spese affiancati. Quando aggiungi una spesa, il tastierino numerico appare accanto alle categorie.

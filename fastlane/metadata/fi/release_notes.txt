@@ -1,2 +1,1 @@
-• xpenses+ Asetukset-valikossa: tilaajat näkevät tilauksensa (Kuukausittain, Vuosittain, Elinikäinen), voivat vaihtaa kuukausi- ja vuositilauksen välillä, ostaa Elinikäinen-tilauksen sekä hallinnoida tai perua tilauksen
-• Elinikäinen ja uusiutuva tilaus: Asetukset-valikko näyttää sen sekä painikkeet tilauksen perumiseen ja hyvityksen pyytämiseen Applelta viimeisimmästä maksusta
+xpenses toimii nyt myös iPadilla. Leveässä ikkunassa näet saldon ja menokaavion vierekkäin. Kun lisäät menon, numeronäppäimistö näkyy luokkien vieressä.

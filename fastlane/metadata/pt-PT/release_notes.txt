@@ -1,2 +1,1 @@
-• xpenses+ nas Definições: os subscritores veem o seu plano (Mensal, Anual, Vitalício), alternam entre mensal e anual, compram o Vitalício e gerem ou cancelam a subscrição
-• Vitalício com subscrição de renovação automática: as Definições mostram-no com botões para cancelar a subscrição e pedir à Apple o reembolso do último pagamento
+O xpenses já está disponível no iPad. Numa janela ampla, pode ver o saldo e o gráfico de despesas lado a lado. Ao adicionar uma despesa, o teclado numérico aparece junto às categorias.

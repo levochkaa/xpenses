@@ -1,2 +1,1 @@
-• xpenses+ i Innstillinger: abonnenter ser planen sin (Månedlig, Årlig, Livstid), kan bytte mellom månedlig og årlig, kjøpe Livstid og administrere eller si opp abonnementet
-• Livstid med et abonnement som fornyes: Innstillinger viser det med knapper for å si opp abonnementet og be Apple om refusjon for den siste betalingen
+Nå kan du bruke xpenses på iPad. I et bredt vindu ser du saldoen og utgiftsgrafen side om side. Når du legger til en utgift, vises talltastaturet ved siden av kategoriene.

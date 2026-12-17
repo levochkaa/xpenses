@@ -1,2 +1,1 @@
-• xpenses+ en Configuraciones: los suscriptores ven su plan (Mensual, Anual, De por vida), pueden cambiar entre mensual y anual, comprar De por vida y administrar o cancelar la suscripción
-• De por vida con una suscripción que se renueva: Configuraciones la muestra con botones para cancelar la suscripción y solicitar a Apple el reembolso de su último pago
+Ahora puedes usar xpenses en el iPad. En una ventana ancha verás tu saldo y el gráfico de gastos uno al lado del otro. Al añadir un gasto, el teclado numérico aparece junto a las categorías.

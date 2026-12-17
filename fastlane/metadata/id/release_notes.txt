@@ -1,2 +1,1 @@
-• xpenses+ di Pengaturan: pelanggan dapat melihat paketnya (Bulanan, Tahunan, Seumur hidup), beralih antara bulanan dan tahunan, membeli Seumur hidup, serta mengelola atau membatalkannya
-• Seumur hidup dengan langganan yang diperpanjang: Pengaturan menampilkannya dengan tombol untuk membatalkan langganan dan meminta Apple mengembalikan dana pembayaran terakhirnya
+Kini xpenses tersedia di iPad. Di jendela lebar, Anda dapat melihat saldo dan grafik pengeluaran berdampingan. Saat Anda menambahkan pengeluaran, papan tombol angka muncul di samping kategori.

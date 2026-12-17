@@ -1,2 +1,1 @@
-• xpenses+ a Configuració: els subscriptors veuen el seu pla (Mensual, Anual, Per sempre), canvien entre mensual i anual, compren Per sempre i gestionen o cancel·len la subscripció
-• Per sempre amb una subscripció renovable: Configuració la mostra amb botons per cancel·lar la subscripció i sol·licitar a Apple el reemborsament de l'últim pagament
+Ara pots fer servir xpenses a l’iPad. En una finestra ampla veuràs el saldo i el gràfic de despeses de costat. Quan afegeixis una despesa, el teclat numèric apareixerà al costat de les categories.
