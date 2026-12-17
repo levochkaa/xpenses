@@ -7,18 +7,23 @@ With DUO=<udid> and AGENT_DEVICE=<agent-device command bound to it> set, it take
 instead (2853x2007, landscape): simctl's screenshot doesn't rotate the Duo's inner screen, agent-device's does.
 Unfold the simulator first (agent-device fold open).
 
+IPAD=1 with AGENT_DEVICE takes iPad Pro 13-inch landscape screenshots (2752x2064).
+Use a separate raw directory and pass ipad as the final argument to compose.swift.
 RAWS=1-editor,3-lock retakes only those shots."""
+import filecmp
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
 import time
 
+IPAD = os.environ.get("IPAD")
 DUO = os.environ.get("DUO")
 AGENT_DEVICE = os.environ.get("AGENT_DEVICE")
 U = DUO or "4642F747-2E7A-433D-AEAE-C07CD488B000"
 B = "com.levochkaa.xpenses"
-REPO = "/Users/lev/Developer/xpenses"
+REPO = Path(__file__).resolve().parents[2]
 OUT = sys.argv[1]
 ONLY = sys.argv[2:]  # optional subset of locales
 
@@ -62,18 +67,26 @@ def sh(*args):
 
 
 os.makedirs(OUT, exist_ok=True)
-if DUO:
+if IPAD:
+    if not AGENT_DEVICE:
+        sys.exit("Set AGENT_DEVICE to the bound iPad driver")
+    subprocess.run([AGENT_DEVICE, "settings", "appearance", "light"], check=True)
+    subprocess.run([AGENT_DEVICE, "orientation", "landscape-left"], check=True)
+elif DUO:
     sh(AGENT_DEVICE, "settings", "appearance", "light")
 else:
     sh("xcrun", "simctl", "ui", U, "appearance", "light")
-sh("xcrun", "simctl", "status_bar", U, "override", "--time", "9:41", "--batteryState", "charged",
-   "--batteryLevel", "100", "--cellularBars", "4", "--wifiBars", "3", "--operatorName", "")
+if not IPAD:
+    sh("xcrun", "simctl", "status_bar", U, "override", "--time", "9:41", "--batteryState", "charged",
+       "--batteryLevel", "100", "--cellularBars", "4", "--wifiBars", "3", "--operatorName", "")
 
 SHOTS = [
     ("1-editor", None), ("2-siri", ["-marketing", "siri"]), ("3-lock", ["-marketing", "lockscreen"]),
     ("4-home", ["-marketing", "homescreen"]), ("5-overview", []), ("6-analytics", ["-tab", "analytics"]),
     ("7-transactions", ["-tab", "transactions"]),
 ]
+if IPAD:
+    SHOTS = [shot for shot in SHOTS if shot[0] in ("1-editor", "5-overview", "6-analytics")]
 if os.environ.get("RAWS"):
     SHOTS = [shot for shot in SHOTS if shot[0] in os.environ["RAWS"].split(",")]
 
@@ -85,6 +98,14 @@ for asc, lang, region, currency in CONFIGS:
     for raw, extra in SHOTS:
         args = extra if extra is not None else ["-openEditor", f"{word(lang)} {amount}"]
         launch = ["-demo", "-demoCurrency", currency, "-AppleLanguages", f"({lang})", "-AppleLocale", region, *args]
+        if IPAD:
+            subprocess.run([AGENT_DEVICE, "open", B, "--relaunch", "--no-snapshot",
+                            *[part for arg in launch for part in ("--launch-args", arg)]],
+                           check=True, stdout=subprocess.DEVNULL)
+            time.sleep(5 if raw == "1-editor" else 2)
+            subprocess.run([AGENT_DEVICE, "screenshot", f"{OUT}/{asc}-{raw}.png", "--pixel-density", "2"],
+                           check=True, stdout=subprocess.DEVNULL)
+            continue
         if DUO:
             sh(AGENT_DEVICE, "open", B, "--relaunch", *[part for arg in launch for part in ("--launch-args", arg)])
         else:
@@ -96,7 +117,13 @@ for asc, lang, region, currency in CONFIGS:
             sh(AGENT_DEVICE, "screenshot", f"{OUT}/{asc}-{raw}.png", "--pixel-density", "3")
         else:
             sh("xcrun", "simctl", "io", U, "screenshot", f"{OUT}/{asc}-{raw}.png")
+    if IPAD:
+        overview = Path(OUT, f"{asc}-5-overview.png")
+        editor = Path(OUT, f"{asc}-1-editor.png")
+        if overview.exists() and editor.exists() and filecmp.cmp(overview, editor, shallow=False):
+            sys.exit(f"{asc}: editor did not open before capture. Retake with RAWS=1-editor.")
     print(asc, flush=True)
 
-sh("xcrun", "simctl", "terminate", U, B)
-sh("xcrun", "simctl", "status_bar", U, "clear")
+if not IPAD:
+    sh("xcrun", "simctl", "terminate", U, B)
+    sh("xcrun", "simctl", "status_bar", U, "clear")
