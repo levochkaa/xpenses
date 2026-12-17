@@ -17,7 +17,6 @@ struct SettingsView: View {
     @AppStorage(AppTab.startKey, store: .shared) private var startTab = AppTab.overview
     @Environment(\.library) private var library
     @Environment(\.openURL) private var openURL
-    @Environment(\.requestReview) private var requestReview
     @FocusState private var budgetFocused
     @State private var store = Store.shared
     @State private var budget = Budget.shared
@@ -250,7 +249,7 @@ struct SettingsView: View {
                 }
 
                 Section("Support") {
-                    Button { requestReview() } label: {
+                    Button { openURL(.writeReview) } label: {
                         row("Rate xpenses", symbol: "star.fill", color: .yellow) { EmptyView() }
                     }
                     Button { showPolicy = .terms } label: {
